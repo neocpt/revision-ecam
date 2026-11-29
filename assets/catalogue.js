@@ -30,6 +30,7 @@ window.CATALOGUE = {
           { n: "Ch7", titre: "Moment cinétique (systèmes tournants)", url: "aem2-physique/ch7-moment-cinetique.html" },
           { n: "Ch8", titre: "Mouvement à force centrale (cours + TD8)", url: "aem2-physique/ch8-forces-centrales.html" },
           { n: "Fiche", titre: "Fiche Ch8 : formules et méthodes (r min, r max, Ep eff)", url: "aem2-physique/ch8-fiche-methodes.html" },
+          { n: "Ch9", titre: "Solide en rotation (cours, TD9, TP9)", url: "aem2-physique/ch9-solide-rotation.html" },
           { n: "Fiche", titre: "Fiche ALI — montages à connaître", url: "aem2-electronique/fiche-ali.html" },
           { n: "Fiche", titre: "Fiche filtres RC et RLC", url: "aem2-electronique/fiche-filtres-rlc.html" }
         ] }
