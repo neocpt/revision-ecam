@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ch9 — Solide en rotation — AM2 Physique — Révision ECAM</title>
+<link rel="stylesheet" href="../assets/style.css?v=4">
+<script>
+window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg:{fontCache:'global'}};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" id="MathJax-script" async></script>
+</head>
+<body class="theme-am2">
+
+<div id="site-nav"></div>
+<nav class="subnav"><a href="ch8-forces-centrales.html">← Ch8</a><a href="#memo">📌 Fiche mémo</a><a href="#cours">Cours</a><a href="#app">Questions du cours</a><a href="#td">TD9</a><a href="#tp">TP9</a><a href="#docs">Documents</a></nav>
+
+<main class="wrap">
+  <span class="chip">Physique AM2 (2ᵉ année) · Systèmes tournants · Chapitre 9</span>
+  <h1 class="title">Ch9 — Solide en rotation autour d'un axe fixe</h1>
+  <p class="lead">Un solide en rotation autour d'un axe fixe n'a qu'un seul paramètre, l'angle \(\theta\). Son mouvement s'obtient par le <b>théorème du moment cinétique</b> ou le <b>théorème de l'énergie cinétique</b>, à condition de connaître son <b>moment d'inertie</b> (TP9). D. Courtois, AM2 · Semestre 3.</p>
+  <div class="toc-mini"><b>Sommaire du chapitre</b><ul>
+    <li><a href="#memo">📌 Fiche mémo</a></li><li><a href="#cours">1. Résumé de cours</a></li><li><a href="#app">2. Questions du cours (Q1 à Q6)</a></li><li><a href="#td">3. Correction du TD9 (Ex 1 à 7)</a></li><li><a href="#tp">4. Correction du TP9 (Q1 à Q9)</a></li><li><a href="#docs">📂 Documents donnés</a></li></ul></div>
+
+  <section class="memo-sheet" id="memo">
+    <div class="memo-head">📌 Fiche mémo — Solide en rotation</div>
+    <div class="memo-grid">
+      <div class="memo-item"><b>Vitesse d'un point</b>\(v=r\,|\dot\theta|\), \(r\) = distance à l'axe</div>
+      <div class="memo-item"><b>TMC</b>\(J_\Delta\ddot\theta=\sum\mathcal M_\Delta\)</div>
+      <div class="memo-item"><b>Énergie cinétique</b>\(E_c=\frac12J_\Delta\dot\theta^2\)</div>
+      <div class="memo-item"><b>Puissance, travail</b>\(\mathcal P=\mathcal M_\Delta\dot\theta\), \(W=\int\mathcal M_\Delta d\theta\)</div>
+      <div class="memo-item"><b>Huygens</b>\(J_{\Delta'}=J_{\Delta G}+md^2\)</div>
+      <div class="memo-item"><b>Inertie (continu)</b>\(J_\Delta=\int r_\Delta^2\,dm\)</div>
+      <div class="memo-item"><b>Tige</b>centre \(\frac1{12}mL^2\) ; bout \(\frac13mL^2\)</div>
+      <div class="memo-item"><b>Disque, cylindre / cerceau</b>\(\frac12mR^2\) / \(mR^2\)</div>
+      <div class="memo-item"><b>Sphère creuse / boule</b>\(\frac23mR^2\) / \(\frac25mR^2\)</div>
+      <div class="memo-item"><b>Pendule pesant</b>\(T_0=2\pi\sqrt{J_\Delta/(mga)}\)</div>
+      <div class="memo-item"><b>Pendule de torsion</b>\(T_0=2\pi\sqrt{J_\Delta/C}\)</div>
+      <div class="memo-item method"><b>Méthode TMC</b>système, axe, sens positif, moment de chaque action (bras de levier et signe), puis TMC</div>
+      <div class="memo-item method"><b>TMC ou TEC ?</b>équation du mouvement : TMC ; relation vitesse et angle ou nombre de tours : TEC intégral</div>
+      <div class="memo-item method"><b>Intégrale</b>coordonnées adaptées, élément \(dm\), distance à l'axe, bornes, puis faire apparaître \(m\)</div>
+    </div>
+  </section>
+
+  <section class="block" id="cours">
+    <h2>1. Résumé de cours</h2>
+    <h3>1.1 Solide et mouvements</h3>
+    <p>Un <b>solide indéformable</b> est un ensemble de points dont les distances mutuelles restent constantes.</p>
+    <ul><li><b>Translation</b> : le vecteur \(\overrightarrow{M_1M_2}\) reste constant. On l'étudie avec le PFD appliqué à G.</li>
+    <li><b>Rotation autour d'un axe fixe</b> : les points de l'axe sont immobiles, les autres décrivent des cercles. Tous ont la même vitesse angulaire \(\omega=\dot\theta\), mais pas la même vitesse \(v=r|\omega|\).</li>
+    <li>Mouvement général : composition des deux, \(\vec v_M=\vec v_G+\overrightarrow{MG}\wedge\vec\omega\).</li></ul>
+    <h3>1.2 Actions sur un solide en rotation</h3>
+    <ul><li><b>Pivot parfait</b> (sans frottement) : moment nul sur l'axe, puissance nulle.</li>
+    <li><b>Pivot avec frottement</b> : couple résistant, par exemple \(-\lambda\dot\theta\).</li>
+    <li><b>Couple de forces</b> : somme nulle, droites d'action distantes de \(d\), moment \(Fd\) (axe perpendiculaire au plan du couple), quelle que soit la position de l'axe.</li>
+    <li><b>Torsion d'un fil</b> : \(-C\theta\).</li></ul>
+    <h3>1.3 Moment d'inertie et Huygens</h3>
+    <div class="rappel"><span class="lab">Théorème de Huygens</span>\[J_{\Delta'}=J_{\Delta G}+md^2\]</div>
+    <p>\(\Delta G\) passe par G, \(\Delta'\) lui est parallèle à la distance \(d\). Les valeurs usuelles sont dans le tableau du TP9 (question 8 plus bas).</p>
+    <h3>1.4 Analogie translation / rotation</h3>
+    <div class="overflow"><table><tr><th></th><th>Translation (axe z)</th><th>Rotation (axe Δ)</th></tr>
+    <tr><td>Position, vitesse</td><td>\(z,\ \dot z\)</td><td>\(\theta,\ \dot\theta\)</td></tr>
+    <tr><td>Inertie</td><td>\(m\) (kg)</td><td>\(J_\Delta\) (kg·m²)</td></tr>
+    <tr><td>Quantité conjuguée</td><td>\(p_z=m\dot z\)</td><td>\(L_\Delta=J_\Delta\dot\theta\)</td></tr>
+    <tr><td>Loi</td><td>\(m\ddot z=\sum F_z\)</td><td>\(J_\Delta\ddot\theta=\sum\mathcal M_\Delta\)</td></tr>
+    <tr><td>\(E_c\)</td><td>\(\frac12m\dot z^2\)</td><td>\(\frac12J_\Delta\dot\theta^2\)</td></tr>
+    <tr><td>Puissance</td><td>\(F_z\dot z\)</td><td>\(\mathcal M_\Delta\dot\theta\)</td></tr>
+    <tr><td>TEC intégral</td><td>\(\Delta E_c=\int F_z\,dz\)</td><td>\(\Delta E_c=\int\mathcal M_\Delta\,d\theta\)</td></tr></table></div>
+  </section>
+
+  <section class="block" id="app">
+    <h2>2. Questions du cours corrigées</h2>
+<div class="exo-card" id="cq1"><div class="exo-head"><span>Cours, question 1 : qui n'est pas un solide ?</span><span class="diff">♦</span></div>
+<div class="exo-body"><figure><img src="ch9-img/cq1.png" alt="Question 1 du cours" loading="lazy"></figure>
+<p class="enonce"><b>Cours, question 1 : qui n'est pas un solide ?</b></p>
+<p class="q">Q1. Pourquoi ces systèmes ne sont pas des solides</p>
+<p>Un solide garde <b>toutes les distances entre ses points constantes</b>. Il suffit donc de trouver deux points dont la distance change.</p>
+<ul><li><b>Piston, bielle, vilebrequin</b> : chaque pièce est un solide, mais les pièces bougent les unes par rapport aux autres. La distance entre un point du piston et un point du vilebrequin varie.</li>
+<li><b>Fluide réfrigérant</b> : il s'écoule, se comprime, change d'état. Ses particules se déplacent les unes par rapport aux autres.</li>
+<li><b>Ressort à spires non jointives</b> : il s'allonge et se comprime, donc la distance entre ses extrémités varie.</li>
+<li><b>Système solaire</b> : même vu de très loin, les planètes ne tournent pas à la même vitesse angulaire, leurs distances mutuelles changent.</li>
+<li><b>Gymnaste</b> : le corps est articulé et se déforme (il se groupe, il s'étend).</li></ul>
+</div></div>
+<div class="exo-card" id="cq2"><div class="exo-head"><span>Cours, question 2 : cinématique en coordonnées cylindriques</span><span class="diff">♦</span></div>
+<div class="exo-body"><figure><img src="ch9-img/cq2.png" alt="Question 2 du cours" loading="lazy"></figure>
+<p class="enonce"><b>Cours, question 2 : cinématique en coordonnées cylindriques</b></p>
+<p class="q">Q2. Position, vitesse et accélération de M</p>
+<p class="etape">Étape 1 : le repère</p>
+<p>O est le projeté orthogonal de M sur \(\Delta\) : M est donc dans le plan \(z=0\). M reste à la distance \(r\) de l'axe, donc \(r=\) cte.</p><figure><svg viewBox="0 0 600 350" width="100%" style="max-width:640px;background:#fff;border-radius:8px" font-size="20" font-family="Segoe UI, sans-serif" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="context-stroke"/></marker></defs><line x1="120.0" y1="300.0" x2="540.0" y2="300.0" stroke="#555" stroke-width="2" marker-end="url(#ar)"/><line x1="120.0" y1="300.0" x2="120.0" y2="40.0" stroke="#555" stroke-width="2" marker-end="url(#ar)"/><text x="545.0" y="325.0" fill="#111" text-anchor="end" font-size="20">x</text><text x="100.0" y="50.0" fill="#111" text-anchor="start" font-size="20">y</text><circle cx="120" cy="300" r="6" fill="#111"/><text x="60.0" y="330.0" fill="#111" text-anchor="start" font-size="20">O (axe Δ)</text><path d="M 370 300 A 250 250 0 0 0 120 50" stroke="#999" stroke-width="1.5" fill="none" stroke-dasharray="6 5"/><line x1="120.0" y1="300.0" x2="336.0" y2="175.0" stroke="#111" stroke-width="3"/><text x="235.0" y="260.0" fill="#111" text-anchor="start" font-size="20">r</text><circle cx="336" cy="175" r="7" fill="#0f766e"/><text x="350.0" y="200.0" fill="#111" text-anchor="start" font-size="20">M</text><path d="M 180 300 A 60 60 0 0 0 172 270" stroke="#111" stroke-width="2" fill="none" /><text x="188.0" y="285.0" fill="#111" text-anchor="start" font-size="20">θ</text><line x1="336.0" y1="175.0" x2="405.0" y2="135.0" stroke="#2563eb" stroke-width="3" marker-end="url(#ar)"/><text x="412.0" y="135.0" fill="#2563eb" text-anchor="start" font-size="20">u<tspan baseline-shift="sub" font-size="19">r</tspan></text><line x1="336.0" y1="175.0" x2="296.0" y2="106.0" stroke="#dc2626" stroke-width="3" marker-end="url(#ar)"/><text x="280.0" y="95.0" fill="#dc2626" text-anchor="start" font-size="20">u<tspan baseline-shift="sub" font-size="19">θ</tspan></text><text x="330.0" y="40.0" fill="#111" text-anchor="start" font-size="20">v = r θ̇  selon u<tspan baseline-shift="sub" font-size="19">θ</tspan></text><text x="330.0" y="70.0" fill="#111" text-anchor="start" font-size="20">u<tspan baseline-shift="sub" font-size="19">z</tspan> : vers le lecteur</text></svg><figcaption>Question 2 : repère cylindrique d'axe Δ (vu de face, Δ sort de la feuille).</figcaption></figure><p class="etape">Étape 2 : position</p>
+<div class="res">\[\overrightarrow{OM}=r\,\vec u_r\]</div>
+<p class="etape">Étape 3 : vitesse</p>
+<div class="rappel"><span class="lab">Rappel · dérivée du vecteur radial</span>\[\frac{d\vec u_r}{dt}=\dot\theta\,\vec u_\theta\qquad \frac{d\vec u_\theta}{dt}=-\dot\theta\,\vec u_r\]</div>
+<div class="res">\[\vec v=r\dot\theta\,\vec u_\theta\]</div>
+<p class="etape">Étape 4 : accélération</p>
+<p>On dérive le produit \(\dot\theta\,\vec u_\theta\) :</p><div class="res">\[\vec a=-r\dot\theta^2\,\vec u_r+r\ddot\theta\,\vec u_\theta\]</div>
+<p>Le premier terme est centripète, le second est tangentiel.</p>
+</div></div>
+<div class="exo-card" id="cq3"><div class="exo-head"><span>Cours, question 3 : la grande roue</span><span class="diff">♦</span></div>
+<div class="exo-body"><figure><img src="ch9-img/cq3.png" alt="Question 3 du cours" loading="lazy"></figure>
+<p class="enonce"><b>Cours, question 3 : la grande roue</b></p>
+<p class="q">Q3. Un solide en translation, un solide en rotation</p>
+<div class="res"><b>En rotation autour d'un axe fixe</b> : la structure de la roue (rayons et jante). <b>En translation (circulaire)</b> : une nacelle, qui reste toujours horizontale.</div>
+<div class="warnbox">La nacelle décrit un cercle mais ne tourne pas sur elle-même : son orientation ne change pas. C'est une translation circulaire, pas une rotation.</div>
+
+</div></div>
+<div class="exo-card" id="cq456"><div class="exo-head"><span>Cours, questions 4 à 6 : pendule pesant et pendule de torsion</span><span class="diff">♦♦</span></div>
+<div class="exo-body"><figure><img src="ch9-img/cq456.png" alt="Questions 4 à 6 du cours" loading="lazy"></figure>
+<p class="enonce"><b>Cours, questions 4 à 6 : pendule pesant et pendule de torsion</b></p>
+<p class="q">Q4. Pendule pesant par le TMC</p>
+<p class="etape">Étape 1 : cadre et actions</p>
+<p>Système : le solide. Référentiel terrestre galiléen. Un seul paramètre : l'angle \(\theta\) entre la verticale descendante et \(\overrightarrow{OG}\).</p>
+<ul><li>Liaison pivot parfaite : son moment par rapport à \(\Delta\) est nul.</li><li>Poids : bras de levier \(a\sin\theta\), il ramène vers \(\theta=0\), donc \(\mathcal M_\Delta=-mga\sin\theta\).</li></ul><p class="etape">Étape 2 : TMC</p>
+<div class="rappel"><span class="lab">Rappel · TMC scalaire pour un solide</span>\[J_\Delta\,\ddot\theta=\sum\mathcal M_\Delta\]</div>
+<div class="res">\[\ddot\theta+\frac{mga}{J_\Delta}\sin\theta=0\]</div>
+<p class="etape">Étape 3 : résolution (petits angles)</p>
+<p>L'équation n'est pas linéaire. Pour \(\theta\ll1\) rad, on prend \(\sin\theta\simeq\theta\) :</p>
+\[\ddot\theta+\omega_0^2\theta=0\qquad \omega_0=\sqrt{\frac{mga}{J_\Delta}}\]
+<p>Avec \(\theta(0)=\theta_0\) et \(\dot\theta(0)=\dot\theta_0\) :</p><div class="res">\[\theta(t)=\theta_0\cos\omega_0t+\frac{\dot\theta_0}{\omega_0}\sin\omega_0t\qquad T_0=2\pi\sqrt{\frac{J_\Delta}{mga}}\]</div>
+<p class="q">Q5. Même résultat par le TEC, puis énergie mécanique</p>
+<p class="etape">Étape 1 : TEC instantané</p>
+\[E_c=\tfrac12J_\Delta\dot\theta^2\]
+<p>La puissance de la liaison pivot parfaite est nulle. Celle du poids vaut \(\mathcal M_\Delta\,\dot\theta\) :</p>
+\[\frac{dE_c}{dt}=-mga\sin\theta\,\dot\theta\]
+\[J_\Delta\dot\theta\ddot\theta=-mga\sin\theta\,\dot\theta\]
+<p>On simplifie par \(\dot\theta\) (non identiquement nul) : on retrouve l'équation de Q4.</p><p class="etape">Étape 2 : intégration</p>
+<p>On reconnaît \(-mga\sin\theta\,\dot\theta=\dfrac{d}{dt}(mga\cos\theta)\). En choisissant \(E_p=0\) en \(\theta=0\) :</p><div class="res">\[E_m=\tfrac12J_\Delta\dot\theta^2+mga(1-\cos\theta)=\text{cte}\]</div>
+<p class="q">Q6. Pendule de torsion</p>
+<p class="etape">Étape 1 : TMC</p>
+<p>G est sur l'axe vertical : le poids et la tension du fil ont un moment nul. Il reste le couple de torsion \(-C\theta\).</p><div class="res">\[J_\Delta\ddot\theta=-C\theta\quad\Rightarrow\quad\ddot\theta+\frac{C}{J_\Delta}\theta=0,\qquad T_0=2\pi\sqrt{\frac{J_\Delta}{C}}\]</div>
+<p>La solution a la même forme qu'en Q4 avec \(\omega_0=\sqrt{C/J_\Delta}\). Ici aucune approximation des petits angles : il faut seulement que le fil reste élastique.</p><p class="etape">Étape 2 : TEC et énergie</p>
+\[J_\Delta\dot\theta\ddot\theta=-C\theta\dot\theta\]<div class="res">\[E_m=\tfrac12J_\Delta\dot\theta^2+\tfrac12C\theta^2=\text{cte}\]</div>
+
+</div></div>
+
+  </section>
+
+  <section class="block" id="td">
+    <h2>3. Correction du TD9</h2>
+    <div class="note">Les 7 exercices viennent du manuel du cours : <b>T. Finot et al., Prépas sciences Physique-Chimie PTSI (Ellipses)</b>, chapitre 17 (la mention « F1ère : 17.x » de chaque titre), exercices 17.3 à 17.6 et 17.9 à 17.11, corrigés à la fin du même chapitre. Les corrections ci-dessous reprennent ses résultats, recalculés avec les données du TD9 et réexpliquées par étapes. Dans le TD9, l'essuie-glace balaie 120° et la question sur la deuxième vitesse du manuel a été retirée.</div>
+<div class="exo-card" id="td1"><div class="exo-head"><span>TD9, exercice 1 : mouvement d'un essuie-glace</span><span class="diff">♦</span></div>
+<div class="exo-body"><figure><img src="ch9-img/td1.png" alt="Énoncé exercice 1" loading="lazy"></figure>
+<p class="enonce"><b>TD9, exercice 1 : mouvement d'un essuie-glace</b></p>
+<p class="q">1) Nature du mouvement</p>
+<div class="res">Le balai est en <b>rotation autour d'un axe fixe</b> : chaque point décrit un arc de cercle centré sur cet axe.</div>
+<p class="q">2) Expression de θ(t)</p>
+<p class="etape">Étape 1 : période et pulsation</p>
+<p>10 allers-retours en 9,0 s, donc \(T=0{,}90\) s.</p>\[\omega=\frac{2\pi}{T}=6{,}98\ \text{rad·s}^{-1}\]<p class="etape">Étape 2 : conditions initiales</p>
+<p>Oscillation harmonique autour de l'axe médian :</p>\[\theta(t)=A\cos(\omega t)+B\sin(\omega t)\]
+<p>\(\dot\theta(0)=B\omega=0\), donc \(B=0\). \(\theta(0)=A=-60^\circ=-\pi/3\).</p><div class="res">\[\theta(t)=-\frac{\pi}{3}\cos(6{,}98\,t)\quad(\text{rad},\ t\text{ en s})\]</div>
+<figure><svg viewBox="0 0 600 380" width="100%" style="max-width:640px;background:#fff;border-radius:8px" font-size="20" font-family="Segoe UI, sans-serif" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="context-stroke"/></marker></defs><line x1="80.0" y1="40.0" x2="80.0" y2="320.0" stroke="#ddd" stroke-width="1"/><text x="80.0" y="344.0" fill="#111" text-anchor="middle" font-size="20">0</text><line x1="203.8" y1="40.0" x2="203.8" y2="320.0" stroke="#ddd" stroke-width="1"/><text x="203.8" y="344.0" fill="#111" text-anchor="middle" font-size="20">0,45</text><line x1="327.5" y1="40.0" x2="327.5" y2="320.0" stroke="#ddd" stroke-width="1"/><text x="327.5" y="344.0" fill="#111" text-anchor="middle" font-size="20">0,90</text><line x1="451.2" y1="40.0" x2="451.2" y2="320.0" stroke="#ddd" stroke-width="1"/><text x="451.2" y="344.0" fill="#111" text-anchor="middle" font-size="20">1,35</text><line x1="575.0" y1="40.0" x2="575.0" y2="320.0" stroke="#ddd" stroke-width="1"/><text x="575.0" y="344.0" fill="#111" text-anchor="middle" font-size="20">1,80</text><line x1="80.0" y1="300.0" x2="575.0" y2="300.0" stroke="#ddd" stroke-width="1"/><text x="72.0" y="307.0" fill="#111" text-anchor="end" font-size="20">−60</text><line x1="80.0" y1="180.0" x2="575.0" y2="180.0" stroke="#ddd" stroke-width="1"/><text x="72.0" y="187.0" fill="#111" text-anchor="end" font-size="20">0</text><line x1="80.0" y1="60.0" x2="575.0" y2="60.0" stroke="#ddd" stroke-width="1"/><text x="72.0" y="67.0" fill="#111" text-anchor="end" font-size="20">60</text><line x1="80.0" y1="180.0" x2="585.0" y2="180.0" stroke="#111" stroke-width="2" marker-end="url(#ar)"/><line x1="80.0" y1="320.0" x2="80.0" y2="28.0" stroke="#111" stroke-width="2" marker-end="url(#ar)"/><text x="575.0" y="372.0" fill="#111" text-anchor="end" font-size="22">t (s)</text><text x="8.0" y="22.0" fill="#111" text-anchor="start" font-size="22">θ (°)</text><polyline points="80.0,300.0 81.7,299.9 83.3,299.6 85.0,299.1 86.6,298.3 88.2,297.4 89.9,296.2 91.5,294.9 93.2,293.3 94.8,291.6 96.5,289.6 98.2,287.5 99.8,285.2 101.5,282.6 103.1,280.0 104.8,277.1 106.4,274.0 108.0,270.8 109.7,267.5 111.3,264.0 113.0,260.3 114.7,256.5 116.3,252.6 117.9,248.5 119.6,244.3 121.2,240.0 122.9,235.6 124.5,231.1 126.2,226.5 127.8,221.8 129.5,217.1 131.2,212.3 132.8,207.4 134.4,202.5 136.1,197.5 137.8,192.5 139.4,187.5 141.1,182.5 142.7,177.5 144.4,172.5 146.0,167.5 147.6,162.5 149.3,157.5 150.9,152.6 152.6,147.7 154.2,142.9 155.9,138.2 157.6,133.5 159.2,128.9 160.8,124.4 162.5,120.0 164.1,115.7 165.8,111.5 167.4,107.4 169.1,103.5 170.8,99.7 172.4,96.0 174.1,92.5 175.7,89.2 177.4,86.0 179.0,82.9 180.6,80.0 182.3,77.4 183.9,74.8 185.6,72.5 187.2,70.4 188.9,68.4 190.6,66.7 192.2,65.1 193.8,63.8 195.5,62.6 197.2,61.7 198.8,60.9 200.4,60.4 202.1,60.1 203.8,60.0 205.4,60.1 207.0,60.4 208.7,60.9 210.4,61.7 212.0,62.6 213.7,63.8 215.3,65.1 216.9,66.7 218.6,68.4 220.2,70.4 221.9,72.5 223.5,74.8 225.2,77.4 226.9,80.0 228.5,82.9 230.2,86.0 231.8,89.2 233.5,92.5 235.1,96.0 236.7,99.7 238.4,103.5 240.0,107.4 241.7,111.5 243.4,115.7 245.0,120.0 246.6,124.4 248.3,128.9 250.0,133.5 251.6,138.2 253.2,142.9 254.9,147.7 256.6,152.6 258.2,157.5 259.9,162.5 261.5,167.5 263.1,172.5 264.8,177.5 266.5,182.5 268.1,187.5 269.8,192.5 271.4,197.5 273.0,202.5 274.7,207.4 276.4,212.3 278.0,217.1 279.7,221.8 281.3,226.5 282.9,231.1 284.6,235.6 286.2,240.0 287.9,244.3 289.5,248.5 291.2,252.6 292.9,256.5 294.5,260.3 296.1,264.0 297.8,267.5 299.5,270.8 301.1,274.0 302.8,277.1 304.4,280.0 306.0,282.6 307.7,285.2 309.4,287.5 311.0,289.6 312.6,291.6 314.3,293.3 316.0,294.9 317.6,296.2 319.2,297.4 320.9,298.3 322.6,299.1 324.2,299.6 325.9,299.9 327.5,300.0 329.1,299.9 330.8,299.6 332.5,299.1 334.1,298.3 335.8,297.4 337.4,296.2 339.1,294.9 340.7,293.3 342.3,291.6 344.0,289.6 345.6,287.5 347.3,285.2 349.0,282.6 350.6,280.0 352.2,277.1 353.9,274.0 355.6,270.8 357.2,267.5 358.9,264.0 360.5,260.3 362.1,256.5 363.8,252.6 365.5,248.5 367.1,244.3 368.8,240.0 370.4,235.6 372.1,231.1 373.7,226.5 375.3,221.8 377.0,217.1 378.7,212.3 380.3,207.4 381.9,202.5 383.6,197.5 385.2,192.5 386.9,187.5 388.6,182.5 390.2,177.5 391.8,172.5 393.5,167.5 395.2,162.5 396.8,157.5 398.4,152.6 400.1,147.7 401.8,142.9 403.4,138.2 405.1,133.5 406.7,128.9 408.3,124.4 410.0,120.0 411.7,115.7 413.3,111.5 415.0,107.4 416.6,103.5 418.2,99.7 419.9,96.0 421.5,92.5 423.2,89.2 424.9,86.0 426.5,82.9 428.1,80.0 429.8,77.4 431.4,74.8 433.1,72.5 434.8,70.4 436.4,68.4 438.1,66.7 439.7,65.1 441.4,63.8 443.0,62.6 444.6,61.7 446.3,60.9 448.0,60.4 449.6,60.1 451.2,60.0 452.9,60.1 454.6,60.4 456.2,60.9 457.8,61.7 459.5,62.6 461.2,63.8 462.8,65.1 464.5,66.7 466.1,68.4 467.7,70.4 469.4,72.5 471.1,74.8 472.7,77.4 474.3,80.0 476.0,82.9 477.6,86.0 479.3,89.2 480.9,92.5 482.6,96.0 484.2,99.7 485.9,103.5 487.6,107.4 489.2,111.5 490.8,115.7 492.5,120.0 494.1,124.4 495.8,128.9 497.4,133.5 499.1,138.2 500.8,142.9 502.4,147.7 504.0,152.6 505.7,157.5 507.4,162.5 509.0,167.5 510.7,172.5 512.3,177.5 514.0,182.5 515.6,187.5 517.2,192.5 518.9,197.5 520.5,202.5 522.2,207.4 523.8,212.3 525.5,217.1 527.1,221.8 528.8,226.5 530.5,231.1 532.1,235.6 533.8,240.0 535.4,244.3 537.0,248.5 538.7,252.6 540.3,256.5 542.0,260.3 543.6,264.0 545.3,267.5 547.0,270.8 548.6,274.0 550.2,277.1 551.9,280.0 553.5,282.6 555.2,285.2 556.9,287.5 558.5,289.6 560.2,291.6 561.8,293.3 563.5,294.9 565.1,296.2 566.8,297.4 568.4,298.3 570.0,299.1 571.7,299.6 573.4,299.9 575.0,300.0" fill="none" stroke="#0f766e" stroke-width="3"/></svg><figcaption>Ex 1 : θ(t) = −60° cos(6,98 t), sur deux périodes.</figcaption></figure><div class="warnbox">\(\omega=6{,}98\) rad/s est la <b>pulsation</b> de l'oscillation. Ce n'est pas la vitesse angulaire du balai, qui vaut \(\dot\theta(t)\) et varie.</div>
+<p class="q">3) Vitesse maximale de l'extrémité</p>
+<div class="rappel"><span class="lab">Rappel · point d'un solide en rotation</span>\[v=r\,|\dot\theta|\]</div>
+\[\dot\theta(t)=\frac{\pi}{3}\,\omega\sin(\omega t)\]<p>Le maximum est atteint quand \(\sin=\pm1\), au passage par le milieu :</p><div class="res">\[v_{max}=L\,\frac{\pi}{3}\,\omega=0{,}60\times1{,}047\times6{,}98\simeq 4{,}4\ \text{m·s}^{-1}\]</div>
+<p class="q">4) Vitesse aréolaire</p>
+<p class="etape">Étape 1 : aire balayée pendant dt</p>
+<p>Pendant \(dt\), le balai tourne de \(d\theta\) et balaie un secteur de rayon \(L\) :</p>\[dS=\tfrac12L^2\,|d\theta|\]<p class="etape">Étape 2 : par unité de temps</p>
+<div class="res">\[\left|\frac{dS}{dt}\right|=\frac{L^2}{2}|\dot\theta|=\frac{\pi L^2\omega}{6}|\sin\omega t|\simeq1{,}32\,|\sin(6{,}98\,t)|\ \ \text{m}^2\text{·s}^{-1}\]</div>
+<figure><svg viewBox="0 0 600 380" width="100%" style="max-width:640px;background:#fff;border-radius:8px" font-size="20" font-family="Segoe UI, sans-serif" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="context-stroke"/></marker></defs><line x1="80.0" y1="40.0" x2="80.0" y2="320.0" stroke="#ddd" stroke-width="1"/><text x="80.0" y="344.0" fill="#111" text-anchor="middle" font-size="20">0</text><line x1="203.8" y1="40.0" x2="203.8" y2="320.0" stroke="#ddd" stroke-width="1"/><text x="203.8" y="344.0" fill="#111" text-anchor="middle" font-size="20">0,45</text><line x1="327.5" y1="40.0" x2="327.5" y2="320.0" stroke="#ddd" stroke-width="1"/><text x="327.5" y="344.0" fill="#111" text-anchor="middle" font-size="20">0,90</text><line x1="451.2" y1="40.0" x2="451.2" y2="320.0" stroke="#ddd" stroke-width="1"/><text x="451.2" y="344.0" fill="#111" text-anchor="middle" font-size="20">1,35</text><line x1="575.0" y1="40.0" x2="575.0" y2="320.0" stroke="#ddd" stroke-width="1"/><text x="575.0" y="344.0" fill="#111" text-anchor="middle" font-size="20">1,80</text><line x1="80.0" y1="320.0" x2="575.0" y2="320.0" stroke="#ddd" stroke-width="1"/><text x="72.0" y="327.0" fill="#111" text-anchor="end" font-size="20">0</text><line x1="80.0" y1="226.7" x2="575.0" y2="226.7" stroke="#ddd" stroke-width="1"/><text x="72.0" y="233.7" fill="#111" text-anchor="end" font-size="20">0,5</text><line x1="80.0" y1="133.3" x2="575.0" y2="133.3" stroke="#ddd" stroke-width="1"/><text x="72.0" y="140.3" fill="#111" text-anchor="end" font-size="20">1,0</text><line x1="80.0" y1="73.6" x2="575.0" y2="73.6" stroke="#ddd" stroke-width="1"/><text x="72.0" y="80.6" fill="#111" text-anchor="end" font-size="20">1,32</text><line x1="80.0" y1="320.0" x2="585.0" y2="320.0" stroke="#111" stroke-width="2" marker-end="url(#ar)"/><line x1="80.0" y1="320.0" x2="80.0" y2="28.0" stroke="#111" stroke-width="2" marker-end="url(#ar)"/><text x="575.0" y="372.0" fill="#111" text-anchor="end" font-size="22">t (s)</text><text x="8.0" y="22.0" fill="#111" text-anchor="start" font-size="22">|dS/dt| (m²/s)</text><polyline points="80.0,320.0 81.7,309.7 83.3,299.4 85.0,289.2 86.6,279.0 88.2,268.9 89.9,258.9 91.5,249.0 93.2,239.2 94.8,229.6 96.5,220.1 98.2,210.8 99.8,201.7 101.5,192.7 103.1,184.1 104.8,175.6 106.4,167.4 108.0,159.5 109.7,151.8 111.3,144.5 113.0,137.4 114.7,130.7 116.3,124.3 117.9,118.3 119.6,112.6 121.2,107.3 122.9,102.3 124.5,97.7 126.2,93.5 127.8,89.8 129.5,86.4 131.2,83.4 132.8,80.8 134.4,78.7 136.1,77.0 137.8,75.7 139.4,74.8 141.1,74.4 142.7,74.4 144.4,74.8 146.0,75.7 147.6,77.0 149.3,78.7 150.9,80.8 152.6,83.4 154.2,86.4 155.9,89.8 157.6,93.5 159.2,97.7 160.8,102.3 162.5,107.3 164.1,112.6 165.8,118.3 167.4,124.3 169.1,130.7 170.8,137.4 172.4,144.5 174.1,151.8 175.7,159.5 177.4,167.4 179.0,175.6 180.6,184.1 182.3,192.7 183.9,201.7 185.6,210.8 187.2,220.1 188.9,229.6 190.6,239.2 192.2,249.0 193.8,258.9 195.5,268.9 197.2,279.0 198.8,289.2 200.4,299.4 202.1,309.7 203.8,320.0 205.4,309.7 207.0,299.4 208.7,289.2 210.4,279.0 212.0,268.9 213.7,258.9 215.3,249.0 216.9,239.2 218.6,229.6 220.2,220.1 221.9,210.8 223.5,201.7 225.2,192.7 226.9,184.1 228.5,175.6 230.2,167.4 231.8,159.5 233.5,151.8 235.1,144.5 236.7,137.4 238.4,130.7 240.0,124.3 241.7,118.3 243.4,112.6 245.0,107.3 246.6,102.3 248.3,97.7 250.0,93.5 251.6,89.8 253.2,86.4 254.9,83.4 256.6,80.8 258.2,78.7 259.9,77.0 261.5,75.7 263.1,74.8 264.8,74.4 266.5,74.4 268.1,74.8 269.8,75.7 271.4,77.0 273.0,78.7 274.7,80.8 276.4,83.4 278.0,86.4 279.7,89.8 281.3,93.5 282.9,97.7 284.6,102.3 286.2,107.3 287.9,112.6 289.5,118.3 291.2,124.3 292.9,130.7 294.5,137.4 296.1,144.5 297.8,151.8 299.5,159.5 301.1,167.4 302.8,175.6 304.4,184.1 306.0,192.7 307.7,201.7 309.4,210.8 311.0,220.1 312.6,229.6 314.3,239.2 316.0,249.0 317.6,258.9 319.2,268.9 320.9,279.0 322.6,289.2 324.2,299.4 325.9,309.7 327.5,320.0 329.1,309.7 330.8,299.4 332.5,289.2 334.1,279.0 335.8,268.9 337.4,258.9 339.1,249.0 340.7,239.2 342.3,229.6 344.0,220.1 345.6,210.8 347.3,201.7 349.0,192.7 350.6,184.1 352.2,175.6 353.9,167.4 355.6,159.5 357.2,151.8 358.9,144.5 360.5,137.4 362.1,130.7 363.8,124.3 365.5,118.3 367.1,112.6 368.8,107.3 370.4,102.3 372.1,97.7 373.7,93.5 375.3,89.8 377.0,86.4 378.7,83.4 380.3,80.8 381.9,78.7 383.6,77.0 385.2,75.7 386.9,74.8 388.6,74.4 390.2,74.4 391.8,74.8 393.5,75.7 395.2,77.0 396.8,78.7 398.4,80.8 400.1,83.4 401.8,86.4 403.4,89.8 405.1,93.5 406.7,97.7 408.3,102.3 410.0,107.3 411.7,112.6 413.3,118.3 415.0,124.3 416.6,130.7 418.2,137.4 419.9,144.5 421.5,151.8 423.2,159.5 424.9,167.4 426.5,175.6 428.1,184.1 429.8,192.7 431.4,201.7 433.1,210.8 434.8,220.1 436.4,229.6 438.1,239.2 439.7,249.0 441.4,258.9 443.0,268.9 444.6,279.0 446.3,289.2 448.0,299.4 449.6,309.7 451.2,320.0 452.9,309.7 454.6,299.4 456.2,289.2 457.8,279.0 459.5,268.9 461.2,258.9 462.8,249.0 464.5,239.2 466.1,229.6 467.7,220.1 469.4,210.8 471.1,201.7 472.7,192.7 474.3,184.1 476.0,175.6 477.6,167.4 479.3,159.5 480.9,151.8 482.6,144.5 484.2,137.4 485.9,130.7 487.6,124.3 489.2,118.3 490.8,112.6 492.5,107.3 494.1,102.3 495.8,97.7 497.4,93.5 499.1,89.8 500.8,86.4 502.4,83.4 504.0,80.8 505.7,78.7 507.4,77.0 509.0,75.7 510.7,74.8 512.3,74.4 514.0,74.4 515.6,74.8 517.2,75.7 518.9,77.0 520.5,78.7 522.2,80.8 523.8,83.4 525.5,86.4 527.1,89.8 528.8,93.5 530.5,97.7 532.1,102.3 533.8,107.3 535.4,112.6 537.0,118.3 538.7,124.3 540.3,130.7 542.0,137.4 543.6,144.5 545.3,151.8 547.0,159.5 548.6,167.4 550.2,175.6 551.9,184.1 553.5,192.7 555.2,201.7 556.9,210.8 558.5,220.1 560.2,229.6 561.8,239.2 563.5,249.0 565.1,258.9 566.8,268.9 568.4,279.0 570.0,289.2 571.7,299.4 573.4,309.7 575.0,320.0" fill="none" stroke="#2563eb" stroke-width="3"/></svg><figcaption>Ex 1 : vitesse aréolaire, maximale quand le balai passe au milieu (t = T/4, 3T/4…).</figcaption></figure><p>Elle est maximale quand le balai passe sur l'axe médian. Le corrigé du manuel conclut que <b>la partie centrale du pare-brise est la mieux protégée</b>.</p><p>Pour le justifier plus finement : un point du milieu est essuyé à intervalles réguliers (toutes les \(T/2\)). Un point près d'un bord est essuyé deux fois de suite puis attend presque une période entière.</p><div class="warnbox">Le balai est supposé aller de l'axe de rotation jusqu'à 60 cm. Un vrai balai ne frotte que sur une partie du bras.</div>
+
+</div></div>
+<div class="exo-card" id="td2"><div class="exo-head"><span>TD9, exercice 2 : mouvement du pendule pesant</span><span class="diff">♦♦</span></div>
+<div class="exo-body"><figure><img src="ch9-img/td2.png" alt="Énoncé exercice 2" loading="lazy"></figure>
+<p class="enonce"><b>TD9, exercice 2 : mouvement du pendule pesant</b></p>
+<p class="q">1) Équation différentielle de α</p>
+<p class="etape">Étape 1 : actions et moments</p>
+<figure><svg viewBox="0 0 600 380" width="100%" style="max-width:640px;background:#fff;border-radius:8px" font-size="20" font-family="Segoe UI, sans-serif" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="context-stroke"/></marker></defs><line x1="200.0" y1="50.0" x2="480.0" y2="50.0" stroke="#999" stroke-width="1.5" marker-end="url(#ar)"/><line x1="200.0" y1="50.0" x2="200.0" y2="350.0" stroke="#999" stroke-width="1.5" marker-end="url(#ar)"/><text x="470.0" y="40.0" fill="#111" text-anchor="start" font-size="20">y</text><text x="210.0" y="350.0" fill="#111" text-anchor="start" font-size="20">x</text><circle cx="312" cy="233" r="55" fill="#e5e7eb" stroke="#555" stroke-width="2"/><line x1="200.0" y1="50.0" x2="283.6" y2="186.4" stroke="#555" stroke-width="9"/><line x1="200.0" y1="50.0" x2="288.9" y2="194.9" stroke="#111" stroke-width="2" stroke-dasharray="6 5"/><circle cx="200" cy="50" r="7" fill="#fff" stroke="#111" stroke-width="3"/><text x="185.0" y="40.0" fill="#111" text-anchor="end" font-size="20">O</text><circle cx="289" cy="195" r="6" fill="#dc2626"/><text x="298.9" y="188.9" fill="#b91c1c" text-anchor="start" font-size="20">G</text><line x1="288.9" y1="194.9" x2="288.9" y2="299.9" stroke="#2563eb" stroke-width="4" marker-end="url(#ar)"/><text x="278.9" y="306.9" fill="#1d4ed8" text-anchor="start" font-size="20">3m g</text><line x1="200.0" y1="194.9" x2="288.9" y2="194.9" stroke="#dc2626" stroke-width="2" stroke-dasharray="6 5"/><text x="195.0" y="200.9" fill="#b91c1c" text-anchor="end" font-size="19">bras de levier b sin α</text><path d="M 200 120 A 70 70 0 0 0 237 110" stroke="#111" stroke-width="2" fill="none" /><text x="212.0" y="145.0" fill="#111" text-anchor="start" font-size="20">α</text><text x="262.0" y="105.0" fill="#111" text-anchor="start" font-size="20">OG = b</text></svg><figcaption>Ex 2 : le poids total 3mg s'applique en G.</figcaption></figure><ul><li>Liaison pivot parfaite : moment nul.</li><li>Poids total \(3m\vec g\) (barre \(m\) + disque \(2m\)) appliqué en G : bras de levier \(b\sin\alpha\), il rappelle vers \(\alpha=0\).</li></ul>
+\[\mathcal M_{Oz}(\vec P)=-3mgb\sin\alpha\]<p class="etape">Étape 2 : TMC</p>
+<div class="rappel"><span class="lab">Rappel · TMC scalaire</span>\[J\ddot\alpha=\sum\mathcal M_{Oz}\]</div>
+\[kmb^2\,\ddot\alpha=-3mgb\sin\alpha\]<div class="res">\[\ddot\alpha+\frac{3g}{kb}\sin\alpha=0\]</div>
+<div class="warnbox">La masse totale est \(3m\), pas \(m\). En revanche \(J=kmb^2\) est donné avec \(m\).</div>
+<p class="q">2) k en fonction de T, g et b</p>
+<p class="etape">Étape 1 : linéariser</p>
+<p>Petites oscillations : \(\sin\alpha\simeq\alpha\).</p>\[\ddot\alpha+\omega_0^2\alpha=0\qquad\omega_0^2=\frac{3g}{kb}\]<p class="etape">Étape 2 : isoler k</p>
+\[T=\frac{2\pi}{\omega_0}=2\pi\sqrt{\frac{kb}{3g}}\]<div class="res">\[k=\frac{3gT^2}{4\pi^2b}\]</div>
+<p>Dimension : \(gT^2\) est une longueur, divisée par \(b\) : \(k\) est bien sans dimension.</p>
+</div></div>
+<div class="exo-card" id="td3"><div class="exo-head"><span>TD9, exercice 3 : solide soumis à une force élastique</span><span class="diff">♦♦♦</span></div>
+<div class="exo-body"><figure><img src="ch9-img/td3.png" alt="Énoncé exercice 3" loading="lazy"></figure>
+<p class="enonce"><b>TD9, exercice 3 : solide soumis à une force élastique</b></p>
+<p class="q">1) Moment d'inertie de (S)</p>
+<div class="rappel"><span class="lab">Rappel · tige de longueur L, axe à une extrémité</span>\[J=\frac13mL^2\]</div>
+<p>Ici chaque tige mesure \(2L\) : \(J_1=\frac13m(2L)^2=\frac43mL^2\). Les moments d'inertie s'ajoutent.</p><div class="res">\[J_\Delta=2J_1=\frac83mL^2\]</div>
+<div class="warnbox">La formule du rappel est écrite pour une longueur \(L\), mais les tiges de l'exercice mesurent \(2L\).</div>
+<p class="q">2) Allongement à l'équilibre</p>
+<p class="etape">Étape 1 : moments à l'équilibre (θ = 0), sens positif vers θ croissant</p>
+<ul><li>Poids de OA, appliqué au milieu, bras de levier \(L\) : \(+mgL\).</li><li>Poids de OB : sa droite d'action passe par O, moment nul.</li><li>Ressort (tire A vers le haut), bras de levier \(2L\) : \(-k\,\Delta\ell_{eq}\,2L\).</li><li>Pivot parfait : moment nul.</li></ul><p class="etape">Étape 2 : TMC à l'équilibre</p>
+\[mgL-2kL\,\Delta\ell_{eq}=0\]<div class="res">\[\Delta\ell_{eq}=\frac{mg}{2k}\]</div>
+<p>Avec les valeurs de la question 4 : \(\Delta\ell_{eq}\simeq4{,}1\) cm.</p><p class="q">3) Équation différentielle et période</p>
+<p class="etape">Étape 1 : nouvel allongement</p>
+<figure><svg viewBox="0 0 600 370" width="100%" style="max-width:640px;background:#fff;border-radius:8px" font-size="20" font-family="Segoe UI, sans-serif" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="context-stroke"/></marker></defs><line x1="380.0" y1="140.0" x2="560.0" y2="140.0" stroke="#999" stroke-width="1.5" marker-end="url(#ar)"/><line x1="380.0" y1="140.0" x2="380.0" y2="355.0" stroke="#999" stroke-width="1.5" marker-end="url(#ar)"/><text x="550.0" y="132.0" fill="#111" text-anchor="start" font-size="20">y</text><text x="390.0" y="355.0" fill="#111" text-anchor="start" font-size="20">x</text><line x1="187.6" y1="28.0" x2="247.6" y2="28.0" stroke="#111" stroke-width="4"/><path d="M 217.59279684864697 28 L 231.59279684864697 44 L 203.59279684864697 60 L 231.59279684864697 77 L 203.59279684864697 93 L 231.59279684864697 109 L 203.59279684864697 125 L 231.59279684864697 142 L 203.59279684864697 158 L 231.59279684864697 174 L 217.59279684864697 190.23843513242772" stroke="#555" stroke-width="2" fill="none" /><line x1="380.0" y1="140.0" x2="217.6" y2="190.2" stroke="#111" stroke-width="6"/><line x1="380.0" y1="140.0" x2="430.2" y2="302.4" stroke="#111" stroke-width="6"/><circle cx="380" cy="140" r="7" fill="#fff" stroke="#111" stroke-width="3"/><text x="388.0" y="128.0" fill="#111" text-anchor="start" font-size="20">O</text><line x1="298.8" y1="165.1" x2="298.8" y2="235.1" stroke="#2563eb" stroke-width="3" marker-end="url(#ar)"/><text x="306.8" y="233.1" fill="#1d4ed8" text-anchor="start" font-size="20">m g</text><line x1="405.1" y1="221.2" x2="405.1" y2="291.2" stroke="#2563eb" stroke-width="3" marker-end="url(#ar)"/><text x="427.1" y="261.2" fill="#1d4ed8" text-anchor="start" font-size="20">m g</text><line x1="217.6" y1="190.2" x2="217.6" y2="115.2" stroke="#dc2626" stroke-width="4" marker-end="url(#ar)"/><text x="193.6" y="150.2" fill="#b91c1c" text-anchor="end" font-size="20">T</text><text x="205.6" y="216.2" fill="#111" text-anchor="end" font-size="20">A</text><text x="436.2" y="326.4" fill="#111" text-anchor="start" font-size="20">B</text><path d="M 380 210 A 70 70 0 0 0 401 207" stroke="#111" stroke-width="2" fill="none" /><text x="388.0" y="235.0" fill="#111" text-anchor="start" font-size="20">θ</text></svg><figcaption>Ex 3 : forces sur (S) écarté de θ (angle exagéré).</figcaption></figure><p>A descend de \(2L\sin\theta\), donc le ressort s'allonge d'autant :</p>\[\Delta\ell=\Delta\ell_{eq}+2L\sin\theta\]<p class="etape">Étape 2 : les trois moments</p>
+\[\mathcal M(\text{poids OA})=+mgL\cos\theta\]
+\[\mathcal M(\text{poids OB})=-mgL\sin\theta\]
+\[\mathcal M(\vec T)=-k\left(\Delta\ell_{eq}+2L\sin\theta\right)2L\cos\theta\]<p class="etape">Étape 3 : TMC et simplification</p>
+<p>Comme \(2kL\,\Delta\ell_{eq}=mgL\), les termes constants \(mgL\cos\theta\) s'annulent :</p>
+\[J_\Delta\ddot\theta=-4kL^2\sin\theta\cos\theta-mgL\sin\theta\]
+<p>Petits angles : \(\sin\theta\simeq\theta\), \(\cos\theta\simeq1\).</p>
+\[\frac83mL^2\,\ddot\theta+(4kL^2+mgL)\,\theta=0\]<div class="res">\[\ddot\theta+\frac{3(4kL+mg)}{8mL}\,\theta=0\]</div>
+<p>C'est un oscillateur harmonique (coefficient positif) : le mouvement est sinusoïdal.</p><div class="res">\[T=2\pi\sqrt{\frac{8mL}{12kL+3mg}}\]</div>
+<p class="q">4) Application numérique</p>
+\[8mL=8\times0{,}100\times0{,}10=0{,}080\]\[12kL+3mg=14{,}4+2{,}94=17{,}34\]<div class="res">\[T\simeq0{,}43\ \text{s}\]</div>
+
+</div></div>
+<div class="exo-card" id="td4"><div class="exo-head"><span>TD9, exercice 4 : quelle est la meilleure toupie ?</span><span class="diff">♦♦</span></div>
+<div class="exo-body"><figure><img src="ch9-img/td4.png" alt="Énoncé exercice 4" loading="lazy"></figure>
+<p class="enonce"><b>TD9, exercice 4 : quelle est la meilleure toupie ?</b></p>
+<p class="q">1) Dimensions de h et r</p>
+<p>Un moment est une force fois une longueur : \([\mathcal M]=M\,L^2\,T^{-2}\).</p>
+\[[h]=\frac{[\mathcal M]}{[\omega]}=M\,L^2\,T^{-1}\qquad[r]=\frac{[\mathcal M]}{[N]}=L\]<div class="res">\(h\) en kg·m²·s⁻¹ (ou N·m·s) ; \(r\) en mètres.</div>
+<p class="q">2) Vitesse après le lancement</p>
+<p class="etape">Étape 1 : le couple des doigts</p>
+<p>Les deux forces sont opposées, de part et d'autre de la tige du haut. Le bras de levier du couple est son diamètre \(d\) (3,2 mm sur la figure) :</p>\[\mathcal M=F\,d\]<p class="etape">Étape 2 : TMC sans frottement</p>
+<p>Le poids et la réaction du sol ont un moment nul.</p>\[J\frac{d\omega}{dt}=Fd\]<p>On intègre entre \(0\) et \(\tau\), avec \(\omega(0)=0\) :</p><div class="res">\[\omega_0=\frac{F\,d\,\tau}{J}\]</div>
+<p class="q">3) Équation différentielle, solution et durée T</p>
+<p class="etape">Étape 1 : réaction normale</p>
+<p>G est immobile, donc le PFD vertical donne \(N=mg\).</p><p class="etape">Étape 2 : TMC</p>
+\[J\dot\omega=-h\omega-rmg\]<div class="res">\[\dot\omega+\frac hJ\omega=-\frac{rmg}{J}\]</div>
+<p class="etape">Étape 3 : résolution</p>
+<p>Solution particulière constante : \(-rmg/h\). Constante de temps : \(J/h\). Avec \(\omega(0)=\omega_0\) :</p><div class="res">\[\omega(t)=\left(\omega_0+\frac{rmg}{h}\right)e^{-ht/J}-\frac{rmg}{h}\]</div>
+<p class="etape">Étape 4 : chute quand ω(T) = ω<sub>f</sub> = 20 rad/s</p>
+<div class="res">\[T=\frac Jh\ln\!\left(\frac{\omega_0+rmg/h}{\omega_f+rmg/h}\right)\]</div>
+<p class="q">4) Les moments d'inertie</p>
+<p class="etape">Étape 1 : ordre de grandeur</p>
+<p>Pour tout solide de révolution, \(J=\kappa mR^2\) avec \(\kappa\le1\), et ici \(R=D/2=13{,}95\) mm.</p>
+\[mR^2=0{,}02845\times(0{,}01395)^2=5{,}5\cdot10^{-6}\ \text{kg·m}^2\]<div class="res">\[J_{acier}=9{,}42\cdot10^{-7}\ \text{kg·m}^2\qquad(\kappa\simeq0{,}17)\]</div>
+<p class="etape">Étape 2 : les autres toupies</p>
+<p>Même forme et même taille : \(\kappa\) est identique, donc \(J\) est proportionnel à \(m\).</p><div class="res">\[J_{Ti}=5{,}27\cdot10^{-7}\ \text{kg·m}^2\qquad J_{Mg}=2{,}12\cdot10^{-7}\ \text{kg·m}^2\]</div>
+<p class="q">5) Laquelle tourne le plus longtemps ?</p>
+<div class="overflow"><table><tr><th></th><th>Acier</th><th>Titane</th><th>Magnésium</th></tr>
+<tr><td>\(\omega_0\) (rad/s)</td><td>204</td><td>364</td><td>905</td></tr>
+<tr><td>\(rmg/h\) (rad/s)</td><td>2016</td><td>3189</td><td>749</td></tr>
+<tr><td>\(J/h\) (s)</td><td>523</td><td>229</td><td>101</td></tr>
+<tr><td><b>T (s)</b></td><td><b>45</b></td><td><b>23</b></td><td><b>77</b></td></tr></table></div><figure><svg viewBox="0 0 600 380" width="100%" style="max-width:640px;background:#fff;border-radius:8px" font-size="20" font-family="Segoe UI, sans-serif" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="context-stroke"/></marker></defs><line x1="80.0" y1="40.0" x2="80.0" y2="320.0" stroke="#ddd" stroke-width="1"/><text x="80.0" y="344.0" fill="#111" text-anchor="middle" font-size="20">0</text><line x1="203.8" y1="40.0" x2="203.8" y2="320.0" stroke="#ddd" stroke-width="1"/><text x="203.8" y="344.0" fill="#111" text-anchor="middle" font-size="20">20</text><line x1="327.5" y1="40.0" x2="327.5" y2="320.0" stroke="#ddd" stroke-width="1"/><text x="327.5" y="344.0" fill="#111" text-anchor="middle" font-size="20">40</text><line x1="451.2" y1="40.0" x2="451.2" y2="320.0" stroke="#ddd" stroke-width="1"/><text x="451.2" y="344.0" fill="#111" text-anchor="middle" font-size="20">60</text><line x1="575.0" y1="40.0" x2="575.0" y2="320.0" stroke="#ddd" stroke-width="1"/><text x="575.0" y="344.0" fill="#111" text-anchor="middle" font-size="20">80</text><line x1="80.0" y1="320.0" x2="575.0" y2="320.0" stroke="#ddd" stroke-width="1"/><text x="72.0" y="327.0" fill="#111" text-anchor="end" font-size="20">0</text><line x1="80.0" y1="261.1" x2="575.0" y2="261.1" stroke="#ddd" stroke-width="1"/><text x="72.0" y="268.1" fill="#111" text-anchor="end" font-size="20">200</text><line x1="80.0" y1="202.1" x2="575.0" y2="202.1" stroke="#ddd" stroke-width="1"/><text x="72.0" y="209.1" fill="#111" text-anchor="end" font-size="20">400</text><line x1="80.0" y1="143.2" x2="575.0" y2="143.2" stroke="#ddd" stroke-width="1"/><text x="72.0" y="150.2" fill="#111" text-anchor="end" font-size="20">600</text><line x1="80.0" y1="84.2" x2="575.0" y2="84.2" stroke="#ddd" stroke-width="1"/><text x="72.0" y="91.2" fill="#111" text-anchor="end" font-size="20">800</text><line x1="80.0" y1="320.0" x2="585.0" y2="320.0" stroke="#111" stroke-width="2" marker-end="url(#ar)"/><line x1="80.0" y1="320.0" x2="80.0" y2="28.0" stroke="#111" stroke-width="2" marker-end="url(#ar)"/><text x="575.0" y="372.0" fill="#111" text-anchor="end" font-size="22">t (s)</text><text x="8.0" y="22.0" fill="#111" text-anchor="start" font-size="22">ω (rad/s)</text><polyline points="80.0,259.9 80.9,260.1 81.9,260.3 82.8,260.5 83.7,260.7 84.7,260.9 85.6,261.1 86.5,261.2 87.5,261.4 88.4,261.6 89.3,261.8 90.3,262.0 91.2,262.2 92.1,262.4 93.1,262.6 94.0,262.7 94.9,262.9 95.8,263.1 96.8,263.3 97.7,263.5 98.6,263.7 99.6,263.9 100.5,264.1 101.4,264.2 102.4,264.4 103.3,264.6 104.2,264.8 105.2,265.0 106.1,265.2 107.0,265.4 108.0,265.6 108.9,265.7 109.8,265.9 110.8,266.1 111.7,266.3 112.6,266.5 113.6,266.7 114.5,266.9 115.4,267.0 116.4,267.2 117.3,267.4 118.2,267.6 119.2,267.8 120.1,268.0 121.0,268.2 122.0,268.3 122.9,268.5 123.8,268.7 124.7,268.9 125.7,269.1 126.6,269.3 127.5,269.5 128.5,269.6 129.4,269.8 130.3,270.0 131.3,270.2 132.2,270.4 133.1,270.6 134.1,270.8 135.0,270.9 135.9,271.1 136.9,271.3 137.8,271.5 138.7,271.7 139.7,271.9 140.6,272.1 141.5,272.2 142.5,272.4 143.4,272.6 144.3,272.8 145.3,273.0 146.2,273.2 147.1,273.3 148.1,273.5 149.0,273.7 149.9,273.9 150.9,274.1 151.8,274.3 152.7,274.5 153.6,274.6 154.6,274.8 155.5,275.0 156.4,275.2 157.4,275.4 158.3,275.6 159.2,275.7 160.2,275.9 161.1,276.1 162.0,276.3 163.0,276.5 163.9,276.7 164.8,276.8 165.8,277.0 166.7,277.2 167.6,277.4 168.6,277.6 169.5,277.8 170.4,277.9 171.4,278.1 172.3,278.3 173.2,278.5 174.2,278.7 175.1,278.9 176.0,279.0 177.0,279.2 177.9,279.4 178.8,279.6 179.8,279.8 180.7,280.0 181.6,280.1 182.5,280.3 183.5,280.5 184.4,280.7 185.3,280.9 186.3,281.0 187.2,281.2 188.1,281.4 189.1,281.6 190.0,281.8 190.9,282.0 191.9,282.1 192.8,282.3 193.7,282.5 194.7,282.7 195.6,282.9 196.5,283.0 197.5,283.2 198.4,283.4 199.3,283.6 200.3,283.8 201.2,284.0 202.1,284.1 203.1,284.3 204.0,284.5 204.9,284.7 205.9,284.9 206.8,285.0 207.7,285.2 208.7,285.4 209.6,285.6 210.5,285.8 211.4,285.9 212.4,286.1 213.3,286.3 214.2,286.5 215.2,286.7 216.1,286.9 217.0,287.0 218.0,287.2 218.9,287.4 219.8,287.6 220.8,287.8 221.7,287.9 222.6,288.1 223.6,288.3 224.5,288.5 225.4,288.7 226.4,288.8 227.3,289.0 228.2,289.2 229.2,289.4 230.1,289.6 231.0,289.7 232.0,289.9 232.9,290.1 233.8,290.3 234.8,290.5 235.7,290.6 236.6,290.8 237.6,291.0 238.5,291.2 239.4,291.4 240.3,291.5 241.3,291.7 242.2,291.9 243.1,292.1 244.1,292.2 245.0,292.4 245.9,292.6 246.9,292.8 247.8,293.0 248.7,293.1 249.7,293.3 250.6,293.5 251.5,293.7 252.5,293.9 253.4,294.0 254.3,294.2 255.3,294.4 256.2,294.6 257.1,294.7 258.1,294.9 259.0,295.1 259.9,295.3 260.9,295.5 261.8,295.6 262.7,295.8 263.7,296.0 264.6,296.2 265.5,296.4 266.4,296.5 267.4,296.7 268.3,296.9 269.2,297.1 270.2,297.2 271.1,297.4 272.0,297.6 273.0,297.8 273.9,297.9 274.8,298.1 275.8,298.3 276.7,298.5 277.6,298.7 278.6,298.8 279.5,299.0 280.4,299.2 281.4,299.4 282.3,299.5 283.2,299.7 284.2,299.9 285.1,300.1 286.0,300.3 287.0,300.4 287.9,300.6 288.8,300.8 289.8,301.0 290.7,301.1 291.6,301.3 292.6,301.5 293.5,301.7 294.4,301.8 295.3,302.0 296.3,302.2 297.2,302.4 298.1,302.5 299.1,302.7 300.0,302.9 300.9,303.1 301.9,303.2 302.8,303.4 303.7,303.6 304.7,303.8 305.6,304.0 306.5,304.1 307.5,304.3 308.4,304.5 309.3,304.7 310.3,304.8 311.2,305.0 312.1,305.2 313.1,305.4 314.0,305.5 314.9,305.7 315.9,305.9 316.8,306.1 317.7,306.2 318.7,306.4 319.6,306.6 320.5,306.8 321.5,306.9 322.4,307.1 323.3,307.3 324.2,307.5 325.2,307.6 326.1,307.8 327.0,308.0 328.0,308.2 328.9,308.3 329.8,308.5 330.8,308.7 331.7,308.9 332.6,309.0 333.6,309.2 334.5,309.4 335.4,309.5 336.4,309.7 337.3,309.9 338.2,310.1 339.2,310.2 340.1,310.4 341.0,310.6 342.0,310.8 342.9,310.9 343.8,311.1 344.8,311.3 345.7,311.5 346.6,311.6 347.6,311.8 348.5,312.0 349.4,312.2 350.4,312.3 351.3,312.5 352.2,312.7 353.1,312.8 354.1,313.0 355.0,313.2 355.9,313.4 356.9,313.5 357.8,313.7 358.7,313.9 359.7,314.1" fill="none" stroke="#111827" stroke-width="3"/><polyline points="80.0,212.6 80.5,212.9 81.0,213.3 81.4,213.6 81.9,214.0 82.4,214.4 82.9,214.7 83.4,215.1 83.9,215.4 84.3,215.8 84.8,216.1 85.3,216.5 85.8,216.9 86.3,217.2 86.8,217.6 87.2,217.9 87.7,218.3 88.2,218.6 88.7,219.0 89.2,219.3 89.7,219.7 90.1,220.0 90.6,220.4 91.1,220.8 91.6,221.1 92.1,221.5 92.5,221.8 93.0,222.2 93.5,222.5 94.0,222.9 94.5,223.2 95.0,223.6 95.4,223.9 95.9,224.3 96.4,224.6 96.9,225.0 97.4,225.3 97.9,225.7 98.3,226.0 98.8,226.4 99.3,226.8 99.8,227.1 100.3,227.5 100.8,227.8 101.2,228.2 101.7,228.5 102.2,228.9 102.7,229.2 103.2,229.6 103.6,229.9 104.1,230.3 104.6,230.6 105.1,231.0 105.6,231.3 106.1,231.7 106.5,232.0 107.0,232.4 107.5,232.7 108.0,233.1 108.5,233.4 109.0,233.8 109.4,234.1 109.9,234.5 110.4,234.8 110.9,235.2 111.4,235.5 111.9,235.9 112.3,236.2 112.8,236.6 113.3,236.9 113.8,237.3 114.3,237.6 114.7,237.9 115.2,238.3 115.7,238.6 116.2,239.0 116.7,239.3 117.2,239.7 117.6,240.0 118.1,240.4 118.6,240.7 119.1,241.1 119.6,241.4 120.1,241.8 120.5,242.1 121.0,242.5 121.5,242.8 122.0,243.2 122.5,243.5 123.0,243.8 123.4,244.2 123.9,244.5 124.4,244.9 124.9,245.2 125.4,245.6 125.8,245.9 126.3,246.3 126.8,246.6 127.3,247.0 127.8,247.3 128.3,247.6 128.7,248.0 129.2,248.3 129.7,248.7 130.2,249.0 130.7,249.4 131.2,249.7 131.6,250.1 132.1,250.4 132.6,250.7 133.1,251.1 133.6,251.4 134.1,251.8 134.5,252.1 135.0,252.5 135.5,252.8 136.0,253.2 136.5,253.5 136.9,253.8 137.4,254.2 137.9,254.5 138.4,254.9 138.9,255.2 139.4,255.5 139.8,255.9 140.3,256.2 140.8,256.6 141.3,256.9 141.8,257.3 142.3,257.6 142.7,257.9 143.2,258.3 143.7,258.6 144.2,259.0 144.7,259.3 145.2,259.6 145.6,260.0 146.1,260.3 146.6,260.7 147.1,261.0 147.6,261.3 148.1,261.7 148.5,262.0 149.0,262.4 149.5,262.7 150.0,263.0 150.5,263.4 150.9,263.7 151.4,264.1 151.9,264.4 152.4,264.7 152.9,265.1 153.4,265.4 153.8,265.8 154.3,266.1 154.8,266.4 155.3,266.8 155.8,267.1 156.3,267.4 156.7,267.8 157.2,268.1 157.7,268.5 158.2,268.8 158.7,269.1 159.2,269.5 159.6,269.8 160.1,270.1 160.6,270.5 161.1,270.8 161.6,271.2 162.0,271.5 162.5,271.8 163.0,272.2 163.5,272.5 164.0,272.8 164.5,273.2 164.9,273.5 165.4,273.9 165.9,274.2 166.4,274.5 166.9,274.9 167.4,275.2 167.8,275.5 168.3,275.9 168.8,276.2 169.3,276.5 169.8,276.9 170.3,277.2 170.7,277.5 171.2,277.9 171.7,278.2 172.2,278.5 172.7,278.9 173.1,279.2 173.6,279.5 174.1,279.9 174.6,280.2 175.1,280.5 175.6,280.9 176.0,281.2 176.5,281.5 177.0,281.9 177.5,282.2 178.0,282.5 178.5,282.9 178.9,283.2 179.4,283.5 179.9,283.9 180.4,284.2 180.9,284.5 181.4,284.9 181.8,285.2 182.3,285.5 182.8,285.9 183.3,286.2 183.8,286.5 184.2,286.9 184.7,287.2 185.2,287.5 185.7,287.9 186.2,288.2 186.7,288.5 187.1,288.8 187.6,289.2 188.1,289.5 188.6,289.8 189.1,290.2 189.6,290.5 190.0,290.8 190.5,291.2 191.0,291.5 191.5,291.8 192.0,292.2 192.5,292.5 192.9,292.8 193.4,293.1 193.9,293.5 194.4,293.8 194.9,294.1 195.3,294.5 195.8,294.8 196.3,295.1 196.8,295.4 197.3,295.8 197.8,296.1 198.2,296.4 198.7,296.8 199.2,297.1 199.7,297.4 200.2,297.7 200.7,298.1 201.1,298.4 201.6,298.7 202.1,299.0 202.6,299.4 203.1,299.7 203.6,300.0 204.0,300.4 204.5,300.7 205.0,301.0 205.5,301.3 206.0,301.7 206.4,302.0 206.9,302.3 207.4,302.6 207.9,303.0 208.4,303.3 208.9,303.6 209.3,303.9 209.8,304.3 210.3,304.6 210.8,304.9 211.3,305.2 211.8,305.6 212.2,305.9 212.7,306.2 213.2,306.5 213.7,306.9 214.2,307.2 214.7,307.5 215.1,307.8 215.6,308.2 216.1,308.5 216.6,308.8 217.1,309.1 217.5,309.5 218.0,309.8 218.5,310.1 219.0,310.4 219.5,310.8 220.0,311.1 220.4,311.4 220.9,311.7 221.4,312.0 221.9,312.4 222.4,312.7 222.9,313.0 223.3,313.3 223.8,313.7 224.3,314.0 224.8,314.3" fill="none" stroke="#dc2626" stroke-width="3"/><polyline points="80.0,53.3 81.6,54.6 83.2,55.8 84.8,57.0 86.4,58.3 88.0,59.5 89.6,60.7 91.2,62.0 92.8,63.2 94.4,64.4 96.0,65.6 97.6,66.8 99.2,68.0 100.8,69.2 102.3,70.4 103.9,71.6 105.5,72.8 107.1,74.0 108.7,75.2 110.3,76.4 111.9,77.6 113.5,78.8 115.1,79.9 116.7,81.1 118.3,82.3 119.9,83.5 121.5,84.6 123.1,85.8 124.7,86.9 126.3,88.1 127.9,89.3 129.5,90.4 131.1,91.6 132.7,92.7 134.3,93.8 135.9,95.0 137.5,96.1 139.1,97.2 140.7,98.4 142.3,99.5 143.9,100.6 145.5,101.8 147.0,102.9 148.6,104.0 150.2,105.1 151.8,106.2 153.4,107.3 155.0,108.4 156.6,109.5 158.2,110.6 159.8,111.7 161.4,112.8 163.0,113.9 164.6,115.0 166.2,116.1 167.8,117.2 169.4,118.2 171.0,119.3 172.6,120.4 174.2,121.5 175.8,122.5 177.4,123.6 179.0,124.7 180.6,125.7 182.2,126.8 183.8,127.8 185.4,128.9 187.0,129.9 188.6,131.0 190.1,132.0 191.7,133.1 193.3,134.1 194.9,135.2 196.5,136.2 198.1,137.2 199.7,138.2 201.3,139.3 202.9,140.3 204.5,141.3 206.1,142.3 207.7,143.4 209.3,144.4 210.9,145.4 212.5,146.4 214.1,147.4 215.7,148.4 217.3,149.4 218.9,150.4 220.5,151.4 222.1,152.4 223.7,153.4 225.3,154.4 226.9,155.3 228.5,156.3 230.1,157.3 231.7,158.3 233.3,159.3 234.8,160.2 236.4,161.2 238.0,162.2 239.6,163.1 241.2,164.1 242.8,165.1 244.4,166.0 246.0,167.0 247.6,167.9 249.2,168.9 250.8,169.8 252.4,170.8 254.0,171.7 255.6,172.6 257.2,173.6 258.8,174.5 260.4,175.5 262.0,176.4 263.6,177.3 265.2,178.2 266.8,179.2 268.4,180.1 270.0,181.0 271.6,181.9 273.2,182.8 274.8,183.8 276.4,184.7 278.0,185.6 279.5,186.5 281.1,187.4 282.7,188.3 284.3,189.2 285.9,190.1 287.5,191.0 289.1,191.9 290.7,192.7 292.3,193.6 293.9,194.5 295.5,195.4 297.1,196.3 298.7,197.2 300.3,198.0 301.9,198.9 303.5,199.8 305.1,200.7 306.7,201.5 308.3,202.4 309.9,203.2 311.5,204.1 313.1,205.0 314.7,205.8 316.3,206.7 317.9,207.5 319.5,208.4 321.1,209.2 322.6,210.1 324.2,210.9 325.8,211.8 327.4,212.6 329.0,213.4 330.6,214.3 332.2,215.1 333.8,215.9 335.4,216.8 337.0,217.6 338.6,218.4 340.2,219.2 341.8,220.0 343.4,220.9 345.0,221.7 346.6,222.5 348.2,223.3 349.8,224.1 351.4,224.9 353.0,225.7 354.6,226.5 356.2,227.3 357.8,228.1 359.4,228.9 361.0,229.7 362.6,230.5 364.2,231.3 365.8,232.1 367.3,232.9 368.9,233.7 370.5,234.4 372.1,235.2 373.7,236.0 375.3,236.8 376.9,237.6 378.5,238.3 380.1,239.1 381.7,239.9 383.3,240.6 384.9,241.4 386.5,242.2 388.1,242.9 389.7,243.7 391.3,244.4 392.9,245.2 394.5,245.9 396.1,246.7 397.7,247.4 399.3,248.2 400.9,248.9 402.5,249.7 404.1,250.4 405.7,251.2 407.3,251.9 408.9,252.6 410.4,253.4 412.0,254.1 413.6,254.8 415.2,255.6 416.8,256.3 418.4,257.0 420.0,257.7 421.6,258.5 423.2,259.2 424.8,259.9 426.4,260.6 428.0,261.3 429.6,262.0 431.2,262.8 432.8,263.5 434.4,264.2 436.0,264.9 437.6,265.6 439.2,266.3 440.8,267.0 442.4,267.7 444.0,268.4 445.6,269.1 447.2,269.8 448.8,270.5 450.4,271.1 452.0,271.8 453.6,272.5 455.1,273.2 456.7,273.9 458.3,274.6 459.9,275.2 461.5,275.9 463.1,276.6 464.7,277.3 466.3,277.9 467.9,278.6 469.5,279.3 471.1,279.9 472.7,280.6 474.3,281.3 475.9,281.9 477.5,282.6 479.1,283.2 480.7,283.9 482.3,284.6 483.9,285.2 485.5,285.9 487.1,286.5 488.7,287.2 490.3,287.8 491.9,288.4 493.5,289.1 495.1,289.7 496.7,290.4 498.3,291.0 499.8,291.6 501.4,292.3 503.0,292.9 504.6,293.5 506.2,294.2 507.8,294.8 509.4,295.4 511.0,296.1 512.6,296.7 514.2,297.3 515.8,297.9 517.4,298.5 519.0,299.2 520.6,299.8 522.2,300.4 523.8,301.0 525.4,301.6 527.0,302.2 528.6,302.8 530.2,303.4 531.8,304.0 533.4,304.6 535.0,305.2 536.6,305.8 538.2,306.4 539.8,307.0 541.4,307.6 542.9,308.2 544.5,308.8 546.1,309.4 547.7,310.0 549.3,310.6 550.9,311.2 552.5,311.8 554.1,312.4 555.7,312.9 557.3,313.5 558.9,314.1" fill="none" stroke="#2563eb" stroke-width="3"/><line x1="80.0" y1="314.1" x2="575.0" y2="314.1" stroke="#555" stroke-width="2" stroke-dasharray="6 5"/><text x="401.8" y="306.1" fill="#333" text-anchor="start" font-size="20">seuil 20 rad/s</text><text x="315.1" y="107.8" fill="#2563eb" text-anchor="start" font-size="20">magnésium (77 s)</text><text x="315.1" y="131.4" fill="#111827" text-anchor="start" font-size="20">acier (45 s)</text><text x="315.1" y="154.9" fill="#dc2626" text-anchor="start" font-size="20">titane (23 s)</text></svg><figcaption>Ex 4 : vitesse de rotation des trois toupies.</figcaption></figure><div class="res">La toupie en <b>magnésium</b> gagne (77 s) : légère, elle est lancée beaucoup plus vite avec le même geste.</div>
+
+</div></div>
+<div class="exo-card" id="td5"><div class="exo-head"><span>TD9, exercice 5 : énergie cinétique d'un vélo</span><span class="diff">♦</span></div>
+<div class="exo-body"><figure><img src="ch9-img/td5.png" alt="Énoncé exercice 5" loading="lazy"></figure>
+<p class="enonce"><b>TD9, exercice 5 : énergie cinétique d'un vélo</b></p>
+<p class="q">1) Énergie cinétique totale</p>
+<p class="etape">Étape 1 : rotation des roues</p>
+\[v=36\ \text{km/h}=10\ \text{m/s}\]
+<p>Roulement sans glissement : \(v=R\omega\) avec \(R=0{,}335\) m, donc \(\omega\simeq30\) rad/s.</p>
+<p>Pour un cerceau, \(J=mR^2\). Pour une roue :</p>\[E_{rot}=\tfrac12mR^2\omega^2=\tfrac12mv^2=\tfrac12\times1{,}45\times100=72{,}5\ \text{J}\]<p class="etape">Étape 2 : translation de tout le vélo</p>
+\[E_{tr}=\tfrac12M_{tot}v^2=\tfrac12\times9{,}1\times100=455\ \text{J}\]<p class="etape">Étape 3 : somme</p>
+<div class="rappel"><span class="lab">Rappel · énergie cinétique : translation de G + rotation propre</span>\[E_c=\tfrac12M_{tot}v^2+2\times\tfrac12J\omega^2\]</div>
+<div class="res">\[E_c=455+145=600\ \text{J}\]</div>
+<div class="warnbox">La masse de 9,1 kg contient déjà les roues pour la translation. Le cycliste n'est pas compté : l'énoncé demande l'énergie du vélo seul.</div>
+<p class="q">2) Puissance moyenne du freinage</p>
+<div class="rappel"><span class="lab">Rappel · TEC sur la durée Δt</span>\[\mathcal P_{moy}=\frac{\Delta E_c}{\Delta t}\]</div>
+\[\mathcal P_{moy}=\frac{0-600}{5{,}0}\]<div class="res">\[\mathcal P_{moy}=-1{,}2\cdot10^2\ \text{W}\]</div>
+<p>Elle est négative : le freinage est résistant. On néglige les autres frottements.</p>
+</div></div>
+<div class="exo-card" id="td6"><div class="exo-head"><span>TD9, exercice 6 : volant freiné par un couple</span><span class="diff">♦</span></div>
+<div class="exo-body"><figure><img src="ch9-img/td6.png" alt="Énoncé exercice 6" loading="lazy"></figure>
+<p class="enonce"><b>TD9, exercice 6 : volant freiné par un couple</b></p>
+<p class="q">1) α en fonction de ω₀ et N</p>
+<p class="etape">Étape 1 : qui travaille ?</p>
+<p>Le poids et la réaction de l'axe s'appliquent sur l'axe : ils ne travaillent pas. Seul le couple \(-\alpha J\) travaille.</p><div class="rappel"><span class="lab">Rappel · travail d'un moment</span>\[W=\int\mathcal M_\Delta\,d\theta\]</div>
+<p>N tours correspondent à \(\theta=2\pi N\) :</p>\[W=-\alpha J\times2\pi N\]<p class="etape">Étape 2 : TEC</p>
+\[0-\tfrac12J\omega_0^2=-2\pi N\alpha J\]<div class="res">\[\alpha=\frac{\omega_0^2}{4\pi N}\]</div>
+<p>Unité : s⁻² (le rad est sans dimension).</p><p class="q">2) Vérifier que α ne dépend pas de ω₀</p>
+<p>On lance le volant avec plusieurs vitesses \(\omega_0\) et on compte les tours. Si \(\alpha\) est constant :</p>\[N=\frac{\omega_0^2}{4\pi\alpha}\]<div class="res">Le tracé de \(N\) en fonction de \(\omega_0^2\) doit être une <b>droite passant par l'origine</b>, de pente \(1/(4\pi\alpha)\). Exemple : vitesse doublée, 4 fois plus de tours.</div>
+
+</div></div>
+<div class="exo-card" id="td7"><div class="exo-head"><span>TD9, exercice 7 : toupie lancée avec un fil</span><span class="diff">♦♦</span></div>
+<div class="exo-body"><figure><img src="ch9-img/td7.png" alt="Énoncé exercice 7" loading="lazy"></figure>
+<p class="enonce"><b>TD9, exercice 7 : toupie lancée avec un fil</b></p>
+<p class="q">1) Moment d'inertie</p>
+<div class="res">Cylindre plein autour de son axe : \[J=\tfrac12mR^2\]</div>
+<p class="q">2) Puissance instantanée de la force</p>
+<p>La force s'applique au point du fil qui quitte le cylindre. Le fil est inextensible et ne glisse pas : sa vitesse est \(R\omega\), dans le sens de \(\vec F\).</p><div class="res">\[\mathcal P=\vec F\cdot\vec v=FR\,\omega\]</div>
+<p class="q">3) Accélération angulaire</p>
+<p>Le poids ne travaille pas (altitude constante), la réaction du sol non plus (pointe immobile).</p><div class="rappel"><span class="lab">Rappel · TEC instantané</span>\[\frac{dE_c}{dt}=\sum\mathcal P\]</div>
+\[\frac{d}{dt}\left(\tfrac14mR^2\omega^2\right)=FR\omega\]\[\tfrac12mR^2\omega\dot\omega=FR\omega\]<div class="res">\[\dot\omega=\frac{2F}{mR}=\text{cte}\]</div>
+<p class="q">4) Vitesse quand les 4 tours sont déroulés</p>
+<p class="etape">Étape 1 : travail</p>
+<p>La longueur de fil tirée vaut \(4\times2\pi R\) :</p>\[W=F\times8\pi R\]<p class="etape">Étape 2 : TEC intégral, départ au repos</p>
+\[\tfrac14mR^2\omega^2=8\pi RF\]<div class="res">\[\omega=\sqrt{\frac{32\pi F}{mR}}\]</div>
+
+</div></div>
+
+  </section>
+
+  <section class="block" id="tp">
+    <h2>4. Correction du TP9 : calcul d'un moment d'inertie en milieu continu</h2>
+    <div class="note">Aucun corrigé officiel du TP9 n'est disponible sur Moodle et il ne renvoie à aucun exercice de manuel : <b>correction faite maison</b>, calculs revérifiés.</div>
+<div class="exo-card" id="tp1"><div class="exo-head"><span>TP9, question 1 : formulaire des systèmes de coordonnées (c à h)</span><span class="diff">♦♦</span></div>
+<div class="exo-body"><figure><img src="ch9-img/form-q.png" alt="Questions du formulaire" loading="lazy"></figure>
+<p class="enonce"><b>TP9, question 1 : formulaire des systèmes de coordonnées (c à h)</b></p>
+<p>La question 1 du TP renvoie au formulaire distribué au chapitre 8. Les questions a et b sont ajoutées pour être complet.</p><p class="q">a) et b) Changements de coordonnées</p>
+<p>On note \((r_c,\theta_c,z)\) les cylindriques et \((r,\theta,\varphi)\) les sphériques.</p>
+\[r_c=r\sin\theta\qquad\theta_c=\varphi\qquad z=r\cos\theta\]<div class="res">\[r=\sqrt{x^2+y^2+z^2}\qquad\theta=\arccos\frac zr\qquad\tan\varphi=\frac yx\]</div>
+<p>On choisit le quadrant de \(\varphi\) avec les signes de \(x\) et \(y\).</p><p class="q">c) Surfaces élémentaires en cylindriques</p>
+<p>Pour \(dS_i\), la coordonnée \(i\) est constante et les deux autres varient.</p><figure><svg viewBox="0 0 600 385" width="100%" style="max-width:640px;background:#fff;border-radius:8px" font-size="20" font-family="Segoe UI, sans-serif" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="context-stroke"/></marker></defs><path d="M 330 290 Q 400 285 440 240 L 440 130 Q 400 175 330 180 Z" stroke="#dc2626" stroke-width="3" fill="#fecaca" /><path d="M 200 250 L 330 290 L 330 180 L 200 140 Z" stroke="#16a34a" stroke-width="3" fill="#bbf7d0" /><path d="M 200 140 L 330 180 Q 400 175 440 130 Q 345 105 300 95 Q 250 115 200 140 Z" stroke="#2563eb" stroke-width="3" fill="#bfdbfe" /><line x1="200.0" y1="250.0" x2="300.0" y2="205.0" stroke="#555" stroke-width="2" stroke-dasharray="6 5"/><line x1="300.0" y1="205.0" x2="440.0" y2="240.0" stroke="#555" stroke-width="2" stroke-dasharray="6 5"/><line x1="300.0" y1="205.0" x2="300.0" y2="95.0" stroke="#555" stroke-width="2" stroke-dasharray="6 5"/><text x="172.0" y="200.0" fill="#111" text-anchor="start" font-size="20">dz</text><text x="235.0" y="295.0" fill="#111" text-anchor="start" font-size="20">dr</text><text x="395.0" y="298.0" fill="#111" text-anchor="start" font-size="20">r dθ</text><text x="30.0" y="30.0" fill="#b91c1c" text-anchor="start" font-size="20">dS<tspan baseline-shift="sub" font-size="19">r</tspan> = r dθ dz (rouge, face courbe)</text><text x="30.0" y="340.0" fill="#15803d" text-anchor="start" font-size="20">dS<tspan baseline-shift="sub" font-size="19">θ</tspan> = dr dz (vert, face plane radiale)</text><text x="30.0" y="370.0" fill="#1d4ed8" text-anchor="start" font-size="20">dS<tspan baseline-shift="sub" font-size="19">z</tspan> = dr · r dθ (bleu, dessus ou dessous)</text></svg><figcaption>TP9 Q1 c) : les trois surfaces élémentaires du volume cylindrique.</figcaption></figure><p class="q">d) Déplacement, surface et volume en sphériques</p>
+<figure><svg viewBox="0 0 600 390" width="100%" style="max-width:640px;background:#fff;border-radius:8px" font-size="20" font-family="Segoe UI, sans-serif" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="context-stroke"/></marker></defs><defs><pattern id="h" width="10" height="10" patternTransform="rotate(45)" patternUnits="userSpaceOnUse"><line x1="0" y1="0" x2="0" y2="10" stroke="#dc2626" stroke-width="3"/></pattern><pattern id="pt" width="11" height="11" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="2" fill="#1d4ed8"/></pattern></defs><path d="M 180 200 L 340 110 L 470 128 L 485 245 L 285 300 L 190 285 Z" stroke="#555" stroke-width="1.5" fill="url(#pt)" /><path d="M 340 110 Q 405 100 470 128 Q 492 185 485 245 Q 420 250 355 225 Q 335 170 340 110 Z" stroke="#dc2626" stroke-width="3" fill="#fff" /><path d="M 340 110 Q 405 100 470 128 Q 492 185 485 245 Q 420 250 355 225 Q 335 170 340 110 Z" stroke="#dc2626" stroke-width="3" fill="url(#h)" /><line x1="180.0" y1="200.0" x2="275.0" y2="215.0" stroke="#555" stroke-width="1.5"/><line x1="275.0" y1="215.0" x2="285.0" y2="300.0" stroke="#555" stroke-width="1.5"/><line x1="285.0" y1="300.0" x2="190.0" y2="285.0" stroke="#555" stroke-width="1.5"/><line x1="190.0" y1="285.0" x2="180.0" y2="200.0" stroke="#555" stroke-width="1.5"/><line x1="180.0" y1="200.0" x2="340.0" y2="110.0" stroke="#555" stroke-width="1.5"/><line x1="275.0" y1="215.0" x2="470.0" y2="128.0" stroke="#555" stroke-width="1.5"/><line x1="285.0" y1="300.0" x2="485.0" y2="245.0" stroke="#555" stroke-width="1.5"/><line x1="180.0" y1="200.0" x2="485.0" y2="245.0" stroke="#111" stroke-width="4" marker-end="url(#ar)"/><text x="160.0" y="195.0" fill="#111" text-anchor="start" font-size="20">M</text><text x="496.0" y="262.0" fill="#111" text-anchor="start" font-size="20">M'</text><text x="30.0" y="30.0" fill="#111" text-anchor="start" font-size="20">déplacement élémentaire MM' : trait plein noir</text><text x="30.0" y="345.0" fill="#b91c1c" text-anchor="start" font-size="20">dS<tspan baseline-shift="sub" font-size="19">r</tspan> = (r dθ)(r sin θ dφ) : hachures rouges</text><text x="30.0" y="375.0" fill="#1d4ed8" text-anchor="start" font-size="20">volume dτ = dr (r dθ)(r sin θ dφ) : points bleus</text></svg><figcaption>TP9 Q1 d) : élément de volume en coordonnées sphériques.</figcaption></figure><p>Le formulaire écrit « déplacement dr » : il s'agit du vecteur \(\overrightarrow{MM'}=d\vec l\).</p><p class="q">e) Erreur sur le schéma cartésien</p>
+<figure><img src="ch9-img/form-cart.png" alt="Schéma cartésien du formulaire" loading="lazy"></figure><div class="res">Sur le cube, <b>dx et dy sont inversés</b>. L'arête horizontale (étiquetée dx) est parallèle à (Oy) : c'est dy. L'arête oblique (étiquetée dy) est parallèle à (Ox) : c'est dx.</div>
+<figure><svg viewBox="0 0 600 350" width="100%" style="max-width:640px;background:#fff;border-radius:8px" font-size="20" font-family="Segoe UI, sans-serif" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="context-stroke"/></marker></defs><line x1="180.0" y1="230.0" x2="540.0" y2="230.0" stroke="#111" stroke-width="2" marker-end="url(#ar)"/><line x1="180.0" y1="230.0" x2="180.0" y2="30.0" stroke="#111" stroke-width="2" marker-end="url(#ar)"/><line x1="180.0" y1="230.0" x2="60.0" y2="320.0" stroke="#111" stroke-width="2" marker-end="url(#ar)"/><text x="545.0" y="258.0" fill="#111" text-anchor="end" font-size="20">y</text><text x="190.0" y="40.0" fill="#111" text-anchor="start" font-size="20">z</text><text x="45.0" y="340.0" fill="#111" text-anchor="start" font-size="20">x</text><text x="155.0" y="225.0" fill="#111" text-anchor="start" font-size="20">O</text><line x1="300.0" y1="150.0" x2="255.0" y2="184.0" stroke="#555" stroke-width="1.8"/><line x1="300.0" y1="150.0" x2="410.0" y2="150.0" stroke="#555" stroke-width="1.8"/><line x1="300.0" y1="150.0" x2="300.0" y2="90.0" stroke="#555" stroke-width="1.8"/><line x1="255.0" y1="184.0" x2="365.0" y2="184.0" stroke="#555" stroke-width="1.8"/><line x1="410.0" y1="150.0" x2="365.0" y2="184.0" stroke="#555" stroke-width="1.8"/><line x1="255.0" y1="184.0" x2="255.0" y2="124.0" stroke="#555" stroke-width="1.8"/><line x1="410.0" y1="150.0" x2="410.0" y2="90.0" stroke="#555" stroke-width="1.8"/><line x1="365.0" y1="184.0" x2="365.0" y2="124.0" stroke="#555" stroke-width="1.8"/><line x1="300.0" y1="90.0" x2="255.0" y2="124.0" stroke="#555" stroke-width="1.8"/><line x1="300.0" y1="90.0" x2="410.0" y2="90.0" stroke="#555" stroke-width="1.8"/><line x1="255.0" y1="124.0" x2="365.0" y2="124.0" stroke="#555" stroke-width="1.8"/><line x1="410.0" y1="90.0" x2="365.0" y2="124.0" stroke="#555" stroke-width="1.8"/><text x="310.0" y="208.0" fill="#dc2626" text-anchor="middle" font-size="20">dy</text><text x="263.5" y="181.0" fill="#dc2626" text-anchor="end" font-size="20">dx</text><text x="422.0" y="126.0" fill="#dc2626" text-anchor="start" font-size="20">dz</text></svg><figcaption>Schéma corrigé : dy est l'arête parallèle à (Oy), dx l'arête parallèle à (Ox).</figcaption></figure><p class="q">f) Produits scalaires</p>
+<p>Le vecteur surface est normal à la surface : \(d\vec S_i=dS_i\,\vec u_i\). Le déplacement le long de la coordonnée \(i\) est \(d\vec l_i=dl_i\,\vec u_i\).</p><div class="res">\[\vec u_i\cdot d\vec S_i=dS_i\qquad d\vec l_i\cdot d\vec S_i=dl_i\,dS_i=d\tau\]</div>
+<p>Exemple en sphériques : \(dl_\theta=r\,d\theta\) et \(dS_\theta=dr\,r\sin\theta\,d\varphi\) ; leur produit redonne \(d\tau\).</p><p class="q">g) Plan z = 4</p>
+<div class="res">\[dS=dx\,dy\]</div>
+<p>La valeur 4 ne change rien à l'expression.</p><p class="q">h) Sphère r = 4</p>
+<div class="res">\[dS=r^2\sin\theta\,d\theta\,d\varphi=16\sin\theta\,d\theta\,d\varphi\]</div>
+
+</div></div>
+<div class="exo-card" id="tp2"><div class="exo-head"><span>TP9, question 2 : masse élémentaire</span><span class="diff">♦</span></div>
+<div class="exo-body"><figure><img src="ch9-img/tp2.png" alt="Question 2" loading="lazy"></figure>
+<p class="enonce"><b>TP9, question 2 : masse élémentaire</b></p>
+<p class="q">Q2. dm en 3D, 2D et 1D</p>
+<div class="overflow"><table><tr><th>Solide</th><th>Masse élémentaire</th><th>Unité de la densité</th><th>Unité de l'élément</th></tr>
+<tr><td>3D</td><td>\(dm=\rho(M)\,dV\)</td><td>kg·m⁻³</td><td>m³</td></tr><tr><td>2D</td><td>\(dm=\sigma(M)\,dS\)</td><td>kg·m⁻²</td><td>m²</td></tr><tr><td>1D</td><td>\(dm=\lambda(M)\,dl\)</td><td>kg·m⁻¹</td><td>m</td></tr></table></div>
+</div></div>
+<div class="exo-card" id="tp3"><div class="exo-head"><span>TP9, question 3 : masse sous forme d'intégrale</span><span class="diff">♦</span></div>
+<div class="exo-body"><figure><img src="ch9-img/tp3.png" alt="Question 3" loading="lazy"></figure>
+<p class="enonce"><b>TP9, question 3 : masse sous forme d'intégrale</b></p>
+<p class="q">a) Pavé plein</p>
+<div class="res">\[m=\int_{x=0}^{2}\int_{y=-2}^{2}\int_{z=0}^{4}\rho(x,y,z)\,dx\,dy\,dz\]</div>
+<p class="q">b) Sphère de rayon R</p>
+<p>Dans le tableau du TP, « sphère » désigne la surface creuse (et « boule » le solide plein). Sur la sphère, \(r=R\) est fixé.</p><div class="res">\[m=\int_{\varphi=0}^{2\pi}\int_{\theta=0}^{\pi}\sigma(\theta,\varphi)\,R^2\sin\theta\,d\theta\,d\varphi\]</div>
+<p>Pour une boule pleine, ce serait \(m=\iiint\rho\,r^2\sin\theta\,dr\,d\theta\,d\varphi\) avec \(r\) de 0 à \(R\).</p>
+</div></div>
+<div class="exo-card" id="tp4"><div class="exo-head"><span>TP9, question 4 : longueur d'un arc</span><span class="diff">♦</span></div>
+<div class="exo-body"><figure><img src="ch9-img/tp4.png" alt="Question 4" loading="lazy"></figure>
+<p class="enonce"><b>TP9, question 4 : longueur d'un arc</b></p>
+<p class="q">Q4. Longueur de l'arc</p>
+<p>Seul \(\theta\) varie : \(dr=0\) et \(dz=0\), donc \(dl=r\,d\theta\).</p>\[L=\int_{\pi/6}^{\pi/3}3\,d\theta=3\left(\frac\pi3-\frac\pi6\right)\]<div class="res">\[L=\frac\pi2\simeq1{,}57\ \text{m}\]</div>
+
+</div></div>
+<div class="exo-card" id="tp5"><div class="exo-head"><span>TP9, question 5 : intégrale double et théorème de Fubini</span><span class="diff">♦</span></div>
+<div class="exo-body"><figure><img src="ch9-img/tp5.png" alt="Question 5" loading="lazy"></figure>
+<p class="enonce"><b>TP9, question 5 : intégrale double et théorème de Fubini</b></p>
+<p class="q">Façon 1 : x d'abord</p>
+\[\int_{-1}^{1}(2xy^2+3y)\,dx=\Big[x^2y^2+3xy\Big]_{-1}^{1}=6y\]\[\int_0^16y\,dy=\Big[3y^2\Big]_0^1\]<div class="res">\[I=3\]</div>
+<p class="q">Façon 2 : y d'abord</p>
+\[\int_0^1(2xy^2+3y)\,dy=\Big[\tfrac23xy^3+\tfrac32y^2\Big]_0^1=\tfrac23x+\tfrac32\]\[\int_{-1}^{1}\left(\tfrac23x+\tfrac32\right)dx=0+3\]<div class="res">\[I=3\quad\text{(même résultat)}\]</div>
+<div class="warnbox">Ici \(f\) est une <b>somme</b>, pas un produit \(f_1(x)f_2(y)\) : on ne peut pas séparer directement les deux intégrales.</div>
+
+</div></div>
+<div class="exo-card" id="tp6"><div class="exo-head"><span>TP9, question 6 : surfaces et volumes</span><span class="diff">♦♦</span></div>
+<div class="exo-body"><figure><img src="ch9-img/tp6.png" alt="Question 6" loading="lazy"></figure>
+<p class="enonce"><b>TP9, question 6 : surfaces et volumes</b></p>
+<p class="q">a) Surface d'une sphère</p>
+<p>Sphériques, \(r=R\) : \(dS=R^2\sin\theta\,d\theta\,d\varphi\), \(\theta\in[0,\pi]\), \(\varphi\in[0,2\pi]\).</p>\[S=R^2\int_0^{2\pi}d\varphi\int_0^\pi\sin\theta\,d\theta=R^2\times2\pi\times2\]<div class="res">\[S=4\pi R^2\]</div>
+<p class="q">b) Volume d'un cylindre plein</p>
+<p>Cylindriques : \(dV=r\,dr\,d\theta\,dz\), \(r\in[0,R]\), \(\theta\in[0,2\pi]\), \(z\in[0,h]\).</p>\[V=\int_0^Rr\,dr\int_0^{2\pi}d\theta\int_0^hdz=\frac{R^2}{2}\times2\pi\times h\]<div class="res">\[V=\pi R^2h\]</div>
+<p class="q">c) Surface d'un anneau</p>
+<p>Polaires : \(dS=r\,dr\,d\theta\), \(r\in[R_{min},R_{max}]\), \(\theta\in[0,2\pi]\).</p><div class="res">\[S=\pi\left(R_{max}^2-R_{min}^2\right)\]</div>
+
+</div></div>
+<div class="exo-card" id="tp7"><div class="exo-head"><span>TP9, question 7 : calculs de masses</span><span class="diff">♦♦</span></div>
+<div class="exo-body"><figure><img src="ch9-img/tp7.png" alt="Question 7" loading="lazy"></figure>
+<p class="enonce"><b>TP9, question 7 : calculs de masses</b></p>
+<p class="q">a) Cercle homogène</p>
+\[m=\int_0^{2\pi}\lambda R\,d\theta\]<div class="res">\[m=2\pi R\lambda\]</div>
+<p class="q">b) Sphère homogène (surface)</p>
+\[m=\sigma R^2\int_0^{2\pi}d\varphi\int_0^\pi\sin\theta\,d\theta\]<div class="res">\[m=4\pi R^2\sigma\]</div>
+<p class="q">c) Boule avec ρ = 2r</p>
+<p>\(\rho\) dépend de \(r\) : il reste <b>dans</b> l'intégrale.</p>\[m=\int_0^R\int_0^\pi\int_0^{2\pi}2r\;r^2\sin\theta\,d\varphi\,d\theta\,dr\]\[m=\left(\int_0^R2r^3\,dr\right)\times2\times2\pi=\frac{R^4}{2}\times4\pi\]<div class="res">\[m=2\pi R^4\]</div>
+<p>Le coefficient 2 de \(\rho=2r\) s'exprime en kg·m⁻⁴, ce qui donne bien des kg.</p>
+</div></div>
+<div class="exo-card" id="tp8"><div class="exo-head"><span>TP9, question 8 : moments d'inertie</span><span class="diff">♦♦♦</span></div>
+<div class="exo-body"><figure><img src="ch9-img/tp8.png" alt="Question 8 et tableau" loading="lazy"></figure>
+<p class="enonce"><b>TP9, question 8 : moments d'inertie</b></p>
+<div class="rappel"><span class="lab">Rappel · moment d'inertie d'un solide continu</span>\[J_\Delta=\int r_\Delta^2\,dm\]</div>
+<p class="q">a) Tige, axe perpendiculaire passant par le centre</p>
+<p>On place l'origine au centre : \(dm=\lambda\,dx\), distance à l'axe \(|x|\), \(m=\lambda L\).</p>\[J=\int_{-L/2}^{L/2}\lambda x^2\,dx=\lambda\left[\frac{x^3}{3}\right]_{-L/2}^{L/2}=\frac{\lambda L^3}{12}\]<div class="res">\[J_G=\frac1{12}mL^2\]</div>
+<p class="q">a bis) Même tige, axe à une extrémité</p>
+<p>L'origine est à l'extrémité : seules les bornes changent.</p>\[J=\int_0^L\lambda x^2\,dx=\frac{\lambda L^3}{3}\]<div class="res">\[J=\frac13mL^2\]</div>
+<p>Vérification par Huygens : \(\frac1{12}mL^2+m\left(\frac L2\right)^2=\frac13mL^2\).</p><p class="q">b) Cerceau, axe perpendiculaire passant par le centre</p>
+<p>Tous les points sont à la distance \(R\) de l'axe.</p>\[J=\int_0^{2\pi}R^2\,\lambda R\,d\theta=2\pi\lambda R^3\]<div class="res">\[J=mR^2\]</div>
+<p class="q">c) Sphère creuse, axe passant par le centre</p>
+<p class="etape">Étape 1 : distance à l'axe</p>
+<p>Tous les axes passant par le centre sont équivalents : on prend (Oz). La distance à l'axe vaut \(R\sin\theta\), et non \(R\).</p>\[J=\int_0^{2\pi}\int_0^\pi(R\sin\theta)^2\,\sigma R^2\sin\theta\,d\theta\,d\varphi=2\pi\sigma R^4\int_0^\pi\sin^3\theta\,d\theta\]<p class="etape">Étape 2 : l'intégrale de sin³</p>
+<p>\(\sin^3\theta=(1-\cos^2\theta)\sin\theta\). On pose \(u=\cos\theta\) :</p>\[\int_0^\pi\sin^3\theta\,d\theta=\int_{-1}^{1}(1-u^2)\,du=\frac43\]<p class="etape">Étape 3 : introduire m = 4πR²σ</p>
+\[J=\frac{8\pi}{3}\sigma R^4\]<div class="res">\[J=\frac23mR^2\]</div>
+
+</div></div>
+<div class="exo-card" id="tp9"><div class="exo-head"><span>TP9, question 9 : centre de masse d'un triangle</span><span class="diff">♦♦</span></div>
+<div class="exo-body"><figure><img src="ch9-img/tp9.png" alt="Question 9" loading="lazy"></figure>
+<p class="enonce"><b>TP9, question 9 : centre de masse d'un triangle</b></p>
+<p class="q">Q9. Position de G</p>
+<figure><svg viewBox="0 0 600 360" width="100%" style="max-width:640px;background:#fff;border-radius:8px" font-size="20" font-family="Segoe UI, sans-serif" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="context-stroke"/></marker></defs><line x1="60.0" y1="320.0" x2="560.0" y2="320.0" stroke="#111" stroke-width="2" marker-end="url(#ar)"/><line x1="90.0" y1="345.0" x2="90.0" y2="20.0" stroke="#111" stroke-width="2" marker-end="url(#ar)"/><text x="555.0" y="348.0" fill="#111" text-anchor="start" font-size="20">x</text><text x="65.0" y="35.0" fill="#111" text-anchor="start" font-size="20">y</text><path d="M 90 320 L 522 320 L 90 50 Z" stroke="#0f766e" stroke-width="3" fill="#ccfbf1" /><path d="M 330 320 L 346.79999999999995 320 L 346.79999999999995 200.0 L 330 200.0 Z" stroke="#2563eb" stroke-width="2" fill="#bfdbfe" /><text x="354.0" y="185.0" fill="#111" text-anchor="start" font-size="20">y = 6(1 − x/9)</text><text x="334.8" y="345.0" fill="#1d4ed8" text-anchor="start" font-size="20">dx</text><circle cx="234" cy="230" r="7" fill="#dc2626"/><text x="246.0" y="236.0" fill="#b91c1c" text-anchor="start" font-size="20">G (3 ; 2)</text><text x="522.0" y="348.0" fill="#111" text-anchor="middle" font-size="20">9</text><text x="75.0" y="56.0" fill="#111" text-anchor="end" font-size="20">6</text><text x="75.0" y="345.0" fill="#111" text-anchor="end" font-size="20">0</text></svg><figcaption>TP9 Q9 : la plaque, une bande de largeur dx et le centre de masse.</figcaption></figure><div class="rappel"><span class="lab">Rappel · centre de masse d'une plaque</span>\[x_G=\frac1m\int x\,dm\qquad y_G=\frac1m\int y\,dm\]</div>
+<p class="etape">Étape 1 : domaine et aire</p>
+<p>\(x\in[0,9]\) et, pour chaque \(x\), \(y\in\left[0,\ 6\left(1-\frac x9\right)\right]\). La plaque est homogène : \(dm=\sigma\,dx\,dy\), \(m=\sigma S\) avec \(S=\frac{9\times6}{2}=27\). \(\sigma\) se simplifie.</p><p class="etape">Étape 2 : abscisse</p>
+\[x_G=\frac1{27}\int_0^9x\cdot6\left(1-\frac x9\right)dx=\frac6{27}\left(\frac{81}{2}-27\right)=3\]<p class="etape">Étape 3 : ordonnée</p>
+\[y_G=\frac1{27}\int_0^9\int_0^{6(1-x/9)}y\,dy\,dx=\frac1{27}\int_0^918\left(1-\frac x9\right)^2dx=\frac{18\times3}{27}=2\]<div class="res">\[G\,(3\ ;\ 2\ ;\ 0)\]</div>
+<p>C'est la moyenne des trois sommets : G est au point de concours des médianes (vrai pour une plaque triangulaire homogène).</p>
+</div></div>
+
+  </section>
+
+  <section class="block" id="docs">
+    <h2>📂 Documents donnés</h2>
+    <ul class="doc-list">
+      <li><a class="doc-item" href="../assets/pdf.html?f=../documents/aem2-physique/ch9-solide-rotation/Cours9.pdf" target="_blank" rel="noopener"><span class="ic">PDF</span><span class="nm">Cours9 — Solide en rotation</span><span class="badge">Cours</span><span class="arrow">↗</span></a></li>
+      <li><a class="doc-item" href="../assets/pdf.html?f=../documents/aem2-physique/ch9-solide-rotation/Exos9.pdf" target="_blank" rel="noopener"><span class="ic">PDF</span><span class="nm">Exos9 — TD9</span><span class="badge">TD</span><span class="arrow">↗</span></a></li>
+      <li><a class="doc-item" href="../assets/pdf.html?f=../documents/aem2-physique/ch9-solide-rotation/TP9.pdf" target="_blank" rel="noopener"><span class="ic">PDF</span><span class="nm">TP9 — Moment d'inertie en milieu continu</span><span class="badge">TP</span><span class="arrow">↗</span></a></li>
+      <li><a class="doc-item" href="../assets/pdf.html?f=../documents/aem2-physique/ch9-solide-rotation/Formulaire_coordonnees.pdf" target="_blank" rel="noopener"><span class="ic">PDF</span><span class="nm">Formulaire des systèmes de coordonnées (TP9, question 1)</span><span class="badge">Formulaire</span><span class="arrow">↗</span></a></li>
+    </ul>
+  </section>
+</main>
+
+<script src="../assets/gate.js"></script>
+<script src="../assets/catalogue.js?v=2"></script>
+<script src="../assets/nav.js?v=2"></script>
+<script src="../assets/lecture.js?v=3"></script>
+</body>
+</html>
