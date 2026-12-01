@@ -22,7 +22,7 @@ window.MathJax = {
   <h1 class="title">Systèmes différentiels linéaires</h1>
   <p class="lead">Cours L. Graissot (ECAM AM2, 2026-2027), chapitre 7 : systèmes \(X'=AX\), trigonalisation, sous-espaces caractéristiques,
   décomposition de Dunford, exponentielle de matrices, équations d'ordre \(n\). La page contient les <b>exemples du cours laissés vides
-  (3, 4, 6, 9, 12, 13, 15, 16) corrigés</b> et le <b>TD7 corrigé (exercices 1 → 3)</b>. Pas de corrigé officiel : <b>tout est résolu maison</b>
+  (3, 4, 6, 9, 12, 13, 15, 16) corrigés</b> et le <b>TD7 corrigé (exercices 1 → 7)</b>. Pas de corrigé officiel : <b>tout est résolu maison</b>
   et vérifié par calcul formel (chaque solution est réinjectée dans le système).</p>
 
   <div class="toc-mini">
@@ -31,7 +31,7 @@ window.MathJax = {
       <li><a href="#memo">📌 Fiche mémo</a></li>
       <li><a href="#cours">1. Résumé de cours</a></li>
       <li><a href="#app">2. Exemples du cours corrigés (3, 4, 6, 9, 12, 13, 15, 16)</a></li>
-      <li><a href="#td">3. Correction TD7 — exercices 1 à 3</a></li>
+      <li><a href="#td">3. Correction TD7 — exercices 1 à 7</a></li>
       <li><a href="#docs">📂 Documents donnés</a></li>
     </ul>
   </div>
@@ -327,6 +327,184 @@ window.MathJax = {
         <p class="etape">Étape 3 : contrôle. \(x'=x\) ✓ ; \(y'=c_1e^t-c_3e^{-t}\) et \(x-y=c_1e^t-c_3e^{-t}\) ✓ ; \(z'=(2c_3-c_2-2c_3t)e^{-t}\) et \(-x+2y-z=2c_3e^{-t}-(c_2+2c_3t)e^{-t}\) ✓.</p>
       </div>
     </div>
+
+    <div class="exo-card" id="td7-ex4">
+      <div class="exo-head"><span>Exercice 4 — Trigonalisation puis Dunford</span><span class="diff">♦♦♦</span></div>
+      <div class="exo-body">
+        <figure><img src="ch7-img/td7-ex4.png" alt="Énoncé de l'exercice 4 du TD7" style="max-width:100%;height:auto"></figure>
+        <p class="enonce">TD7, exercice 4 : \(X'=AX\) par trigonalisation puis par Dunford, avec \(X(0)=(1,0,-1)\).</p>
+
+        <p class="q">1) Résolution par trigonalisation</p>
+        <p class="etape">Étape 1 : polynôme caractéristique.</p>
+        <div class="rappel"><span class="lab">Rappel · polynôme caractéristique</span>\[ \chi_A(\lambda)=\det(A-\lambda I) \]</div>
+        <p>On remplace la colonne 1 par \(C_1-C_3\). Elle devient \((-1-\lambda,\;0,\;1+\lambda)\) : on factorise \((\lambda+1)\).</p>
+        \[ \chi_A(\lambda)=(\lambda+1)\begin{vmatrix}-1&2&4\\0&3-\lambda&-1\\1&-1&-3-\lambda\end{vmatrix} \]
+        <p>On fait ensuite \(L_3\leftarrow L_3+L_1\), qui donne la ligne \((0,\;1,\;1-\lambda)\), et on développe selon la colonne 1.</p>
+        \[ \chi_A(\lambda)=-(\lambda+1)\big[(3-\lambda)(1-\lambda)+1\big] \]
+        <div class="res">\(\chi_A(\lambda)=-(\lambda+1)(\lambda-2)^2\). \(-1\) est simple, \(2\) est double. \(\chi_A\) est scindé : \(A\) est trigonalisable sur \(\mathbb R\).<br>Contrôle : \(\mathrm{tr}A=3=-1+2+2\).</div>
+
+        <p class="etape">Étape 2 : sous-espaces propres.</p>
+        <p>Pour \(\lambda=-1\), on résout \((A+I)X=0\) :</p>
+        \[ 4x+2y+4z=0,\qquad -x+4y-z=0 \]
+        <p>La 2ᵉ équation donne \(x+z=4y\). La 1ʳᵉ devient \(18y=0\). Donc \(y=0\) et \(z=-x\) : \(V_1=(1,0,-1)\).</p>
+        <p>Pour \(\lambda=2\), on résout \((A-2I)X=0\) :</p>
+        \[ x+2y+4z=0,\qquad -x+y-z=0 \]
+        <p>La somme donne \(y=-z\), puis \(x=y-z=-2z\) : \(V_2=(2,1,-1)\).</p>
+        <p>\(\dim E_2=1<2\) : \(A\) <b>n'est pas diagonalisable</b>.</p>
+
+        <p class="etape">Étape 3 : troisième vecteur de la base.</p>
+        <p>On cherche \(W\) tel que \(AW=2W+V_2\), c'est-à-dire \((A-2I)W=V_2\) :</p>
+        \[ x+2y+4z=2,\qquad -x+y-z=1 \]
+        <p>La somme donne \(y=1-z\). En choisissant \(z=0\), on obtient \(W=(0,1,0)\).</p>
+        <div class="res">\(P=\begin{pmatrix}1&2&0\\0&1&1\\-1&-1&0\end{pmatrix}\), \(\det P=-1\neq0\), et \(T=P^{-1}AP=\begin{pmatrix}-1&0&0\\0&2&1\\0&0&2\end{pmatrix}\).</div>
+
+        <p class="etape">Étape 4 : résolution de \(Y'=TY\), avec \(X=PY\).</p>
+        \[ y_1'=-y_1,\qquad y_2'=2y_2+y_3,\qquad y_3'=2y_3 \]
+        <p>On résout de bas en haut :</p>
+        \[ y_3=c_3e^{2t},\qquad y_2=(c_2+c_3t)e^{2t},\qquad y_1=c_1e^{-t} \]
+        <p class="etape">Étape 5 : retour à \(X=y_1V_1+y_2V_2+y_3W\).</p>
+        <div class="res">Solution générale : \(\begin{aligned}x(t)&=c_1e^{-t}+2(c_2+c_3t)e^{2t}\\y(t)&=(c_2+c_3+c_3t)e^{2t}\\z(t)&=-c_1e^{-t}-(c_2+c_3t)e^{2t}\end{aligned}\)</div>
+
+        <p class="etape">Étape 6 : conditions initiales.</p>
+        \[ c_1+2c_2=1,\qquad c_2+c_3=0,\qquad -c_1-c_2=-1 \]
+        <p>La 3ᵉ donne \(c_1=1-c_2\). La 1ʳᵉ donne alors \(1+c_2=1\). Donc \(c_2=0\), puis \(c_3=0\) et \(c_1=1\).</p>
+        <div class="res">\(x(t)=e^{-t},\qquad y(t)=0,\qquad z(t)=-e^{-t}\)</div>
+        <div class="warnbox"><span class="lab">Résultat très simple : c'est normal</span> \(X(0)=(1,0,-1)\) est exactement le vecteur propre \(V_1\). On a donc \(X(t)=e^{-t}X(0)\). On peut le voir dès le calcul de \(AX(0)=-X(0)\), mais il faut quand même rédiger la méthode demandée.</div>
+
+        <p class="q">2) Résolution par la décomposition de Dunford</p>
+        <div class="rappel"><span class="lab">Rappel · Dunford et exponentielle</span>\[ A=D+N,\quad D\text{ diagonalisable},\ N\text{ nilpotente},\ DN=ND \]\[ X(t)=\exp(tA)X(0)=\exp(tD)\exp(tN)X(0) \]</div>
+        <p class="etape">Étape 1 : inverse de \(P\).</p>
+        <p>On résout \(P\,(u,v,w)=(a,b,c)\) : \(u+2v=a\), \(v+w=b\), \(-u-v=c\). La 1ʳᵉ plus la 3ᵉ donne \(v=a+c\). Ensuite \(u=-a-2c\) et \(w=b-a-c\).</p>
+        \[ P^{-1}=\begin{pmatrix}-1&0&-2\\1&0&1\\-1&1&-1\end{pmatrix} \]
+        <p class="etape">Étape 2 : \(N\) et \(D\).</p>
+        <p>On écrit \(T=\mathrm{diag}(-1,2,2)+E_{23}\), où \(E_{23}\) a un seul 1, en ligne 2 et colonne 3. Alors \(N=PE_{23}P^{-1}\). C'est le produit de la colonne 2 de \(P\) par la ligne 3 de \(P^{-1}\).</p>
+        \[ N=\begin{pmatrix}2\\1\\-1\end{pmatrix}\begin{pmatrix}-1&1&-1\end{pmatrix}=\begin{pmatrix}-2&2&-2\\-1&1&-1\\1&-1&1\end{pmatrix} \]
+        \[ D=A-N=\begin{pmatrix}5&0&6\\0&2&0\\-3&0&-4\end{pmatrix} \]
+        <p class="etape">Étape 3 : vérifications.</p>
+        <ul>
+          <li>\(N^2=0\), car \((-1,1,-1)\cdot(2,1,-1)=-2+1+1=0\).</li>
+          <li>\(DN=ND=2N=\begin{pmatrix}-4&4&-4\\-2&2&-2\\2&-2&2\end{pmatrix}\).</li>
+          <li>\(D=P\,\mathrm{diag}(-1,2,2)\,P^{-1}\) est diagonalisable.</li>
+        </ul>
+        <p class="etape">Étape 4 : calcul de \(\exp(tN)X(0)\).</p>
+        <p>Comme \(N^2=0\), on a \(\exp(tN)=I+tN\). De plus \(NX(0)=0\), car \((-1,1,-1)\cdot(1,0,-1)=0\).</p>
+        \[ \exp(tN)X(0)=X(0) \]
+        <p class="etape">Étape 5 : calcul de \(\exp(tD)X(0)\).</p>
+        <p>\(DX(0)=(5-6,\;0,\;-3+4)=(-1,0,1)=-X(0)\). Donc \(\exp(tD)X(0)=e^{-t}X(0)\).</p>
+        <div class="res">\(X(t)=e^{-t}\begin{pmatrix}1\\0\\-1\end{pmatrix}\) : <b>même résultat qu'à la question 1</b>.</div>
+        <p class="etape">Complément : l'exponentielle complète, si on la demande.</p>
+        \[ \exp(tD)=P\,\mathrm{diag}(e^{-t},e^{2t},e^{2t})\,P^{-1} \]
+        \[ \exp(tA)=\begin{pmatrix}-e^{-t}+(2-2t)e^{2t}&2te^{2t}&-2e^{-t}+(2-2t)e^{2t}\\-te^{2t}&(1+t)e^{2t}&-te^{2t}\\e^{-t}+(t-1)e^{2t}&-te^{2t}&2e^{-t}+(t-1)e^{2t}\end{pmatrix} \]
+        <p>Contrôle : en \(t=0\) on retrouve \(I\). Appliquée à \((1,0,-1)\), la 1ʳᵉ ligne donne bien \(e^{-t}\).</p>
+      </div>
+    </div>
+
+    <div class="exo-card" id="td7-ex5">
+      <div class="exo-head"><span>Exercice 5 — Système couplé d'ordre 2</span><span class="diff">♦♦♦</span></div>
+      <div class="exo-body">
+        <figure><img src="ch7-img/td7-ex5.png" alt="Énoncé de l'exercice 5 du TD7" style="max-width:100%;height:auto"></figure>
+        <p class="enonce">TD7, exercice 5 : \(x''=x'+y'-y\) et \(y''=x'+y'-x\) sur \(\mathbb R\).</p>
+
+        <p class="q">Méthode rapide : somme et différence</p>
+        <p class="etape">Étape 1 : changement d'inconnues.</p>
+        <p>Les deux équations sont symétriques en \(x\) et \(y\). On pose \(u=x+y\) et \(v=x-y\).</p>
+        <p class="etape">Étape 2 : somme des deux équations.</p>
+        \[ u''=2(x'+y')-(x+y)\iff u''-2u'+u=0 \]
+        <p>L'équation caractéristique \((r-1)^2=0\) a une racine double :</p>
+        \[ u(t)=(a+bt)e^t \]
+        <p class="etape">Étape 3 : différence des deux équations.</p>
+        \[ v''=x-y\iff v''-v=0 \]
+        \[ v(t)=ce^{t}+de^{-t} \]
+        <p class="etape">Étape 4 : retour à \(x=\dfrac{u+v}2\) et \(y=\dfrac{u-v}2\).</p>
+        <p>On renomme les constantes : \(\alpha=\dfrac{a+c}2\), \(\delta=\dfrac{a-c}2\), \(\beta=\dfrac b2\), \(\gamma=\dfrac d2\).</p>
+        <div class="res">\(\begin{aligned}x(t)&=(\alpha+\beta t)e^{t}+\gamma e^{-t}\\y(t)&=(\delta+\beta t)e^{t}-\gamma e^{-t}\end{aligned}\), \((\alpha,\beta,\gamma,\delta)\in\mathbb R^4\).</div>
+        <div class="warnbox"><span class="lab">Piège</span> Le coefficient de \(te^t\) est <b>le même</b> (\(\beta\)) dans \(x\) et dans \(y\). Il y a 4 constantes, et pas 5 ou 6 : deux équations d'ordre 2.</div>
+
+        <p class="q">Méthode matricielle (celle du chapitre)</p>
+        <p class="etape">Étape 1 : passage à l'ordre 1 avec \(Z=(x,y,x',y')\).</p>
+        \[ Z'=MZ,\qquad M=\begin{pmatrix}0&0&1&0\\0&0&0&1\\0&-1&1&1\\-1&0&1&1\end{pmatrix} \]
+        <p class="etape">Étape 2 : valeurs propres.</p>
+        <p>\(MZ=\lambda Z\) impose \(x'=\lambda x\) et \(y'=\lambda y\). Les deux dernières lignes deviennent :</p>
+        \[ (\lambda^2-\lambda)x+(1-\lambda)y=0 \]
+        \[ (1-\lambda)x+(\lambda^2-\lambda)y=0 \]
+        <p>Une solution non nulle existe si le déterminant est nul :</p>
+        \[ (\lambda^2-\lambda)^2-(1-\lambda)^2=(\lambda-1)^3(\lambda+1)=0 \]
+        <p>Ici \(M\) est de taille 4 et ce déterminant vaut exactement \(\chi_M(\lambda)\).</p>
+        <p class="etape">Étape 3 : sous-espaces propres.</p>
+        <ul>
+          <li>\(\lambda=-1\) : \(U=(1,-1,-1,1)\).</li>
+          <li>\(\lambda=1\) : \(e_1=(1,0,1,0)\) et \(e_2=(0,1,0,1)\). La dimension vaut 2, alors que la multiplicité vaut 3 : \(M\) n'est pas diagonalisable.</li>
+        </ul>
+        <p class="etape">Étape 4 : vecteur manquant.</p>
+        <p>Pour \(W=(0,0,1,1)\), on a \((M-I)W=(1,1,1,1)=e_1+e_2\).</p>
+        <p class="etape">Étape 5 : solutions.</p>
+        \[ Z=c_1e^{-t}U+e^{t}\big[c_2e_1+c_3e_2+c_4\big(W+t(e_1+e_2)\big)\big] \]
+        <div class="res">En lisant les deux premières coordonnées : \(x=c_1e^{-t}+(c_2+c_4t)e^t\) et \(y=-c_1e^{-t}+(c_3+c_4t)e^t\). On retrouve le même ensemble de solutions.</div>
+      </div>
+    </div>
+
+    <div class="exo-card" id="td7-ex6">
+      <div class="exo-head"><span>Exercice 6 — Système \(3\times3\) avec conditions initiales</span><span class="diff">♦♦♦</span></div>
+      <div class="exo-body">
+        <figure><img src="ch7-img/td7-ex6.png" alt="Énoncé de l'exercice 6 du TD7" style="max-width:100%;height:auto"></figure>
+        <p class="enonce">TD7, exercice 6 : système \(X'=AX\) avec \(X(0)=(1,1,0)\).</p>
+
+        <p class="q">Résolution</p>
+        <p class="etape">Étape 1 : matrice.</p>
+        \[ A=\begin{pmatrix}1&0&-3\\1&-1&-6\\-1&2&5\end{pmatrix} \]
+        <p class="etape">Étape 2 : polynôme caractéristique, en développant selon la ligne 1.</p>
+        \[ \chi_A(\lambda)=(1-\lambda)\big[(-1-\lambda)(5-\lambda)+12\big]-3\begin{vmatrix}1&-1-\lambda\\-1&2\end{vmatrix} \]
+        \[ \chi_A(\lambda)=(1-\lambda)(\lambda^2-4\lambda+7)-3(1-\lambda) \]
+        <div class="res">\(\chi_A(\lambda)=(1-\lambda)(\lambda-2)^2\). \(1\) est simple, \(2\) est double.</div>
+        <p class="etape">Étape 3 : sous-espaces propres.</p>
+        <ul>
+          <li>\(\lambda=1\) : la ligne 1 de \(A-I\) donne \(z=0\), puis la ligne 2 donne \(x=2y\). \(V_1=(2,1,0)\).</li>
+          <li>\(\lambda=2\) : la ligne 1 de \(A-2I\) donne \(x=-3z\), puis la ligne 2 donne \(y=-3z\). \(V_2=(3,3,-1)\). La dimension vaut 1 : \(A\) n'est pas diagonalisable.</li>
+        </ul>
+        <p class="etape">Étape 4 : vecteur \(W\) tel que \((A-2I)W=V_2\).</p>
+        \[ -x-3z=3,\qquad x-3y-6z=3,\qquad -x+2y+3z=-1 \]
+        <p>Avec \(z=-1\), la 1ʳᵉ donne \(x=0\) et la 2ᵉ donne \(y=1\). La 3ᵉ est vérifiée : \(W=(0,1,-1)\).</p>
+        <p class="etape">Étape 5 : base et matrice triangulaire.</p>
+        \[ P=\begin{pmatrix}2&3&0\\1&3&1\\0&-1&-1\end{pmatrix},\qquad T=\begin{pmatrix}1&0&0\\0&2&1\\0&0&2\end{pmatrix} \]
+        <p class="etape">Étape 6 : solution générale.</p>
+        \[ X(t)=c_1e^{t}V_1+e^{2t}\big[c_2V_2+c_3\,(W+tV_2)\big] \]
+        <p class="etape">Étape 7 : conditions initiales, \(c_1V_1+c_2V_2+c_3W=(1,1,0)\).</p>
+        \[ 2c_1+3c_2=1,\qquad c_1+3c_2+c_3=1,\qquad -c_2-c_3=0 \]
+        <p>La 3ᵉ donne \(c_3=-c_2\). La 2ᵉ devient \(c_1+2c_2=1\). En reportant \(c_1=1-2c_2\) dans la 1ʳᵉ, on obtient \(2-c_2=1\). Donc \(c_2=1\), \(c_1=-1\) et \(c_3=-1\).</p>
+        <div class="res">\(\begin{aligned}x_1(t)&=(3-3t)e^{2t}-2e^{t}\\x_2(t)&=(2-3t)e^{2t}-e^{t}\\x_3(t)&=te^{2t}\end{aligned}\)</div>
+        <p class="etape">Étape 8 : contrôles.</p>
+        <p>En 0 : \(x_1=3-2=1\), \(x_2=2-1=1\), \(x_3=0\).</p>
+        <p>\(AX(0)=(1,0,1)\). La formule donne aussi \(x_1'(0)=6-3-2=1\), \(x_2'(0)=4-3-1=0\) et \(x_3'(0)=1\).</p>
+      </div>
+    </div>
+
+    <div class="exo-card" id="td7-ex7">
+      <div class="exo-head"><span>Exercice 7 — Équation différentielle d'ordre 3</span><span class="diff">♦♦◊</span></div>
+      <div class="exo-body">
+        <figure><img src="ch7-img/td7-ex7.png" alt="Énoncé de l'exercice 7 du TD7" style="max-width:100%;height:auto"></figure>
+        <p class="enonce">TD7, exercice 7 : \((E) : x'''+x''+x'+x=0\).</p>
+
+        <p class="q">1) Système \(X'=AX\) et polynôme caractéristique</p>
+        <p class="etape">Étape 1 : on pose \(X=(x,x',x'')\).</p>
+        <p>On isole la dérivée la plus haute : \(x'''=-x-x'-x''\).</p>
+        <div class="res">\(X'=AX\) avec \(A=\begin{pmatrix}0&1&0\\0&0&1\\-1&-1&-1\end{pmatrix}\).</div>
+        <p class="etape">Étape 2 : calcul de \(\det(A-\lambda I)\), en développant selon la ligne 1.</p>
+        \[ \chi_A(\lambda)=\begin{vmatrix}-\lambda&1&0\\0&-\lambda&1\\-1&-1&-1-\lambda\end{vmatrix} \]
+        \[ \chi_A(\lambda)=-\lambda\big[\lambda(\lambda+1)+1\big]-1\cdot\big[0\cdot(-1-\lambda)-1\cdot(-1)\big] \]
+        \[ \chi_A(\lambda)=-\lambda(\lambda^2+\lambda+1)-1 \]
+        <div class="res">\(\chi_A(\lambda)=-(\lambda^3+\lambda^2+\lambda+1)=-(\lambda+1)(\lambda^2+1)\)</div>
+
+        <p class="q">2) Ensemble des solutions de \((E)\)</p>
+        <p class="etape">Étape 1 : valeurs propres.</p>
+        <p>Ce sont \(-1\), \(i\) et \(-i\). Elles sont distinctes : \(A\) est diagonalisable sur \(\mathbb C\).</p>
+        <div class="rappel"><span class="lab">Rappel · racines et solutions réelles</span>\[ \lambda\text{ réelle simple}\to e^{\lambda t},\qquad a\pm ib\to e^{at}\cos bt,\ \ e^{at}\sin bt \]</div>
+        <p class="etape">Étape 2 : ici \(a=0\) et \(b=1\).</p>
+        <div class="res">\(\mathcal S=\left\{t\mapsto \alpha e^{-t}+\beta\cos t+\gamma\sin t\;;\;(\alpha,\beta,\gamma)\in\mathbb R^3\right\}\), espace vectoriel de dimension 3.</div>
+        <p class="etape">Étape 3 : contrôle.</p>
+        <p>Pour \(x=\cos t\) : \(x'''+x''+x'+x=\sin t-\cos t-\sin t+\cos t=0\).</p>
+        <div class="warnbox"><span class="lab">Piège</span> La solution demandée est celle de \(x\). Il n'est pas nécessaire de calculer les vecteurs propres de \(A\).</div>
+      </div>
+    </div>
   </section>
 
   <section class="block" id="docs">
@@ -335,6 +513,8 @@ window.MathJax = {
     <div class="docs-group">
       <h3>CM 7 + TD7 — Systèmes différentiels (L. Graissot, AM2 2026-2027)</h3>
       <ul>
+        <li><a class="doc-item" href="../assets/pdf.html?f=../documents/aem2-mathematiques/ch7-systemes-differentiels/TD7-partie2-enonce.pdf" target="_blank" rel="noopener"><span class="ic">PDF</span><span class="nm">TD7 partie 2 — énoncé des exercices 4 à 7 (retapé au propre)</span></a></li>
+        <li><a class="doc-item" href="../documents/aem2-mathematiques/ch7-systemes-differentiels/TD7-partie2-enonce.docx" download><span class="ic">DOCX</span><span class="nm">TD7 partie 2 — version Word modifiable</span></a></li>
         <li><a class="doc-item" href="../assets/pdf.html?f=../documents/aem2-mathematiques/ch7-systemes-differentiels/CM7-TD7-systemes-differentiels.pdf" target="_blank" rel="noopener"><span class="ic">PDF</span><span class="nm">CM 7 + TD7 — Systèmes différentiels (retapé, 16 p.)</span></a></li>
         <li><a class="doc-item" href="../documents/aem2-mathematiques/ch7-systemes-differentiels/CM7-TD7-systemes-differentiels.docx" download><span class="ic">DOCX</span><span class="nm">CM 7 + TD7 — version Word modifiable</span></a></li>
       </ul>
