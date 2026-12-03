@@ -37,7 +37,7 @@ window.MathJax = {
     <b>Sommaire de la fiche</b>
     <ul style="margin:.4rem 0 0">
       <li><a href="#memo">📌 Fiche mémo</a></li>
-      <li><a href="#methode">1. La méthode, dans l'ordre</a></li>
+      <li><a href="#methode">1. La méthode expliquée pas à pas</a></li>
       <li><a href="#prof">2. L'exemple noté avec les consignes (méthode)</a></li>
       <li><a href="#entrainement">3. Deux entraînements en 3×3</a></li>
       <li><a href="#quatre">4. Au programme possible : une 4×4 facile</a></li>
@@ -67,67 +67,179 @@ window.MathJax = {
   </section>
 
   <section class="block" id="methode">
-    <h2>1. La méthode, dans l'ordre</h2>
+    <h2>1. La méthode, expliquée pas à pas sur un exemple</h2>
 
-    <h3>Étape 0 : écrire le système sous forme matricielle</h3>
-    <p>On pose \(X=\begin{pmatrix}x\\y\\z\end{pmatrix}\). Chaque équation donne une ligne de \(A\).</p>
-    <p>Une variable absente d'une équation donne un coefficient \(0\).</p>
+    <div class="note"><span class="lab">L'idée en trois phrases</span>
+      <ul>
+        <li>Dans \(X'=AX\), les équations sont mélangées : chaque dérivée dépend de plusieurs inconnues.</li>
+        <li>On change d'inconnues (\(X=PY\)) pour obtenir un système <b>triangulaire</b> \(Y'=TY\), qu'on sait résoudre ligne par ligne en partant du bas.</li>
+        <li>On revient ensuite à \(X\) en calculant \(PY\).</li>
+      </ul>
+      « Trigonaliser », c'est seulement <b>trouver les 3 vecteurs qui forment les colonnes de \(P\)</b>.
+    </div>
 
-    <h3>Étape 1 : polynôme caractéristique</h3>
-    <div class="rappel"><span class="lab">Rappel · polynôme caractéristique</span>\[ \chi_A(\lambda)=\det(A-\lambda I) \]</div>
-    <p>On ne développe pas tout de suite. On cherche une combinaison de colonnes qui fait apparaître un facteur commun :</p>
-    <ul>
-      <li>toutes les lignes ont la même somme \(s\) : \(C_1\leftarrow C_1+C_2+C_3\), on factorise \((s-\lambda)\) ;</li>
-      <li>sinon on essaie \(C_1\leftarrow C_1\pm C_2\) ou \(C_1\leftarrow C_1\pm C_3\), pour créer un \(0\) et deux termes égaux (ou opposés) ;</li>
-      <li>puis on crée des zéros avec les lignes et on développe.</li>
-    </ul>
+    <p>Tout au long de cette partie, on résout ce système :</p>
+    \[ \begin{cases}x'=x+y\\y'=3y+z\\z'=-y+z\end{cases}\qquad\text{avec}\qquad x(0)=3,\ y(0)=3,\ z(0)=-1 \]
+    <p>La matrice se lit ligne par ligne : on écrit les coefficients de \(x\), \(y\), \(z\) (et \(0\) si l'inconnue est absente).</p>
+    \[ A=\begin{pmatrix}1&1&0\\0&3&1\\0&-1&1\end{pmatrix} \]
 
-    <h3>Étape 2 : sous-espaces propres, puis choix du cas</h3>
+    <h3>Étape 1 : trouver les valeurs propres</h3>
+    <p>On enlève \(\lambda\) sur la diagonale, puis on calcule le déterminant.</p>
+    \[ \det(A-\lambda I)=\begin{vmatrix}1-\lambda&1&0\\0&3-\lambda&1\\0&-1&1-\lambda\end{vmatrix} \]
+    <p>La colonne 1 contient deux zéros : on développe selon elle. Il ne reste qu'un petit déterminant.</p>
+    \[ =(1-\lambda)\begin{vmatrix}3-\lambda&1\\-1&1-\lambda\end{vmatrix} \]
+    <div class="rappel"><span class="lab">Rappel · petit déterminant</span>\[ \begin{vmatrix}a&b\\c&d\end{vmatrix}=ad-bc \]</div>
+    \[ =(1-\lambda)\big[(3-\lambda)(1-\lambda)+1\big] \]
+    \[ =(1-\lambda)\big(\lambda^2-4\lambda+4\big) \]
+    \[ =(1-\lambda)(\lambda-2)^2 \]
+    <div class="res">Valeurs propres : \(1\) (une fois) et \(2\) (<b>deux fois</b>).</div>
+    <div class="method"><span class="lab">S'il n'y a pas de zéros</span>
+      On ajoute une colonne à une autre (\(C_2\leftarrow C_2+C_3\) par exemple) : le déterminant ne change pas.
+      Le but est d'obtenir une colonne où le même facteur \((a-\lambda)\) apparaît partout (à côté de zéros), puis de le sortir du déterminant.
+      Ne jamais tout développer en un polynôme de degré 3 si on peut l'éviter. Exemple : étape 1 de l'<a href="#e1">entraînement 1</a>.</div>
+
+    <h3>Étape 2 : un vecteur propre pour chaque valeur propre</h3>
+    <p>Pour une valeur \(\lambda\), on remplace \(\lambda\) par son nombre et on résout \((A-\lambda I)X=0\).</p>
+
+    <p><b>Pour \(\lambda=1\)</b> : on enlève \(1\) sur la diagonale.</p>
+    \[ A-I=\begin{pmatrix}0&1&0\\0&2&1\\0&-1&0\end{pmatrix} \]
+    <p>Chaque ligne donne une équation :</p>
+    \[ \begin{cases}y=0\\2y+z=0\\-y=0\end{cases}\quad\Longrightarrow\quad y=0,\ z=0 \]
+    <p>\(x\) n'apparaît nulle part : il est libre. On prend \(x=1\).</p>
+    <div class="res">\(U=(1,0,0)\)</div>
+
+    <p><b>Pour \(\lambda=2\)</b> : on enlève \(2\) sur la diagonale.</p>
+    \[ A-2I=\begin{pmatrix}-1&1&0\\0&1&1\\0&-1&-1\end{pmatrix} \]
+    \[ \begin{cases}-x+y=0\\y+z=0\\-y-z=0\end{cases} \]
+    <p>La 3ᵉ équation répète la 2ᵉ. Il reste \(y=x\) et \(z=-y=-x\). On prend \(x=1\).</p>
+    <div class="res">\(V=(1,1,-1)\)</div>
+
+    <h3>Étape 3 : diagonalisable ou pas ?</h3>
+    <p>\(2\) est valeur propre <b>deux fois</b>, mais on n'a trouvé qu'<b>une seule</b> direction \(V\) (une seule inconnue libre).</p>
+    <div class="res">Il manque un vecteur : \(A\) n'est <b>pas diagonalisable</b>. On va la trigonaliser.</div>
+    <p>Phrase à écrire sur la copie : « \(\dim E_2=1&lt;2\), donc \(A\) n'est pas diagonalisable. \(\chi_A\) est scindé sur \(\mathbb R\), donc \(A\) est trigonalisable. »</p>
+
+    <h3>Étape 4 : fabriquer le vecteur manquant \(W\)</h3>
+    <p>On garde <b>la même matrice</b> \(A-2I\), mais au lieu de \(0\) à droite, on met le vecteur \(V\) :</p>
+    <div class="rappel"><span class="lab">La formule à retenir</span>\[ (A-\lambda I)\,W=V \]
+      \(\lambda\) est la valeur propre double, \(V\) son vecteur propre.</div>
+    \[ \begin{pmatrix}-1&1&0\\0&1&1\\0&-1&-1\end{pmatrix}\begin{pmatrix}x\\y\\z\end{pmatrix}=\begin{pmatrix}1\\1\\-1\end{pmatrix} \]
+    \[ \begin{cases}-x+y=1\\y+z=1\\-y-z=-1\end{cases} \]
+    <p>La 3ᵉ équation répète encore la 2ᵉ. Il reste deux équations pour trois inconnues : on choisit \(x=0\).</p>
+    \[ y=1,\qquad z=1-y=0 \]
+    <div class="res">\(W=(0,1,0)\)</div>
+    <p>Un autre choix de \(x\) donne un autre \(W\), tout aussi juste.</p>
+
+    <h3>Étape 5 : écrire \(P\) et \(T\)</h3>
+    <p>\(P\) : on range les vecteurs <b>en colonnes</b>, dans l'ordre \(U\), \(V\), \(W\).</p>
+    \[ P=\begin{pmatrix}1&1&0\\0&1&1\\0&-1&0\end{pmatrix},\qquad\det P=1\neq0 \]
+    <p>\(T\) : <b>on ne calcule rien</b>. Chaque colonne de \(T\) dit comment \(A\) transforme le vecteur correspondant, écrit avec \(U\), \(V\), \(W\).</p>
     <div class="overflow"><table>
-      <thead><tr><th>Ce qu'on trouve</th><th>Conclusion</th><th>Méthode</th></tr></thead>
+      <thead><tr><th>Ce qu'on sait</th><th>Combien de \(U\), \(V\), \(W\)</th><th>Colonne de \(T\)</th></tr></thead>
       <tbody>
-        <tr><td>\(n\) valeurs propres réelles distinctes</td><td>diagonalisable</td><td>cas A</td></tr>
-        <tr><td>\(\lambda\) double et \(\dim E_\lambda=2\)</td><td>diagonalisable</td><td>cas A</td></tr>
-        <tr><td>\(\lambda\) double et \(\dim E_\lambda=1\)</td><td>non diagonalisable, mais trigonalisable (\(\chi_A\) scindé)</td><td>cas B</td></tr>
-        <tr><td>\(\lambda\) triple et \(\dim E_\lambda&lt;3\)</td><td>non diagonalisable, mais trigonalisable</td><td>cas B, <a href="#formes">autres formes</a></td></tr>
-        <tr><td>racines complexes</td><td>pas scindé sur \(\mathbb R\)</td><td><a href="#bonus">au cas où</a></td></tr>
+        <tr><td>\(AU=1\,U\)</td><td>1, 0, 0</td><td>1ʳᵉ : \((1,0,0)\)</td></tr>
+        <tr><td>\(AV=2\,V\)</td><td>0, 2, 0</td><td>2ᵉ : \((0,2,0)\)</td></tr>
+        <tr><td>\(AW=V+2\,W\)</td><td>0, 1, 2</td><td>3ᵉ : \((0,1,2)\)</td></tr>
       </tbody>
     </table></div>
+    <p>La 3ᵉ ligne du tableau vient de l'étape 4 : \((A-2I)W=V\), donc \(AW-2W=V\), donc \(AW=V+2W\).</p>
+    <div class="res">\[ T=P^{-1}AP=\begin{pmatrix}1&0&0\\0&2&1\\0&0&2\end{pmatrix} \]
+      Les valeurs propres sur la diagonale, et un \(1\) juste au-dessus du deuxième \(2\).</div>
 
-    <h3>Cas A : matrice diagonalisable</h3>
-    <div class="thm"><span class="lab">Théorème 1</span> Si \((V_1,\dots,V_n)\) est une base de vecteurs propres associés à \(\lambda_1,\dots,\lambda_n\) :
-      \[ X(t)=c_1e^{\lambda_1t}V_1+\dots+c_ne^{\lambda_nt}V_n,\qquad(c_1,\dots,c_n)\in\mathbb R^n \]</div>
-    <div class="method"><span class="lab">Rédaction type</span> « \(\chi_A\) est scindé et \(\dim E_\lambda\) est égale à la multiplicité de chaque \(\lambda\), donc \(A\) est diagonalisable sur \(\mathbb R\). Avec \(P=(V_1|\dots|V_n)\) et \(Y=P^{-1}X\), on a \(Y'=DY\), donc \(y_i=c_ie^{\lambda_it}\), puis \(X=PY\). »</div>
+    <h3>Étape 6 : résoudre \(Y'=TY\), de bas en haut</h3>
+    <p>On pose \(X=PY\), avec \(Y=(y_1,y_2,y_3)\). Le système devient \(Y'=TY\). On lit \(T\) ligne par ligne :</p>
+    \[ \begin{cases}y_1'=y_1&(1)\\y_2'=2y_2+y_3&(2)\\y_3'=2y_3&(3)\end{cases} \]
+    <div class="rappel"><span class="lab">Rappel · l'équation de base</span>\[ y'=a\,y\quad\Longrightarrow\quad y(t)=c\,e^{at} \]</div>
+    <p><b>Équation (3)</b>, la plus basse, ne contient que \(y_3\) :</p>
+    \[ y_3=c_3e^{2t} \]
+    <p><b>Équation (1)</b> ne contient que \(y_1\) :</p>
+    \[ y_1=c_1e^{t} \]
+    <p><b>Équation (2)</b> : on remplace \(y_3\) par ce qu'on vient de trouver.</p>
+    \[ y_2'=2y_2+c_3e^{2t} \]
+    <p>On la résout par <b>variation de la constante</b>. Sans le terme \(c_3e^{2t}\), la solution serait \(k\,e^{2t}\). On cherche donc \(y_2\) sous la forme :</p>
+    \[ y_2=k(t)\,e^{2t} \]
+    <p>On dérive (c'est un produit) :</p>
+    \[ y_2'=k'(t)\,e^{2t}+2k(t)\,e^{2t} \]
+    <p>On remplace dans l'équation :</p>
+    \[ k'e^{2t}+2ke^{2t}=2ke^{2t}+c_3e^{2t} \]
+    <p>Les termes \(2ke^{2t}\) se simplifient, puis on divise par \(e^{2t}\) :</p>
+    \[ k'(t)=c_3 \]
+    <p>On intègre, avec une nouvelle constante \(c_2\) :</p>
+    \[ k(t)=c_3t+c_2 \]
+    <div class="res">\[ y_1=c_1e^{t},\qquad y_2=(c_2+c_3t)\,e^{2t},\qquad y_3=c_3e^{2t} \]</div>
+    <div class="note"><span class="lab">À retenir</span> Avec un bloc \(\begin{pmatrix}\lambda&1\\0&\lambda\end{pmatrix}\), on trouve toujours \(y_3=c_3e^{\lambda t}\) et \(y_2=(c_2+c_3t)e^{\lambda t}\).</div>
 
-    <h3>Cas B : matrice non diagonalisable (trigonalisation)</h3>
-    <p>Cas le plus courant : \(\mu\) simple et \(\lambda\) double avec \(\dim E_\lambda=1\).</p>
-    <ol>
-      <li>On prend un vecteur propre \(U\) pour \(\mu\) et un vecteur propre \(V\) pour \(\lambda\).</li>
-      <li>On cherche \(W\) tel que \((A-\lambda I)W=V\). Il y a une infinité de choix : on en prend un simple.</li>
-      <li>On forme \(P=(U\,|\,V\,|\,W)\) et on vérifie \(\det P\neq0\).</li>
-      <li>On <b>lit</b> \(T=P^{-1}AP\) : \(AU=\mu U\), \(AV=\lambda V\) et \(AW=V+\lambda W\).</li>
-      <li>On pose \(Y=P^{-1}X\). Alors \(Y'=TY\), qu'on résout <b>de bas en haut</b>.</li>
-      <li>On revient à \(X=PY=y_1U+y_2V+y_3W\).</li>
-    </ol>
-    <div class="rappel"><span class="lab">Rappel · la résolution de bas en haut (à savoir refaire)</span>
-      \[ \begin{cases}y_1'=\mu y_1\\y_2'=\lambda y_2+y_3\\y_3'=\lambda y_3\end{cases} \]
-      La première et la dernière équation donnent tout de suite :
-      \[ y_1=c_1e^{\mu t},\qquad y_3=c_3e^{\lambda t} \]
-      La deuxième devient \(y_2'-\lambda y_2=c_3e^{\lambda t}\). On multiplie par \(e^{-\lambda t}\) :
-      \[ \big(y_2e^{-\lambda t}\big)'=c_3 \]
-      \[ y_2=(c_2+c_3t)\,e^{\lambda t} \]</div>
+    <h3>Étape 7 : revenir à \(X\)</h3>
+    <p>\(X=PY\) veut dire : chaque \(y_i\) multiplie sa colonne.</p>
+    \[ X=y_1U+y_2V+y_3W \]
+    \[ X=c_1e^{t}\begin{pmatrix}1\\0\\0\end{pmatrix}+(c_2+c_3t)e^{2t}\begin{pmatrix}1\\1\\-1\end{pmatrix}+c_3e^{2t}\begin{pmatrix}0\\1\\0\end{pmatrix} \]
+    <p>On additionne ligne par ligne :</p>
+    <div class="res">\[ \begin{cases}x=c_1e^{t}+(c_2+c_3t)\,e^{2t}\\y=(c_2+c_3t+c_3)\,e^{2t}\\z=-(c_2+c_3t)\,e^{2t}\end{cases} \]</div>
 
-    <h3 id="formes">Toutes les formes non diagonalisables</h3>
+    <h3>Étape 8 : trouver les constantes avec \(t=0\)</h3>
+    <p>On remplace \(t\) par \(0\) (\(e^0=1\)) et on égale aux valeurs données.</p>
+    \[ \begin{cases}x(0)=c_1+c_2=3\\y(0)=c_2+c_3=3\\z(0)=-c_2=-1\end{cases} \]
+    <p>La 3ᵉ donne \(c_2=1\). La 2ᵉ donne \(c_3=2\). La 1ʳᵉ donne \(c_1=2\).</p>
+    <div class="res">\[ x(t)=2e^{t}+(1+2t)e^{2t},\qquad y(t)=(3+2t)e^{2t},\qquad z(t)=-(1+2t)e^{2t} \]</div>
+    <p><b>Vérification rapide</b> sur la première équation \(x'=x+y\) :</p>
+    \[ x'=2e^{t}+(4+4t)e^{2t} \]
+    \[ x+y=2e^{t}+(1+2t+3+2t)e^{2t}=2e^{t}+(4+4t)e^{2t} \]
+
+    <h3>La recette à connaître par cœur</h3>
+    <div class="method"><span class="lab">Matrice non diagonalisable</span>
+      <ol>
+        <li>\(\det(A-\lambda I)=0\) → les valeurs propres.</li>
+        <li>\((A-\lambda I)X=0\) → un vecteur propre par valeur propre (\(U\), \(V\)).</li>
+        <li>Il en manque un → « non diagonalisable, mais trigonalisable ».</li>
+        <li>\((A-\lambda I)W=V\) avec \(\lambda\) la valeur double → \(W\).</li>
+        <li>\(P=(U\,|\,V\,|\,W)\) et \(T=\begin{pmatrix}\mu&0&0\\0&\lambda&1\\0&0&\lambda\end{pmatrix}\).</li>
+        <li>\(y_1=c_1e^{\mu t}\), \(y_3=c_3e^{\lambda t}\), \(y_2=(c_2+c_3t)e^{\lambda t}\) (à démontrer par variation de la constante).</li>
+        <li>\(X=y_1U+y_2V+y_3W\).</li>
+        <li>\(t=0\) → \(c_1\), \(c_2\), \(c_3\).</li>
+      </ol></div>
+
+    <div class="exo-card" id="atoi">
+      <div class="exo-head"><span>À toi : le même type, à faire seul</span><span class="diff">♦♦◊</span></div>
+      <div class="exo-body">
+        <p class="enonce">Soit \(A=\begin{pmatrix}3&0&0\\0&2&1\\0&-1&0\end{pmatrix}\). Résoudre \(X'=AX\) avec \(X(0)=(1,2,-1)\).</p>
+        <p class="q">Correction</p>
+        <p class="etape">Étape 1 : valeurs propres (développement selon la colonne 1).</p>
+        \[ (3-\lambda)\big[(2-\lambda)(-\lambda)+1\big]=(3-\lambda)(\lambda-1)^2 \]
+        <p class="etape">Étape 2 : vecteurs propres.</p>
+        <p>Pour \(\lambda=3\) : \(-y+z=0\) et \(-y-3z=0\), donc \(y=z=0\) et \(U=(1,0,0)\).</p>
+        <p>Pour \(\lambda=1\) : \(2x=0\) et \(y+z=0\), donc \(V=(0,1,-1)\).</p>
+        <p class="etape">Étape 3 : \(1\) est double avec un seul vecteur propre : non diagonalisable, trigonalisable.</p>
+        <p class="etape">Étape 4 : \((A-I)W=V\).</p>
+        \[ 2x=0,\qquad y+z=1,\qquad -y-z=-1 \]
+        <p>On choisit \(z=0\) : \(W=(0,1,0)\).</p>
+        <p class="etape">Étape 5 : matrices.</p>
+        \[ P=\begin{pmatrix}1&0&0\\0&1&1\\0&-1&0\end{pmatrix},\qquad T=\begin{pmatrix}3&0&0\\0&1&1\\0&0&1\end{pmatrix} \]
+        <p class="etape">Étape 6 : résolution de \(Y'=TY\).</p>
+        \[ y_1=c_1e^{3t},\qquad y_3=c_3e^{t},\qquad y_2=(c_2+c_3t)e^{t} \]
+        <p class="etape">Étape 7 : retour à \(X\).</p>
+        \[ x=c_1e^{3t},\qquad y=(c_2+c_3t+c_3)e^{t},\qquad z=-(c_2+c_3t)e^{t} \]
+        <p class="etape">Étape 8 : constantes.</p>
+        \[ c_1=1,\qquad c_2+c_3=2,\qquad -c_2=-1 \]
+        <div class="res">\(x(t)=e^{3t}\), \(y(t)=(2+t)e^{t}\), \(z(t)=-(1+t)e^{t}\)</div>
+      </div>
+    </div>
+
+    <h3>Et si la matrice est diagonalisable ?</h3>
+    <p>C'est plus court. Les étapes 1 et 2 sont les mêmes. Si on trouve <b>3 vecteurs propres</b> \(V_1,V_2,V_3\) (une valeur double en donne alors deux), il n'y a ni \(W\) ni variation de la constante : \(T\) est diagonale, chaque \(y_i=c_ie^{\lambda_it}\), donc directement :</p>
+    <div class="thm"><span class="lab">Théorème 1</span>\[ X(t)=c_1e^{\lambda_1t}V_1+c_2e^{\lambda_2t}V_2+c_3e^{\lambda_3t}V_3 \]</div>
+    <p>Puis \(t=0\) pour les constantes. Phrase à écrire : « \(A\) est diagonalisable sur \(\mathbb R\) ; avec \(P=(V_1|V_2|V_3)\) et \(Y=P^{-1}X\), on a \(Y'=DY\). »</p>
+
+    <h3 id="formes">Plus rare : une valeur propre trois fois</h3>
+    <p>On note \(M=A-\lambda I\). On compte les vecteurs propres trouvés à l'étape 2.</p>
     <div class="overflow"><table>
-      <thead><tr><th>Cas</th><th>Vecteurs à trouver</th><th>Solution générale</th></tr></thead>
+      <thead><tr><th>Vecteurs propres trouvés</th><th>Ce qu'on fabrique</th><th>Solution générale</th></tr></thead>
       <tbody>
-        <tr><td>\(\mu\) simple, \(\lambda\) double, \(\dim E_\lambda=1\)</td><td>\(U\in E_\mu\), \(V\in E_\lambda\), \((A-\lambda I)W=V\)</td><td>\(c_1e^{\mu t}U+e^{\lambda t}\big[(c_2+c_3t)V+c_3W\big]\)</td></tr>
-        <tr><td>\(\lambda\) triple, \(\dim E_\lambda=2\)</td><td>\(W\notin E_\lambda\), \(V=(A-\lambda I)W\), \(U\in E_\lambda\) non colinéaire à \(V\)</td><td>\(e^{\lambda t}\big[c_1U+(c_2+c_3t)V+c_3W\big]\)</td></tr>
-        <tr><td>\(\lambda\) triple, \(\dim E_\lambda=1\)</td><td>\(W\) avec \((A-\lambda I)^2W\neq0\), \(V=(A-\lambda I)W\), \(U=(A-\lambda I)V\)</td><td>\(e^{\lambda t}\Big[c_1U+c_2(V+tU)+c_3\big(W+tV+\tfrac{t^2}{2}U\big)\Big]\)</td></tr>
+        <tr><td>2</td><td>un \(W\) qui n'est pas vecteur propre, puis \(V=MW\), et \(U\) un vecteur propre non colinéaire à \(V\)</td><td>\(e^{\lambda t}\big[c_1U+(c_2+c_3t)V+c_3W\big]\)</td></tr>
+        <tr><td>1</td><td>un \(W\) tel que \(M^2W\neq0\), puis \(V=MW\) et \(U=MV\)</td><td>\(e^{\lambda t}\Big[c_1U+c_2(V+tU)+c_3\big(W+tV+\tfrac{t^2}{2}U\big)\Big]\)</td></tr>
       </tbody>
     </table></div>
-    <div class="warnbox"><span class="lab">Piège</span> \(\lambda\) triple avec \(\dim E_\lambda=2\) : ne pas choisir \(V\) au hasard dans \(E_\lambda\), le système \((A-\lambda I)W=V\) serait souvent sans solution. On choisit \(W\) d'abord, puis on calcule \(V\).</div>
-    <p>Si la matrice est déjà triangulaire, pas besoin de \(P\) : on résout directement de bas en haut.</p>
+    <p>Exemple détaillé du cas « 1 seul vecteur propre » : <a href="#e2">entraînement 2</a>. Ici on fabrique \(W\) <b>en premier</b> ; les autres vecteurs en découlent par simple multiplication.</p>
+    <p>Si la matrice donnée est déjà triangulaire, on saute les étapes 1 à 5 : on résout directement de bas en haut.</p>
   </section>
 
   <section class="block" id="prof">
