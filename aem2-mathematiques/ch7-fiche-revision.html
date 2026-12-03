@@ -15,7 +15,7 @@ window.MathJax = {
 </head>
 <body class="theme-am2">
 <div id="site-nav"></div>
-<nav class="subnav"><a href="#memo">Fiche mémo</a><a href="#methode">Méthode</a><a href="#prof">Exemple de la prof</a><a href="#entrainement">Entraînement</a><a href="#sujet">Sujet blanc 45 min</a><a href="#bonus">Au cas où</a><a href="#pieges">Pièges</a></nav>
+<nav class="subnav"><a href="#memo">Fiche mémo</a><a href="#methode">Méthode</a><a href="#prof">Exemple de la prof</a><a href="#entrainement">Entraînement</a><a href="#quatre">4×4</a><a href="#sujet">Sujet blanc 45 min</a><a href="#bonus">Au cas où</a><a href="#pieges">Pièges</a></nav>
 
 <main class="wrap">
   <span class="chip">Maths AM2 (2ᵉ année) · Chapitre 7 · Fiche de révision</span>
@@ -27,6 +27,7 @@ window.MathJax = {
     <ul>
       <li>Purement applicatif, 100 % résolution de systèmes différentiels (chapitre 7).</li>
       <li>2 systèmes : un simple (matrice diagonalisable), un moins simple (matrice non diagonalisable, donc trigonalisation).</li>
+      <li><b>Pas de système 2×2</b> : on s'entraîne en 3×3, avec aussi une <a href="#quatre">4×4 facile</a> possible.</li>
       <li>Pas d'équation différentielle d'ordre \(n\), sûrement pas de Dunford.</li>
       <li>Second membre : rien d'annoncé. Il est traité à part dans <a href="#bonus">Au cas où</a>.</li>
     </ul>
@@ -37,11 +38,12 @@ window.MathJax = {
     <ul style="margin:.4rem 0 0">
       <li><a href="#memo">📌 Fiche mémo</a></li>
       <li><a href="#methode">1. La méthode, dans l'ordre</a></li>
-      <li><a href="#prof">2. L'exemple donné par la prof, corrigé</a></li>
-      <li><a href="#entrainement">3. Deux entraînements courts</a></li>
-      <li><a href="#sujet">4. Sujet blanc de 45 minutes</a></li>
-      <li><a href="#bonus">5. Au cas où : second membre et valeurs propres complexes</a></li>
-      <li><a href="#pieges">6. Pièges et vérifications</a></li>
+      <li><a href="#prof">2. L'exemple noté avec les consignes (méthode)</a></li>
+      <li><a href="#entrainement">3. Deux entraînements en 3×3</a></li>
+      <li><a href="#quatre">4. Au programme possible : une 4×4 facile</a></li>
+      <li><a href="#sujet">5. Sujet blanc de 45 minutes</a></li>
+      <li><a href="#bonus">6. Au cas où : second membre et valeurs propres complexes</a></li>
+      <li><a href="#pieges">7. Pièges et vérifications</a></li>
     </ul>
   </div>
 
@@ -49,14 +51,15 @@ window.MathJax = {
     <div class="memo-head">📌 Fiche mémo — à savoir par cœur</div>
     <div class="memo-grid">
       <div class="memo-item method"><b>Plan</b>\(\chi_A\) → vecteurs propres → diagonalisable ? → \(P\) → résoudre en \(Y\) → \(X=PY\) → constantes avec \(X(0)\)</div>
-      <div class="memo-item"><b>Polynôme caractéristique 2×2</b>\(\chi_A(\lambda)=\lambda^2-\mathrm{tr}(A)\,\lambda+\det A\)</div>
-      <div class="memo-item"><b>Diagonalisable si</b>valeurs propres toutes distinctes, ou \(\dim E_\lambda=\) multiplicité pour chaque \(\lambda\), ou \(A\) symétrique réelle</div>
-      <div class="memo-item"><b>Dimension d'un sous-espace propre</b>\(\dim E_\lambda=n-\mathrm{rg}(A-\lambda I)\)</div>
-      <div class="memo-item"><b>Cas diagonalisable</b>\(X(t)=c_1e^{\lambda_1t}V_1+\dots+c_ne^{\lambda_nt}V_n\)</div>
-      <div class="memo-item"><b>Trigonalisation (\(\lambda\) double)</b>\(AV=\lambda V\) puis \((A-\lambda I)W=V\)</div>
-      <div class="memo-item"><b>Bloc obtenu</b>\(P^{-1}AP=\begin{pmatrix}\lambda&1\\0&\lambda\end{pmatrix}\) avec \(P=(V\,|\,W)\)</div>
-      <div class="memo-item"><b>Solution du bloc</b>\(y_2=c_2e^{\lambda t}\), \(y_1=(c_1+c_2t)e^{\lambda t}\)</div>
-      <div class="memo-item"><b>Cas non diagonalisable</b>\(X(t)=e^{\lambda t}\big[(c_1+c_2t)V+c_2W\big]\)</div>
+      <div class="memo-item"><b>Polynôme caractéristique 3×3</b>\(\det(A-\lambda I)\) : combiner colonnes ou lignes pour factoriser un \((a-\lambda)\) avant de développer</div>
+      <div class="memo-item"><b>Diagonalisable si</b>3 valeurs propres distinctes, ou \(\dim E_\lambda=\) multiplicité pour chaque \(\lambda\), ou \(A\) symétrique réelle</div>
+      <div class="memo-item"><b>Dimension d'un sous-espace propre</b>\(\dim E_\lambda=3-\mathrm{rg}(A-\lambda I)\)</div>
+      <div class="memo-item"><b>Cas diagonalisable</b>\(X(t)=c_1e^{\lambda_1t}V_1+c_2e^{\lambda_2t}V_2+c_3e^{\lambda_3t}V_3\)</div>
+      <div class="memo-item"><b>Trigonalisation (\(\mu\) simple, \(\lambda\) double)</b>\(AU=\mu U\), \(AV=\lambda V\), puis \((A-\lambda I)W=V\)</div>
+      <div class="memo-item"><b>Matrice obtenue</b>\(P^{-1}AP=\begin{pmatrix}\mu&0&0\\0&\lambda&1\\0&0&\lambda\end{pmatrix}\) avec \(P=(U\,|\,V\,|\,W)\)</div>
+      <div class="memo-item"><b>Solution en \(Y\)</b>\(y_1=c_1e^{\mu t}\), \(y_3=c_3e^{\lambda t}\), \(y_2=(c_2+c_3t)e^{\lambda t}\)</div>
+      <div class="memo-item"><b>Cas non diagonalisable</b>\(X(t)=c_1e^{\mu t}U+e^{\lambda t}\big[(c_2+c_3t)V+c_3W\big]\)</div>
+      <div class="memo-item"><b>4×4 avec des blocs</b>\(\det\begin{pmatrix}A_1&amp;B\\0&amp;A_2\end{pmatrix}=\det A_1\times\det A_2\) ; triangulaire : valeurs propres sur la diagonale</div>
       <div class="memo-item"><b>Équation scalaire utile</b>\(y'=\lambda y+b(t)\Rightarrow y=e^{\lambda t}\Big(C+\int e^{-\lambda t}b(t)\,dt\Big)\)</div>
       <div class="memo-item"><b>Contrôles</b>\(\sum\lambda_i=\mathrm{tr}A\), \(\prod\lambda_i=\det A\), \(AV=\lambda V\), \(X(0)\), \(X'(0)=AX(0)\)</div>
       <div class="memo-item method"><b>Constantes</b>à \(t=0\) : \(X(0)=PY(0)\). On résout un système, on ne calcule jamais \(P^{-1}\)</div>
@@ -67,12 +70,12 @@ window.MathJax = {
     <h2>1. La méthode, dans l'ordre</h2>
 
     <h3>Étape 0 : écrire le système sous forme matricielle</h3>
-    <p>On pose \(X=\begin{pmatrix}x\\y\end{pmatrix}\). Chaque équation donne une ligne de \(A\).</p>
+    <p>On pose \(X=\begin{pmatrix}x\\y\\z\end{pmatrix}\). Chaque équation donne une ligne de \(A\).</p>
     <p>Une variable absente d'une équation donne un coefficient \(0\).</p>
 
     <h3>Étape 1 : polynôme caractéristique</h3>
     <div class="rappel"><span class="lab">Rappel · polynôme caractéristique</span>\[ \chi_A(\lambda)=\det(A-\lambda I) \]</div>
-    <p>En 3×3, on ne développe pas tout de suite. On cherche une combinaison de colonnes qui fait apparaître un facteur commun :</p>
+    <p>On ne développe pas tout de suite. On cherche une combinaison de colonnes qui fait apparaître un facteur commun :</p>
     <ul>
       <li>toutes les lignes ont la même somme \(s\) : \(C_1\leftarrow C_1+C_2+C_3\), on factorise \((s-\lambda)\) ;</li>
       <li>sinon on essaie \(C_1\leftarrow C_1\pm C_2\) ou \(C_1\leftarrow C_1\pm C_3\), pour créer un \(0\) et deux termes égaux (ou opposés) ;</li>
@@ -86,6 +89,7 @@ window.MathJax = {
         <tr><td>\(n\) valeurs propres réelles distinctes</td><td>diagonalisable</td><td>cas A</td></tr>
         <tr><td>\(\lambda\) double et \(\dim E_\lambda=2\)</td><td>diagonalisable</td><td>cas A</td></tr>
         <tr><td>\(\lambda\) double et \(\dim E_\lambda=1\)</td><td>non diagonalisable, mais trigonalisable (\(\chi_A\) scindé)</td><td>cas B</td></tr>
+        <tr><td>\(\lambda\) triple et \(\dim E_\lambda&lt;3\)</td><td>non diagonalisable, mais trigonalisable</td><td>cas B, <a href="#formes">autres formes</a></td></tr>
         <tr><td>racines complexes</td><td>pas scindé sur \(\mathbb R\)</td><td><a href="#bonus">au cas où</a></td></tr>
       </tbody>
     </table></div>
@@ -96,25 +100,26 @@ window.MathJax = {
     <div class="method"><span class="lab">Rédaction type</span> « \(\chi_A\) est scindé et \(\dim E_\lambda\) est égale à la multiplicité de chaque \(\lambda\), donc \(A\) est diagonalisable sur \(\mathbb R\). Avec \(P=(V_1|\dots|V_n)\) et \(Y=P^{-1}X\), on a \(Y'=DY\), donc \(y_i=c_ie^{\lambda_it}\), puis \(X=PY\). »</div>
 
     <h3>Cas B : matrice non diagonalisable (trigonalisation)</h3>
+    <p>Cas le plus courant : \(\mu\) simple et \(\lambda\) double avec \(\dim E_\lambda=1\).</p>
     <ol>
-      <li>On garde le vecteur propre \(V\) de la valeur propre double \(\lambda\).</li>
+      <li>On prend un vecteur propre \(U\) pour \(\mu\) et un vecteur propre \(V\) pour \(\lambda\).</li>
       <li>On cherche \(W\) tel que \((A-\lambda I)W=V\). Il y a une infinité de choix : on en prend un simple.</li>
-      <li>On forme \(P\) avec les colonnes \(V\), \(W\) (et l'autre vecteur propre en 3×3). On vérifie \(\det P\neq0\).</li>
-      <li>On <b>lit</b> \(T=P^{-1}AP\) : \(AV=\lambda V\) et \(AW=V+\lambda W\).</li>
+      <li>On forme \(P=(U\,|\,V\,|\,W)\) et on vérifie \(\det P\neq0\).</li>
+      <li>On <b>lit</b> \(T=P^{-1}AP\) : \(AU=\mu U\), \(AV=\lambda V\) et \(AW=V+\lambda W\).</li>
       <li>On pose \(Y=P^{-1}X\). Alors \(Y'=TY\), qu'on résout <b>de bas en haut</b>.</li>
-      <li>On revient à \(X=PY=y_1V+y_2W\).</li>
+      <li>On revient à \(X=PY=y_1U+y_2V+y_3W\).</li>
     </ol>
     <div class="rappel"><span class="lab">Rappel · la résolution de bas en haut (à savoir refaire)</span>
-      \[ \begin{cases}y_1'=\lambda y_1+y_2\\y_2'=\lambda y_2\end{cases} \]
-      La dernière équation donne tout de suite :
-      \[ y_2=c_2e^{\lambda t} \]
-      La première devient \(y_1'-\lambda y_1=c_2e^{\lambda t}\). On multiplie par \(e^{-\lambda t}\) :
-      \[ \big(y_1e^{-\lambda t}\big)'=c_2 \]
-      \[ y_1=(c_1+c_2t)\,e^{\lambda t} \]</div>
-    <div class="note"><span class="lab">Version du cours (même résultat)</span> \(T=D+N\) avec \(D=\lambda I\), \(N=\begin{pmatrix}0&1\\0&0\end{pmatrix}\), \(DN=ND\) et \(N^2=0\). Donc
-      \[ Y(t)=\exp(tD)\exp(tN)\,C=e^{\lambda t}\begin{pmatrix}1&t\\0&1\end{pmatrix}\begin{pmatrix}c_1\\c_2\end{pmatrix} \]</div>
+      \[ \begin{cases}y_1'=\mu y_1\\y_2'=\lambda y_2+y_3\\y_3'=\lambda y_3\end{cases} \]
+      La première et la dernière équation donnent tout de suite :
+      \[ y_1=c_1e^{\mu t},\qquad y_3=c_3e^{\lambda t} \]
+      La deuxième devient \(y_2'-\lambda y_2=c_3e^{\lambda t}\). On multiplie par \(e^{-\lambda t}\) :
+      \[ \big(y_2e^{-\lambda t}\big)'=c_3 \]
+      \[ y_2=(c_2+c_3t)\,e^{\lambda t} \]</div>
+    <div class="note"><span class="lab">Version du cours (même résultat)</span> \(T=D+N\) avec \(D=\mathrm{diag}(\mu,\lambda,\lambda)\), \(N\) qui n'a qu'un \(1\) en ligne 2, colonne 3, \(DN=ND\) et \(N^2=0\). Donc
+      \[ Y(t)=\exp(tD)\exp(tN)\,C=\begin{pmatrix}e^{\mu t}&0&0\\0&e^{\lambda t}&te^{\lambda t}\\0&0&e^{\lambda t}\end{pmatrix}\begin{pmatrix}c_1\\c_2\\c_3\end{pmatrix} \]</div>
 
-    <h3>En 3×3 : les formes possibles</h3>
+    <h3 id="formes">Toutes les formes non diagonalisables</h3>
     <div class="overflow"><table>
       <thead><tr><th>Cas</th><th>Vecteurs à trouver</th><th>Solution générale</th></tr></thead>
       <tbody>
@@ -128,10 +133,11 @@ window.MathJax = {
   </section>
 
   <section class="block" id="prof">
-    <h2>2. L'exemple donné par la prof, corrigé</h2>
+    <h2>2. L'exemple noté avec les consignes (méthode)</h2>
+    <div class="note">Cet exemple est en 2×2, alors qu'il n'y aura pas de 2×2 à l'éval. Il montre seulement la mécanique de la trigonalisation en version courte.</div>
 
     <div class="exo-card" id="ex-prof">
-      <div class="exo-head"><span>Exemple de la prof : système 2×2 non diagonalisable</span><span class="diff">♦♦◊</span></div>
+      <div class="exo-head"><span>Exemple court : matrice non diagonalisable</span><span class="diff">♦♦◊</span></div>
       <div class="exo-body">
         <figure><img src="ch7-img/fiche-ex-prof.png" alt="Résoudre X' = AX avec A = (3 1 ; -1 1) et X(0) = (-1 ; 2)" style="max-width:100%;height:auto"></figure>
         <p class="enonce">Soit \(A=\begin{pmatrix}3&1\\-1&1\end{pmatrix}\). Résoudre sur \(\mathbb R\) le système \(X'(t)=AX(t)\) avec \(X(0)=\begin{pmatrix}-1\\2\end{pmatrix}\).</p>
@@ -172,66 +178,137 @@ window.MathJax = {
         <p class="etape">Étape 7 : vérification.</p>
         \[ x'(t)=(2t-1)e^{2t},\qquad 3x+y=(3t-3+2-t)e^{2t}=(2t-1)e^{2t} \]
         \[ y'(t)=(3-2t)e^{2t},\qquad -x+y=(1-t+2-t)e^{2t}=(3-2t)e^{2t} \]
-        <div class="note"><span class="lab">Contrôle express au brouillon (2×2 avec une seule valeur propre)</span> Ici \((A-\lambda I)^2=0\), donc
-          \[ X(t)=e^{\lambda t}\big[X_0+t\,(A-\lambda I)X_0\big] \]
-          Avec \((A-2I)X_0=(1,-1)\), on retrouve \(e^{2t}(-1+t,\;2-t)\).</div>
       </div>
     </div>
   </section>
 
   <section class="block" id="entrainement">
-    <h2>3. Deux entraînements courts</h2>
+    <h2>3. Deux entraînements en 3×3</h2>
     <p>Chercher d'abord sur papier. Le bouton « Mode examen » masque les corrections.</p>
 
     <div class="exo-card" id="e1">
-      <div class="exo-head"><span>Entraînement 1 : cas diagonalisable 2×2</span><span class="diff">♦◊◊</span></div>
+      <div class="exo-head"><span>Entraînement 1 : trois valeurs propres distinctes</span><span class="diff">♦♦◊</span></div>
       <div class="exo-body">
-        <p class="enonce">Résoudre \(x'=x+2y\), \(y'=2x+y\) avec \(x(0)=1\) et \(y(0)=3\).</p>
+        <p class="enonce">Soit \(A=\begin{pmatrix}1&-1&1\\-2&1&2\\-2&-1&4\end{pmatrix}\). Résoudre \(X'=AX\) avec \(X(0)=(3,2,4)\).</p>
         <p class="q">Correction</p>
-        <p class="etape">Étape 1 : matrice et valeurs propres.</p>
-        \[ A=\begin{pmatrix}1&2\\2&1\end{pmatrix},\qquad\chi_A(\lambda)=\lambda^2-2\lambda-3=(\lambda-3)(\lambda+1) \]
-        <p>Deux valeurs propres distinctes : \(A\) est diagonalisable.</p>
+        <p class="etape">Étape 1 : polynôme caractéristique.</p>
+        <p>On fait \(C_2\leftarrow C_2+C_3\). La colonne 2 devient \((0,\;3-\lambda,\;3-\lambda)\).</p>
+        \[ \chi_A(\lambda)=(3-\lambda)\begin{vmatrix}1-\lambda&0&1\\-2&1&2\\-2&1&4-\lambda\end{vmatrix} \]
+        <p>Puis \(L_3\leftarrow L_3-L_2\), qui donne la ligne \((0,0,2-\lambda)\).</p>
+        \[ \chi_A(\lambda)=(3-\lambda)(2-\lambda)(1-\lambda) \]
+        <p>Trois valeurs propres distinctes : \(A\) est diagonalisable.</p>
         <p class="etape">Étape 2 : vecteurs propres.</p>
         <ul>
-          <li>\(\lambda=3\) : \(-2x+2y=0\), donc \(V_1=(1,1)\).</li>
-          <li>\(\lambda=-1\) : \(2x+2y=0\), donc \(V_2=(1,-1)\).</li>
+          <li>\(\lambda=1\) : \(-y+z=0\) et \(-2x+2z=0\), donc \(V_1=(1,1,1)\).</li>
+          <li>\(\lambda=2\) : \(-x-y+z=0\) et \(-2x-y+2z=0\), donc \(y=0\) et \(V_2=(1,0,1)\).</li>
+          <li>\(\lambda=3\) : \(-2x-y+z=0\) et \(-2x-2y+2z=0\), donc \(x=0\) et \(V_3=(0,1,1)\).</li>
         </ul>
         <p class="etape">Étape 3 : solution générale.</p>
-        \[ X(t)=c_1e^{3t}\begin{pmatrix}1\\1\end{pmatrix}+c_2e^{-t}\begin{pmatrix}1\\-1\end{pmatrix} \]
+        \[ X(t)=c_1e^{t}\begin{pmatrix}1\\1\\1\end{pmatrix}+c_2e^{2t}\begin{pmatrix}1\\0\\1\end{pmatrix}+c_3e^{3t}\begin{pmatrix}0\\1\\1\end{pmatrix} \]
         <p class="etape">Étape 4 : condition initiale.</p>
-        \[ c_1+c_2=1,\qquad c_1-c_2=3 \]
-        <p>Donc \(c_1=2\) et \(c_2=-1\).</p>
-        <div class="res">\(x(t)=2e^{3t}-e^{-t}\), \(y(t)=2e^{3t}+e^{-t}\)</div>
+        \[ c_1+c_2=3,\qquad c_1+c_3=2,\qquad c_1+c_2+c_3=4 \]
+        <p>La 3ᵉ moins la 1ʳᵉ donne \(c_3=1\). Puis \(c_1=1\) et \(c_2=2\).</p>
+        <div class="res">\(x(t)=e^{t}+2e^{2t}\), \(y(t)=e^{t}+e^{3t}\), \(z(t)=e^{t}+2e^{2t}+e^{3t}\)</div>
       </div>
     </div>
 
     <div class="exo-card" id="e2">
-      <div class="exo-head"><span>Entraînement 2 : cas non diagonalisable 2×2</span><span class="diff">♦♦◊</span></div>
+      <div class="exo-head"><span>Entraînement 2 : valeur propre triple</span><span class="diff">♦♦♦</span></div>
       <div class="exo-body">
-        <p class="enonce">Résoudre \(x'=x-y\), \(y'=x+3y\) avec \(x(0)=1\) et \(y(0)=1\).</p>
+        <p class="enonce">Soit \(A=\begin{pmatrix}1&1&0\\0&2&-1\\-1&1&3\end{pmatrix}\) (matrice de l'exemple 12 du cours). Résoudre \(X'=AX\) avec \(X(0)=(2,1,-1)\).</p>
         <p class="q">Correction</p>
-        <p class="etape">Étape 1 : matrice et valeurs propres.</p>
-        \[ A=\begin{pmatrix}1&-1\\1&3\end{pmatrix},\qquad\chi_A(\lambda)=\lambda^2-4\lambda+4=(\lambda-2)^2 \]
-        <p class="etape">Étape 2 : vecteur propre.</p>
-        \[ (A-2I)X=0\iff -x-y=0 \]
-        <p>\(V=(1,-1)\) et \(\dim E_2=1\) : non diagonalisable, trigonalisable.</p>
-        <p class="etape">Étape 3 : second vecteur.</p>
-        \[ (A-2I)W=V\iff -x-y=1 \]
-        <p>On choisit \(W=(-1,0)\). Alors \(\det P=\begin{vmatrix}1&-1\\-1&0\end{vmatrix}=-1\neq0\) et \(T=\begin{pmatrix}2&1\\0&2\end{pmatrix}\).</p>
-        <p class="etape">Étape 4 : solution en \(Y\), puis en \(X\).</p>
-        \[ y_2=c_2e^{2t},\qquad y_1=(c_1+c_2t)e^{2t} \]
-        \[ X(t)=e^{2t}\Big[(c_1+c_2t)\begin{pmatrix}1\\-1\end{pmatrix}+c_2\begin{pmatrix}-1\\0\end{pmatrix}\Big] \]
+        <p class="etape">Étape 1 : polynôme caractéristique, en développant selon la ligne 1.</p>
+        \[ \chi_A(\lambda)=(1-\lambda)\big[(2-\lambda)(3-\lambda)+1\big]-1\cdot\big[0-(-1)(-1)\big] \]
+        \[ \chi_A(\lambda)=-\lambda^3+6\lambda^2-12\lambda+8=(2-\lambda)^3 \]
+        <p class="etape">Étape 2 : sous-espace propre. On pose \(M=A-2I\).</p>
+        \[ M=\begin{pmatrix}-1&1&0\\0&0&-1\\-1&1&1\end{pmatrix},\qquad MX=0\iff y=x,\ z=0 \]
+        <p>\(\dim E_2=1\) : non diagonalisable, trigonalisable.</p>
+        <p class="etape">Étape 3 : chaîne de vecteurs, en partant de \(W\) avec \(M^2W\neq0\).</p>
+        \[ M^2=\begin{pmatrix}1&-1&-1\\1&-1&-1\\0&0&0\end{pmatrix} \]
+        \[ W=(1,0,0),\qquad V=MW=(-1,0,-1),\qquad U=MV=(1,1,0) \]
+        \[ P=(U\,|\,V\,|\,W),\qquad\det P=-1\neq0,\qquad T=\begin{pmatrix}2&1&0\\0&2&1\\0&0&2\end{pmatrix} \]
+        <p class="etape">Étape 4 : résolution de \(Y'=TY\), de bas en haut.</p>
+        \[ y_3=c_3e^{2t},\qquad y_2=(c_2+c_3t)e^{2t} \]
+        \[ \big(y_1e^{-2t}\big)'=c_2+c_3t\ \Rightarrow\ y_1=\Big(c_1+c_2t+c_3\frac{t^2}{2}\Big)e^{2t} \]
+        <p class="etape">Étape 5 : condition initiale, \(X(0)=c_1U+c_2V+c_3W\).</p>
+        \[ c_1-c_2+c_3=2,\qquad c_1=1,\qquad -c_2=-1 \]
+        <p>Donc \(c_1=1\), \(c_2=1\), \(c_3=2\).</p>
+        <p class="etape">Étape 6 : \(X=y_1U+y_2V+y_3W\).</p>
+        <div class="res">\[ X(t)=e^{2t}\begin{pmatrix}t^2-t+2\\t^2+t+1\\-2t-1\end{pmatrix} \]</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="quatre">
+    <h2>4. Au programme possible : une 4×4 facile</h2>
+    <p>La méthode est la même. Une 4×4 « facile » a une structure qui évite les gros calculs : on la repère <b>avant</b> de calculer.</p>
+    <div class="overflow"><table>
+      <thead><tr><th>Ce qu'on voit</th><th>Ce qu'on fait</th></tr></thead>
+      <tbody>
+        <tr><td>matrice diagonale</td><td>chaque équation se résout seule : \(x_i=c_ie^{\lambda_it}\)</td></tr>
+        <tr><td>matrice triangulaire</td><td>valeurs propres sur la diagonale ; on résout directement de bas en haut (de haut en bas si elle est triangulaire inférieure)</td></tr>
+        <tr><td>deux blocs et des zéros ailleurs</td><td>le système se coupe en deux petits systèmes indépendants</td></tr>
+        <tr><td>une ligne ou une colonne avec un seul coefficient non nul</td><td>on développe \(\det(A-\lambda I)\) selon elle</td></tr>
+        <tr><td>toutes les lignes de même somme \(s\)</td><td>\(s\) est valeur propre, de vecteur propre \((1,1,1,1)\)</td></tr>
+      </tbody>
+    </table></div>
+    <div class="rappel"><span class="lab">Rappel · remontée avec deux exposants différents</span>
+      \[ y'=\lambda y+k\,e^{\mu t},\ \mu\neq\lambda\quad\Rightarrow\quad y=c\,e^{\lambda t}+\frac{k}{\mu-\lambda}\,e^{\mu t} \]
+      Si \(\mu=\lambda\) :
+      \[ y=(c+kt)\,e^{\lambda t} \]</div>
+
+    <div class="exo-card" id="q1">
+      <div class="exo-head"><span>4×4 facile n° 1 : par blocs, non diagonalisable</span><span class="diff">♦♦◊</span></div>
+      <div class="exo-body">
+        <p class="enonce">Soit \(A=\begin{pmatrix}1&1&0&0\\1&1&0&0\\0&0&3&1\\0&0&0&3\end{pmatrix}\). Résoudre \(X'=AX\) avec \(X(0)=(3,1,1,2)\), où \(X=(x,y,z,w)\).</p>
+        <p class="q">Correction</p>
+        <p class="etape">Étape 1 : polynôme caractéristique, bloc par bloc.</p>
+        \[ \chi_A(\lambda)=\big[(1-\lambda)^2-1\big]\,(3-\lambda)^2=\lambda(\lambda-2)(\lambda-3)^2 \]
+        <p class="etape">Étape 2 : vecteurs propres.</p>
+        <ul>
+          <li>\(\lambda=0\) : \(U_1=(1,-1,0,0)\).</li>
+          <li>\(\lambda=2\) : \(U_2=(1,1,0,0)\).</li>
+          <li>\(\lambda=3\) : \(V=(0,0,1,0)\), et \(\dim E_3=1&lt;2\) : \(A\) n'est pas diagonalisable.</li>
+        </ul>
+        <p class="etape">Étape 3 : vecteur \(W\) tel que \((A-3I)W=V\).</p>
+        <p>\(W=(0,0,0,1)\) convient. Dans la base \((U_1,U_2,V,W)\) :</p>
+        \[ T=\begin{pmatrix}0&0&0&0\\0&2&0&0\\0&0&3&1\\0&0&0&3\end{pmatrix} \]
+        <p class="etape">Étape 4 : solution générale.</p>
+        \[ X(t)=c_1U_1+c_2e^{2t}U_2+e^{3t}\big[(c_3+c_4t)V+c_4W\big] \]
         <p class="etape">Étape 5 : condition initiale.</p>
-        \[ c_1-c_2=1,\qquad -c_1=1 \]
-        <p>Donc \(c_1=-1\) et \(c_2=-2\).</p>
-        <div class="res">\(x(t)=(1-2t)e^{2t}\), \(y(t)=(1+2t)e^{2t}\)</div>
+        \[ c_1+c_2=3,\qquad -c_1+c_2=1,\qquad c_3=1,\qquad c_4=2 \]
+        <p>Donc \(c_1=1\) et \(c_2=2\).</p>
+        <div class="res">\(x(t)=1+2e^{2t}\), \(y(t)=-1+2e^{2t}\), \(z(t)=(1+2t)e^{3t}\), \(w(t)=2e^{3t}\)</div>
+      </div>
+    </div>
+
+    <div class="exo-card" id="q2">
+      <div class="exo-head"><span>4×4 facile n° 2 : symétrique, diagonalisable</span><span class="diff">♦♦◊</span></div>
+      <div class="exo-body">
+        <p class="enonce">Soit \(A=\begin{pmatrix}2&1&1&1\\1&2&1&1\\1&1&2&1\\1&1&1&2\end{pmatrix}\). Résoudre \(X'=AX\) avec \(X(0)=(4,0,0,0)\).</p>
+        <p class="q">Correction</p>
+        <p class="etape">Étape 1 : valeurs propres sans développer.</p>
+        <p>\(A\) est symétrique réelle, donc diagonalisable.</p>
+        <p>\(A-I\) ne contient que des \(1\) : son rang vaut \(1\). Donc \(\dim E_1=4-1=3\).</p>
+        <p>Chaque ligne a pour somme \(5\), donc \(5\) est la quatrième valeur propre. Contrôle : \(\mathrm{tr}A=8=1+1+1+5\).</p>
+        <p class="etape">Étape 2 : vecteurs propres.</p>
+        <ul>
+          <li>\(\lambda=5\) : \(V_1=(1,1,1,1)\).</li>
+          <li>\(\lambda=1\) : \(x+y+z+w=0\), base \((1,-1,0,0)\), \((1,0,-1,0)\), \((1,0,0,-1)\).</li>
+        </ul>
+        <p class="etape">Étape 3 : solution générale.</p>
+        \[ X(t)=c_1e^{5t}\begin{pmatrix}1\\1\\1\\1\end{pmatrix}+e^{t}\left[c_2\begin{pmatrix}1\\-1\\0\\0\end{pmatrix}+c_3\begin{pmatrix}1\\0\\-1\\0\end{pmatrix}+c_4\begin{pmatrix}1\\0\\0\\-1\end{pmatrix}\right] \]
+        <p class="etape">Étape 4 : condition initiale.</p>
+        \[ c_1+c_2+c_3+c_4=4,\qquad c_1-c_2=0,\qquad c_1-c_3=0,\qquad c_1-c_4=0 \]
+        <p>Donc \(c_2=c_3=c_4=c_1\) et \(4c_1=4\) : les quatre constantes valent \(1\).</p>
+        <div class="res">\(x(t)=e^{5t}+3e^{t}\), \(y(t)=z(t)=w(t)=e^{5t}-e^{t}\)</div>
       </div>
     </div>
   </section>
 
   <section class="block" id="sujet">
-    <h2>4. Sujet blanc de 45 minutes</h2>
-    <div class="note"><span class="lab">Sujet inventé, pas une annale</span> Il suit le format annoncé, en 3×3 pour s'entraîner sur le cas le plus long.
+    <h2>5. Sujet blanc de 45 minutes</h2>
+    <div class="note"><span class="lab">Sujet inventé, pas une annale</span> Il suit le format annoncé, en 3×3.
       Temps conseillé : exercice 1 en 18 min, exercice 2 en 22 min, 5 min de vérification.</div>
 
     <div class="exo-card" id="sb1">
@@ -311,7 +388,7 @@ window.MathJax = {
   </section>
 
   <section class="block" id="bonus">
-    <h2>5. Au cas où : second membre et valeurs propres complexes</h2>
+    <h2>6. Au cas où : second membre et valeurs propres complexes</h2>
     <p>Rien de cela n'est annoncé. À regarder une fois le reste maîtrisé.</p>
 
     <h3>Second membre : \(X'=AX+B\)</h3>
@@ -333,15 +410,15 @@ window.MathJax = {
     <div class="exo-card" id="b1">
       <div class="exo-head"><span>Exemple : second membre constant</span><span class="diff">♦♦◊</span></div>
       <div class="exo-body">
-        <p class="enonce">Résoudre \(x'=x+2y+3\), \(y'=2x+y+3\) avec \(x(0)=1\) et \(y(0)=3\).</p>
+        <p class="enonce">Résoudre \(X'=AX+B\) avec \(A\) la matrice de l'entraînement 1, \(B=(0,4,6)\) et \(X(0)=(4,2,3)\).</p>
         <p class="q">Correction</p>
-        <p class="etape">Étape 1 : solution particulière.</p>
-        \[ x+2y=-3,\qquad 2x+y=-3\quad\Longrightarrow\quad X_p=(-1,-1) \]
-        <p class="etape">Étape 2 : solution générale (la matrice est celle de l'entraînement 1).</p>
-        \[ X(t)=c_1e^{3t}\begin{pmatrix}1\\1\end{pmatrix}+c_2e^{-t}\begin{pmatrix}1\\-1\end{pmatrix}+\begin{pmatrix}-1\\-1\end{pmatrix} \]
-        <p class="etape">Étape 3 : condition initiale.</p>
-        \[ c_1+c_2-1=1,\qquad c_1-c_2-1=3 \]
-        <div class="res">\(c_1=3\), \(c_2=-1\) : \(x(t)=3e^{3t}-e^{-t}-1\), \(y(t)=3e^{3t}+e^{-t}-1\)</div>
+        <p class="etape">Étape 1 : solution particulière, \(AX_p=-B\).</p>
+        \[ \begin{cases}x-y+z=0\\-2x+y+2z=-4\\-2x-y+4z=-6\end{cases}\quad\Longrightarrow\quad X_p=(1,0,-1) \]
+        <p class="etape">Étape 2 : solution générale.</p>
+        \[ X(t)=c_1e^{t}\begin{pmatrix}1\\1\\1\end{pmatrix}+c_2e^{2t}\begin{pmatrix}1\\0\\1\end{pmatrix}+c_3e^{3t}\begin{pmatrix}0\\1\\1\end{pmatrix}+\begin{pmatrix}1\\0\\-1\end{pmatrix} \]
+        <p class="etape">Étape 3 : condition initiale, \(X(0)-X_p=(3,2,4)\).</p>
+        <p>C'est le système de l'entraînement 1 : \(c_1=1\), \(c_2=2\), \(c_3=1\).</p>
+        <div class="res">\(x(t)=e^{t}+2e^{2t}+1\), \(y(t)=e^{t}+e^{3t}\), \(z(t)=e^{t}+2e^{2t}+e^{3t}-1\)</div>
       </div>
     </div>
 
@@ -349,29 +426,34 @@ window.MathJax = {
     <p>On prend un vecteur propre complexe \(V\) pour \(a+ib\). Les deux solutions réelles sont la partie réelle et la partie imaginaire de \(e^{(a+ib)t}V\).</p>
 
     <div class="exo-card" id="b2">
-      <div class="exo-head"><span>Exemple : valeurs propres \(1\pm2i\)</span><span class="diff">♦♦♦</span></div>
+      <div class="exo-head"><span>Exemple : valeurs propres \(2\) et \(1\pm2i\)</span><span class="diff">♦♦♦</span></div>
       <div class="exo-body">
-        <p class="enonce">Résoudre sur \(\mathbb R\) : \(x'=x-2y\), \(y'=2x+y\).</p>
+        <p class="enonce">Résoudre sur \(\mathbb R\) le système \(X'=AX\) avec \(A=\begin{pmatrix}4&-3&-2\\2&-1&-2\\1&1&1\end{pmatrix}\).</p>
         <p class="q">Correction</p>
-        <p class="etape">Étape 1 : valeurs propres.</p>
-        \[ \chi_A(\lambda)=(1-\lambda)^2+4=0\iff\lambda=1\pm2i \]
-        <p class="etape">Étape 2 : vecteur propre pour \(1+2i\).</p>
-        \[ -2ix-2y=0\iff y=-ix,\qquad V=(1,-i) \]
+        <p class="etape">Étape 1 : polynôme caractéristique.</p>
+        <p>On fait \(L_1\leftarrow L_1-L_2\), on factorise \((2-\lambda)\), puis \(C_2\leftarrow C_2+C_1\).</p>
+        \[ \chi_A(\lambda)=(2-\lambda)\big[(1-\lambda)^2+4\big] \]
+        <p>Les valeurs propres sont \(2\), \(1+2i\) et \(1-2i\).</p>
+        <p class="etape">Étape 2 : vecteurs propres.</p>
+        <ul>
+          <li>\(\lambda=2\) : \(U=(1,0,1)\).</li>
+          <li>\(\lambda=1+2i\) : on trouve \(y=x\) et \(z=-ix\), donc \(V=(1,1,-i)\).</li>
+        </ul>
         <p class="etape">Étape 3 : on développe \(e^{(1+2i)t}V\).</p>
-        \[ e^{t}(\cos2t+i\sin2t)\begin{pmatrix}1\\-i\end{pmatrix}=e^{t}\begin{pmatrix}\cos2t\\\sin2t\end{pmatrix}+i\,e^{t}\begin{pmatrix}\sin2t\\-\cos2t\end{pmatrix} \]
-        <div class="res">\(x(t)=e^{t}(\alpha\cos2t+\beta\sin2t)\), \(y(t)=e^{t}(\alpha\sin2t-\beta\cos2t)\), \((\alpha,\beta)\in\mathbb R^2\)</div>
+        \[ e^{(1+2i)t}V=e^{t}\begin{pmatrix}\cos2t\\\cos2t\\\sin2t\end{pmatrix}+i\,e^{t}\begin{pmatrix}\sin2t\\\sin2t\\-\cos2t\end{pmatrix} \]
+        <div class="res">\[ X(t)=c\,e^{2t}\begin{pmatrix}1\\0\\1\end{pmatrix}+\alpha\,e^{t}\begin{pmatrix}\cos2t\\\cos2t\\\sin2t\end{pmatrix}+\beta\,e^{t}\begin{pmatrix}\sin2t\\\sin2t\\-\cos2t\end{pmatrix} \]</div>
       </div>
     </div>
   </section>
 
   <section class="block" id="pieges">
-    <h2>6. Pièges et vérifications</h2>
+    <h2>7. Pièges et vérifications</h2>
     <div class="warnbox"><span class="lab">Pièges fréquents</span>
       <ul>
         <li>Les colonnes de \(P\) sont dans le <b>même ordre</b> que les valeurs propres de \(D\) ou \(T\) : \(V\) avant \(W\).</li>
         <li>\((A-\lambda I)W=V\), et non \(=0\) ni \(=W\).</li>
-        <li>Dans le cas non diagonalisable, ne pas oublier le terme \(c_2W\) à côté de \(c_2tV\) : c'est la <b>même</b> constante.</li>
-        <li>\(e^{\lambda t}\) et pas \(e^{\lambda}\) ; \(n\) équations donnent exactement \(n\) constantes.</li>
+        <li>Dans le cas non diagonalisable, ne pas oublier le terme \(c_3W\) à côté de \(c_3tV\) : c'est la <b>même</b> constante.</li>
+        <li>\(e^{\lambda t}\) et pas \(e^{\lambda}\) ; autant de constantes que d'équations (3 en 3×3, 4 en 4×4).</li>
         <li>\(\exp(A+B)=\exp A\exp B\) seulement si \(AB=BA\). La résolution de bas en haut évite le problème.</li>
       </ul></div>
     <div class="method"><span class="lab">Les 4 vérifications (2 minutes)</span>
