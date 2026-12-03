@@ -83,6 +83,7 @@ window.CATALOGUE = {
           { n: "Ch5", titre: "Valeurs propres et diagonalisation (CM 5, TD5)", url: "aem2-mathematiques/ch5-valeurs-propres.html" },
           { n: "Ch6", titre: "Réduction des endomorphismes (CM 6, TD6)", url: "aem2-mathematiques/ch6-reduction-endomorphismes.html" },
           { n: "Ch7", titre: "Systèmes différentiels (CM 7, TD7)", url: "aem2-mathematiques/ch7-systemes-differentiels.html" },
+          { n: "Fiche", titre: "Révision éval Ch7 : systèmes différentiels (méthode + sujet blanc 45 min)", url: "aem2-mathematiques/ch7-fiche-revision.html" },
           { n: "Méth.", titre: "Fiches méthodes par exercice", url: "aem2-mathematiques/methodes-par-exercice.html" }
         ] }
       ],
