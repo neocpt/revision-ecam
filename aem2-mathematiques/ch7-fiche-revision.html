@@ -54,7 +54,7 @@ window.MathJax = {
       <div class="memo-item"><b>Diagonalisable si</b>3 valeurs propres distinctes, ou \(\dim E_\lambda=\) multiplicité pour chaque \(\lambda\), ou \(A\) symétrique réelle</div>
       <div class="memo-item"><b>Dimension d'un sous-espace propre</b>\(\dim E_\lambda=3-\mathrm{rg}(A-\lambda I)\)</div>
       <div class="memo-item"><b>Cas diagonalisable</b>\(X(t)=c_1e^{\lambda_1t}V_1\)<br>\({}+c_2e^{\lambda_2t}V_2+c_3e^{\lambda_3t}V_3\)</div>
-      <div class="memo-item"><b>Trigonalisation (\(\mu\) simple, \(\lambda\) double)</b>\(AU=\mu U\), \(AV=\lambda V\), puis \((A-\lambda I)W=V\)</div>
+      <div class="memo-item"><b>Trigonalisation (\(\mu\) simple, \(\lambda\) double)</b>\(AU=\mu U\) ; \(W\) dans \(\ker(A-\lambda I)^2\) non propre, puis \(V=(A-\lambda I)W\)</div>
       <div class="memo-item"><b>Matrice obtenue</b>\(P^{-1}AP=\begin{pmatrix}\mu&0&0\\0&\lambda&1\\0&0&\lambda\end{pmatrix}\) avec \(P=(U\,|\,V\,|\,W)\)</div>
       <div class="memo-item"><b>Solution en \(Y\)</b>\(y_1=c_1e^{\mu t}\), \(y_3=c_3e^{\lambda t}\), \(y_2=(c_2+c_3t)e^{\lambda t}\)</div>
       <div class="memo-item"><b>Cas non diagonalisable</b>\(X(t)=c_1e^{\mu t}U\)<br>\({}+e^{\lambda t}\big[(c_2+c_3t)V+c_3W\big]\)</div>
@@ -130,6 +130,26 @@ window.MathJax = {
     <div class="res">\(W=(0,1,0)\)</div>
     <p>Un autre choix de \(x\) donne un autre \(W\), tout aussi juste.</p>
 
+    <h3 id="noyau">La méthode du TD : \((A-\lambda I)^2X=0\) (la plus sûre)</h3>
+    <p>On pose \(M=A-\lambda I\). Au lieu de partir de \(V\), on part de \(W\).</p>
+    <div class="method"><span class="lab">Marche à suivre</span>
+      <ol>
+        <li>On résout \(M^2X=0\) : c'est le sous-espace caractéristique, de dimension égale à la multiplicité de \(\lambda\).</li>
+        <li>On y choisit un \(W\) qui n'est <b>pas</b> vecteur propre (\(MW\neq0\)).</li>
+        <li>On <b>calcule</b> \(V=MW\). C'est automatiquement un vecteur propre.</li>
+      </ol></div>
+    <p>Sur notre exemple :</p>
+    \[ (A-2I)^2=\begin{pmatrix}1&0&1\0&0&0\0&0&0\end{pmatrix},\qquad (A-2I)^2X=0\iff x+z=0 \]
+    <p>On prend \(W=(0,1,0)\), puis on multiplie :</p>
+    \[ V=(A-2I)W=(1,1,-1) \]
+    <div class="res">On retrouve le même \(V\) et le même \(W\).</div>
+    <div class="warnbox"><span class="lab">Pourquoi \(MW=V\) ne marche pas toujours</span>
+      <p>\(MW=V\) n'a une solution que si \(V\) peut s'écrire « \(M\) fois quelque chose ».</p>
+      <ul>
+        <li>\(\lambda\) <b>double</b> avec un seul vecteur propre : c'est toujours le cas, les deux méthodes marchent.</li>
+        <li>\(\lambda\) <b>triple</b> avec deux vecteurs propres : seule une direction de \(E_\lambda\) convient. Un vecteur propre pris au hasard donne un système impossible (<a href="#e3">exemple</a>).</li>
+      </ul></div>
+
     <h3>Étape 5 : écrire \(P\) et \(T\)</h3>
     <p>\(P\) : on range les vecteurs <b>en colonnes</b>, dans l'ordre \(U\), \(V\), \(W\).</p>
     \[ P=\begin{pmatrix}1&1&0\\0&1&1\\0&-1&0\end{pmatrix},\qquad\det P=1\neq0 \]
@@ -191,7 +211,7 @@ window.MathJax = {
         <li>\(\det(A-\lambda I)=0\) → les valeurs propres.</li>
         <li>\((A-\lambda I)X=0\) → un vecteur propre par valeur propre (\(U\), \(V\)).</li>
         <li>Il en manque un → « non diagonalisable, mais trigonalisable ».</li>
-        <li>\((A-\lambda I)W=V\) avec \(\lambda\) la valeur double → \(W\).</li>
+        <li>\(\lambda\) double : \((A-\lambda I)W=V\) → \(W\). Ou, <a href="#noyau">méthode du TD</a> : \(W\) dans \(\ker(A-\lambda I)^2\), puis \(V=(A-\lambda I)W\).</li>
         <li>\(P=(U\,|\,V\,|\,W)\) et \(T=\begin{pmatrix}\mu&0&0\\0&\lambda&1\\0&0&\lambda\end{pmatrix}\).</li>
         <li>\(y_1=c_1e^{\mu t}\), \(y_3=c_3e^{\lambda t}\), \(y_2=(c_2+c_3t)e^{\lambda t}\) (à démontrer par variation de la constante).</li>
         <li>\(X=y_1U+y_2V+y_3W\).</li>
@@ -240,6 +260,28 @@ window.MathJax = {
     </table></div>
     <p>Exemple détaillé du cas « 1 seul vecteur propre » : <a href="#e2">entraînement 2</a>. Ici on fabrique \(W\) <b>en premier</b> ; les autres vecteurs en découlent par simple multiplication.</p>
     <p>Si la matrice donnée est déjà triangulaire, on saute les étapes 1 à 5 : on résout directement de bas en haut.</p>
+
+    <div class="exo-card" id="e3">
+      <div class="exo-head"><span>Valeur triple, deux vecteurs propres : là où \(MW=V\) bloque</span><span class="diff">♦♦♦</span></div>
+      <div class="exo-body">
+        <p class="enonce">Soit \(A=\begin{pmatrix}3&-1&0\1&1&0\1&-1&2\end{pmatrix}\), de polynôme caractéristique \((2-\lambda)^3\). Résoudre \(X'=AX\).</p>
+        <p class="q">Correction</p>
+        <p class="etape">Étape 1 : vecteurs propres.</p>
+        \[ M=A-2I=\begin{pmatrix}1&-1&0\1&-1&0\1&-1&0\end{pmatrix},\qquad MX=0\iff x=y \]
+        <p>Deux vecteurs propres : \((1,1,0)\) et \((0,0,1)\). Il en manque un.</p>
+        <p class="etape">Étape 2 : pourquoi partir de \(V\) échoue.</p>
+        \[ MW=\begin{pmatrix}x-y\x-y\x-y\end{pmatrix} \]
+        <p>Les trois lignes sont toujours égales. Ni \((1,1,0)\) ni \((0,0,1)\) ne peuvent être obtenus.</p>
+        <p class="etape">Étape 3 : partir de \(W\).</p>
+        <p>Ici \(M^2=0\) : tout vecteur vérifie \(M^2X=0\). On prend \(W=(1,0,0)\), non propre.</p>
+        \[ V=MW=(1,1,1) \]
+        <p>On complète avec un vecteur propre non colinéaire à \(V\) : \(U=(0,0,1)\).</p>
+        \[ P=(U\,|\,V\,|\,W),\qquad T=\begin{pmatrix}2&0&0\0&2&1\0&0&2\end{pmatrix} \]
+        <p class="etape">Étape 4 : solution.</p>
+        \[ X(t)=e^{2t}\big[c_1U+(c_2+c_3t)V+c_3W\big] \]
+        <div class="res">\(x=(c_2+c_3+c_3t)\,e^{2t}\)<br>\(y=(c_2+c_3t)\,e^{2t}\)<br>\(z=(c_1+c_2+c_3t)\,e^{2t}\)</div>
+      </div>
+    </div>
   </section>
 
   <section class="block" id="second">
