@@ -59,7 +59,7 @@ window.MathJax = {
       <div class="memo-item"><b>Solution en \(Y\)</b>\(y_1=c_1e^{\mu t}\), \(y_3=c_3e^{\lambda t}\), \(y_2=(c_2+c_3t)e^{\lambda t}\)</div>
       <div class="memo-item"><b>Cas non diagonalisable</b>\(X(t)=c_1e^{\mu t}U\)<br>\({}+e^{\lambda t}\big[(c_2+c_3t)V+c_3W\big]\)</div>
       <div class="memo-item"><b>\(B\) constant et \(\det A\neq0\)</b>\(AX_p=-B\), puis \(X=X_h+X_p\)</div>
-      <div class="memo-item"><b>\(B\) quelconque (marche toujours)</b>\(PG=B\), puis \(Y'=TY+G\) de bas en haut, puis \(X=PY\)</div>
+      <div class="memo-item"><b>\(B\) quelconque (marche toujours)</b>\(Y=P^{-1}X\), \(Y'=TY+P^{-1}B\) de bas en haut, puis \(X=PY\)</div>
       <div class="memo-item"><b>Équation scalaire utile</b>\(y'=\lambda y+b(t)\) donne<br>\(y=e^{\lambda t}\Big(C+\int e^{-\lambda t}b\,dt\Big)\)</div>
       <div class="memo-item"><b>Contrôles</b>\(\sum\lambda_i=\mathrm{tr}A\), \(\prod\lambda_i=\det A\), \(AV=\lambda V\), \(X(0)\), \(X'(0)=AX(0)+B(0)\)</div>
       <div class="memo-item method"><b>Constantes</b>à \(t=0\) : \(X(0)=PY(0)\). On résout un système, on ne calcule jamais \(P^{-1}\)</div>
@@ -286,13 +286,19 @@ window.MathJax = {
 
   <section class="block" id="second">
     <h2>2. Avec un second membre : \(X'=AX+B\)</h2>
-    <p>La réduction de \(A\) (valeurs propres, vecteurs propres, \(P\)) ne change <b>pas du tout</b>. Seule la fin change. On regarde \(B\) et \(\det A\) (produit des valeurs propres).</p>
+    <p>La réduction de \(A\) (valeurs propres, vecteurs propres, \(P\)) ne change <b>pas du tout</b>. On part de l'équation et on la multiplie par \(P^{-1}\) à gauche.</p>
+    \[ X'=AX+B \]
+    \[ P^{-1}X'=P^{-1}AX+P^{-1}B \]
+    <p>Comme \(A=PDP^{-1}\), on a \(P^{-1}A=DP^{-1}\) :</p>
+    \[ P^{-1}X'=DP^{-1}X+P^{-1}B \]
+    <p>On pose \(Y=P^{-1}X\). Comme \(P\) est constante, \(Y'=P^{-1}X'\) :</p>
+    <div class="res">\[ Y'=DY+P^{-1}B \]
+      Si \(A\) est seulement trigonalisable, on remplace \(D\) par \(T\).</div>
     <div class="overflow"><table>
       <thead><tr><th>Situation</th><th>Méthode</th></tr></thead>
       <tbody>
-        <tr><td>\(B\) constant et \(0\) n'est pas valeur propre</td><td>raccourci : solution particulière constante (<a href="#s1">cas A</a>)</td></tr>
-        <tr><td>\(B\) constant et \(0\) valeur propre</td><td>on passe en \(Y\) avec \(PG=B\) (<a href="#s2">cas B</a>)</td></tr>
-        <tr><td>\(B\) dépend de \(t\)</td><td>on passe en \(Y\) avec \(PG=B\) (<a href="#s3">cas C</a>)</td></tr>
+        <tr><td>dans tous les cas</td><td>\(Y'=DY+P^{-1}B\), puis \(X=PY\) (<a href="#s2">cas B</a>, <a href="#s3">cas C</a>)</td></tr>
+        <tr><td>raccourci possible si \(B\) est constant et \(0\) n'est pas valeur propre</td><td>solution particulière constante (<a href="#s1">cas A</a>)</td></tr>
       </tbody>
     </table></div>
     <div class="rappel"><span class="lab">Rappel · équation scalaire avec second membre</span>
@@ -341,22 +347,38 @@ window.MathJax = {
           <li>\(\lambda=2\) : \(V_2=(1,1,0)\).</li>
           <li>\(\lambda=3\) : \(V_3=(1,-1,1)\).</li>
         </ul>
-        <p>\(0\) est valeur propre : le raccourci du cas A est interdit.</p>
-        <p class="etape">Étape 3 : écrire \(B\) dans la nouvelle base, \(PG=B\).</p>
-        \[ \begin{cases}-g_1+g_2+g_3=1\\g_1+g_2-g_3=0\\2g_1+g_3=0\end{cases} \]
-        <p>La 3ᵉ donne \(g_3=-2g_1\). La 2ᵉ donne alors \(g_2=-3g_1\). La 1ʳᵉ donne \(-6g_1=1\).</p>
-        \[ g_1=-\frac16,\qquad g_2=\frac12,\qquad g_3=\frac13 \]
-        <p class="etape">Étape 4 : résoudre \(Y'=DY+G\), trois équations séparées.</p>
-        \[ y_1'=-\frac16\ \Rightarrow\ y_1=-\frac t6+c_1 \]
-        \[ y_2'=2y_2+\frac12\ \Rightarrow\ y_2=c_2e^{2t}-\frac14 \]
-        \[ y_3'=3y_3+\frac13\ \Rightarrow\ y_3=c_3e^{3t}-\frac19 \]
-        <p class="etape">Étape 5 : condition initiale, \(PY(0)=X(0)\).</p>
-        <p>On pose \(a=y_1(0)\), \(b=y_2(0)\), \(d=y_3(0)\).</p>
-        \[ -a+b+d=1,\qquad a+b-d=1,\qquad 2a+d=0 \]
-        \[ a=0,\qquad b=1,\qquad d=0 \]
-        <p>Comme \(a=c_1\), \(b=c_2-\frac14\) et \(d=c_3-\frac19\) :</p>
+        \[ P=\begin{pmatrix}-1&1&1\\1&1&-1\\2&0&1\end{pmatrix},\qquad D=\begin{pmatrix}0&0&0\\0&2&0\\0&0&3\end{pmatrix} \]
+        <p class="etape">Étape 3 : changement d'inconnue.</p>
+        \[ X'=AX+B \]
+        \[ P^{-1}X'=DP^{-1}X+P^{-1}B \]
+        <p>Avec \(Y=P^{-1}X\) :</p>
+        \[ Y'=DY+P^{-1}B \]
+        <p class="etape">Étape 4 : calcul de \(P^{-1}\).</p>
+        <p>On résout \(PY=X\), d'inconnues \(y_1,y_2,y_3\).</p>
+        \[ \begin{cases}-y_1+y_2+y_3=x&(L_1)\\y_1+y_2-y_3=y&(L_2)\\2y_1+y_3=z&(L_3)\end{cases} \]
+        <p>\(L_1+L_2\) :</p>
+        \[ y_2=\frac{x+y}{2} \]
+        <p>\(L_3\) donne \(y_3=z-2y_1\). On remplace dans \(L_2\) :</p>
+        \[ y_1=\frac{-x+y+2z}{6} \]
+        \[ y_3=z-2y_1=\frac{x-y+z}{3} \]
+        <p>On lit les coefficients ligne par ligne :</p>
+        \[ P^{-1}=\frac16\begin{pmatrix}-1&1&2\\3&3&0\\2&-2&2\end{pmatrix} \]
+        <p class="etape">Étape 5 : calcul de \(P^{-1}B\).</p>
+        \[ P^{-1}B=\frac16\begin{pmatrix}-1&1&2\\3&3&0\\2&-2&2\end{pmatrix}\begin{pmatrix}1\\0\\0\end{pmatrix}=\begin{pmatrix}-1/6\\1/2\\1/3\end{pmatrix} \]
+        <p class="etape">Étape 6 : résolution de \(Y'=DY+P^{-1}B\).</p>
+        \[ \begin{cases}y_1'=-\frac16\\y_2'=2y_2+\frac12\\y_3'=3y_3+\frac13\end{cases} \]
+        <p>Pour \(y_1\), on intègre :</p>
+        \[ y_1=c_1-\frac t6 \]
+        <p>Pour \(y_2\) : solution homogène \(c_2e^{2t}\), solution constante \(2y+\frac12=0\), soit \(y=-\frac14\).</p>
+        \[ y_2=c_2e^{2t}-\frac14 \]
+        <p>Pour \(y_3\) : solution homogène \(c_3e^{3t}\), solution constante \(3y+\frac13=0\), soit \(y=-\frac19\).</p>
+        \[ y_3=c_3e^{3t}-\frac19 \]
+        <p class="etape">Étape 7 : conditions initiales.</p>
+        \[ Y(0)=P^{-1}X(0)=\frac16\begin{pmatrix}-1&1&2\\3&3&0\\2&-2&2\end{pmatrix}\begin{pmatrix}1\\1\\0\end{pmatrix}=\begin{pmatrix}0\\1\\0\end{pmatrix} \]
+        \[ c_1=0,\qquad c_2-\frac14=1,\qquad c_3-\frac19=0 \]
         \[ c_1=0,\qquad c_2=\frac54,\qquad c_3=\frac19 \]
-        <p class="etape">Étape 6 : retour à \(X=y_1V_1+y_2V_2+y_3V_3\).</p>
+        <p class="etape">Étape 8 : retour à \(X=PY\).</p>
+        \[ \begin{cases}x=-y_1+y_2+y_3\\y=y_1+y_2-y_3\\z=2y_1+y_3\end{cases} \]
         <div class="res">\(x(t)=\frac t6+\frac54e^{2t}+\frac19e^{3t}-\frac{13}{36}\)<br>\(y(t)=-\frac t6+\frac54e^{2t}-\frac19e^{3t}-\frac{5}{36}\)<br>\(z(t)=-\frac t3+\frac19e^{3t}-\frac19\)</div>
       </div>
     </div>
@@ -368,10 +390,13 @@ window.MathJax = {
         <p class="q">Correction</p>
         <p class="etape">Étape 1 : réduction (déjà faite en partie 1).</p>
         \[ U=(1,0,0),\quad V=(1,1,-1),\quad W=(0,1,0),\qquad T=\begin{pmatrix}1&0&0\\0&2&1\\0&0&2\end{pmatrix} \]
-        <p class="etape">Étape 2 : écrire \(B\) dans la nouvelle base, \(PG=B\).</p>
-        \[ \begin{cases}g_1+g_2=e^{t}\\g_2+g_3=e^{2t}\\-g_2=0\end{cases} \]
-        \[ g_1=e^{t},\qquad g_2=0,\qquad g_3=e^{2t} \]
-        <p class="etape">Étape 3 : résoudre \(Y'=TY+G\), de bas en haut.</p>
+        <p class="etape">Étape 2 : changement d'inconnue.</p>
+        \[ P^{-1}X'=TP^{-1}X+P^{-1}B \]
+        \[ Y'=TY+P^{-1}B,\qquad Y=P^{-1}X \]
+        <p>On résout \(PY=X\) : \(y_1+y_2=x\), \(y_2+y_3=y\), \(-y_2=z\).</p>
+        \[ y_1=x+z,\qquad y_2=-z,\qquad y_3=y+z \]
+        \[ P^{-1}=\begin{pmatrix}1&0&1\\0&0&-1\\0&1&1\end{pmatrix},\qquad P^{-1}B=\begin{pmatrix}e^{t}\\0\\e^{2t}\end{pmatrix} \]
+        <p class="etape">Étape 3 : résolution de \(Y'=TY+P^{-1}B\), de bas en haut.</p>
         \[ y_3'=2y_3+e^{2t} \]
         \[ \big(y_3e^{-2t}\big)'=1\ \Rightarrow\ y_3=(c_3+t)\,e^{2t} \]
         \[ y_1'=y_1+e^{t} \]
