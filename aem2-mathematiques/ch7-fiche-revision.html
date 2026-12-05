@@ -187,7 +187,7 @@ window.MathJax = {
     <p>On intègre, avec une nouvelle constante \(c_2\) :</p>
     \[ k(t)=c_3t+c_2 \]
     <div class="res">\[ y_1=c_1e^{t},\qquad y_2=(c_2+c_3t)\,e^{2t},\qquad y_3=c_3e^{2t} \]</div>
-    <div class="note"><span class="lab">À retenir</span> Avec un bloc \(\begin{pmatrix}\lambda&1\\0&\lambda\end{pmatrix}\), on trouve toujours \(y_3=c_3e^{\lambda t}\) et \(y_2=(c_2+c_3t)e^{\lambda t}\).</div>
+    <div class="note"><span class="lab">À retenir</span> Avec un bloc \(\begin{pmatrix}\lambda&1\\0&\lambda\end{pmatrix}\), on trouve toujours \(y_3=c_3e^{\lambda t}\) et \(y_2=(c_2+c_3t)e^{\lambda t}\). Le cas général \(y'=ay+b(t)\) est détaillé <a href="#scalaire">ici</a>.</div>
 
     <h3>Étape 7 : revenir à \(X\)</h3>
     <p>\(X=PY\) veut dire : chaque \(y_i\) multiplie sa colonne.</p>
@@ -301,12 +301,41 @@ window.MathJax = {
         <tr><td>raccourci possible si \(B\) est constant et \(0\) n'est pas valeur propre</td><td>solution particulière constante (<a href="#s1">cas A</a>)</td></tr>
       </tbody>
     </table></div>
-    <div class="rappel"><span class="lab">Rappel · équation scalaire avec second membre</span>
-      \[ y'=\lambda y+b(t)\quad\Longrightarrow\quad y=e^{\lambda t}\Big(C+\int e^{-\lambda t}\,b(t)\,dt\Big) \]
-      Si \(b=\beta\) est constant et \(\lambda\neq0\) :
-      \[ y=C\,e^{\lambda t}-\frac{\beta}{\lambda} \]
-      Si \(b=\beta\) est constant et \(\lambda=0\) :
-      \[ y=\beta t+C \]</div>
+    <h3 id="scalaire">Résoudre \(y'=ay+b(t)\) : la variation de la constante</h3>
+    <p>Une fois arrivé à \(Y'=TY+P^{-1}B\), on résout <b>de bas en haut</b>. Chaque ligne est une équation de la forme \(y'=ay+b(t)\).</p>
+    <p class="etape">Étape 1 : on résout sans \(b(t)\).</p>
+    \[ y'=ay\quad\Longrightarrow\quad y=k\,e^{at} \]
+    <p class="etape">Étape 2 : on fait varier la constante.</p>
+    \[ y=k(t)\,e^{at} \]
+    <p class="etape">Étape 3 : on dérive.</p>
+    \[ y'=k'(t)\,e^{at}+a\,k(t)\,e^{at} \]
+    <p class="etape">Étape 4 : on remplace dans \(y'=ay+b(t)\).</p>
+    \[ k'e^{at}+a\,k\,e^{at}=a\,k\,e^{at}+b(t) \]
+    <p class="etape">Étape 5 : les termes en \(a\,k\) se simplifient.</p>
+    \[ k'(t)=b(t)\,e^{-at} \]
+    <p class="etape">Étape 6 : on intègre, sans oublier la constante.</p>
+    <div class="res">\[ y(t)=e^{at}\Big(C+\int b(t)\,e^{-at}\,dt\Big) \]</div>
+
+    <p><b>Exemple sans second membre</b> (ligne du bloc de trigonalisation) : \(y_2'=\lambda y_2+c_3e^{\lambda t}\).</p>
+    \[ k'(t)=c_3e^{\lambda t}e^{-\lambda t}=c_3 \]
+    \[ k(t)=c_3t+c_2 \]
+    \[ y_2=(c_2+c_3t)\,e^{\lambda t} \]
+    <p><b>Exemple avec second membre</b> : \(y_2'=2y_2+c_3e^{2t}+1\).</p>
+    \[ k'(t)=\big(c_3e^{2t}+1\big)e^{-2t}=c_3+e^{-2t} \]
+    \[ k(t)=c_3t-\frac12e^{-2t}+c_2 \]
+    \[ y_2=(c_2+c_3t)\,e^{2t}-\frac12 \]
+
+    <h3>Les résultats rapides</h3>
+    <div class="overflow"><table>
+      <thead><tr><th>\(b(t)\)</th><th>Solution de \(y'=ay+b(t)\)</th></tr></thead>
+      <tbody>
+        <tr><td>\(0\)</td><td>\(C\,e^{at}\)</td></tr>
+        <tr><td>constante \(\beta\), avec \(a\neq0\)</td><td>\(C\,e^{at}-\dfrac{\beta}{a}\)</td></tr>
+        <tr><td>constante \(\beta\), avec \(a=0\)</td><td>\(\beta t+C\)</td></tr>
+        <tr><td>\(e^{mt}\), avec \(m\neq a\)</td><td>\(C\,e^{at}+\dfrac{e^{mt}}{m-a}\)</td></tr>
+        <tr><td>\(e^{at}\), même exposant</td><td>\((C+t)\,e^{at}\)</td></tr>
+      </tbody>
+    </table></div>
 
     <div class="exo-card" id="s1">
       <div class="exo-head"><span>Cas A : B constant, 0 non valeur propre (le raccourci)</span><span class="diff">♦♦◊</span></div>
