@@ -41,7 +41,8 @@ Modèles : `aem2-electronique/ch1-filtres-passifs.html#ex5` et `aem2-electroniqu
 - Ordre des exercices = ordre du TD vierge. Un corrigé du professeur fait référence : reprendre ses résultats, réexpliquer la démarche,
   signaler ses erreurs dans un `.warnbox`.
 - SI (1re et 2e année) : dès qu'un corrigé Bigeard existe, il fait référence. Chercher le titre de l'exercice dans les dossiers
-  `documents/si-bigeard/<thème>_<titre>/` et ouvrir le `…-prof.pdf`. Sans corrigé : correction rédigée par nous, signalée comme telle.
+  `si-bigeard/<thème>_<titre>/` du dépôt `neocpt/revision-ecam-docs` et ouvrir le `…-prof.pdf`. Sans corrigé : correction rédigée par nous, signalée comme telle.
+  Un lien vers ces fichiers s'écrit toujours `../assets/pdf.html?f=../documents/si-bigeard/…` (la visionneuse va les chercher dans l'autre dépôt).
 - Physique : un « T » dans le titre d'un exo = Thibierge (https://www.etienne-thibierge.fr/), un « H » = Horemans
   (https://sites.google.com/view/jphoremans/accueil) ; y chercher l'énoncé et le corrigé seulement dans ce cas.
 

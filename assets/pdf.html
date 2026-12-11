@@ -31,6 +31,8 @@
 (function () {
   var f = new URLSearchParams(location.search).get("f");
   var msg = document.getElementById("msg"), box = document.getElementById("pages");
+  // Les documents Bigeard sont dans le dépôt revision-ecam-docs (limite de 1 Go de GitHub Pages).
+  if (f) f = f.replace(/^\.\.\/documents\/si-bigeard\//, "../../revision-ecam-docs/si-bigeard/");
   if (!f || /^[a-z]+:/i.test(f)) { msg.textContent = "Document introuvable."; return; }
   var url = new URL(f, location.href).href;
   var name = decodeURIComponent(f.split("/").pop());
