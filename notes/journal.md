@@ -86,3 +86,5 @@ Une entrée par document traité (date, source, pages créées ou modifiées, er
   - Erreurs trouvées : corrigé TD8 ex3 (r_min : 4,1e-14 m et non 2,4e-14) ; DS1 ex2 Q5 (courant 56 mA > 28 mA) ; TP8 Q6 signe moins oublié ; poly C06 : chiffre 7 du code 3 parmi 5 (11001 et non 10001), « sortie à 0 » au lieu de 1 ; Bigeard avance papier sans transition M++ vers Erreur sur surintensité.
   - Points incertains : TP8 Q11-Q12 (bonus) et exemples du poly C06 corrigés par nous.
   - Non ajouté : TP pratiques de SI (Maxpid, Fusion 360, serre, construction métallique), livres sous droits d'auteur.
+
+- 2026-12-11 : première vidéo de méthode (Gemini Notebook) sur `aem2-mathematiques/ch5-valeurs-propres.html#video` (3 min 50, 2,5 Mo, écran final coupé). Fichiers : `documents/aem2-mathematiques/ch5-valeurs-propres/video-methode.mp4` et `.jpg`. Attention : le site approche la limite de 1 Go de GitHub Pages, garder les vidéos très compressées.
