@@ -29,10 +29,9 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']],tags
 </div>
 </section>
 
-<h2 id="cours" class="part">Partie 1 — Cours</h2>
-
-<section class="block" id="archi">
-<h3>1. Architecture des systèmes de commande</h3>
+<section class="block" id="cours">
+<h2>Partie 1 — Cours</h2>
+<h3 id="archi">1. Architecture des systèmes de commande</h3>
 <p>La chaîne d'information acquiert des données, les traite, communique avec l'utilisateur (interface homme-machine) et envoie les ordres à la chaîne d'énergie.</p>
 <figure><svg viewBox="0 0 760 235" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="La chaîne d'information envoie des ordres à la chaîne d'énergie" style="width:100%;max-width:760px;display:block;margin:12px auto;background:#fff;border-radius:8px" font-family="Segoe UI, sans-serif" font-size="20" fill="#111"><text x="20" y="28" text-anchor="start" fill="#111" font-size="20" font-weight="700">Chaîne d'information</text><rect x="60" y="45" width="170" height="50" rx="8" fill="#eef2ff" stroke="#111" stroke-width="2"/><text x="145.0" y="77.0" text-anchor="middle" fill="#111" font-size="20">Acquérir</text><polyline points="230,70 290,70" fill="none" stroke="#111" stroke-width="2.2"/><polygon points="279.0,74.9 290,70 279.0,65.1" fill="#111"/><rect x="290" y="45" width="170" height="50" rx="8" fill="#eef2ff" stroke="#111" stroke-width="2"/><text x="375.0" y="77.0" text-anchor="middle" fill="#111" font-size="20">Traiter</text><polyline points="460,70 520,70" fill="none" stroke="#111" stroke-width="2.2"/><polygon points="509.0,74.9 520,70 509.0,65.1" fill="#111"/><rect x="520" y="45" width="170" height="50" rx="8" fill="#eef2ff" stroke="#111" stroke-width="2"/><text x="605.0" y="77.0" text-anchor="middle" fill="#111" font-size="20">Communiquer</text><text x="20" y="150" text-anchor="start" fill="#111" font-size="20" font-weight="700">Chaîne d'énergie</text><rect x="20" y="165" width="150" height="50" rx="8" fill="#fef3c7" stroke="#111" stroke-width="2"/><text x="95.0" y="197.0" text-anchor="middle" fill="#111" font-size="20">Alimenter</text><polyline points="170,190 205,190" fill="none" stroke="#111" stroke-width="2.2"/><polygon points="194.0,194.9 205,190 194.0,185.1" fill="#111"/><rect x="205" y="165" width="150" height="50" rx="8" fill="#fef3c7" stroke="#111" stroke-width="2"/><text x="280.0" y="197.0" text-anchor="middle" fill="#111" font-size="20">Distribuer</text><polyline points="355,190 390,190" fill="none" stroke="#111" stroke-width="2.2"/><polygon points="379.0,194.9 390,190 379.0,185.1" fill="#111"/><rect x="390" y="165" width="150" height="50" rx="8" fill="#fef3c7" stroke="#111" stroke-width="2"/><text x="465.0" y="197.0" text-anchor="middle" fill="#111" font-size="20">Convertir</text><polyline points="540,190 575,190" fill="none" stroke="#111" stroke-width="2.2"/><polygon points="564.0,194.9 575,190 564.0,185.1" fill="#111"/><rect x="575" y="165" width="150" height="50" rx="8" fill="#fef3c7" stroke="#111" stroke-width="2"/><text x="650.0" y="197.0" text-anchor="middle" fill="#111" font-size="20">Transmettre</text><polyline points="375,95 280,165" fill="none" stroke="#b91c1c" stroke-width="2.2"/><polygon points="285.9,154.6 280,165 291.7,162.4" fill="#b91c1c"/><text x="345" y="140" text-anchor="start" fill="#b91c1c" font-size="20">ordres</text></svg></figure>
 <ul>
@@ -44,27 +43,21 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']],tags
 <li><b>Architecture distribuée</b> ou système d'exploitation embarqué : plus souple, mais coûte du calcul, de l'énergie et du temps de réponse.</li>
 </ul>
 <p>Une information <b>logique</b> vaut vrai ou faux. Une suite de bits forme une information <b>numérique</b> (discrète), à l'opposé d'une grandeur <b>analogique</b> (continue). Numériser = <b>échantillonner</b> (dans le temps) puis <b>quantifier</b> (en valeur).</p>
-</section>
 
-<section class="block" id="numeration">
-<h3>2. Numération</h3>
+<h3 id="numeration">2. Numération</h3>
 <p>On utilise la base 10, la base 2 (binaire) et la base 16 (hexadécimal : chiffres 0 à 9 puis A = 10 jusqu'à F = 15).</p>
 \[ (abcd)_X = a\,X^3+b\,X^2+c\,X+d \]
 <p>Pour passer du décimal à la base \(X\), on divise par \(X\) jusqu'à obtenir un quotient nul, puis on lit les restes du dernier au premier.</p>
-</section>
 
-<section class="block" id="codage">
-<h3>3. Codage</h3>
+<h3 id="codage">3. Codage</h3>
 <p>1 octet = 8 bits ; ici 1 ko = 1024 octets. Un bon code est court, fiable à la lecture et facile à manipuler.</p>
 <div style="overflow-x:auto"><table><thead><tr><th>Code</th><th>Principe</th><th>Intérêt / limite</th></tr></thead><tbody><tr><td>Binaire naturel</td><td>chaque bit a un poids (1, 2, 4, 8…)</td><td>calculs faciles ; plusieurs bits changent à la fois</td></tr><tr><td>DCB</td><td>4 bits par chiffre décimal : 1664 s'écrit 0001 0110 0110 0100</td><td>pratique pour les afficheurs 7 segments ; plus long</td></tr><tr><td>Gray (binaire réfléchi)</td><td>non pondéré, un seul bit change entre deux voisins</td><td>codeurs absolus : pas de valeur fausse au passage</td></tr><tr><td>ASCII</td><td>un caractère = 1 octet (7 bits utiles) : chiffres 0011xxxx, majuscules 010xxxxx, minuscules 011xxxxx</td><td>A = 01000001, a = 01100001</td></tr><tr><td>p parmi n</td><td>p bits à 1 et n − p bits à 0</td><td>détecte les erreurs ; il faut une table pour décoder</td></tr></tbody></table></div>
 <p><b>Passer du binaire au Gray :</b> on écrit le nombre binaire, on le réécrit décalé d'un rang, on fait le OU exclusif des deux lignes et on supprime le dernier bit.</p>
 <p><b>Code 3 parmi 5</b> (tri postal), \(C_5^3=10\) combinaisons :</p>
 <div style="overflow-x:auto"><table><thead><tr><th>Chiffre</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th></tr></thead><tbody><tr><td>Code</td><td>00111</td><td>01011</td><td>01101</td><td>01110</td><td>10011</td><td>10101</td><td>10110</td><td>11001</td><td>11010</td><td>11100</td></tr></tbody></table></div>
 <div class="warnbox"><span class="lab">Erreur du poly</span> Le poly écrit 10001 pour le chiffre 7. C'est une coquille : il n'y a que deux 1. La seule combinaison manquante est 11001.</div>
-</section>
 
-<section class="block" id="combinatoire">
-<h3>4. Logique combinatoire</h3>
+<h3 id="combinatoire">4. Logique combinatoire</h3>
 <p>Un système est <b>combinatoire</b> si chaque état des entrées donne un seul état des sorties. Il est <b>séquentiel</b> si les sorties dépendent aussi de ce qui s'est passé avant : il lui faut des mémoires.</p>
 <p>Exemple : avec un interrupteur, la lampe recopie la position (combinatoire). Avec un bouton poussoir « un appui allume, l'appui suivant éteint », la lampe reste allumée quand on relâche (séquentiel).</p>
 <figure><svg viewBox="0 0 760 235" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Chronogrammes d'un système combinatoire et d'un système séquentiel" style="width:100%;max-width:760px;display:block;margin:12px auto;background:#fff;border-radius:8px" font-family="Segoe UI, sans-serif" font-size="20" fill="#111"><text x="200" y="28" text-anchor="middle" fill="#111" font-size="20" font-weight="700">Combinatoire</text><text x="580" y="28" text-anchor="middle" fill="#111" font-size="20" font-weight="700">Séquentiel</text><polyline points="50,100 365,100" fill="none" stroke="#777" stroke-width="2.2"/><polygon points="354.0,104.9 365,100 354.0,95.1" fill="#777"/><polyline points="50,100 120,100 120,55 160,55 160,100 230,100 230,55 270,55 270,100 350,100" fill="none" stroke="#2563eb" stroke-width="2.6"/><text x="38" y="82" text-anchor="end" fill="#111" font-size="20">e</text><polyline points="430,100 745,100" fill="none" stroke="#777" stroke-width="2.2"/><polygon points="734.0,104.9 745,100 734.0,95.1" fill="#777"/><polyline points="430,100 500,100 500,55 540,55 540,100 610,100 610,55 650,55 650,100 730,100" fill="none" stroke="#2563eb" stroke-width="2.6"/><text x="418" y="82" text-anchor="end" fill="#111" font-size="20">e</text><polyline points="50,185 365,185" fill="none" stroke="#777" stroke-width="2.2"/><polygon points="354.0,189.9 365,185 354.0,180.1" fill="#777"/><polyline points="50,185 120,185 120,140 160,140 160,185 230,185 230,140 270,140 270,185 350,185" fill="none" stroke="#2563eb" stroke-width="2.6"/><text x="38" y="167" text-anchor="end" fill="#111" font-size="20">s</text><polyline points="430,185 745,185" fill="none" stroke="#777" stroke-width="2.2"/><polygon points="734.0,189.9 745,185 734.0,180.1" fill="#777"/><polyline points="430,185 500,185 500,140 610,140 610,185 730,185" fill="none" stroke="#2563eb" stroke-width="2.6"/><text x="418" y="167" text-anchor="end" fill="#111" font-size="20">s</text><polyline points="120,55 120,185" fill="none" stroke="#999" stroke-width="1" stroke-dasharray="5,5"/><polyline points="160,55 160,185" fill="none" stroke="#999" stroke-width="1" stroke-dasharray="5,5"/><polyline points="230,55 230,185" fill="none" stroke="#999" stroke-width="1" stroke-dasharray="5,5"/><polyline points="270,55 270,185" fill="none" stroke="#999" stroke-width="1" stroke-dasharray="5,5"/><polyline points="500,55 500,185" fill="none" stroke="#999" stroke-width="1" stroke-dasharray="5,5"/><polyline points="610,55 610,185" fill="none" stroke="#999" stroke-width="1" stroke-dasharray="5,5"/><text x="200" y="220" text-anchor="middle" fill="#111" font-size="20">s recopie e</text><text x="580" y="220" text-anchor="middle" fill="#111" font-size="20">chaque appui inverse s</text></svg></figure>
@@ -85,10 +78,8 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']],tags
 <figure><svg viewBox="0 0 780 270" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Symboles européens des portes logiques" style="width:100%;max-width:780px;display:block;margin:12px auto;background:#fff;border-radius:8px" font-family="Segoe UI, sans-serif" font-size="20" fill="#111"><rect x="60" y="20" width="56" height="70" rx="0" fill="#eef2ff" stroke="#111" stroke-width="2"/><text x="88" y="48" text-anchor="middle" fill="#111" font-size="20">1</text><polyline points="30,55 60,55" fill="none" stroke="#111" stroke-width="2.2"/><circle cx="122" cy="55" r="6" fill="#fff" stroke="#111" stroke-width="2"/><polyline points="128,55 154,55" fill="none" stroke="#111" stroke-width="2.2"/><text x="90" y="120" text-anchor="middle" fill="#111" font-size="20">NON</text><rect x="250" y="20" width="56" height="70" rx="0" fill="#eef2ff" stroke="#111" stroke-width="2"/><text x="278" y="48" text-anchor="middle" fill="#111" font-size="20">≥1</text><polyline points="220,40 250,40" fill="none" stroke="#111" stroke-width="2.2"/><polyline points="220,70 250,70" fill="none" stroke="#111" stroke-width="2.2"/><polyline points="306,55 344,55" fill="none" stroke="#111" stroke-width="2.2"/><text x="280" y="120" text-anchor="middle" fill="#111" font-size="20">OU</text><rect x="440" y="20" width="56" height="70" rx="0" fill="#eef2ff" stroke="#111" stroke-width="2"/><text x="468" y="48" text-anchor="middle" fill="#111" font-size="20">&amp;</text><polyline points="410,40 440,40" fill="none" stroke="#111" stroke-width="2.2"/><polyline points="410,70 440,70" fill="none" stroke="#111" stroke-width="2.2"/><polyline points="496,55 534,55" fill="none" stroke="#111" stroke-width="2.2"/><text x="470" y="120" text-anchor="middle" fill="#111" font-size="20">ET</text><rect x="630" y="20" width="56" height="70" rx="0" fill="#eef2ff" stroke="#111" stroke-width="2"/><text x="658" y="48" text-anchor="middle" fill="#111" font-size="20">≥1</text><polyline points="600,40 630,40" fill="none" stroke="#111" stroke-width="2.2"/><polyline points="600,70 630,70" fill="none" stroke="#111" stroke-width="2.2"/><circle cx="692" cy="55" r="6" fill="#fff" stroke="#111" stroke-width="2"/><polyline points="698,55 724,55" fill="none" stroke="#111" stroke-width="2.2"/><text x="660" y="120" text-anchor="middle" fill="#111" font-size="20">NON OU</text><rect x="60" y="150" width="56" height="70" rx="0" fill="#eef2ff" stroke="#111" stroke-width="2"/><text x="88" y="178" text-anchor="middle" fill="#111" font-size="20">&amp;</text><polyline points="30,170 60,170" fill="none" stroke="#111" stroke-width="2.2"/><polyline points="30,200 60,200" fill="none" stroke="#111" stroke-width="2.2"/><circle cx="122" cy="185" r="6" fill="#fff" stroke="#111" stroke-width="2"/><polyline points="128,185 154,185" fill="none" stroke="#111" stroke-width="2.2"/><text x="90" y="250" text-anchor="middle" fill="#111" font-size="20">NON ET</text><rect x="250" y="150" width="56" height="70" rx="0" fill="#eef2ff" stroke="#111" stroke-width="2"/><text x="278" y="178" text-anchor="middle" fill="#111" font-size="20">=1</text><polyline points="220,170 250,170" fill="none" stroke="#111" stroke-width="2.2"/><polyline points="220,200 250,200" fill="none" stroke="#111" stroke-width="2.2"/><polyline points="306,185 344,185" fill="none" stroke="#111" stroke-width="2.2"/><text x="280" y="250" text-anchor="middle" fill="#111" font-size="20">OU exclusif</text><rect x="440" y="150" width="56" height="70" rx="0" fill="#eef2ff" stroke="#111" stroke-width="2"/><text x="468" y="178" text-anchor="middle" fill="#111" font-size="20">=1</text><polyline points="410,170 440,170" fill="none" stroke="#111" stroke-width="2.2"/><polyline points="410,200 440,200" fill="none" stroke="#111" stroke-width="2.2"/><circle cx="502" cy="185" r="6" fill="#fff" stroke="#111" stroke-width="2"/><polyline points="508,185 534,185" fill="none" stroke="#111" stroke-width="2.2"/><text x="470" y="250" text-anchor="middle" fill="#111" font-size="20">Identité</text></svg></figure>
 <p><b>Fronts :</b> le front montant \(\uparrow b\) est vrai à l'instant où \(b\) passe de 0 à 1, le front descendant \(\downarrow b\) quand \(b\) passe de 1 à 0. Leur durée est théoriquement nulle.</p>
 <figure><svg viewBox="0 0 720 225" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Fronts montants et descendants d'une variable b" style="width:100%;max-width:720px;display:block;margin:12px auto;background:#fff;border-radius:8px" font-family="Segoe UI, sans-serif" font-size="20" fill="#111"><polyline points="70,70 685,70" fill="none" stroke="#777" stroke-width="2.2"/><polygon points="674.0,74.9 685,70 674.0,65.1" fill="#777"/><polyline points="70,70 130,70 130,25 210,25 210,70 330,70 330,25 470,25 470,70 540,70 540,25 610,25 610,70 670,70" fill="none" stroke="#2563eb" stroke-width="2.6"/><text x="58" y="52" text-anchor="end" fill="#111" font-size="20">b</text><polyline points="70,140 685,140" fill="none" stroke="#777" stroke-width="2.2"/><polygon points="674.0,144.9 685,140 674.0,135.1" fill="#777"/><text x="58" y="122" text-anchor="end" fill="#111" font-size="20">↑b</text><polyline points="130,140 130,95" fill="none" stroke="#dc2626" stroke-width="3"/><polyline points="330,140 330,95" fill="none" stroke="#dc2626" stroke-width="3"/><polyline points="540,140 540,95" fill="none" stroke="#dc2626" stroke-width="3"/><polyline points="70,210 685,210" fill="none" stroke="#777" stroke-width="2.2"/><polygon points="674.0,214.9 685,210 674.0,205.1" fill="#777"/><text x="58" y="192" text-anchor="end" fill="#111" font-size="20">↓b</text><polyline points="210,210 210,165" fill="none" stroke="#dc2626" stroke-width="3"/><polyline points="470,210 470,165" fill="none" stroke="#dc2626" stroke-width="3"/><polyline points="610,210 610,165" fill="none" stroke="#dc2626" stroke-width="3"/><polyline points="130,25 130,210" fill="none" stroke="#bbb" stroke-width="1" stroke-dasharray="4,5"/><polyline points="330,25 330,210" fill="none" stroke="#bbb" stroke-width="1" stroke-dasharray="4,5"/><polyline points="540,25 540,210" fill="none" stroke="#bbb" stroke-width="1" stroke-dasharray="4,5"/><polyline points="210,25 210,210" fill="none" stroke="#bbb" stroke-width="1" stroke-dasharray="4,5"/><polyline points="470,25 470,210" fill="none" stroke="#bbb" stroke-width="1" stroke-dasharray="4,5"/><polyline points="610,25 610,210" fill="none" stroke="#bbb" stroke-width="1" stroke-dasharray="4,5"/></svg></figure>
-</section>
 
-<section class="block" id="sequentiel">
-<h3>5. Logique séquentielle</h3>
+<h3 id="sequentiel">5. Logique séquentielle</h3>
 <p>Un système séquentiel mémorise une information : son <b>état</b> \(\vec X\). La sortie dépend de l'état et des entrées, et le nouvel état dépend des entrées et de l'ancien état.</p>
 \[ \vec S=f(\vec X,\vec E) \]
 \[ \vec X(t)=g\big(\vec E(t),\vec X(t-\Delta t)\big) \]
@@ -110,9 +101,9 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']],tags
 <p>Il décrit l'enchaînement des actions, comme un algorigramme : losange pour un choix, barres « fork » et « join » pour les actions en parallèle.</p>
 </section>
 
-<h2 id="app" class="part">Partie 2 — Exemples du cours (corrigés)</h2>
+<section class="block" id="app">
+<h2>Partie 2 — Exemples du cours (corrigés)</h2>
 <p>Ces exemples sont laissés vides dans le poly. Les corrections sont rédigées par nous.</p>
-<section class="block" id="exos">
 <div class="exo-card" id="app-1">
 <div class="exo-head">Exemple 1 — Changements de base</div>
 <div class="exo-body">
@@ -218,9 +209,9 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']],tags
 </div>
 </section>
 
-<h2 id="td" class="part">Partie 3 — Correction du TD</h2>
+<section class="block" id="td">
+<h2>Partie 3 — Correction du TD</h2>
 <p>Corrections appuyées sur les corrigés Bigeard « Systèmes à événements discrets » (combinatoire et séquentiel), réexpliquées par étapes.</p>
-<section class="block">
 <h3>Logique combinatoire</h3>
 <div class="exo-card" id="td-ex1">
 <div class="exo-head">Exercice 1 — Imprimante</div>
@@ -294,7 +285,7 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']],tags
 <p class="q">5) Expressions de a1, b1, d1</p>
 <p class="etape">Étape 1 : a1</p>
 <p>a1 vaut 1 pour NE, SE, SO et NO.</p>
-\[ a_1=D_1\cdot(\overline{D_2\oplus D_3})+\overline{D_1}\cdot(D_2\oplus D_3) \]
+\[ \begin{aligned} a_1={}&D_1\cdot(\overline{D_2\oplus D_3})\\ &+\overline{D_1}\cdot(D_2\oplus D_3) \end{aligned} \]
 <div class="res">\[ a_1=D_1\oplus D_2\oplus D_3 \]</div>
 <p class="etape">Étape 2 : b1</p>
 <p>b1 vaut 1 pour NE (001) et NO (100) : D2 est nul, et D1 et D3 sont différents.</p>
@@ -319,8 +310,7 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']],tags
 <div class="res">\[ g_2=D_1\cdot\overline{D_3}+\overline{D_1}\cdot D_2 \]</div>
 </div>
 </div>
-</section>
-<section class="block">
+
 <h3>Logique séquentielle</h3>
 <div class="exo-card" id="td-seq1">
 <div class="exo-head">Séquentiel 1 — Panneau solaire asservi</div>

@@ -88,3 +88,5 @@ Une entrée par document traité (date, source, pages créées ou modifiées, er
   - Non ajouté : TP pratiques de SI (Maxpid, Fusion 360, serre, construction métallique), livres sous droits d'auteur.
 
 - 2026-12-11 : première vidéo de méthode (Gemini Notebook) sur `aem2-mathematiques/ch5-valeurs-propres.html#video` (3 min 50, 2,5 Mo, écran final coupé). Fichiers : `documents/aem2-mathematiques/ch5-valeurs-propres/video-methode.mp4` et `.jpg`. Attention : le site approche la limite de 1 Go de GitHub Pages, garder les vidéos très compressées.
+
+- **2026-12-11** : SI AM2 C06 mal affiché. Le sommaire ne montrait ni le cours ni le TD (sections sans `h2` ou sans `id`) : une section avec `id` et `h2` par partie. Énoncés ex2, ex3 (codeur) et panneau solaire redécoupés depuis le PDF (phrases coupées, question 2 de l'ex2 absente). Formule a1 mise sur deux lignes (coupée sur téléphone).
