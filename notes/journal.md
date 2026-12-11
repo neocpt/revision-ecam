@@ -92,3 +92,5 @@ Une entrée par document traité (date, source, pages créées ou modifiées, er
 - **2026-12-11** : SI AM2 C06 mal affiché. Le sommaire ne montrait ni le cours ni le TD (sections sans `h2` ou sans `id`) : une section avec `id` et `h2` par partie. Énoncés ex2, ex3 (codeur) et panneau solaire redécoupés depuis le PDF (phrases coupées, question 2 de l'ex2 absente). Formule a1 mise sur deux lignes (coupée sur téléphone).
 
 - 2026-12-11 : vidéos de méthode ajoutées sur les maths AM2 ch1, ch4, ch6 et ch7 (6 à 9 min, 4 à 5 Mo, section `#video`, écran final coupé). Ch2 et ch3 programmées dans Gemini Notebook, pas encore récupérées.
+
+- **2026-12-11** : site au-dessus de 1 Go. `documents/si-bigeard/` (441 PDF, 247 Mo) déplacé dans le dépôt `neocpt/revision-ecam-docs` (local : `claudeevision-docs`) ; `assets/pdf.html` redirige les anciens liens, pages chiffrées inchangées. 130 PDF compressés (125 Mo gagnés, rendu vérifié page par page, originaux dans l’historique Git).
