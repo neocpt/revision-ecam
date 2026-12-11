@@ -80,3 +80,9 @@ Une entrée par document traité (date, source, pages créées ou modifiées, er
 - **2026-12-05** : fiche d'éval Ch7 : ajout de la méthode ker(A-λI)² (partir de W, V=MW) suite à la remarque du prof, et exemple valeur triple dim 2 (#e3) où (A-λI)W=V bloque.
 - **2026-12-05** : fiche Ch7, second membre rérédigé en partant de X'=AX+B puis P^-1 (calcul de P^-1 détaillé). L'étudiant va envoyer ses rédactions pour s'y aligner.
 - **2026-12-05** : fiche Ch7, ajout du détail y'=ay+b(t) (variation de la constante + tableau), ancre #scalaire.
+- **2026-12-11** : ajout de tout ce qui manquait par rapport à Moodle (maths, physique, SI).
+  - Documents : corrigés Ch8 physique, TP8, DS1 et corrigé du test 2 (2026-2027), Exos6 électronique, DS02 SI de 2021-2022 à 2025-2026 (sujets seuls), cours et TD SI C06, prérequis statique des transmetteurs, courbe exemple 8 (maths Ch4). Pages annales SI créées pour 2021-2022, 2024-2025, 2025-2026.
+  - Pages : TP8 corrigé dans `aem2-physique/ch8-forces-centrales.html` ; `annales/2026-2027/am2-physique/ds1-cette-annee.html` ; `aem2-si/c06-systemes-evenements-discrets.html` (cours, 7 exemples du poly, TD complet d'après les corrigés Bigeard).
+  - Erreurs trouvées : corrigé TD8 ex3 (r_min : 4,1e-14 m et non 2,4e-14) ; DS1 ex2 Q5 (courant 56 mA > 28 mA) ; TP8 Q6 signe moins oublié ; poly C06 : chiffre 7 du code 3 parmi 5 (11001 et non 10001), « sortie à 0 » au lieu de 1 ; Bigeard avance papier sans transition M++ vers Erreur sur surintensité.
+  - Points incertains : TP8 Q11-Q12 (bonus) et exemples du poly C06 corrigés par nous.
+  - Non ajouté : TP pratiques de SI (Maxpid, Fusion 360, serre, construction métallique), livres sous droits d'auteur.

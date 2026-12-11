@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapitre C06 — Systèmes à événements discrets — Révision ECAM</title>
+<link rel="stylesheet" href="../assets/style.css?v=4">
+<script>
+window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']],tags:'none'},svg:{fontCache:'global'}};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js" id="MathJax-script" async></script>
+</head>
+<body class="theme-am2">
+
+<div id="site-nav"></div>
+<nav class="subnav"><a href="#memo">Fiche mémo</a><a href="#cours">Cours</a><a href="#app">Exemples</a><a href="#td">Correction TD</a><a href="#docs">Documents donnés</a></nav>
+
+<main class="wrap">
+<span class="chip">SI AM2 (2ᵉ année) · Chapitre C06 — Systèmes à événements discrets</span>
+<h1 class="title">Chapitre C06 — Systèmes à événements discrets</h1>
+<p class="lead">Architecture de commande, numération et codes, logique combinatoire (algèbre de Boole) et logique séquentielle
+(diagrammes de séquence et d'états). Résumé du cours, exemples du poly corrigés et TD complet.</p>
+
+<section class="memo-sheet" id="memo">
+<div class="memo-head">Fiche mémo — Systèmes à événements discrets</div>
+<div class="memo-grid">
+<div class="memo-item">Chaîne d'information (acquérir, traiter, communiquer) : elle donne les ordres à la chaîne d'énergie</div><div class="memo-item">Base \(X\) : \((abcd)_X=aX^3+bX^2+cX+d\) ; décimal vers base \(X\) : divisions successives, restes lus de bas en haut</div><div class="memo-item">1 octet = 8 bits ; \(n\) bits donnent \(2^n\) combinaisons</div><div class="memo-item">Gray : un seul bit change d'une valeur à la suivante (codeurs absolus). DCB : 4 bits par chiffre décimal</div><div class="memo-item">Code \(p\) parmi \(n\) : \(C_n^p=\dfrac{n!}{p!\,(n-p)!}\) combinaisons</div><div class="memo-item">Combinatoire : la sortie ne dépend que des entrées. Séquentiel : elle dépend aussi du passé (mémoire)</div><div class="memo-item">\(a+\overline{a}=1\), \(a\cdot\overline{a}=0\), \(a+a=a\), \(a+1=1\)</div><div class="memo-item">Absorption : \(a+a\cdot b=a\). Allègement : \(a+\overline{a}\cdot b=a+b\)</div><div class="memo-item">De Morgan : \(\overline{a+b}=\overline{a}\cdot\overline{b}\) et \(\overline{a\cdot b}=\overline{a}+\overline{b}\)</div><div class="memo-item">\(a\oplus b=\overline{a}\,b+a\,\overline{b}\) (différents) ; \(\overline{a\oplus b}=\overline{a}\,\overline{b}+a\,b\) (identiques)</div><div class="memo-item">Diagramme d'états : transition = événement [condition de garde] / effet ; dans l'état : entry, do, exit</div>
+<div class="memo-item method">Table de vérité vers équation : une ligne où S = 1 donne un produit (ET), on additionne (OU) tous ces produits, puis on simplifie.</div>
+</div>
+</section>
+
+<h2 id="cours" class="part">Partie 1 — Cours</h2>
+
+<section class="block" id="archi">
+<h3>1. Architecture des systèmes de commande</h3>
+<p>La chaîne d'information acquiert des données, les traite, communique avec l'utilisateur (interface homme-machine) et envoie les ordres à la chaîne d'énergie.</p>
+<figure><svg viewBox="0 0 760 235" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="La chaîne d'information envoie des ordres à la chaîne d'énergie" style="width:100%;max-width:760px;display:block;margin:12px auto;background:#fff;border-radius:8px" font-family="Segoe UI, sans-serif" font-size="20" fill="#111"><text x="20" y="28" text-anchor="start" fill="#111" font-size="20" font-weight="700">Chaîne d'information</text><rect x="60" y="45" width="170" height="50" rx="8" fill="#eef2ff" stroke="#111" stroke-width="2"/><text x="145.0" y="77.0" text-anchor="middle" fill="#111" font-size="20">Acquérir</text><polyline points="230,70 290,70" fill="none" stroke="#111" stroke-width="2.2"/><polygon points="279.0,74.9 290,70 279.0,65.1" fill="#111"/><rect x="290" y="45" width="170" height="50" rx="8" fill="#eef2ff" stroke="#111" stroke-width="2"/><text x="375.0" y="77.0" text-anchor="middle" fill="#111" font-size="20">Traiter</text><polyline points="460,70 520,70" fill="none" stroke="#111" stroke-width="2.2"/><polygon points="509.0,74.9 520,70 509.0,65.1" fill="#111"/><rect x="520" y="45" width="170" height="50" rx="8" fill="#eef2ff" stroke="#111" stroke-width="2"/><text x="605.0" y="77.0" text-anchor="middle" fill="#111" font-size="20">Communiquer</text><text x="20" y="150" text-anchor="start" fill="#111" font-size="20" font-weight="700">Chaîne d'énergie</text><rect x="20" y="165" width="150" height="50" rx="8" fill="#fef3c7" stroke="#111" stroke-width="2"/><text x="95.0" y="197.0" text-anchor="middle" fill="#111" font-size="20">Alimenter</text><polyline points="170,190 205,190" fill="none" stroke="#111" stroke-width="2.2"/><polygon points="194.0,194.9 205,190 194.0,185.1" fill="#111"/><rect x="205" y="165" width="150" height="50" rx="8" fill="#fef3c7" stroke="#111" stroke-width="2"/><text x="280.0" y="197.0" text-anchor="middle" fill="#111" font-size="20">Distribuer</text><polyline points="355,190 390,190" fill="none" stroke="#111" stroke-width="2.2"/><polygon points="379.0,194.9 390,190 379.0,185.1" fill="#111"/><rect x="390" y="165" width="150" height="50" rx="8" fill="#fef3c7" stroke="#111" stroke-width="2"/><text x="465.0" y="197.0" text-anchor="middle" fill="#111" font-size="20">Convertir</text><polyline points="540,190 575,190" fill="none" stroke="#111" stroke-width="2.2"/><polygon points="564.0,194.9 575,190 564.0,185.1" fill="#111"/><rect x="575" y="165" width="150" height="50" rx="8" fill="#fef3c7" stroke="#111" stroke-width="2"/><text x="650.0" y="197.0" text-anchor="middle" fill="#111" font-size="20">Transmettre</text><polyline points="375,95 280,165" fill="none" stroke="#b91c1c" stroke-width="2.2"/><polygon points="285.9,154.6 280,165 291.7,162.4" fill="#b91c1c"/><text x="345" y="140" text-anchor="start" fill="#b91c1c" font-size="20">ordres</text></svg></figure>
+<ul>
+<li><b>SNCC</b> (système numérique de contrôle-commande) : structure programmable qui pilote un procédé industriel, avec interface homme-machine et réseau numérique. Elle s'organise souvent en une carte mère et des cartes filles (robot NAO : 25 axes).</li>
+<li>La commande numérique repose sur des <b>portes logiques</b> et des <b>mémoires</b> : 0 correspond à 0 V, 1 à quelques volts.</li>
+<li><b>FPGA</b> : matrice reprogrammable de cellules logiques (table de calcul + bascule qui mémorise 1 bit), reliées par une matrice de routage.</li>
+<li><b>Microcontrôleur</b> : structure figée contenant processeur, mémoire vive (RAM, effacée à la coupure, pour les variables), mémoire morte (ROM, conservée, pour le programme), bus et périphériques (port série, entrées/sorties, convertisseur analogique-numérique, MLI).</li>
+<li><b>DSP</b> : microcontrôleur spécialisé dans le traitement du signal.</li>
+<li><b>Architecture distribuée</b> ou système d'exploitation embarqué : plus souple, mais coûte du calcul, de l'énergie et du temps de réponse.</li>
+</ul>
+<p>Une information <b>logique</b> vaut vrai ou faux. Une suite de bits forme une information <b>numérique</b> (discrète), à l'opposé d'une grandeur <b>analogique</b> (continue). Numériser = <b>échantillonner</b> (dans le temps) puis <b>quantifier</b> (en valeur).</p>
+</section>
+
+<section class="block" id="numeration">
+<h3>2. Numération</h3>
+<p>On utilise la base 10, la base 2 (binaire) et la base 16 (hexadécimal : chiffres 0 à 9 puis A = 10 jusqu'à F = 15).</p>
+\[ (abcd)_X = a\,X^3+b\,X^2+c\,X+d \]
+<p>Pour passer du décimal à la base \(X\), on divise par \(X\) jusqu'à obtenir un quotient nul, puis on lit les restes du dernier au premier.</p>
+</section>
+
+<section class="block" id="codage">
+<h3>3. Codage</h3>
+<p>1 octet = 8 bits ; ici 1 ko = 1024 octets. Un bon code est court, fiable à la lecture et facile à manipuler.</p>
+<div style="overflow-x:auto"><table><thead><tr><th>Code</th><th>Principe</th><th>Intérêt / limite</th></tr></thead><tbody><tr><td>Binaire naturel</td><td>chaque bit a un poids (1, 2, 4, 8…)</td><td>calculs faciles ; plusieurs bits changent à la fois</td></tr><tr><td>DCB</td><td>4 bits par chiffre décimal : 1664 s'écrit 0001 0110 0110 0100</td><td>pratique pour les afficheurs 7 segments ; plus long</td></tr><tr><td>Gray (binaire réfléchi)</td><td>non pondéré, un seul bit change entre deux voisins</td><td>codeurs absolus : pas de valeur fausse au passage</td></tr><tr><td>ASCII</td><td>un caractère = 1 octet (7 bits utiles) : chiffres 0011xxxx, majuscules 010xxxxx, minuscules 011xxxxx</td><td>A = 01000001, a = 01100001</td></tr><tr><td>p parmi n</td><td>p bits à 1 et n − p bits à 0</td><td>détecte les erreurs ; il faut une table pour décoder</td></tr></tbody></table></div>
+<p><b>Passer du binaire au Gray :</b> on écrit le nombre binaire, on le réécrit décalé d'un rang, on fait le OU exclusif des deux lignes et on supprime le dernier bit.</p>
+<p><b>Code 3 parmi 5</b> (tri postal), \(C_5^3=10\) combinaisons :</p>
+<div style="overflow-x:auto"><table><thead><tr><th>Chiffre</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th></tr></thead><tbody><tr><td>Code</td><td>00111</td><td>01011</td><td>01101</td><td>01110</td><td>10011</td><td>10101</td><td>10110</td><td>11001</td><td>11010</td><td>11100</td></tr></tbody></table></div>
+<div class="warnbox"><span class="lab">Erreur du poly</span> Le poly écrit 10001 pour le chiffre 7. C'est une coquille : il n'y a que deux 1. La seule combinaison manquante est 11001.</div>
+</section>
+
+<section class="block" id="combinatoire">
+<h3>4. Logique combinatoire</h3>
+<p>Un système est <b>combinatoire</b> si chaque état des entrées donne un seul état des sorties. Il est <b>séquentiel</b> si les sorties dépendent aussi de ce qui s'est passé avant : il lui faut des mémoires.</p>
+<p>Exemple : avec un interrupteur, la lampe recopie la position (combinatoire). Avec un bouton poussoir « un appui allume, l'appui suivant éteint », la lampe reste allumée quand on relâche (séquentiel).</p>
+<figure><svg viewBox="0 0 760 235" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Chronogrammes d'un système combinatoire et d'un système séquentiel" style="width:100%;max-width:760px;display:block;margin:12px auto;background:#fff;border-radius:8px" font-family="Segoe UI, sans-serif" font-size="20" fill="#111"><text x="200" y="28" text-anchor="middle" fill="#111" font-size="20" font-weight="700">Combinatoire</text><text x="580" y="28" text-anchor="middle" fill="#111" font-size="20" font-weight="700">Séquentiel</text><polyline points="50,100 365,100" fill="none" stroke="#777" stroke-width="2.2"/><polygon points="354.0,104.9 365,100 354.0,95.1" fill="#777"/><polyline points="50,100 120,100 120,55 160,55 160,100 230,100 230,55 270,55 270,100 350,100" fill="none" stroke="#2563eb" stroke-width="2.6"/><text x="38" y="82" text-anchor="end" fill="#111" font-size="20">e</text><polyline points="430,100 745,100" fill="none" stroke="#777" stroke-width="2.2"/><polygon points="734.0,104.9 745,100 734.0,95.1" fill="#777"/><polyline points="430,100 500,100 500,55 540,55 540,100 610,100 610,55 650,55 650,100 730,100" fill="none" stroke="#2563eb" stroke-width="2.6"/><text x="418" y="82" text-anchor="end" fill="#111" font-size="20">e</text><polyline points="50,185 365,185" fill="none" stroke="#777" stroke-width="2.2"/><polygon points="354.0,189.9 365,185 354.0,180.1" fill="#777"/><polyline points="50,185 120,185 120,140 160,140 160,185 230,185 230,140 270,140 270,185 350,185" fill="none" stroke="#2563eb" stroke-width="2.6"/><text x="38" y="167" text-anchor="end" fill="#111" font-size="20">s</text><polyline points="430,185 745,185" fill="none" stroke="#777" stroke-width="2.2"/><polygon points="734.0,189.9 745,185 734.0,180.1" fill="#777"/><polyline points="430,185 500,185 500,140 610,140 610,185 730,185" fill="none" stroke="#2563eb" stroke-width="2.6"/><text x="418" y="167" text-anchor="end" fill="#111" font-size="20">s</text><polyline points="120,55 120,185" fill="none" stroke="#999" stroke-width="1" stroke-dasharray="5,5"/><polyline points="160,55 160,185" fill="none" stroke="#999" stroke-width="1" stroke-dasharray="5,5"/><polyline points="230,55 230,185" fill="none" stroke="#999" stroke-width="1" stroke-dasharray="5,5"/><polyline points="270,55 270,185" fill="none" stroke="#999" stroke-width="1" stroke-dasharray="5,5"/><polyline points="500,55 500,185" fill="none" stroke="#999" stroke-width="1" stroke-dasharray="5,5"/><polyline points="610,55 610,185" fill="none" stroke="#999" stroke-width="1" stroke-dasharray="5,5"/><text x="200" y="220" text-anchor="middle" fill="#111" font-size="20">s recopie e</text><text x="580" y="220" text-anchor="middle" fill="#111" font-size="20">chaque appui inverse s</text></svg></figure>
+<div class="warnbox"><span class="lab">Erreur du poly</span> Le poly note « la lumière reste allumée (sortie à 0) » au relâchement du bouton : si la lumière reste allumée, la sortie vaut 1.</div>
+<h4>4.1 Algèbre de Boole</h4>
+<p>Trois opérations : NON \(\overline{a}\), ET \(a\cdot b\), OU \(a+b\). Le ET est prioritaire sur le OU.</p>
+<div style="overflow-x:auto"><table><thead><tr><th>Propriété</th><th>Avec OU</th><th>Avec ET</th></tr></thead><tbody><tr><td>Commutativité</td><td>\(a+b=b+a\)</td><td>\(a\cdot b=b\cdot a\)</td></tr><tr><td>Distributivité</td><td>\((a\cdot b)+c=(a+c)\cdot(b+c)\)</td><td>\(a\cdot(b+c)=a\cdot b+a\cdot c\)</td></tr><tr><td>Élément neutre</td><td>\(a+0=a\)</td><td>\(a\cdot 1=a\)</td></tr><tr><td>Élément absorbant</td><td>\(a+1=1\)</td><td>\(a\cdot 0=0\)</td></tr><tr><td>Complémentarité</td><td>\(a+\overline{a}=1\)</td><td>\(a\cdot\overline{a}=0\)</td></tr><tr><td>Idempotence</td><td>\(a+a=a\)</td><td>\(a\cdot a=a\)</td></tr><tr><td>Absorption</td><td>\(a+a\cdot b=a\)</td><td>\(a\cdot(a+b)=a\)</td></tr><tr><td>Allègement</td><td>\(a+\overline{a}\cdot b=a+b\)</td><td>\(a\cdot(\overline{a}+b)=a\cdot b\)</td></tr><tr><td>Inclusion</td><td>\(a\cdot b+a\cdot\overline{b}=a\)</td><td>\((a+b)\cdot(a+\overline{b})=a\)</td></tr></tbody></table></div>
+<div class="rappel"><span class="lab">Théorème de De Morgan</span>
+\[ \overline{a+b}=\overline{a}\cdot\overline{b} \]
+\[ \overline{a\cdot b}=\overline{a}+\overline{b} \]</div>
+<h4>4.2 Représenter une fonction logique</h4>
+<ul>
+<li><b>Équation</b> : somme de produits (somme canonique) ou produit de sommes.</li>
+<li><b>Table de vérité</b> : \(n\) variables donnent \(2^n\) lignes.</li>
+<li><b>Logigramme</b> : assemblage de portes logiques. Un petit rond signifie « complémenté ».</li>
+<li><b>Chronogramme</b> : évolution des variables dans le temps.</li>
+</ul>
+<figure><svg viewBox="0 0 780 270" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Symboles européens des portes logiques" style="width:100%;max-width:780px;display:block;margin:12px auto;background:#fff;border-radius:8px" font-family="Segoe UI, sans-serif" font-size="20" fill="#111"><rect x="60" y="20" width="56" height="70" rx="0" fill="#eef2ff" stroke="#111" stroke-width="2"/><text x="88" y="48" text-anchor="middle" fill="#111" font-size="20">1</text><polyline points="30,55 60,55" fill="none" stroke="#111" stroke-width="2.2"/><circle cx="122" cy="55" r="6" fill="#fff" stroke="#111" stroke-width="2"/><polyline points="128,55 154,55" fill="none" stroke="#111" stroke-width="2.2"/><text x="90" y="120" text-anchor="middle" fill="#111" font-size="20">NON</text><rect x="250" y="20" width="56" height="70" rx="0" fill="#eef2ff" stroke="#111" stroke-width="2"/><text x="278" y="48" text-anchor="middle" fill="#111" font-size="20">≥1</text><polyline points="220,40 250,40" fill="none" stroke="#111" stroke-width="2.2"/><polyline points="220,70 250,70" fill="none" stroke="#111" stroke-width="2.2"/><polyline points="306,55 344,55" fill="none" stroke="#111" stroke-width="2.2"/><text x="280" y="120" text-anchor="middle" fill="#111" font-size="20">OU</text><rect x="440" y="20" width="56" height="70" rx="0" fill="#eef2ff" stroke="#111" stroke-width="2"/><text x="468" y="48" text-anchor="middle" fill="#111" font-size="20">&amp;</text><polyline points="410,40 440,40" fill="none" stroke="#111" stroke-width="2.2"/><polyline points="410,70 440,70" fill="none" stroke="#111" stroke-width="2.2"/><polyline points="496,55 534,55" fill="none" stroke="#111" stroke-width="2.2"/><text x="470" y="120" text-anchor="middle" fill="#111" font-size="20">ET</text><rect x="630" y="20" width="56" height="70" rx="0" fill="#eef2ff" stroke="#111" stroke-width="2"/><text x="658" y="48" text-anchor="middle" fill="#111" font-size="20">≥1</text><polyline points="600,40 630,40" fill="none" stroke="#111" stroke-width="2.2"/><polyline points="600,70 630,70" fill="none" stroke="#111" stroke-width="2.2"/><circle cx="692" cy="55" r="6" fill="#fff" stroke="#111" stroke-width="2"/><polyline points="698,55 724,55" fill="none" stroke="#111" stroke-width="2.2"/><text x="660" y="120" text-anchor="middle" fill="#111" font-size="20">NON OU</text><rect x="60" y="150" width="56" height="70" rx="0" fill="#eef2ff" stroke="#111" stroke-width="2"/><text x="88" y="178" text-anchor="middle" fill="#111" font-size="20">&amp;</text><polyline points="30,170 60,170" fill="none" stroke="#111" stroke-width="2.2"/><polyline points="30,200 60,200" fill="none" stroke="#111" stroke-width="2.2"/><circle cx="122" cy="185" r="6" fill="#fff" stroke="#111" stroke-width="2"/><polyline points="128,185 154,185" fill="none" stroke="#111" stroke-width="2.2"/><text x="90" y="250" text-anchor="middle" fill="#111" font-size="20">NON ET</text><rect x="250" y="150" width="56" height="70" rx="0" fill="#eef2ff" stroke="#111" stroke-width="2"/><text x="278" y="178" text-anchor="middle" fill="#111" font-size="20">=1</text><polyline points="220,170 250,170" fill="none" stroke="#111" stroke-width="2.2"/><polyline points="220,200 250,200" fill="none" stroke="#111" stroke-width="2.2"/><polyline points="306,185 344,185" fill="none" stroke="#111" stroke-width="2.2"/><text x="280" y="250" text-anchor="middle" fill="#111" font-size="20">OU exclusif</text><rect x="440" y="150" width="56" height="70" rx="0" fill="#eef2ff" stroke="#111" stroke-width="2"/><text x="468" y="178" text-anchor="middle" fill="#111" font-size="20">=1</text><polyline points="410,170 440,170" fill="none" stroke="#111" stroke-width="2.2"/><polyline points="410,200 440,200" fill="none" stroke="#111" stroke-width="2.2"/><circle cx="502" cy="185" r="6" fill="#fff" stroke="#111" stroke-width="2"/><polyline points="508,185 534,185" fill="none" stroke="#111" stroke-width="2.2"/><text x="470" y="250" text-anchor="middle" fill="#111" font-size="20">Identité</text></svg></figure>
+<p><b>Fronts :</b> le front montant \(\uparrow b\) est vrai à l'instant où \(b\) passe de 0 à 1, le front descendant \(\downarrow b\) quand \(b\) passe de 1 à 0. Leur durée est théoriquement nulle.</p>
+<figure><svg viewBox="0 0 720 225" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Fronts montants et descendants d'une variable b" style="width:100%;max-width:720px;display:block;margin:12px auto;background:#fff;border-radius:8px" font-family="Segoe UI, sans-serif" font-size="20" fill="#111"><polyline points="70,70 685,70" fill="none" stroke="#777" stroke-width="2.2"/><polygon points="674.0,74.9 685,70 674.0,65.1" fill="#777"/><polyline points="70,70 130,70 130,25 210,25 210,70 330,70 330,25 470,25 470,70 540,70 540,25 610,25 610,70 670,70" fill="none" stroke="#2563eb" stroke-width="2.6"/><text x="58" y="52" text-anchor="end" fill="#111" font-size="20">b</text><polyline points="70,140 685,140" fill="none" stroke="#777" stroke-width="2.2"/><polygon points="674.0,144.9 685,140 674.0,135.1" fill="#777"/><text x="58" y="122" text-anchor="end" fill="#111" font-size="20">↑b</text><polyline points="130,140 130,95" fill="none" stroke="#dc2626" stroke-width="3"/><polyline points="330,140 330,95" fill="none" stroke="#dc2626" stroke-width="3"/><polyline points="540,140 540,95" fill="none" stroke="#dc2626" stroke-width="3"/><polyline points="70,210 685,210" fill="none" stroke="#777" stroke-width="2.2"/><polygon points="674.0,214.9 685,210 674.0,205.1" fill="#777"/><text x="58" y="192" text-anchor="end" fill="#111" font-size="20">↓b</text><polyline points="210,210 210,165" fill="none" stroke="#dc2626" stroke-width="3"/><polyline points="470,210 470,165" fill="none" stroke="#dc2626" stroke-width="3"/><polyline points="610,210 610,165" fill="none" stroke="#dc2626" stroke-width="3"/><polyline points="130,25 130,210" fill="none" stroke="#bbb" stroke-width="1" stroke-dasharray="4,5"/><polyline points="330,25 330,210" fill="none" stroke="#bbb" stroke-width="1" stroke-dasharray="4,5"/><polyline points="540,25 540,210" fill="none" stroke="#bbb" stroke-width="1" stroke-dasharray="4,5"/><polyline points="210,25 210,210" fill="none" stroke="#bbb" stroke-width="1" stroke-dasharray="4,5"/><polyline points="470,25 470,210" fill="none" stroke="#bbb" stroke-width="1" stroke-dasharray="4,5"/><polyline points="610,25 610,210" fill="none" stroke="#bbb" stroke-width="1" stroke-dasharray="4,5"/></svg></figure>
+</section>
+
+<section class="block" id="sequentiel">
+<h3>5. Logique séquentielle</h3>
+<p>Un système séquentiel mémorise une information : son <b>état</b> \(\vec X\). La sortie dépend de l'état et des entrées, et le nouvel état dépend des entrées et de l'ancien état.</p>
+\[ \vec S=f(\vec X,\vec E) \]
+\[ \vec X(t)=g\big(\vec E(t),\vec X(t-\Delta t)\big) \]
+<p>La table de vérité ne suffit plus : on utilise le chronogramme ou les diagrammes SysML.</p>
+<h4>5.1 Diagramme de séquence</h4>
+<p>Il montre les messages échangés entre acteurs et système dans l'ordre chronologique (le temps descend). Opérateurs : <b>loop</b> (boucle), <b>opt</b> (si la condition est vraie), <b>alt</b> (un cas parmi plusieurs), <b>par</b> (en parallèle), <b>ref</b> (renvoi à un autre diagramme).</p>
+<figure><svg viewBox="0 0 700 390" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Éléments d'un diagramme de séquence" style="width:100%;max-width:700px;display:block;margin:12px auto;background:#fff;border-radius:8px" font-family="Segoe UI, sans-serif" font-size="20" fill="#111"><rect x="110" y="10" width="140" height="40" rx="0" fill="#dcfce7" stroke="#111" stroke-width="2"/><text x="180.0" y="37.0" text-anchor="middle" fill="#111" font-size="20">Acteur</text><rect x="450" y="10" width="140" height="40" rx="0" fill="#dcfce7" stroke="#111" stroke-width="2"/><text x="520.0" y="37.0" text-anchor="middle" fill="#111" font-size="20">Système</text><polyline points="180,50 180,380" fill="none" stroke="#111" stroke-width="2.2" stroke-dasharray="6,6"/><polyline points="520,50 520,380" fill="none" stroke="#111" stroke-width="2.2" stroke-dasharray="6,6"/><polyline points="180,95 520,95" fill="none" stroke="#111" stroke-width="2.2"/><polygon points="509.0,99.9 520,95 509.0,90.1" fill="#111"/><text x="350" y="85" text-anchor="middle" fill="#111" font-size="19">message synchrone (attend la réponse)</text><polyline points="520,145 180,145" fill="none" stroke="#111" stroke-width="2.2" stroke-dasharray="8,6"/><polyline points="191.0,140.1 180,145 191.0,149.9" fill="none" stroke="#111" stroke-width="2.2"/><text x="350" y="135" text-anchor="middle" fill="#111" font-size="19">réponse</text><polyline points="180,195 520,195" fill="none" stroke="#111" stroke-width="2.2"/><polyline points="509.0,199.9 520,195 509.0,190.1" fill="none" stroke="#111" stroke-width="2.2"/><text x="350" y="185" text-anchor="middle" fill="#111" font-size="19">message asynchrone</text><polyline points="520,225 590,225 590,260 520,260" fill="none" stroke="#111" stroke-width="2.2"/><polygon points="531.0,255.1 520,260 531.0,264.9" fill="#111"/><text x="600" y="250" text-anchor="start" fill="#111" font-size="19">réflexif</text><rect x="120" y="285" width="460" height="85" fill="none" stroke="#111" stroke-width="1.8"/><rect x="120" y="285" width="55" height="28" rx="0" fill="#fef3c7" stroke="#111" stroke-width="2"/><text x="147.5" y="306.0" text-anchor="middle" fill="#111" font-size="19">alt</text><text x="200" y="308" text-anchor="start" fill="#111" font-size="19">[condition]</text><polyline points="120,330 580,330" fill="none" stroke="#111" stroke-width="2.2" stroke-dasharray="8,6"/><text x="200" y="355" text-anchor="start" fill="#111" font-size="19">[sinon]</text></svg></figure>
+<h4>5.2 Diagramme d'états</h4>
+<ul>
+<li>Un <b>état</b> est une situation qui dure. Un rond noir marque l'état initial, un rond noir entouré l'état final.</li>
+<li>Une <b>transition</b> (flèche) est franchie sur un événement, avec éventuellement une condition de garde entre crochets et un effet après « / ».</li>
+<li>Événements temporels : <b>after(x s)</b> (au bout de x secondes), <b>at(h)</b> (à l'heure h), <b>when(x = xc)</b> (quand la valeur est atteinte).</li>
+<li>Flèche sans texte : on passe à la suite dès que l'activité de l'état est finie.</li>
+<li>Dans un état : <b>entry</b> / action faite en entrant, <b>do</b> / activité faite tant qu'on y reste, <b>exit</b> / action faite en sortant.</li>
+<li>Un état <b>composite</b> contient son propre diagramme, avec son état initial.</li>
+</ul>
+<p>Les deux diagrammes du TD (plus bas) montrent cette syntaxe sur un exemple complet.</p>
+<h4>5.3 Diagramme d'activités (hors programme)</h4>
+<p>Il décrit l'enchaînement des actions, comme un algorigramme : losange pour un choix, barres « fork » et « join » pour les actions en parallèle.</p>
+</section>
+
+<h2 id="app" class="part">Partie 2 — Exemples du cours (corrigés)</h2>
+<p>Ces exemples sont laissés vides dans le poly. Les corrections sont rédigées par nous.</p>
+<section class="block" id="exos">
+<div class="exo-card" id="app-1">
+<div class="exo-head">Exemple 1 — Changements de base</div>
+<div class="exo-body">
+<p class="enonce">Convertir \((1011)_2\) et \((A3B)_{16}\) en décimal, puis 87 en binaire et en hexadécimal, et 200 en hexadécimal.</p>
+<p class="q">1) (1011) en base 2</p>
+<div class="rappel"><span class="lab">Rappel · écriture en base X</span>\[ (abcd)_X=aX^3+bX^2+cX+d \]</div>
+\[ (1011)_2=1\times 8+0\times 4+1\times 2+1 \]
+<div class="res">\((1011)_2=11\)</div>
+<p class="q">2) (A3B) en base 16</p>
+<p class="etape">Étape 1 : traduire les lettres</p>
+<p>A vaut 10 et B vaut 11.</p>
+<p class="etape">Étape 2 : appliquer les poids</p>
+\[ (A3B)_{16}=10\times 256+3\times 16+11 \]
+<div class="res">\((A3B)_{16}=2619\)</div>
+<p class="q">3) 87 en binaire et en hexadécimal</p>
+<p class="etape">Étape 1 : décomposer en puissances de 2</p>
+\[ 87=64+16+4+2+1 \]
+<div class="res">\(87=(1010111)_2\)</div>
+<p class="etape">Étape 2 : regrouper les bits par 4</p>
+<p>0101 vaut 5 et 0111 vaut 7.</p>
+<div class="res">\(87=(57)_{16}\)</div>
+<p class="q">4) 200 en hexadécimal</p>
+<p class="etape">Étape 1 : diviser par 16</p>
+\[ 200=12\times 16+8 \]
+<p>Le chiffre 12 s'écrit C.</p>
+<div class="res">\(200=(C8)_{16}\)</div>
+</div>
+</div>
+<div class="exo-card" id="app-2">
+<div class="exo-head">Exemple 2 — Coder « 19ans » en ASCII</div>
+<div class="exo-body">
+<p class="enonce">Écrire la chaîne de caractères « 19ans » en code ASCII. Combien d'octets occupe-t-elle ?</p>
+<p class="q">1) Code de chaque caractère</p>
+<p class="etape">Étape 1 : choisir le préfixe</p>
+<p>Un chiffre commence par 0011, suivi du chiffre en binaire sur 4 bits. Une minuscule commence par 011, suivie du rang de la lettre dans l'alphabet sur 5 bits.</p>
+<p class="etape">Étape 2 : écrire les cinq octets</p>
+<div style="overflow-x:auto"><table><thead><tr><th>Caractère</th><th>Valeur codée</th><th>Octet</th></tr></thead><tbody><tr><td>1</td><td>1</td><td>00110001</td></tr><tr><td>9</td><td>9</td><td>00111001</td></tr><tr><td>a</td><td>1re lettre</td><td>01100001</td></tr><tr><td>n</td><td>14e lettre</td><td>01101110</td></tr><tr><td>s</td><td>19e lettre</td><td>01110011</td></tr></tbody></table></div><div class="res">La chaîne occupe 5 octets, soit 40 bits.</div>
+</div>
+</div>
+<div class="exo-card" id="app-3">
+<div class="exo-head">Exemple 3 — Écrire 26 en code Gray</div>
+<div class="exo-body">
+<p class="enonce">Donner le code Gray du nombre 26.</p>
+<p class="q">1) Conversion</p>
+<p class="etape">Étape 1 : écrire 26 en binaire</p>
+\[ 26=16+8+2=(11010)_2 \]
+<p class="etape">Étape 2 : OU exclusif avec le même nombre décalé</p>
+<div style="overflow-x:auto"><table><thead><tr><th></th><th>bit 1</th><th>bit 2</th><th>bit 3</th><th>bit 4</th><th>bit 5</th><th>bit en trop</th></tr></thead><tbody><tr><td>binaire</td><td>1</td><td>1</td><td>0</td><td>1</td><td>0</td><td></td></tr><tr><td>décalé</td><td>0</td><td>1</td><td>1</td><td>0</td><td>1</td><td>0</td></tr><tr><td>OU exclusif</td><td>1</td><td>0</td><td>1</td><td>1</td><td>1</td><td>supprimé</td></tr></tbody></table></div><div class="res">26 s'écrit 10111 en code Gray.</div>
+</div>
+</div>
+<div class="exo-card" id="app-4">
+<div class="exo-head">Exemple 4 — Lire un code postal en barres</div>
+<div class="exo-body">
+<p class="enonce">Indiquer le code postal correspondant à ce code à barres (code 3 parmi 5).</p>
+<figure><img src="c06-img/postal.png" alt="Code à barres postal à décoder"></figure><p class="q">1) Décodage</p>
+<p class="etape">Étape 1 : trouver le sens de lecture</p>
+<p>Sur l'enveloppe modèle du poly (26340), les chiffres apparaissent dans l'ordre 0, 4, 3, 6, 2 : le code se lit <b>de droite à gauche</b>.</p>
+<p class="etape">Étape 2 : découper</p>
+<p>Chaque chiffre occupe 5 positions, suivies d'une barre de séparation. Une barre noire vaut 1, un vide (barre transparente) vaut 0.</p>
+<p class="etape">Étape 3 : lire chaque groupe de droite à gauche</p>
+<div style="overflow-x:auto"><table><thead><tr><th>Groupe (en partant de la droite)</th><th>1er</th><th>2e</th><th>3e</th><th>4e</th><th>5e</th></tr></thead><tbody><tr><td>5 bits lus</td><td>11100</td><td>01011</td><td>10110</td><td>10101</td><td>00111</td></tr><tr><td>Chiffre</td><td>9</td><td>1</td><td>6</td><td>5</td><td>0</td></tr></tbody></table></div><div class="res">Le code postal est <b>91650</b>.</div>
+</div>
+</div>
+<div class="exo-card" id="app-5">
+<div class="exo-head">Exemple 5 — Table de vérité de De Morgan</div>
+<div class="exo-body">
+<p class="enonce">Compléter les tables de vérité du théorème de De Morgan.</p>
+<p class="q">1) Table complétée</p>
+<p class="etape">Étape 1 : remplir colonne par colonne</p>
+<div style="overflow-x:auto"><table><thead><tr><th>\(a\)</th><th>\(b\)</th><th>\(\overline a\)</th><th>\(\overline b\)</th><th>\(\overline{a\cdot b}\)</th><th>\(\overline a+\overline b\)</th><th>\(\overline{a+b}\)</th><th>\(\overline a\cdot\overline b\)</th></tr></thead><tbody><tr><td>0</td><td>0</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td></tr><tr><td>0</td><td>1</td><td>1</td><td>0</td><td>1</td><td>1</td><td>0</td><td>0</td></tr><tr><td>1</td><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr><td>1</td><td>0</td><td>0</td><td>1</td><td>1</td><td>1</td><td>0</td><td>0</td></tr></tbody></table></div><div class="res">Les colonnes 5 et 6 sont identiques : \(\overline{a\cdot b}=\overline a+\overline b\). Les colonnes 7 et 8 aussi : \(\overline{a+b}=\overline a\cdot\overline b\).</div>
+</div>
+</div>
+<div class="exo-card" id="app-6">
+<div class="exo-head">Exemple 6 — Complémenter deux expressions</div>
+<div class="exo-body">
+<p class="enonce">Déterminer \(\overline P\) et \(\overline Q\) pour \(P=x\cdot y\cdot(z+\overline l)\) et \(Q=\overline x\cdot\overline y+y+x\cdot t\).</p>
+<p class="q">1) Complément de P</p>
+<div class="rappel"><span class="lab">Rappel · De Morgan</span>\[ \overline{a\cdot b}=\overline a+\overline b \qquad \overline{a+b}=\overline a\cdot\overline b \]</div>
+<p class="etape">Étape 1 : casser le produit</p>
+\[ \overline P=\overline x+\overline y+\overline{(z+\overline l)} \]
+<p class="etape">Étape 2 : casser la somme</p>
+<div class="res">\[ \overline P=\overline x+\overline y+\overline z\cdot l \]</div>
+<p class="q">2) Complément de Q</p>
+<p class="etape">Étape 1 : simplifier Q avec l'allègement</p>
+\[ \overline x\cdot\overline y+y=\overline x+y \]
+\[ Q=\overline x+x\cdot t+y \]
+\[ Q=\overline x+t+y \]
+<p class="etape">Étape 2 : appliquer De Morgan</p>
+<div class="res">\[ \overline Q=x\cdot\overline t\cdot\overline y \]</div>
+</div>
+</div>
+<div class="exo-card" id="app-7">
+<div class="exo-head">Exemple 7 — Somme canonique</div>
+<div class="exo-body">
+<p class="enonce">Une sortie \(S\) vaut 1 pour les entrées \((a,b)=(0,1)\) et \((1,1)\), et 0 sinon. Donner son équation.</p>
+<p class="q">1) Équation de S</p>
+<p class="etape">Étape 1 : un produit par ligne où S vaut 1</p>
+\[ S=\overline a\cdot b+a\cdot b \]
+<p class="etape">Étape 2 : factoriser par b</p>
+\[ S=(\overline a+a)\cdot b \]
+<div class="res">\(S=b\)</div>
+</div>
+</div>
+</section>
+
+<h2 id="td" class="part">Partie 3 — Correction du TD</h2>
+<p>Corrections appuyées sur les corrigés Bigeard « Systèmes à événements discrets » (combinatoire et séquentiel), réexpliquées par étapes.</p>
+<section class="block">
+<h3>Logique combinatoire</h3>
+<div class="exo-card" id="td-ex1">
+<div class="exo-head">Exercice 1 — Imprimante</div>
+<div class="exo-body">
+<figure><img src="c06-img/ex1.png" alt="Énoncé de l'exercice 1 : imprimante"></figure>
+<p class="enonce">Exercice 1 : imprimante (avance du papier).</p>
+<p class="q">1) Équation logique de P</p>
+<p class="etape">Étape 1 : traduire le cahier des charges</p>
+<ul><li>Le papier défile si on appuie sur la touche : \(a\).</li>
+<li>Il défile aussi si on imprime ET qu'une feuille est présente : \(b\cdot c\).</li></ul>
+<p class="etape">Étape 2 : réunir les deux cas avec un OU</p>
+<div class="res">\[ P=a+b\cdot c \]</div>
+<p class="q">2) Logigramme</p>
+<p class="etape">Étape 1 : placer le ET puis le OU</p>
+<p>Le ET est prioritaire : on calcule d'abord \(b\cdot c\), puis on fait le OU avec \(a\).</p>
+<figure><svg viewBox="0 0 760 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Logigramme de P = a + b·c" style="width:100%;max-width:760px;display:block;margin:12px auto;background:#fff;border-radius:8px" font-family="Segoe UI, sans-serif" font-size="20" fill="#111"><rect x="250" y="110" width="56" height="70" rx="0" fill="#eef2ff" stroke="#111" stroke-width="2"/><text x="278" y="138" text-anchor="middle" fill="#111" font-size="20">&amp;</text><polyline points="220,130 250,130" fill="none" stroke="#111" stroke-width="2.2"/><polyline points="220,160 250,160" fill="none" stroke="#111" stroke-width="2.2"/><polyline points="306,145 344,145" fill="none" stroke="#111" stroke-width="2.2"/><rect x="470" y="45" width="56" height="70" rx="0" fill="#eef2ff" stroke="#111" stroke-width="2"/><text x="498" y="73" text-anchor="middle" fill="#111" font-size="20">≥1</text><polyline points="440,65 470,65" fill="none" stroke="#111" stroke-width="2.2"/><polyline points="440,95 470,95" fill="none" stroke="#111" stroke-width="2.2"/><polyline points="526,80 564,80" fill="none" stroke="#111" stroke-width="2.2"/><text x="80" y="72" text-anchor="middle" fill="#111" font-size="20" font-weight="700">a</text><polyline points="95,65 440,65" fill="none" stroke="#111" stroke-width="2.2"/><text x="80" y="137" text-anchor="middle" fill="#111" font-size="20" font-weight="700">b</text><polyline points="95,130 220,130" fill="none" stroke="#111" stroke-width="2.2"/><text x="80" y="167" text-anchor="middle" fill="#111" font-size="20" font-weight="700">c</text><polyline points="95,160 220,160" fill="none" stroke="#111" stroke-width="2.2"/><polyline points="344,145 390,145 390,95 440,95" fill="none" stroke="#111" stroke-width="2.2"/><text x="400" y="170" text-anchor="start" fill="#111" font-size="20">b·c</text><text x="600" y="87" text-anchor="start" fill="#111" font-size="20" font-weight="700">P = a + b·c</text></svg></figure>
+</div>
+</div>
+<div class="exo-card" id="td-ex2">
+<div class="exo-head">Exercice 2 — Code barres</div>
+<div class="exo-body">
+<figure><img src="c06-img/ex2.png" alt="Énoncé de l'exercice 2 : code barres 2 parmi 5 entrelacé"></figure>
+<p class="enonce">Exercice 2 : code barres « 2 parmi 5 entrelacé ».</p>
+<p class="q">1) Compléter le tableau</p>
+<p class="etape">Étape 1 : écrire le chiffre avec les poids 1, 2, 4, 7</p>
+<p>On cherche les poids dont la somme donne le chiffre. Par exemple \(5=1+4\) et \(9=2+7\).</p>
+<p class="etape">Étape 2 : ajuster avec le bit de contrôle e</p>
+<p>Il faut exactement deux bits à 1. Si un seul poids est utilisé (1, 2, 4, 7), on met \(e=1\). Sinon \(e=0\).</p>
+<p class="etape">Étape 3 : trouver le code de 0</p>
+<p>Il y a \(C_5^2=10\) combinaisons pour 10 chiffres. La seule qui reste est 00110.</p>
+<div style="overflow-x:auto"><table><thead><tr><th>Chiffre</th><th>a (1)</th><th>b (2)</th><th>c (4)</th><th>d (7)</th><th>e</th><th>S3 S2 S1 S0</th></tr></thead><tbody><tr><td>0</td><td>0</td><td>0</td><td>1</td><td>1</td><td>0</td><td>0000</td></tr><tr><td>1</td><td>1</td><td>0</td><td>0</td><td>0</td><td>1</td><td>0001</td></tr><tr><td>2</td><td>0</td><td>1</td><td>0</td><td>0</td><td>1</td><td>0010</td></tr><tr><td>3</td><td>1</td><td>1</td><td>0</td><td>0</td><td>0</td><td>0011</td></tr><tr><td>4</td><td>0</td><td>0</td><td>1</td><td>0</td><td>1</td><td>0100</td></tr><tr><td>5</td><td>1</td><td>0</td><td>1</td><td>0</td><td>0</td><td>0101</td></tr><tr><td>6</td><td>0</td><td>1</td><td>1</td><td>0</td><td>0</td><td>0110</td></tr><tr><td>7</td><td>0</td><td>0</td><td>0</td><td>1</td><td>1</td><td>0111</td></tr><tr><td>8</td><td>1</td><td>0</td><td>0</td><td>1</td><td>0</td><td>1000</td></tr><tr><td>9</td><td>0</td><td>1</td><td>0</td><td>1</td><td>0</td><td>1001</td></tr></tbody></table></div>
+<div class="res">0 : 00110 ; 4 : 00101 ; 5 : 10100 ; 6 : 01100 ; 7 : 00011 ; 8 : 10010 ; 9 : 01010 (ordre abcde).</div>
+<p class="q">2) Numéro du titulaire</p>
+<p class="etape">Étape 1 : retirer le début et la fin</p>
+<p>Les 4 premiers éléments (2 barres et 2 espaces étroits) sont l'entête. Les 3 derniers (barre large, espace, barre étroite) ferment le code.</p>
+<p class="etape">Étape 2 : lire par paquets de 5 barres et 5 espaces</p>
+<p>Les barres noires donnent le chiffre impair, les espaces intercalés donnent le chiffre pair. Large = 1, étroit = 0.</p>
+<figure><svg viewBox="0 0 760 440" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Lecture des trois paires de chiffres : barres et espaces" style="width:100%;max-width:760px;display:block;margin:12px auto;background:#fff;border-radius:8px" font-family="Segoe UI, sans-serif" font-size="20" fill="#111"><text x="15" y="45" text-anchor="start" fill="#111" font-size="20" font-weight="700">C5 = 0</text><text x="15" y="125" text-anchor="start" fill="#b91c1c" font-size="20" font-weight="700">C4 = 1</text><rect x="150" y="55" width="20" height="45" fill="#111"/><text x="160.0" y="45" text-anchor="middle" fill="#111" font-size="20" font-weight="700">0</text><text x="192.0" y="125" text-anchor="middle" fill="#b91c1c" font-size="20" font-weight="700">1</text><rect x="214" y="55" width="20" height="45" fill="#111"/><text x="224.0" y="45" text-anchor="middle" fill="#111" font-size="20" font-weight="700">0</text><text x="244.0" y="125" text-anchor="middle" fill="#b91c1c" font-size="20" font-weight="700">0</text><rect x="254" y="55" width="44" height="45" fill="#111"/><text x="276.0" y="45" text-anchor="middle" fill="#111" font-size="20" font-weight="700">1</text><text x="308.0" y="125" text-anchor="middle" fill="#b91c1c" font-size="20" font-weight="700">0</text><rect x="318" y="55" width="44" height="45" fill="#111"/><text x="340.0" y="45" text-anchor="middle" fill="#111" font-size="20" font-weight="700">1</text><text x="372.0" y="125" text-anchor="middle" fill="#b91c1c" font-size="20" font-weight="700">0</text><rect x="382" y="55" width="20" height="45" fill="#111"/><text x="392.0" y="45" text-anchor="middle" fill="#111" font-size="20" font-weight="700">0</text><text x="424.0" y="125" text-anchor="middle" fill="#b91c1c" font-size="20" font-weight="700">1</text><text x="15" y="195" text-anchor="start" fill="#111" font-size="20" font-weight="700">C3 = 1</text><text x="15" y="275" text-anchor="start" fill="#b91c1c" font-size="20" font-weight="700">C2 = 4</text><rect x="150" y="205" width="44" height="45" fill="#111"/><text x="172.0" y="195" text-anchor="middle" fill="#111" font-size="20" font-weight="700">1</text><text x="204.0" y="275" text-anchor="middle" fill="#b91c1c" font-size="20" font-weight="700">0</text><rect x="214" y="205" width="20" height="45" fill="#111"/><text x="224.0" y="195" text-anchor="middle" fill="#111" font-size="20" font-weight="700">0</text><text x="244.0" y="275" text-anchor="middle" fill="#b91c1c" font-size="20" font-weight="700">0</text><rect x="254" y="205" width="20" height="45" fill="#111"/><text x="264.0" y="195" text-anchor="middle" fill="#111" font-size="20" font-weight="700">0</text><text x="296.0" y="275" text-anchor="middle" fill="#b91c1c" font-size="20" font-weight="700">1</text><rect x="318" y="205" width="20" height="45" fill="#111"/><text x="328.0" y="195" text-anchor="middle" fill="#111" font-size="20" font-weight="700">0</text><text x="348.0" y="275" text-anchor="middle" fill="#b91c1c" font-size="20" font-weight="700">0</text><rect x="358" y="205" width="44" height="45" fill="#111"/><text x="380.0" y="195" text-anchor="middle" fill="#111" font-size="20" font-weight="700">1</text><text x="424.0" y="275" text-anchor="middle" fill="#b91c1c" font-size="20" font-weight="700">1</text><text x="15" y="345" text-anchor="start" fill="#111" font-size="20" font-weight="700">C1 = 4</text><text x="15" y="425" text-anchor="start" fill="#b91c1c" font-size="20" font-weight="700">C0 = 0</text><rect x="150" y="355" width="20" height="45" fill="#111"/><text x="160.0" y="345" text-anchor="middle" fill="#111" font-size="20" font-weight="700">0</text><text x="180.0" y="425" text-anchor="middle" fill="#b91c1c" font-size="20" font-weight="700">0</text><rect x="190" y="355" width="20" height="45" fill="#111"/><text x="200.0" y="345" text-anchor="middle" fill="#111" font-size="20" font-weight="700">0</text><text x="220.0" y="425" text-anchor="middle" fill="#b91c1c" font-size="20" font-weight="700">0</text><rect x="230" y="355" width="44" height="45" fill="#111"/><text x="252.0" y="345" text-anchor="middle" fill="#111" font-size="20" font-weight="700">1</text><text x="296.0" y="425" text-anchor="middle" fill="#b91c1c" font-size="20" font-weight="700">1</text><rect x="318" y="355" width="20" height="45" fill="#111"/><text x="328.0" y="345" text-anchor="middle" fill="#111" font-size="20" font-weight="700">0</text><text x="360.0" y="425" text-anchor="middle" fill="#b91c1c" font-size="20" font-weight="700">1</text><rect x="382" y="355" width="44" height="45" fill="#111"/><text x="404.0" y="345" text-anchor="middle" fill="#111" font-size="20" font-weight="700">1</text><text x="436.0" y="425" text-anchor="middle" fill="#b91c1c" font-size="20" font-weight="700">0</text><text x="590" y="45" text-anchor="start" fill="#111" font-size="19">barres (noir)</text><text x="590" y="125" text-anchor="start" fill="#b91c1c" font-size="19">espaces (rouge)</text></svg></figure><div class="res">Le numéro du titulaire est <b>011440</b>.</div>
+</div>
+</div>
+<div class="exo-card" id="td-ex3">
+<div class="exo-head">Exercice 3 — Girouette électronique : le codeur</div>
+<div class="exo-body">
+<figure><img src="c06-img/ex3a.png" alt="Énoncé de l'exercice 3 : girouette, questions 1 et 2"></figure>
+<p class="enonce">Exercice 3 : girouette électronique, questions 1 et 2.</p>
+<p class="q">1) Pourquoi 3 diodes ?</p>
+<div class="rappel"><span class="lab">Rappel · nombre de combinaisons</span>\[ n \text{ bits} \Rightarrow 2^n \text{ combinaisons} \]</div>
+<p class="etape">Étape 1 : compter les directions</p>
+\[ 2^3=8 \]
+<div class="res">Il y a 8 directions à distinguer : 3 diodes (3 pistes) suffisent exactement.</div>
+<p class="q">2) Disque en code Gray et intérêt</p>
+<p class="etape">Étape 1 : partir de N et NE, déjà donnés</p>
+<p>N vaut 000 et NE vaut 001. On avance ensuite en ne changeant qu'un seul bit à chaque secteur.</p>
+<figure><svg viewBox="0 0 760 480" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Disque codé en Gray à 8 secteurs et 3 pistes" style="width:100%;max-width:760px;display:block;margin:12px auto;background:#fff;border-radius:8px" font-family="Segoe UI, sans-serif" font-size="20" fill="#111"><path d="M 311.1 73.7 A 180 180 0 0 1 448.9 73.7 L 431.7 115.3 A 135 135 0 0 0 328.3 115.3 Z" fill="#fff" stroke="#64748b" stroke-width="1.5"/><path d="M 328.3 115.3 A 135 135 0 0 1 431.7 115.3 L 414.4 156.9 A 90 90 0 0 0 345.6 156.9 Z" fill="#fff" stroke="#64748b" stroke-width="1.5"/><path d="M 345.6 156.9 A 90 90 0 0 1 414.4 156.9 L 397.2 198.4 A 45 45 0 0 0 362.8 198.4 Z" fill="#fff" stroke="#64748b" stroke-width="1.5"/><text x="380.0" y="35.0" text-anchor="middle" fill="#111" font-size="20" font-weight="700">N</text><path d="M 448.9 73.7 A 180 180 0 0 1 546.3 171.1 L 504.7 188.3 A 135 135 0 0 0 431.7 115.3 Z" fill="#1e293b" stroke="#64748b" stroke-width="1.5"/><path d="M 431.7 115.3 A 135 135 0 0 1 504.7 188.3 L 463.1 205.6 A 90 90 0 0 0 414.4 156.9 Z" fill="#fff" stroke="#64748b" stroke-width="1.5"/><path d="M 414.4 156.9 A 90 90 0 0 1 463.1 205.6 L 421.6 222.8 A 45 45 0 0 0 397.2 198.4 Z" fill="#fff" stroke="#64748b" stroke-width="1.5"/><text x="529.9066376115481" y="97.09336238845191" text-anchor="middle" fill="#111" font-size="20" font-weight="700">NE</text><path d="M 546.3 171.1 A 180 180 0 0 1 546.3 308.9 L 504.7 291.7 A 135 135 0 0 0 504.7 188.3 Z" fill="#1e293b" stroke="#64748b" stroke-width="1.5"/><path d="M 504.7 188.3 A 135 135 0 0 1 504.7 291.7 L 463.1 274.4 A 90 90 0 0 0 463.1 205.6 Z" fill="#1e293b" stroke="#64748b" stroke-width="1.5"/><path d="M 463.1 205.6 A 90 90 0 0 1 463.1 274.4 L 421.6 257.2 A 45 45 0 0 0 421.6 222.8 Z" fill="#fff" stroke="#64748b" stroke-width="1.5"/><text x="592.0" y="247.0" text-anchor="middle" fill="#111" font-size="20" font-weight="700">E</text><path d="M 546.3 308.9 A 180 180 0 0 1 448.9 406.3 L 431.7 364.7 A 135 135 0 0 0 504.7 291.7 Z" fill="#fff" stroke="#64748b" stroke-width="1.5"/><path d="M 504.7 291.7 A 135 135 0 0 1 431.7 364.7 L 414.4 323.1 A 90 90 0 0 0 463.1 274.4 Z" fill="#1e293b" stroke="#64748b" stroke-width="1.5"/><path d="M 463.1 274.4 A 90 90 0 0 1 414.4 323.1 L 397.2 281.6 A 45 45 0 0 0 421.6 257.2 Z" fill="#fff" stroke="#64748b" stroke-width="1.5"/><text x="529.9066376115481" y="396.9066376115481" text-anchor="middle" fill="#111" font-size="20" font-weight="700">SE</text><path d="M 448.9 406.3 A 180 180 0 0 1 311.1 406.3 L 328.3 364.7 A 135 135 0 0 0 431.7 364.7 Z" fill="#fff" stroke="#64748b" stroke-width="1.5"/><path d="M 431.7 364.7 A 135 135 0 0 1 328.3 364.7 L 345.6 323.1 A 90 90 0 0 0 414.4 323.1 Z" fill="#1e293b" stroke="#64748b" stroke-width="1.5"/><path d="M 414.4 323.1 A 90 90 0 0 1 345.6 323.1 L 362.8 281.6 A 45 45 0 0 0 397.2 281.6 Z" fill="#1e293b" stroke="#64748b" stroke-width="1.5"/><text x="380.0" y="459.0" text-anchor="middle" fill="#111" font-size="20" font-weight="700">S</text><path d="M 311.1 406.3 A 180 180 0 0 1 213.7 308.9 L 255.3 291.7 A 135 135 0 0 0 328.3 364.7 Z" fill="#1e293b" stroke="#64748b" stroke-width="1.5"/><path d="M 328.3 364.7 A 135 135 0 0 1 255.3 291.7 L 296.9 274.4 A 90 90 0 0 0 345.6 323.1 Z" fill="#1e293b" stroke="#64748b" stroke-width="1.5"/><path d="M 345.6 323.1 A 90 90 0 0 1 296.9 274.4 L 338.4 257.2 A 45 45 0 0 0 362.8 281.6 Z" fill="#1e293b" stroke="#64748b" stroke-width="1.5"/><text x="230.09336238845194" y="396.9066376115481" text-anchor="middle" fill="#111" font-size="20" font-weight="700">SO</text><path d="M 213.7 308.9 A 180 180 0 0 1 213.7 171.1 L 255.3 188.3 A 135 135 0 0 0 255.3 291.7 Z" fill="#1e293b" stroke="#64748b" stroke-width="1.5"/><path d="M 255.3 291.7 A 135 135 0 0 1 255.3 188.3 L 296.9 205.6 A 90 90 0 0 0 296.9 274.4 Z" fill="#fff" stroke="#64748b" stroke-width="1.5"/><path d="M 296.9 274.4 A 90 90 0 0 1 296.9 205.6 L 338.4 222.8 A 45 45 0 0 0 338.4 257.2 Z" fill="#1e293b" stroke="#64748b" stroke-width="1.5"/><text x="168.0" y="246.99999999999997" text-anchor="middle" fill="#111" font-size="20" font-weight="700">O</text><path d="M 213.7 171.1 A 180 180 0 0 1 311.1 73.7 L 328.3 115.3 A 135 135 0 0 0 255.3 188.3 Z" fill="#fff" stroke="#64748b" stroke-width="1.5"/><path d="M 255.3 188.3 A 135 135 0 0 1 328.3 115.3 L 345.6 156.9 A 90 90 0 0 0 296.9 205.6 Z" fill="#fff" stroke="#64748b" stroke-width="1.5"/><path d="M 296.9 205.6 A 90 90 0 0 1 345.6 156.9 L 362.8 198.4 A 45 45 0 0 0 338.4 222.8 Z" fill="#1e293b" stroke="#64748b" stroke-width="1.5"/><text x="230.09336238845194" y="97.09336238845191" text-anchor="middle" fill="#111" font-size="20" font-weight="700">NO</text><text x="15" y="30" text-anchor="start" fill="#111" font-size="19">Noir = opaque = 1</text><text x="745" y="440" text-anchor="end" fill="#111" font-size="19">D1 : couronne extérieure</text><text x="745" y="466" text-anchor="end" fill="#111" font-size="19">D3 : couronne intérieure</text></svg></figure>
+<p class="etape">Étape 2 : comparer avec le binaire naturel</p>
+<p>En binaire naturel, passer de 011 à 100 change 3 bits. Comme ils ne changent pas exactement en même temps, on lirait un instant une direction fausse.</p>
+<div class="res">En code Gray, un seul bit change entre deux secteurs voisins (y compris de NO à N) : aucune lecture parasite.</div>
+</div>
+</div>
+<div class="exo-card" id="td-ex3b">
+<div class="exo-head">Exercice 3 (suite) — Girouette : le décodeur d'affichage</div>
+<div class="exo-body">
+<figure><img src="c06-img/ex3b.png" alt="Énoncé de l'exercice 3 : girouette, questions 3 à 6"></figure>
+<p class="enonce">Exercice 3 (suite) : girouette électronique, questions 3 à 6.</p>
+<p class="q">3) et 4) Tableau complet</p>
+<p class="etape">Étape 1 : reporter les codes du disque</p>
+<p>D1 est la piste extérieure, D3 la piste intérieure.</p>
+<p class="etape">Étape 2 : écrire les segments allumés de chaque lettre</p>
+<p>Dans l'ordre abcdefg : N = 1110110, E = 1001111, S = 1011011, O = 1111110. Un afficheur éteint vaut 0000000.</p>
+<div style="overflow-x:auto"><table><thead><tr><th>Dir.</th><th>D3D2D1</th><th>a1</th><th>b1</th><th>c1</th><th>d1</th><th>e1</th><th>f1</th><th>g1</th><th>a2</th><th>b2</th><th>c2</th><th>d2</th><th>e2</th><th>f2</th><th>g2</th></tr></thead><tbody><tr><td><b>N</b></td><td>000</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>1</td><td>1</td><td>1</td><td>0</td><td>1</td><td>1</td><td>0</td></tr><tr><td><b>NE</b></td><td>001</td><td>1</td><td>1</td><td>1</td><td>0</td><td>1</td><td>1</td><td>0</td><td>1</td><td>0</td><td>0</td><td>1</td><td>1</td><td>1</td><td>1</td></tr><tr><td><b>E</b></td><td>011</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>1</td><td>0</td><td>0</td><td>1</td><td>1</td><td>1</td><td>1</td></tr><tr><td><b>SE</b></td><td>010</td><td>1</td><td>0</td><td>1</td><td>1</td><td>0</td><td>1</td><td>1</td><td>1</td><td>0</td><td>0</td><td>1</td><td>1</td><td>1</td><td>1</td></tr><tr><td><b>S</b></td><td>110</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>1</td><td>0</td><td>1</td><td>1</td><td>0</td><td>1</td><td>1</td></tr><tr><td><b>SO</b></td><td>111</td><td>1</td><td>0</td><td>1</td><td>1</td><td>0</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>0</td></tr><tr><td><b>O</b></td><td>101</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>0</td></tr><tr><td><b>NO</b></td><td>100</td><td>1</td><td>1</td><td>1</td><td>0</td><td>1</td><td>1</td><td>0</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>0</td></tr></tbody></table></div>
+<p class="q">5) Expressions de a1, b1, d1</p>
+<p class="etape">Étape 1 : a1</p>
+<p>a1 vaut 1 pour NE, SE, SO et NO.</p>
+\[ a_1=D_1\cdot(\overline{D_2\oplus D_3})+\overline{D_1}\cdot(D_2\oplus D_3) \]
+<div class="res">\[ a_1=D_1\oplus D_2\oplus D_3 \]</div>
+<p class="etape">Étape 2 : b1</p>
+<p>b1 vaut 1 pour NE (001) et NO (100) : D2 est nul, et D1 et D3 sont différents.</p>
+<div class="res">\[ b_1=\overline{D_2}\cdot(D_1\oplus D_3) \]</div>
+<p class="etape">Étape 3 : d1</p>
+<p>d1 vaut 1 pour SE (010) et SO (111) : D2 vaut 1, et D1 et D3 sont égaux.</p>
+<div class="res">\[ d_1=D_2\cdot(\overline{D_1\oplus D_3}) \]</div>
+<p class="q">6) Expressions de b2, d2, e2, g2</p>
+<p class="etape">Étape 1 : b2</p>
+<p>b2 vaut 1 pour N (000), NO (100), O (101) et SO (111). On regroupe les lignes deux par deux.</p>
+<div class="res">\[ b_2=\overline{D_1}\cdot\overline{D_2}+D_1\cdot D_3 \]</div>
+<p class="etape">Étape 2 : d2, avec De Morgan</p>
+<p>d2 ne vaut 0 que pour N (000). Il est plus court d'écrire le complément.</p>
+\[ \overline{d_2}=\overline{D_1}\cdot\overline{D_2}\cdot\overline{D_3} \]
+<div class="res">\[ d_2=D_1+D_2+D_3 \]</div>
+<p class="etape">Étape 3 : e2, même méthode</p>
+<p>e2 ne vaut 0 que pour S (110).</p>
+\[ \overline{e_2}=\overline{D_1}\cdot D_2\cdot D_3 \]
+<div class="res">\[ e_2=D_1+\overline{D_2}+\overline{D_3} \]</div>
+<p class="etape">Étape 4 : g2</p>
+<p>g2 vaut 1 pour NE (001), E (011), SE (010) et S (110).</p>
+<div class="res">\[ g_2=D_1\cdot\overline{D_3}+\overline{D_1}\cdot D_2 \]</div>
+</div>
+</div>
+</section>
+<section class="block">
+<h3>Logique séquentielle</h3>
+<div class="exo-card" id="td-seq1">
+<div class="exo-head">Séquentiel 1 — Panneau solaire asservi</div>
+<div class="exo-body">
+<figure><img src="c06-img/seq1.png" alt="Énoncé : panneau solaire asservi et diagramme d'états à compléter"></figure>
+<p class="enonce">Séquentiel, exercice 1 : panneau solaire asservi.</p>
+<p class="q">1) Entrées et sorties du microcontrôleur</p>
+<p class="etape">Étape 1 : séparer ce qu'il reçoit et ce qu'il commande</p>
+<div style="overflow-x:auto"><table><thead><tr><th>Signal</th><th>Sens</th><th>Nature</th></tr></thead><tbody><tr><td>bouton poussoir</td><td>entrée</td><td>logique</td></tr><tr><td>fin de course C+</td><td>entrée</td><td>logique</td></tr><tr><td>fin de course C−</td><td>entrée</td><td>logique</td></tr><tr><td>tension du capteur lux (1 V à 4 V)</td><td>entrée</td><td><b>analogique</b></td></tr><tr><td>commande M+</td><td>sortie</td><td>logique</td></tr><tr><td>commande M−</td><td>sortie</td><td>logique</td></tr><tr><td>LED</td><td>sortie</td><td>logique</td></tr></tbody></table></div>
+<div class="res">4 entrées (dont une analogique) et 3 sorties logiques.</div>
+<p class="q">2) Diagramme d'états complété</p>
+<p class="etape">Étape 1 : partir de l'arrêt</p>
+<ul><li>Si lux passe sous seuil−, on tourne dans le sens M+.</li><li>Si lux dépasse seuil+, on tourne dans le sens M−.</li></ul>
+<p class="etape">Étape 2 : revenir à l'arrêt</p>
+<p>Chaque sens a deux façons de s'arrêter : au bout de 2 s, ou dès qu'on touche la fin de course.</p>
+<figure><svg viewBox="0 0 800 550" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Diagramme d'états complété du panneau solaire" style="width:100%;max-width:800px;display:block;margin:12px auto;background:#fff;border-radius:8px" font-family="Segoe UI, sans-serif" font-size="20" fill="#111"><rect x="15" y="255" width="130" height="60" rx="10" fill="#fef9c3" stroke="#111" stroke-width="2"/><text x="80.0" y="292.0" text-anchor="middle" fill="#111" font-size="20">Non suivi</text><circle cx="80" cy="200" r="10" fill="#111"/><polyline points="80,200 80,255" fill="none" stroke="#111" stroke-width="2.2"/><polygon points="75.1,244.0 80,255 84.9,244.0" fill="#111"/><rect x="255" y="15" width="535" height="525" rx="14" fill="#fefce8" stroke="#111" stroke-width="2"/><text x="522" y="45" text-anchor="middle" fill="#111" font-size="20" font-weight="700">Suivi</text><text x="522" y="72" text-anchor="middle" fill="#111" font-size="19">entry / LED = 1  ·  exit / LED = 0</text><polyline points="145,270 255,270" fill="none" stroke="#111" stroke-width="2.2"/><polygon points="244.0,274.9 255,270 244.0,265.1" fill="#111"/><text x="200" y="260" text-anchor="middle" fill="#111" font-size="19">bouton_ON</text><polyline points="255,300 145,300" fill="none" stroke="#111" stroke-width="2.2"/><polygon points="156.0,295.1 145,300 156.0,304.9" fill="#111"/><text x="200" y="324" text-anchor="middle" fill="#111" font-size="19">bouton_OFF</text><rect x="300" y="220" width="120" height="130" rx="10" fill="#fef08a" stroke="#111" stroke-width="2"/><text x="360.0" y="292.0" text-anchor="middle" fill="#111" font-size="20">Arrêt</text><circle cx="285" cy="175" r="10" fill="#111"/><polyline points="285,175 320,220" fill="none" stroke="#111" stroke-width="2.2"/><polygon points="309.4,214.4 320,220 317.1,208.3" fill="#111"/><rect x="610" y="100" width="140" height="65" rx="10" fill="#fef08a" stroke="#111" stroke-width="2"/><text x="680" y="128" text-anchor="middle" fill="#111" font-size="20" font-weight="700">M+</text><text x="680" y="152" text-anchor="middle" fill="#111" font-size="19">do / M+ = 1</text><rect x="610" y="430" width="140" height="65" rx="10" fill="#fef08a" stroke="#111" stroke-width="2"/><text x="680" y="458" text-anchor="middle" fill="#111" font-size="20" font-weight="700">M−</text><text x="680" y="482" text-anchor="middle" fill="#111" font-size="19">do / M− = 1</text><polyline points="340,220 340,132 610,132" fill="none" stroke="#111" stroke-width="2.2"/><polygon points="599.0,136.9 610,132 599.0,127.1" fill="#111"/><text x="475" y="122" text-anchor="middle" fill="#111" font-size="20">[lux &lt; seuil−]</text><polyline points="640,165 640,240 420,240" fill="none" stroke="#111" stroke-width="2.2"/><polygon points="431.0,235.1 420,240 431.0,244.9" fill="#111"/><text x="530" y="232" text-anchor="middle" fill="#111" font-size="20">C+</text><polyline points="710,165 710,270 420,270" fill="none" stroke="#111" stroke-width="2.2"/><polygon points="431.0,265.1 420,270 431.0,274.9" fill="#111"/><text x="530" y="263" text-anchor="middle" fill="#111" font-size="20">after(2 s)</text><polyline points="710,430 710,305 420,305" fill="none" stroke="#111" stroke-width="2.2"/><polygon points="431.0,300.1 420,305 431.0,309.9" fill="#111"/><text x="530" y="298" text-anchor="middle" fill="#111" font-size="20">after(2 s)</text><polyline points="640,430 640,335 420,335" fill="none" stroke="#111" stroke-width="2.2"/><polygon points="431.0,330.1 420,335 431.0,339.9" fill="#111"/><text x="530" y="328" text-anchor="middle" fill="#111" font-size="20">C−</text><polyline points="340,350 340,465 610,465" fill="none" stroke="#111" stroke-width="2.2"/><polygon points="599.0,469.9 610,465 599.0,460.1" fill="#111"/><text x="475" y="455" text-anchor="middle" fill="#111" font-size="20">[lux &gt; seuil+]</text></svg></figure>
+<p>Après les 2 s, on repasse par Arrêt ; si le seuil est toujours dépassé, le moteur repart aussitôt. Il tourne donc bien « au moins 2 secondes ».</p>
+<div class="warnbox"><span class="lab">Remarque</span> En butée, il faudrait écrire la garde [lux &lt; seuil− et non C+] (et de même avec C− dans l'autre sens) pour que le moteur ne repousse pas sur la fin de course. C'est une précision ajoutée par nous.</div>
+</div>
+</div>
+<div class="exo-card" id="td-seq2">
+<div class="exo-head">Séquentiel 2 — Avance papier d'une imprimante</div>
+<div class="exo-body">
+<figure><img src="c06-img/seq2.png" alt="Énoncé : gestion de l'avance papier d'une imprimante"></figure>
+<p class="enonce">Séquentiel, exercice 2 : gestion de l'avance papier.</p>
+<p class="q">1) Les différents états</p>
+<p class="etape">Étape 1 : lister les comportements du moteur</p>
+<ul><li><b>M++</b> : avance rapide jusqu'au capteur.</li><li><b>Arrêt</b> : la tête s'initialise ou imprime une ligne.</li><li><b>M−</b> : avance lente d'une ligne.</li><li><b>M−−</b> : éjection rapide de la feuille.</li><li><b>Erreur</b> : plus de papier ou bourrage.</li></ul>
+<div class="res">Cinq états : M++, Arrêt, M−, M−−, Erreur.</div>
+<p class="q">2) Diagramme d'états</p>
+<p class="etape">Étape 1 : le fonctionnement normal</p>
+<p>M++ jusqu'à [capt], puis alternance entre Arrêt et M− (une ligne à chaque fois), puis M−− à la fin de l'impression.</p>
+<p class="etape">Étape 2 : les erreurs</p>
+<p>Pas de feuille au bout de 3 s, ou courant supérieur à Imax quand le moteur tourne.</p>
+<figure><svg viewBox="0 0 800 545" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Diagramme d'états de l'avance papier" style="width:100%;max-width:800px;display:block;margin:12px auto;background:#fff;border-radius:8px" font-family="Segoe UI, sans-serif" font-size="20" fill="#111"><rect x="60" y="80" width="150" height="60" rx="10" fill="#fef08a" stroke="#111" stroke-width="2"/><text x="135.0" y="117.0" text-anchor="middle" fill="#111" font-size="20">M++</text><rect x="550" y="80" width="150" height="60" rx="10" fill="#fef08a" stroke="#111" stroke-width="2"/><text x="625.0" y="117.0" text-anchor="middle" fill="#111" font-size="20">Arrêt</text><rect x="550" y="260" width="150" height="60" rx="10" fill="#fef08a" stroke="#111" stroke-width="2"/><text x="625.0" y="297.0" text-anchor="middle" fill="#111" font-size="20">M−</text><rect x="550" y="440" width="150" height="60" rx="10" fill="#fef08a" stroke="#111" stroke-width="2"/><text x="625.0" y="477.0" text-anchor="middle" fill="#111" font-size="20">M−−</text><rect x="60" y="270" width="150" height="60" rx="10" fill="#fee2e2" stroke="#111" stroke-width="2"/><text x="135.0" y="307.0" text-anchor="middle" fill="#111" font-size="20">Erreur</text><circle cx="135" cy="25" r="10" fill="#111"/><polyline points="135,25 135,80" fill="none" stroke="#111" stroke-width="2.2"/><polygon points="130.1,69.0 135,80 139.9,69.0" fill="#111"/><text x="155" y="42" text-anchor="start" fill="#111" font-size="19">impression lancée</text><polyline points="210,110 550,110" fill="none" stroke="#111" stroke-width="2.2"/><polygon points="539.0,114.9 550,110 539.0,105.1" fill="#111"/><text x="380" y="98" text-anchor="middle" fill="#111" font-size="20">[capt]</text><polyline points="135,140 135,270" fill="none" stroke="#111" stroke-width="2.2"/><polygon points="130.1,259.0 135,270 139.9,259.0" fill="#111"/><text x="148" y="190" text-anchor="start" fill="#111" font-size="20">after(3 s)</text><text x="148" y="218" text-anchor="start" fill="#b91c1c" font-size="19">ou [i &gt; Imax] (ajout)</text><polyline points="595,140 595,260" fill="none" stroke="#111" stroke-width="2.2"/><polygon points="590.1,249.0 595,260 599.9,249.0" fill="#111"/><text x="585" y="207" text-anchor="end" fill="#111" font-size="20">avance de da</text><polyline points="660,260 660,140" fill="none" stroke="#111" stroke-width="2.2"/><polygon points="664.9,151.0 660,140 655.1,151.0" fill="#111"/><text x="670" y="207" text-anchor="start" fill="#111" font-size="20">[d = da]</text><polyline points="550,290 210,300" fill="none" stroke="#111" stroke-width="2.2"/><polygon points="220.8,294.8 210,300 221.1,304.6" fill="#111"/><text x="380" y="282" text-anchor="middle" fill="#111" font-size="20">[i &gt; Imax]</text><polyline points="625,320 625,440" fill="none" stroke="#111" stroke-width="2.2"/><polygon points="620.1,429.0 625,440 629.9,429.0" fill="#111"/><text x="615" y="387" text-anchor="end" fill="#111" font-size="20">fin d'impression</text><polyline points="550,470 135,470 135,330" fill="none" stroke="#111" stroke-width="2.2"/><polygon points="139.9,341.0 135,330 130.1,341.0" fill="#111"/><text x="340" y="458" text-anchor="middle" fill="#111" font-size="20">[i &gt; Imax]</text><polyline points="700,470 775,470 775,95 700,95" fill="none" stroke="#111" stroke-width="2.2"/><polygon points="711.0,90.1 700,95 711.0,99.9" fill="#111"/><text x="790" y="530" text-anchor="end" fill="#111" font-size="19">M−− vers Arrêt : feuille sortie</text></svg></figure><div class="warnbox"><span class="lab">Remarque</span> Le corrigé Bigeard n'a pas la transition M++ vers Erreur sur [i &gt; Imax]. L'énoncé dit qu'un moteur qui force doit déclencher une erreur : on l'ajoute (en rouge).</div>
+</div>
+</div>
+</section>
+
+<section class="block" id="docs">
+<h2>Documents donnés</h2>
+<div class="docs-group">
+<ul class="doc-list">
+<li><a class="doc-item" href="../assets/pdf.html?f=../documents/aem2-si/c06-systemes-evenements-discrets/S2I_CM_C06_Systemes_a_evenements_discrets.pdf" target="_blank" rel="noopener"><span class="ic">📄</span><span class="nm">S2I_CM_C06_Systemes_a_evenements_discrets.pdf</span><span class="badge">Cours</span></a></li>
+<li><a class="doc-item" href="../assets/pdf.html?f=../documents/aem2-si/c06-systemes-evenements-discrets/S2I_TD_C06_Systemes_a_evenements_discrets.pdf" target="_blank" rel="noopener"><span class="ic">📄</span><span class="nm">S2I_TD_C06_Systemes_a_evenements_discrets.pdf</span><span class="badge">TD</span></a></li>
+</ul>
+</div>
+</section>
+</main>
+
+<footer>Support de révision personnel, d'après le cours et le TD de S2I de l'ECAM.</footer>
+<script src="../assets/gate.js"></script>
+<script src="../assets/catalogue.js?v=2"></script>
+<script src="../assets/nav.js?v=2"></script>
+<script src="../assets/lecture.js?v=3"></script>
+</body>
+</html>
