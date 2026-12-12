@@ -96,3 +96,5 @@ Une entrée par document traité (date, source, pages créées ou modifiées, er
 - **2026-12-11** : site au-dessus de 1 Go. `documents/si-bigeard/` (441 PDF, 247 Mo) déplacé dans le dépôt `neocpt/revision-ecam-docs` (local : `claudeevision-docs`) ; `assets/pdf.html` redirige les anciens liens, pages chiffrées inchangées. 130 PDF compressés (125 Mo gagnés, rendu vérifié page par page, originaux dans l’historique Git).
 
 - 2026-12-11 : vidéos d'électronique AM2 en préparation (Gemini Notebook). Ch1 à ch4 programmées pour la soirée, ch5 et ch6 à programmer après 14 h 06. Rien à voir sur le site tant qu'elles ne sont pas récupérées.
+
+- 2026-12-12 : vidéos de méthode en ligne pour les maths ch2 et ch3 et pour l'électronique ch1 à ch6 (7 à 9 min chacune, section #video de chaque page).
