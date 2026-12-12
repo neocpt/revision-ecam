@@ -90,7 +90,7 @@ window.CATALOGUE = {
       annales: [
         { annee: "2025-2026", niveau: "1", docs: 3, url: "annales/2025-2026/am1-maths/index.html" },
         { annee: "Sans date", niveau: "1", docs: 3, url: "annales/non-date/am1-maths/index.html" },
-        { annee: "2026-2027", niveau: "2", docs: 5, url: "annales/2026-2027/am2-maths/index.html" },
+        { annee: "2026-2027", niveau: "2", docs: 6, url: "annales/2026-2027/am2-maths/index.html" },
         { annee: "2025-2026", niveau: "2", docs: 4, url: "annales/2025-2026/am2-maths/index.html" }
       ]
     },
