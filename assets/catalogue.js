@@ -122,6 +122,8 @@ window.CATALOGUE = {
           { n: "C04", titre: "Énergétique du solide", url: "aem2-si/c04-energetique-solide.html" },
           { n: "C05", titre: "Capteurs et chaîne de mesures", url: "aem2-si/c05-capteurs.html" },
           { n: "C06", titre: "Systèmes à événements discrets (cours, TD)", url: "aem2-si/c06-systemes-evenements-discrets.html" },
+          { n: "C07", titre: "Conversion électromécanique (MCC, MS, MAS, couple thermique)", url: "aem2-si/c07-conversion-electromecanique.html" },
+          { n: "C08", titre: "Convertisseurs statiques (hacheurs, onduleurs)", url: "aem2-si/c08-convertisseurs-statiques.html" },
           { n: "Outils", titre: "Boîte à outils C03-C04 (dynamique et énergétique, de zéro)", url: "aem2-si/c03-c04-boite-a-outils.html" },
           { n: "Formules", titre: "Formulaire C03-C04 avec démonstrations", url: "aem2-si/c03-c04-formulaire.html" },
           { n: "DS", titre: "Prépa DS : dynamique, énergétique et QCM capteurs", url: "aem2-si/ds-dynamique-capteurs.html" },

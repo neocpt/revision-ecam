@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapitre C07 — Conversion électromécanique — Révision ECAM</title>
+<link rel="stylesheet" href="../assets/style.css?v=4">
+<script>
+window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']],tags:'none'},svg:{fontCache:'global'}};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js" id="MathJax-script" async></script>
+</head>
+<body class="theme-am2">
+
+<div id="site-nav"></div>
+<nav class="subnav"><a href="#memo">Fiche mémo</a><a href="#cours">Cours</a><a href="#td">Correction TD</a><a href="#docs">Documents donnés</a></nav>
+
+<main class="wrap">
+<span class="chip">SI AM2 (2ᵉ année) · Chapitre C07 — Conversion électromécanique</span>
+<h1 class="title">Chapitre C07 — Conversion électromécanique</h1>
+<p class="lead">Machine à courant continu (MCC), machine synchrone (MS), machine asynchrone (MAS) et dimensionnement d'un moteur
+par le couple thermique équivalent. Résumé du cours et TD complet (grue de levage, convoyeur de gel) d'après les corrigés Bigeard.</p>
+
+<section class="memo-sheet" id="memo">
+<div class="memo-head">Fiche mémo — Conversion électromécanique</div>
+<div class="memo-grid">
+<div class="memo-item">MCC : \(u=Ri+L\,\dfrac{di}{dt}+e\) ; en régime permanent \(U=E+RI\)</div>
+<div class="memo-item">Couplage : \(C_m=K_t\,i\) et \(e=K_e\,\omega_m\) ; en unités SI \(K_t=K_e\)</div>
+<div class="memo-item">PFD sur l'arbre moteur : \(J_{eq}\,\dfrac{d\omega_m}{dt}=C_m-C_r-f\,\omega_m\)</div>
+<div class="memo-item">Pertes : Joule \(RI^2\), fer et mécaniques \(P_{fm}=C_p\,\Omega\) ; \(\eta=\dfrac{C_u\,\Omega}{U\,I}\)</div>
+<div class="memo-item">\(C_u=C_{em}-C_p=K\,I-C_p\) ; \(\Omega\) en rad/s \(=\dfrac{2\pi}{60}\,n\) (tr/min)</div>
+<div class="memo-item">MS : vitesse fixée par le réseau \(N_s=\dfrac{60f}{p}\) ; \(C_{em}=\dfrac{3EI\cos\psi}{\Omega_s}\)</div>
+<div class="memo-item">MAS : glissement \(g=\dfrac{\Omega_s-\Omega}{\Omega_s}\), \(\Omega=(1-g)\Omega_s\) ; en marche normale \(g\approx 4\) à 5 %</div>
+<div class="memo-item">MAS : \(P_{jr}=g\,P_{tr}\), \(P_R=(1-g)P_{tr}\) ; commande à \(V/f\) constant : la courbe de couple se décale</div>
+<div class="memo-item">Inertie ramenée à l'arbre moteur : \(J_{rm}=J\,K^2\) (avec \(K=\omega_{sortie}/\omega_{moteur}\))</div>
+<div class="memo-item method">Couple thermique : \(C_{th}=\sqrt{\dfrac{\sum C_i^2\,t_i}{\sum t_i}}\) (arrêts compris) ; il doit rester sous le couple permanent du moteur.</div>
+</div>
+</section>
+
+<section class="block" id="cours">
+<h2>Partie 1 — Cours</h2>
+<h3 id="mcc">1. Machine à courant continu (MCC)</h3>
+<p>Une MCC est un <b>convertisseur réversible</b> : elle transforme de l'énergie électrique en énergie mécanique (moteur) ou l'inverse (génératrice). Tensions et courants sont continus.</p>
+<ul>
+<li><b>Stator</b> (inducteur, fixe) : aimants permanents ou bobines d'excitation qui créent le champ. S'il est alimenté par un circuit distinct de l'induit, le moteur est « à excitation séparée ».</li>
+<li><b>Rotor</b> (induit, tournant) : spires réunies en faisceaux, soumises aux deux pôles.</li>
+<li><b>Balais</b> (fixes, en carbone) et <b>collecteur</b> (tournant, lames de cuivre) : ils inversent le courant dans les spires au bon moment. Ce sont les pièces qui s'usent (entretien).</li>
+</ul>
+<div class="rappel"><span class="lab">Rappel · force de Laplace</span>\[ \vec F=I\,\vec\ell\wedge\vec B \]</div>
+<p>La somme des forces de Laplace sur les spires donne un couple proportionnel au courant. La loi de Lenz-Faraday donne une force contre-électromotrice proportionnelle à la vitesse.</p>
+\[ C_m(t)=K_t\,i(t) \qquad e(t)=K_e\,\omega_m(t) \]
+<p>Modèle électrique de l'induit : une résistance \(R\), une inductance \(L\) et la f.c.é.m. \(e\) en série.</p>
+<figure><svg viewBox="0 0 760 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Modèle équivalent de la MCC : R, L et e en série" style="width:100%;max-width:760px;display:block;margin:12px auto;background:#fff;border-radius:8px" font-family="Segoe UI, sans-serif" font-size="20" fill="#111">
+<polyline points="150,40 300,40" fill="none" stroke="#111" stroke-width="2.2"/>
+<rect x="300" y="28" width="90" height="24" fill="#fff" stroke="#111" stroke-width="2"/><text x="345" y="20" text-anchor="middle">R</text>
+<polyline points="390,40 440,40" fill="none" stroke="#111" stroke-width="2.2"/>
+<path d="M440,40 q12,-22 24,0 q12,-22 24,0 q12,-22 24,0 q12,-22 24,0" fill="none" stroke="#111" stroke-width="2.2"/><text x="488" y="12" text-anchor="middle">L</text>
+<polyline points="536,40 600,40 600,105" fill="none" stroke="#111" stroke-width="2.2"/>
+<circle cx="600" cy="135" r="30" fill="#fff" stroke="#111" stroke-width="2.2"/><line x1="600" y1="160" x2="600" y2="110" stroke="#111" stroke-width="2"/><polygon points="600,104 594,116 606,116" fill="#111"/>
+<text x="645" y="142">e = K<tspan font-size="15" dy="5">e</tspan><tspan dy="-5"> ω</tspan></text>
+<polyline points="600,165 600,230 150,230" fill="none" stroke="#111" stroke-width="2.2"/>
+<circle cx="150" cy="40" r="5" fill="#fff" stroke="#111" stroke-width="2"/><circle cx="150" cy="230" r="5" fill="#fff" stroke="#111" stroke-width="2"/>
+<line x1="120" y1="220" x2="120" y2="55" stroke="#0f766e" stroke-width="2.2"/><polygon points="120,48 114,62 126,62" fill="#0f766e"/><text x="85" y="142" fill="#0f766e" font-weight="700">u</text>
+<polygon points="250,40 238,33 238,47" fill="#b91c1c"/><text x="244" y="72" fill="#b91c1c" font-weight="700">i</text>
+</svg></figure>
+\[ u(t)=R\,i(t)+L\,\frac{di}{dt}+e(t) \qquad J_{eq}\,\frac{d\omega_m}{dt}=C_m(t)-C_r(t)-f_{eq}\,\omega_m(t) \]
+<p><b>Bilan de puissances</b> : puissance absorbée \(U\,I\) ; on retire les pertes Joule (\(R\,I^2\)), puis les pertes fer et mécaniques, il reste la puissance utile \(C_u\,\Omega\). La puissance électromagnétique vaut \(P_{em}=E\,I=C_{em}\,\Omega\).</p>
+\[ \eta=\frac{P_{utile}}{P_{absorbée}}=\frac{C_m\,\omega_m}{u\,i} \]
+<p><b>Quatre quadrants</b> (plan \(\omega_m\), \(C_m\)) : si \(C_m\,\omega_m>0\) la machine est moteur (quadrants 1 et 3) ; si \(C_m\,\omega_m&lt;0\) elle est génératrice, donc elle freine (quadrants 2 et 4). Pour travailler dans les 4 quadrants il faut un hacheur 4 quadrants (voir C08).</p>
+<ul>
+<li>Avantages : commande simple (vitesse réglée par la tension d'induit, couple par le courant), passage facile moteur / génératrice (\(u>e\) : moteur ; \(u&lt;e\) : génératrice, freinage par récupération), fort couple au démarrage.</li>
+<li>Inconvénients : balais et collecteur (coût, usure, étincelles, entretien).</li>
+</ul>
+
+<h3 id="ms">2. Machine synchrone (MS)</h3>
+<p>Le stator porte trois bobines décalées de \(2\pi/3\), alimentées en triphasé : elles créent un <b>champ tournant</b>. Le rotor (aimants ou électroaimant alimenté en continu) suit ce champ <b>à la même vitesse</b>.</p>
+\[ N_s=\frac{60\,f}{p}\ \text{(tr/min)} \qquad \Omega_s=\frac{\omega}{p}\ \text{(rad/s)} \]
+<p>\(p\) est le nombre de paires de pôles. La vitesse de la MS ne dépend pas de la charge. Si l'angle entre les champs dépasse 90°, la machine <b>décroche</b>.</p>
+<p>Modèle par phase : \(\underline V=\underline E+R\underline I+jL\omega\underline I\), avec \(E=K_e\,\Omega_s\). Couple électromagnétique :</p>
+\[ P_{em}=C_{em}\,\Omega_s=3EI\cos\psi \qquad C_{em}=K_c\,I\cos\psi \]
+<p>Puissance électrique absorbée en triphasé : \(P=3VI\cos\varphi=\sqrt3\,UI\cos\varphi\). La MS (brushless) n'a pas de collecteur, mais demande une électronique de commande (autopilotage).</p>
+
+<h3 id="mas">3. Machine asynchrone (MAS)</h3>
+<p>Même stator que la MS. Le rotor (souvent à cage d'écureuil) n'est pas alimenté : le champ tournant y <b>induit</b> des courants, qui créent un couple. Le rotor tourne un peu moins vite que le champ : c'est le <b>glissement</b>.</p>
+\[ g=\frac{\Omega_s-\Omega}{\Omega_s}=\frac{n_s-n}{n_s} \qquad \Omega=(1-g)\,\Omega_s \]
+<ul><li>Au synchronisme \(g=0\) (couple nul) ; à l'arrêt \(g=1\) ; en marche normale \(g\approx 4\) à 5 %.</li>
+<li>Bilan : \(P_A=\sqrt3\,UI\cos\varphi\) ; on retire les pertes Joule et fer du stator, il reste \(P_{tr}=C_{em}\,\Omega_s\) transmise au rotor. Pertes Joule rotor \(P_{jr}=g\,P_{tr}\), puissance mécanique \(P_R=(1-g)\,P_{tr}\), puis \(P_U=C_u\,\Omega\).</li>
+<li>Couple : aux faibles glissements \(C_{em}\) est proportionnel à \(g\) ; il passe par un maximum en \(g_{max}=R/X\). La zone stable est \(0&lt;g&lt;g_{max}\). Si \(g&lt;0\) la machine est génératrice.</li>
+<li>Commande scalaire : à \(V_1/f\) constant, le couple maximal reste le même et la courbe \(C(n)\) se décale avec \(f\) : on règle la vitesse en changeant la fréquence.</li></ul>
+
+<h3 id="dim">4. Dimensionnement d'une motorisation</h3>
+<p>Démarche du cours : objectifs de déplacement, puissance nécessaire, choix d'un rapport de réduction (moteurs courants : 1500 à 5000 tr/min), couple pour la charge seule (inertie ramenée), présélection d'un moteur, couple avec l'inertie du moteur, vérification du couple permanent, du couple crête, du rapport d'inertie, puis du couple thermique.</p>
+<div class="rappel"><span class="lab">Rappel · couple thermique équivalent</span>\[ C_{th}=\sqrt{\frac{1}{T}\int_0^T C_m^2(t)\,dt}=\sqrt{\frac{\sum_i C_i^2\,t_i}{\sum_i t_i}} \]</div>
+<p>C'est le couple constant qui chaufferait le moteur autant que le cycle réel. On le compare au couple nominal (permanent), avec un coefficient de sécurité de 1,2 à 2.</p>
+</section>
+
+<section class="block" id="td">
+<h2>Partie 2 — Correction du TD</h2>
+<p>Les deux exercices du TD sont des TD de E. Bigeard : « Modélisation du moteur de levage d'une grue » et « Poste de distribution de gel pour tissu technique ». Leurs résultats sont repris ici, expliqués par étapes ; les erreurs trouvées sont signalées.</p>
+
+<div class="exo-card" id="td-ex1">
+<div class="exo-head">Exercice 1 — Machine à courant continu (moteur de grue Leroy Somer)</div>
+<div class="exo-body">
+<figure><img src="c07-img/td1-presentation.png" alt="Énoncé exercice 1 : présentation et tableau du moteur MS 1322 M-33"></figure>
+<figure><img src="c07-img/td1-q1-8.png" alt="Énoncé exercice 1 : questions 1 à 8"></figure>
+<p class="enonce">Exercice 1 : Machine à Courant Continu, questions 1 à 6.</p>
+<p class="q">1) Courbe n = f(U) pour I = 25 A, valeur de U pour n = 0</p>
+<p class="etape">Étape 1 : placer les 4 points du tableau</p>
+<p>(160 V ; 740), (180 V ; 850), (260 V ; 1300), (310 V ; 1590). Ils sont alignés.</p>
+<figure><svg viewBox="0 -30 760 460" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Document réponse DRE1 : droite n = f(U)" style="width:100%;max-width:760px;display:block;margin:12px auto;background:#fff;border-radius:8px" font-family="Segoe UI, sans-serif" font-size="19" fill="#111"><defs><clipPath id="cp1"><rect x="95" y="52" width="635" height="303"/></clipPath></defs><line x1="95.0" y1="30" x2="95.0" y2="355" stroke="#e5e7eb"/><text x="95.0" y="379" text-anchor="middle">0</text><line x1="185.7" y1="30" x2="185.7" y2="355" stroke="#e5e7eb"/><text x="185.7" y="379" text-anchor="middle">50</text><line x1="276.4" y1="30" x2="276.4" y2="355" stroke="#e5e7eb"/><text x="276.4" y="379" text-anchor="middle">100</text><line x1="367.1" y1="30" x2="367.1" y2="355" stroke="#e5e7eb"/><text x="367.1" y="379" text-anchor="middle">150</text><line x1="457.9" y1="30" x2="457.9" y2="355" stroke="#e5e7eb"/><text x="457.9" y="379" text-anchor="middle">200</text><line x1="548.6" y1="30" x2="548.6" y2="355" stroke="#e5e7eb"/><text x="548.6" y="379" text-anchor="middle">250</text><line x1="639.3" y1="30" x2="639.3" y2="355" stroke="#e5e7eb"/><text x="639.3" y="379" text-anchor="middle">300</text><line x1="730.0" y1="30" x2="730.0" y2="355" stroke="#e5e7eb"/><text x="730.0" y="379" text-anchor="middle">350</text><line x1="95" y1="355.0" x2="730" y2="355.0" stroke="#e5e7eb"/><text x="87" y="361.0" text-anchor="end">0</text><line x1="95" y1="273.8" x2="730" y2="273.8" stroke="#e5e7eb"/><text x="87" y="279.8" text-anchor="end">400</text><line x1="95" y1="192.5" x2="730" y2="192.5" stroke="#e5e7eb"/><text x="87" y="198.5" text-anchor="end">800</text><line x1="95" y1="111.2" x2="730" y2="111.2" stroke="#e5e7eb"/><text x="87" y="117.2" text-anchor="end">1200</text><line x1="95" y1="30.0" x2="730" y2="30.0" stroke="#e5e7eb"/><text x="87" y="36.0" text-anchor="end">1600</text><line x1="95" y1="355" x2="730" y2="355" stroke="#111" stroke-width="2"/><line x1="95" y1="30" x2="95" y2="355" stroke="#111" stroke-width="2"/><text x="412.5" y="418" text-anchor="middle" font-weight="700">U (V)</text><text x="18" y="-6" font-weight="700">n (tr/min)</text><polyline clip-path="url(#cp1)" points="154.9,355.0 657.4,32.0" fill="none" stroke="#0f766e" stroke-width="3"/><text x="312.7" y="101.1" fill="#0f766e" font-weight="700">n = 5,74 (U − 33)</text><circle cx="385.3" cy="204.7" r="6" fill="#b91c1c"/><circle cx="421.6" cy="182.3" r="6" fill="#b91c1c"/><circle cx="566.7" cy="90.9" r="6" fill="#b91c1c"/><circle cx="657.4" cy="32.0" r="6" fill="#b91c1c"/><text x="167.6" y="343.0" fill="#b91c1c" font-weight="700">U = 33 V</text></svg></figure>
+<p class="etape">Étape 2 : prolonger la droite jusqu'à n = 0</p>
+<p>On lit environ \(U=33\ \text{V}\).</p>
+<p class="etape">Étape 3 : justifier</p>
+<div class="rappel"><span class="lab">Rappel · induit en régime permanent</span>\[ U=E+R_{induit}\,I \qquad E=K_e\,\Omega \]</div>
+<p>À l'arrêt \(\Omega=0\), donc \(E=0\). Il reste la chute de tension dans la résistance.</p>
+\[ U=R_{induit}\,I=1{,}32\times 25 \]
+<div class="res">\(U=33\ \text{V}\) : la lecture graphique est confirmée.</div>
+<p class="q">2) Équation de n = f(U), valeur de K<sub>e</sub></p>
+<p class="etape">Étape 1 : écrire n en fonction de U</p>
+\[ U=K_e\,\frac{2\pi}{60}\,n+R_{induit}\,I \]
+\[ n=\frac{60}{2\pi K_e}\,\big(U-R_{induit}\,I\big) \]
+<p>À \(I=25\ \text{A}\) fixé, c'est une droite qui passe par (33 V ; 0).</p>
+<p class="etape">Étape 2 : mesurer la pente</p>
+\[ \frac{60}{2\pi K_e}=\frac{1590-0}{310-33}=5{,}74\ \text{tr/min/V} \]
+<p class="etape">Étape 3 : en déduire K<sub>e</sub></p>
+\[ K_e=\frac{60}{2\pi\times 5{,}74} \]
+<div class="res">\(K_e=1{,}66\ \text{V·s/rad}\)</div>
+<p class="q">3) Rendement pour U = 180 V</p>
+<div class="rappel"><span class="lab">Rappel · rendement</span>\[ \eta=\frac{P_u}{P_a}=\frac{P_u}{U\,I} \]</div>
+\[ \eta=\frac{3500}{180\times 25}=\frac{3500}{4500} \]
+<div class="res">\(\eta=0{,}78\) : c'est la valeur du tableau.</div>
+<div class="warnbox"><span class="lab">Coquille du corrigé</span> Bigeard écrit « \(K_e=3500/(180\times25)\) » : il s'agit bien de \(\eta\), pas de \(K_e\).</div>
+<p class="q">4) Pertes fer et mécaniques P<sub>fm</sub></p>
+<p class="etape">Étape 1 : écrire le bilan</p>
+<p>La puissance absorbée \(UI\) perd d'abord les pertes Joule \(R_{induit}I^2\), puis les pertes fer et mécaniques.</p>
+\[ P_u=UI-R_{induit}\,I^2-P_{fm} \]
+<div class="res">\(P_{fm}=U\,I-R_{induit}\,I^2-P_u\)</div>
+<p class="q">5) Courbe P<sub>fm</sub> = f(n), constante P<sub>fm</sub>/n</p>
+<p class="etape">Étape 1 : remplir le tableau</p>
+<p>\(R_{induit}I^2=1{,}32\times 25^2=825\ \text{W}\) à chaque ligne.</p>
+<div style="overflow-x:auto"><table><thead><tr><th>n (tr/min)</th><th>P<sub>a</sub> = UI (W)</th><th>P<sub>u</sub> (W)</th><th>P<sub>ji</sub> (W)</th><th>P<sub>fm</sub> (W)</th></tr></thead><tbody>
+<tr><td>740</td><td>4000</td><td>3100</td><td>825</td><td>75</td></tr>
+<tr><td>850</td><td>4500</td><td>3500</td><td>825</td><td>175</td></tr>
+<tr><td>1300</td><td>6500</td><td>5400</td><td>825</td><td>275</td></tr>
+<tr><td>1590</td><td>7750</td><td>6600</td><td>825</td><td>325</td></tr></tbody></table></div>
+<p class="etape">Étape 2 : tracer et approcher par une droite passant par 0</p>
+<figure><svg viewBox="0 -30 760 460" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Document réponse DRE2 : Pfm en fonction de n" style="width:100%;max-width:760px;display:block;margin:12px auto;background:#fff;border-radius:8px" font-family="Segoe UI, sans-serif" font-size="19" fill="#111"><defs><clipPath id="cp2"><rect x="95" y="52" width="635" height="303"/></clipPath></defs><line x1="95.0" y1="30" x2="95.0" y2="355" stroke="#e5e7eb"/><text x="95.0" y="379" text-anchor="middle">0</text><line x1="253.8" y1="30" x2="253.8" y2="355" stroke="#e5e7eb"/><text x="253.8" y="379" text-anchor="middle">500</text><line x1="412.5" y1="30" x2="412.5" y2="355" stroke="#e5e7eb"/><text x="412.5" y="379" text-anchor="middle">1000</text><line x1="571.2" y1="30" x2="571.2" y2="355" stroke="#e5e7eb"/><text x="571.2" y="379" text-anchor="middle">1500</text><line x1="730.0" y1="30" x2="730.0" y2="355" stroke="#e5e7eb"/><text x="730.0" y="379" text-anchor="middle">2000</text><line x1="95" y1="355.0" x2="730" y2="355.0" stroke="#e5e7eb"/><text x="87" y="361.0" text-anchor="end">0</text><line x1="95" y1="308.6" x2="730" y2="308.6" stroke="#e5e7eb"/><text x="87" y="314.6" text-anchor="end">50</text><line x1="95" y1="262.1" x2="730" y2="262.1" stroke="#e5e7eb"/><text x="87" y="268.1" text-anchor="end">100</text><line x1="95" y1="215.7" x2="730" y2="215.7" stroke="#e5e7eb"/><text x="87" y="221.7" text-anchor="end">150</text><line x1="95" y1="169.3" x2="730" y2="169.3" stroke="#e5e7eb"/><text x="87" y="175.3" text-anchor="end">200</text><line x1="95" y1="122.9" x2="730" y2="122.9" stroke="#e5e7eb"/><text x="87" y="128.9" text-anchor="end">250</text><line x1="95" y1="76.4" x2="730" y2="76.4" stroke="#e5e7eb"/><text x="87" y="82.4" text-anchor="end">300</text><line x1="95" y1="30.0" x2="730" y2="30.0" stroke="#e5e7eb"/><text x="87" y="36.0" text-anchor="end">350</text><line x1="95" y1="355" x2="730" y2="355" stroke="#111" stroke-width="2"/><line x1="95" y1="30" x2="95" y2="355" stroke="#111" stroke-width="2"/><text x="412.5" y="418" text-anchor="middle" font-weight="700">n (tr/min)</text><text x="18" y="-6" font-weight="700">Pfm (W)</text><polyline clip-path="url(#cp2)" points="95.0,355.0 666.5,13.3" fill="none" stroke="#0f766e" stroke-width="3" stroke-dasharray="8 6"/><text x="174.4" y="76.4" fill="#0f766e" font-weight="700">Pfm ≈ 0,204 n</text><circle cx="329.9" cy="285.4" r="6" fill="#b91c1c"/><circle cx="364.9" cy="192.5" r="6" fill="#b91c1c"/><circle cx="507.8" cy="99.6" r="6" fill="#b91c1c"/><circle cx="599.8" cy="53.2" r="6" fill="#b91c1c"/></svg></figure>
+<p>En prenant le dernier point : \(P_{fm}/n\approx 325/1590\approx 0{,}20\ \text{W/(tr/min)}\).</p>
+<p class="etape">Étape 3 : interpréter</p>
+<p>\(P_{fm}\) proportionnelle à \(\Omega\) veut dire \(P_{fm}=C_p\,\Omega\) avec \(C_p\) constant : c'est un <b>couple de pertes</b>.</p>
+\[ C_p=\frac{P_{fm}}{\Omega}=\frac{325\times 60}{2\pi\times 1590} \]
+<div class="res">\(C_p\approx 1{,}95\ \text{N·m}\) (le couple de pertes).</div>
+<div class="warnbox"><span class="lab">Piège</span> Les points ne sont pas parfaitement alignés (75 W à 740 tr/min est bas) : la droite par l'origine est une approximation.</div>
+<p class="q">6) Équation C<sub>u</sub> = f(I), vérification du tableau</p>
+<p class="etape">Étape 1 : passer des puissances aux couples</p>
+\[ P_u=P_{em}-P_{fm}\ \Rightarrow\ C_u=C_{em}-C_p \]
+<p class="etape">Étape 2 : remplacer C<sub>em</sub></p>
+<p>En unités SI, \(K_c=K_e=1{,}66\ \text{N·m/A}\).</p>
+\[ C_u=K_c\,I-C_p=1{,}66\,I-1{,}95 \]
+<p class="etape">Étape 3 : vérifier pour I = 25 A</p>
+\[ C_u=1{,}66\times 25-1{,}95 \]
+<div class="res">\(C_u\approx 40\ \text{N·m}\) : c'est bien la valeur du tableau.</div>
+</div>
+</div>
+
+<div class="exo-card" id="td-ex1b">
+<div class="exo-head">Exercice 1 (suite) — Caractéristique mécanique et grue</div>
+<div class="exo-body">
+<figure><img src="c07-img/td1-q9-10.png" alt="Énoncé exercice 1 : questions 7 à 10, application de levage"></figure>
+<figure><img src="c07-img/td1-fig14.png" alt="Figure 14 : chaîne de transfert de l'énergie de la grue"></figure>
+<p class="enonce">Exercice 1 : caractéristique mécanique Cu = f(n) et application de levage (questions 7 à 10).</p>
+<p class="q">7) Équations C<sub>u</sub> = f(n) pour U = 160 V et 310 V</p>
+<p class="etape">Étape 1 : exprimer I avec la vitesse</p>
+\[ I=\frac{U-E}{R_{induit}}=\frac{U-K_e\,\Omega}{R_{induit}} \qquad \Omega=\frac{2\pi}{60}\,n \]
+<p class="etape">Étape 2 : remplacer dans C<sub>u</sub></p>
+\[ C_u=K_c\,I-C_p=\Big(\frac{K_c\,U}{R_{induit}}-C_p\Big)-\frac{2\pi}{60}\,\frac{K_e\,K_c}{R_{induit}}\,n \]
+<p class="etape">Étape 3 : application numérique</p>
+\[ \frac{2\pi}{60}\times\frac{1{,}66^2}{1{,}32}=0{,}219 \qquad \frac{1{,}66\times 160}{1{,}32}-2=199{,}3 \qquad \frac{1{,}66\times 310}{1{,}32}-2=387{,}9 \]
+<div class="res">\(U=160\ \text{V}\) : \(C_u=199{,}3-0{,}219\,n\) ; \(U=310\ \text{V}\) : \(C_u=387{,}9-0{,}219\,n\) (n en tr/min, C<sub>u</sub> en N·m).</div>
+<p class="q">8) Tracé et vitesses à vide</p>
+<p class="etape">Étape 1 : tracer les deux droites parallèles</p>
+<figure><svg viewBox="0 -30 760 460" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Document réponse DRE3 : Cu en fonction de n pour 160 V et 310 V" style="width:100%;max-width:760px;display:block;margin:12px auto;background:#fff;border-radius:8px" font-family="Segoe UI, sans-serif" font-size="19" fill="#111"><defs><clipPath id="cpd3"><rect x="95" y="55" width="635" height="300"/></clipPath></defs><line x1="95.0" y1="30" x2="95.0" y2="355" stroke="#e5e7eb"/><text x="95.0" y="379" text-anchor="middle">0</text><line x1="253.8" y1="30" x2="253.8" y2="355" stroke="#e5e7eb"/><text x="253.8" y="379" text-anchor="middle">500</text><line x1="412.5" y1="30" x2="412.5" y2="355" stroke="#e5e7eb"/><text x="412.5" y="379" text-anchor="middle">1000</text><line x1="571.2" y1="30" x2="571.2" y2="355" stroke="#e5e7eb"/><text x="571.2" y="379" text-anchor="middle">1500</text><line x1="730.0" y1="30" x2="730.0" y2="355" stroke="#e5e7eb"/><text x="730.0" y="379" text-anchor="middle">2000</text><line x1="95" y1="355.0" x2="730" y2="355.0" stroke="#e5e7eb"/><text x="87" y="361.0" text-anchor="end">0</text><line x1="95" y1="308.6" x2="730" y2="308.6" stroke="#e5e7eb"/><text x="87" y="314.6" text-anchor="end">5</text><line x1="95" y1="262.1" x2="730" y2="262.1" stroke="#e5e7eb"/><text x="87" y="268.1" text-anchor="end">10</text><line x1="95" y1="215.7" x2="730" y2="215.7" stroke="#e5e7eb"/><text x="87" y="221.7" text-anchor="end">15</text><line x1="95" y1="169.3" x2="730" y2="169.3" stroke="#e5e7eb"/><text x="87" y="175.3" text-anchor="end">20</text><line x1="95" y1="122.9" x2="730" y2="122.9" stroke="#e5e7eb"/><text x="87" y="128.9" text-anchor="end">25</text><line x1="95" y1="76.4" x2="730" y2="76.4" stroke="#e5e7eb"/><text x="87" y="82.4" text-anchor="end">30</text><line x1="95" y1="30.0" x2="730" y2="30.0" stroke="#e5e7eb"/><text x="87" y="36.0" text-anchor="end">35</text><line x1="95" y1="355" x2="730" y2="355" stroke="#111" stroke-width="2"/><line x1="95" y1="30" x2="95" y2="355" stroke="#111" stroke-width="2"/><text x="412.5" y="418" text-anchor="middle" font-weight="700">n (tr/min)</text><text x="18" y="-6" font-weight="700">Cu (N·m)</text><polyline clip-path="url(#cpd3)" points="95.0,-1494.7 384.2,355.0" fill="none" stroke="#0f766e" stroke-width="3"/><polyline clip-path="url(#cpd3)" points="607.4,30.0 658.2,355.0" fill="none" stroke="#1d4ed8" stroke-width="3"/><polyline clip-path="url(#cpd3)" points="95.0,152.6 730.0,152.6" fill="none" stroke="#b91c1c" stroke-width="3" stroke-dasharray="8 6"/><text x="460.1" y="127.5" fill="#b91c1c" font-weight="700">Cu = 21,8 N·m (grue)</text><text x="272.8" y="243.6" fill="#0f766e" font-weight="700">U = 160 V</text><text x="666.5" y="271.4" fill="#1d4ed8" font-weight="700">310 V</text><circle cx="352.5" cy="152.6" r="6" fill="#b91c1c"/><circle cx="626.5" cy="152.6" r="6" fill="#b91c1c"/><circle cx="384.2" cy="355.0" r="6" fill="#111"/><circle cx="658.2" cy="355.0" r="6" fill="#111"/></svg></figure>
+<p class="etape">Étape 2 : à vide, C<sub>u</sub> = 0</p>
+\[ n_v=\frac{199{,}3}{0{,}219}\approx 910 \qquad n_v=\frac{387{,}9}{0{,}219}\approx 1771 \]
+<div class="res">\(n_v\approx 910\ \text{tr/min}\) sous 160 V et \(n_v\approx 1771\ \text{tr/min}\) sous 310 V.</div>
+<p class="q">9) Couple du réducteur, couple moteur et courant</p>
+<p class="etape">Étape 1 : couple sur le tambour à vitesse constante</p>
+<p>À \(v\) constante, le couple du réducteur équilibre juste le poids qui agit au rayon \(R=0{,}15\ \text{m}\).</p>
+\[ C_{red}=m\,g\,R=800\times 9{,}81\times 0{,}15 \]
+<div class="res">\(C_{red}\approx 1177\ \text{N·m}\)</div>
+<p class="etape">Étape 2 : remonter au moteur avec le rendement</p>
+<div class="rappel"><span class="lab">Rappel · réducteur avec rendement</span>\[ C_{red}\,\Omega_{red}=\eta_{red}\,C_u\,\Omega \]</div>
+\[ C_u=\frac{\Omega_{red}}{\Omega}\,\frac{C_{red}}{\eta_{red}}=\frac{k}{\eta_{red}}\,C_{red}=\frac{1177}{60\times 0{,}9} \]
+<div class="res">\(C_u\approx 21{,}8\ \text{N·m}\) : le réducteur multiplie le couple.</div>
+<p class="etape">Étape 3 : courant</p>
+\[ I=\frac{C_u+C_p}{K_c}=\frac{21{,}8+1{,}95}{1{,}66} \]
+<div class="res">\(I\approx 14{,}3\ \text{A}\)</div>
+<p class="q">10) Vitesses du moteur et de la charge</p>
+<p class="etape">Étape 1 : lire n pour C<sub>u</sub> = 21,8 N·m</p>
+\[ n=\frac{199{,}3-21{,}8}{0{,}219}\approx 810 \qquad n=\frac{387{,}9-21{,}8}{0{,}219}\approx 1672 \]
+<p class="etape">Étape 2 : passer à la vitesse de la charge</p>
+\[ v=R\,\Omega_{red}=R\,k\,\frac{2\pi n}{60}\ \text{(m/s)}\ \Rightarrow\ v=2\pi R\,k\,n\ \text{(m/min)} \]
+\[ v=2\pi\times 0{,}15\times\frac{810}{60}=12{,}7 \qquad v=2\pi\times 0{,}15\times\frac{1672}{60}=26{,}3 \]
+<div class="res">160 V : \(n\approx 810\ \text{tr/min}\), \(v\approx 12{,}7\ \text{m/min}\) ; 310 V : \(n\approx 1672\ \text{tr/min}\), \(v\approx 26{,}3\ \text{m/min}\).</div>
+</div>
+</div>
+
+<div class="exo-card" id="td-ex2">
+<div class="exo-head">Exercice 2 — Couple thermique équivalent (poste de dépose de gel)</div>
+<div class="exo-body">
+<figure><img src="c07-img/td2-presentation.png" alt="Énoncé exercice 2 : présentation de la machine et profil de vitesse"></figure>
+<figure><img src="c07-img/td2-donnees-q1.png" alt="Énoncé exercice 2 : données et question 1"></figure>
+<p class="enonce">Exercice 2 : Couple thermique équivalent, question 1.</p>
+<p class="q">1) Intérêt de limiter a ; t<sub>1</sub>, t<sub>2</sub>, t<sub>3</sub>, V<sub>max</sub></p>
+<p class="etape">Étape 1 : intérêt</p>
+<p>Limiter l'accélération limite les chocs (durée de vie de la machine) et évite d'étaler le gel encore liquide.</p>
+<p class="etape">Étape 2 : écrire les 3 relations du trapèze</p>
+<p>Montée et descente ont la même durée \(t_1=t_3\). La distance est l'aire sous le trapèze.</p>
+\[ t_a=2t_1+t_2=3\ \text{s} \qquad V_{max}=a\,t_1 \qquad d=V_{max}\,(t_1+t_2)=0{,}56\ \text{m} \]
+<p class="etape">Étape 3 : obtenir une équation en V<sub>max</sub></p>
+<p>\(t_1=V_{max}/a\) et \(t_1+t_2=t_a-t_1=t_a-V_{max}/a\).</p>
+\[ V_{max}\Big(t_a-\frac{V_{max}}{a}\Big)=d\ \Rightarrow\ -\frac{V_{max}^2}{a}+t_a\,V_{max}-d=0 \]
+<p class="etape">Étape 4 : résoudre</p>
+\[ -2V_{max}^2+3V_{max}-0{,}56=0\ \Rightarrow\ V_{max}=1{,}28\ \text{ou}\ 0{,}22\ \text{m/s} \]
+<p>Avec 1,28 m/s, \(t_1=2{,}56\ \text{s}\) et \(2t_1>3\ \text{s}\) : impossible. On garde 0,22 m/s.</p>
+\[ t_1=t_3=\frac{0{,}218}{0{,}5}=0{,}44\ \text{s} \qquad t_2=3-2\times 0{,}44=2{,}12\ \text{s} \]
+<div class="res">\(V_{max}=0{,}22\ \text{m/s}\), \(t_1=t_3=0{,}44\ \text{s}\), \(t_2=2{,}12\ \text{s}\).</div>
+<figure><img src="c07-img/td2-q2-5.png" alt="Énoncé exercice 2 : questions 2 à 5"></figure>
+<p class="enonce">Exercice 2 : questions 2 à 5.</p>
+<p class="q">2) Rapport de réduction K</p>
+<p class="etape">Étape 1 : vitesse de la poulie</p>
+\[ V_{max}=\omega_p\,R_p \qquad K=\frac{\omega_p}{\omega_m} \]
+<p class="etape">Étape 2 : application numérique</p>
+\[ \omega_m=\frac{2\pi}{60}\times 2000=209{,}4\ \text{rad/s} \qquad K=\frac{V_{max}}{\omega_m\,R_p}=\frac{0{,}218}{209{,}4\times 0{,}1755} \]
+<div class="res">\(K\approx 0{,}006\) (environ 1/168).</div>
+<p class="q">3) Inertie ramenée à l'arbre moteur</p>
+<div class="rappel"><span class="lab">Rappel · inertie ramenée</span>On écrit que l'énergie cinétique est la même vue de la poulie ou vue du moteur.</div>
+\[ \frac12 J_r\,\omega_p^2=\frac12 J_r\,K^2\,\omega_m^2=\frac12 J_{rm}\,\omega_m^2\ \Rightarrow\ J_{rm}=J_r\,K^2 \]
+\[ J_{rm}=500\times 0{,}006^2 \]
+<div class="res">\(J_{rm}\approx 0{,}018\ \text{kg·m}^2\)</div>
+<div class="warnbox"><span class="lab">Coquille du corrigé</span> Bigeard écrit « \(500\times0{,}006\) » mais trouve bien 0,018, qui correspond à \(500\times0{,}006^2\).</div>
+<p class="q">4) Couple électromécanique dans les 4 phases</p>
+<p class="etape">Étape 1 : PFD (théorème du moment dynamique) sur l'arbre moteur</p>
+\[ J_{rm}\,\frac{d\omega_m}{dt}=C_m-C_f\ \Rightarrow\ C_m=J_{rm}\,\frac{d\omega_m}{dt}+C_f \]
+<p class="etape">Étape 2 : accélération angulaire du moteur</p>
+\[ \frac{d\omega_m}{dt}=\frac{a}{K\,R_p}=\frac{0{,}5}{0{,}006\times 0{,}1755}\approx 475\ \text{rad/s}^2 \]
+<p class="etape">Étape 3 : phase par phase</p>
+<ul><li>Phase 1 : \(C_1=0{,}018\times 475+5\approx 13{,}5\ \text{N·m}\).</li>
+<li>Phase 2 (vitesse constante) : \(C_2=C_f=5\ \text{N·m}\).</li>
+<li>Phase 3 (décélération) : \(C_3=-0{,}018\times 475+5\approx -3{,}5\ \text{N·m}\).</li>
+<li>Phase 4 (arrêt) : \(C_4=0\).</li></ul>
+<div style="overflow-x:auto"><table><thead><tr><th>Phase</th><th>Durée</th><th>Vitesse arbre moteur</th><th>Accélération arbre moteur</th><th>Couple</th></tr></thead><tbody>
+<tr><td>1</td><td>0,44 s</td><td>0 → 209,4 rad/s</td><td>475 rad/s²</td><td>13,5 N·m</td></tr>
+<tr><td>2</td><td>2,12 s</td><td>209,4 rad/s</td><td>0</td><td>5 N·m</td></tr>
+<tr><td>3</td><td>0,44 s</td><td>209,4 → 0 rad/s</td><td>−475 rad/s²</td><td>−3,5 N·m</td></tr>
+<tr><td>4</td><td>15 s</td><td>0</td><td>0</td><td>0</td></tr></tbody></table></div>
+<div class="warnbox"><span class="lab">Remarque</span> La question parle du couple de <b>chacun</b> des deux moteurs. Le corrigé Bigeard (repris ici) donne le couple total ramené à un arbre moteur. Si on partage entre les deux moteurs, chaque moteur fournit la moitié : environ 6,7 / 2,5 / −1,7 N·m. Le choix du moteur ci-dessous reste du côté de la sécurité.</div>
+<p class="q">5) Profils de vitesse et de couple</p>
+<figure><svg viewBox="0 -30 760 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Profil de vitesse du moteur" style="width:100%;max-width:760px;display:block;margin:12px auto;background:#fff;border-radius:8px" font-family="Segoe UI, sans-serif" font-size="19" fill="#111"><defs><clipPath id="cp3"><rect x="95" y="52" width="635" height="203"/></clipPath></defs><line x1="95.0" y1="30" x2="95.0" y2="255" stroke="#e5e7eb"/><text x="95.0" y="279" text-anchor="middle">0</text><line x1="222.0" y1="30" x2="222.0" y2="255" stroke="#e5e7eb"/><text x="222.0" y="279" text-anchor="middle">1</text><line x1="349.0" y1="30" x2="349.0" y2="255" stroke="#e5e7eb"/><text x="349.0" y="279" text-anchor="middle">2</text><line x1="476.0" y1="30" x2="476.0" y2="255" stroke="#e5e7eb"/><text x="476.0" y="279" text-anchor="middle">3</text><line x1="603.0" y1="30" x2="603.0" y2="255" stroke="#e5e7eb"/><text x="603.0" y="279" text-anchor="middle">4</text><line x1="730.0" y1="30" x2="730.0" y2="255" stroke="#e5e7eb"/><text x="730.0" y="279" text-anchor="middle">5</text><line x1="95" y1="255.0" x2="730" y2="255.0" stroke="#e5e7eb"/><text x="87" y="261.0" text-anchor="end">0</text><line x1="95" y1="203.9" x2="730" y2="203.9" stroke="#e5e7eb"/><text x="87" y="209.9" text-anchor="end">500</text><line x1="95" y1="152.7" x2="730" y2="152.7" stroke="#e5e7eb"/><text x="87" y="158.7" text-anchor="end">1000</text><line x1="95" y1="101.6" x2="730" y2="101.6" stroke="#e5e7eb"/><text x="87" y="107.6" text-anchor="end">1500</text><line x1="95" y1="50.5" x2="730" y2="50.5" stroke="#e5e7eb"/><text x="87" y="56.5" text-anchor="end">2000</text><line x1="95" y1="255" x2="730" y2="255" stroke="#111" stroke-width="2"/><line x1="95" y1="30" x2="95" y2="255" stroke="#111" stroke-width="2"/><text x="412.5" y="318" text-anchor="middle" font-weight="700">t (s)</text><text x="18" y="-6" font-weight="700">N (tr/min)</text><polyline clip-path="url(#cp3)" points="95.0,255.0 150.5,50.5 420.5,50.5 476.0,255.0 730.0,255.0" fill="none" stroke="#0f766e" stroke-width="3"/><text x="260.1" y="35.1" fill="#0f766e" font-weight="700">Nmoteur</text></svg></figure>
+<figure><svg viewBox="0 -30 760 390" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Profil du couple électromagnétique" style="width:100%;max-width:760px;display:block;margin:12px auto;background:#fff;border-radius:8px" font-family="Segoe UI, sans-serif" font-size="19" fill="#111"><defs><clipPath id="cp4"><rect x="95" y="52" width="635" height="233"/></clipPath></defs><line x1="95.0" y1="30" x2="95.0" y2="285" stroke="#e5e7eb"/><text x="95.0" y="309" text-anchor="middle">0</text><line x1="222.0" y1="30" x2="222.0" y2="285" stroke="#e5e7eb"/><text x="222.0" y="309" text-anchor="middle">1</text><line x1="349.0" y1="30" x2="349.0" y2="285" stroke="#e5e7eb"/><text x="349.0" y="309" text-anchor="middle">2</text><line x1="476.0" y1="30" x2="476.0" y2="285" stroke="#e5e7eb"/><text x="476.0" y="309" text-anchor="middle">3</text><line x1="603.0" y1="30" x2="603.0" y2="285" stroke="#e5e7eb"/><text x="603.0" y="309" text-anchor="middle">4</text><line x1="730.0" y1="30" x2="730.0" y2="285" stroke="#e5e7eb"/><text x="730.0" y="309" text-anchor="middle">5</text><line x1="95" y1="253.1" x2="730" y2="253.1" stroke="#e5e7eb"/><text x="87" y="259.1" text-anchor="end">-5</text><line x1="95" y1="200.0" x2="730" y2="200.0" stroke="#e5e7eb"/><text x="87" y="206.0" text-anchor="end">0</text><line x1="95" y1="146.9" x2="730" y2="146.9" stroke="#e5e7eb"/><text x="87" y="152.9" text-anchor="end">5</text><line x1="95" y1="93.8" x2="730" y2="93.8" stroke="#e5e7eb"/><text x="87" y="99.8" text-anchor="end">10</text><line x1="95" y1="40.6" x2="730" y2="40.6" stroke="#e5e7eb"/><text x="87" y="46.6" text-anchor="end">15</text><line x1="95" y1="285" x2="730" y2="285" stroke="#111" stroke-width="2"/><line x1="95" y1="30" x2="95" y2="285" stroke="#111" stroke-width="2"/><text x="412.5" y="348" text-anchor="middle" font-weight="700">t (s)</text><text x="18" y="-6" font-weight="700">C (N·m)</text><polyline clip-path="url(#cp4)" points="95.0,56.9 150.5,56.9 150.5,146.9 420.5,146.9 420.5,236.9 476.0,236.9 476.0,200.0 730.0,200.0" fill="none" stroke="#b91c1c" stroke-width="3"/><polyline clip-path="url(#cp4)" points="95.0,200.0 730.0,200.0" fill="none" stroke="#111" stroke-width="3"/><text x="158.5" y="53.4" font-weight="700">C1 = 13,5</text><text x="247.4" y="136.2" font-weight="700">C2 = 5</text><text x="488.7" y="256.3" font-weight="700">C3 = −3,5</text><text x="552.2" y="184.1">arrêt (15 s)</text></svg></figure>
+<figure><img src="c07-img/td2-q6-7.png" alt="Énoncé exercice 2 : questions 6 et 7"></figure>
+<p class="enonce">Exercice 2 : questions 6 et 7.</p>
+<p class="q">6) Couple thermique équivalent et choix du moteur</p>
+<div class="rappel"><span class="lab">Rappel · couple thermique</span>\[ C_{th}=\sqrt{\frac{C_1^2t_1+C_2^2t_2+C_3^2t_3+C_4^2t_4}{t_1+t_2+t_3+t_4}} \]</div>
+\[ C_{th}=\sqrt{\frac{13{,}5^2\times 0{,}44+5^2\times 2{,}12+3{,}5^2\times 0{,}44}{18}} \]
+<div class="res">\(C_{th}\approx 2{,}8\ \text{N·m}\)</div>
+<p class="etape">Étape 2 : lire l'annexe 2</p>
+<figure><img src="c07-img/td2-annexe2.png" alt="Annexe 2 : catalogue des servomoteurs LS"></figure>
+<p>Il faut trois conditions : couple permanent \(>2{,}8\ \text{N·m}\), vitesse \(\geq 2000\ \text{tr/min}\), et un couple crête (courbe en pointillés) d'au moins 13,5 N·m pour la phase 1.</p>
+<ul><li>LS 610 EW, LS 620 EL : couple crête trop faible (environ 6 et 12 N·m).</li>
+<li>LS 810 EX : 13 N·m mais seulement 1600 tr/min.</li>
+<li>LS 820 EQ : 13,5 N·m permanent, environ 25 N·m crête, 2100 tr/min.</li></ul>
+<div class="res">On choisit le <b>LS 820 EQ</b> (le même que le corrigé).</div>
+<div class="warnbox"><span class="lab">Piège</span> Bigeard justifie seulement par « couple permanent supérieur à 2,7 N·m ». Avec ce seul critère, le LS 610 EW (3,3 N·m) conviendrait, alors qu'il ne peut pas donner les 13,5 N·m de l'accélération. C'est le couple crête qui impose le LS 820 EQ.</div>
+<p class="q">7) Vérification avec les caractéristiques du moteur</p>
+<p class="etape">Étape 1 : ajouter l'inertie du moteur</p>
+<p>LS 820 EQ : \(J_m=380\times10^{-5}=0{,}0038\ \text{kg·m}^2\).</p>
+\[ C_1=(0{,}0177+0{,}0038)\times 479+5\approx 15{,}3\ \text{N·m} \qquad C_3=5-10{,}3\approx -5{,}3\ \text{N·m} \]
+<p>15,3 N·m reste sous le couple crête (25 N·m) : le moteur peut accélérer la charge.</p>
+<p class="etape">Étape 2 : saturation, majoration de 1,2</p>
+<p>\(C_1=15{,}3\ \text{N·m}\) dépasse le couple permanent (13,5) : on majore \(C_1\) par 1,2.</p>
+\[ C_{th}=\sqrt{\frac{(1{,}2\times 15{,}3)^2\times 0{,}44+5^2\times 2{,}12+5{,}3^2\times 0{,}44}{18}}\approx 3{,}4\ \text{N·m} \]
+<p>3,4 N·m est très en dessous des 13,5 N·m permanents.</p>
+<p class="etape">Étape 3 : constante de temps thermique</p>
+<p>Constante thermique : 25 min = 1500 s ; 5 % de 1500 s = 75 s. Le cycle dure 18 s &lt; 75 s.</p>
+<div class="res">Le LS 820 EQ convient : couple crête, couple thermique et durée du cycle sont vérifiés.</div>
+<div class="warnbox"><span class="lab">Erreurs du corrigé</span> Bigeard écrit « Cm = 25, Cth = 13,5 » (ce sont le couple crête et le couple permanent du moteur, pas des résultats de calcul) et « 5 % de 900 s » alors que la constante vaut 1500 s. Il ne refait pas le calcul avec l'inertie du moteur : il est fait ici (correction maison pour cette question).</div>
+</div>
+</div>
+</section>
+
+<section class="block" id="docs">
+<h2>Documents donnés</h2>
+<div class="docs-group">
+<ul class="doc-list">
+<li><a class="doc-item" href="../assets/pdf.html?f=../documents/aem2-si/c07-conversion-electromecanique/S2I_CM_C07_Conversion_electromecanique.pdf" target="_blank" rel="noopener"><span class="ic">📄</span><span class="nm">S2I_CM_C07_Conversion_electromecanique.pdf</span><span class="badge">Cours</span></a></li>
+<li><a class="doc-item" href="../assets/pdf.html?f=../documents/aem2-si/c07-conversion-electromecanique/S2I_TD_C07_Conversion_electromecanique.pdf" target="_blank" rel="noopener"><span class="ic">📄</span><span class="nm">S2I_TD_C07_Conversion_electromecanique.pdf</span><span class="badge">TD</span></a></li>
+<li><a class="doc-item" href="../assets/pdf.html?f=../documents/si-bigeard/conversion-electromecanique_modelisation-du-moteur-de-levage-dune-grue/CELM-PT-TD-modelisation_du_moteur_de_levage_d_une_grue-prof.pdf" target="_blank" rel="noopener"><span class="ic">📄</span><span class="nm">Corrigé Bigeard : moteur de levage d'une grue</span><span class="badge">Corrigé</span></a></li>
+<li><a class="doc-item" href="../assets/pdf.html?f=../documents/si-bigeard/conversion-electromecanique_poste-de-distribution-de-gel-pour-tissu-technique/CELM-PT-TD-poste_de_distribution_de_gel_pour_tissu_technique-prof.pdf" target="_blank" rel="noopener"><span class="ic">📄</span><span class="nm">Corrigé Bigeard : poste de distribution de gel</span><span class="badge">Corrigé</span></a></li>
+</ul>
+</div>
+</section>
+</main>
+
+<footer>Support de révision personnel, d'après le cours et le TD de S2I de l'ECAM et les corrigés de E. Bigeard.</footer>
+<script src="../assets/gate.js"></script>
+<script src="../assets/catalogue.js?v=2"></script>
+<script src="../assets/nav.js?v=2"></script>
+<script src="../assets/lecture.js?v=3"></script>
+</body>
+</html>
