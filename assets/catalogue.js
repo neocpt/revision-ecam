@@ -31,6 +31,7 @@ window.CATALOGUE = {
           { n: "Ch8", titre: "Mouvement à force centrale (cours, TD8, TP8)", url: "aem2-physique/ch8-forces-centrales.html" },
           { n: "Fiche", titre: "Fiche Ch8 : formules et méthodes (r min, r max, Ep eff)", url: "aem2-physique/ch8-fiche-methodes.html" },
           { n: "Ch9", titre: "Solide en rotation (cours, TD9, TP9)", url: "aem2-physique/ch9-solide-rotation.html" },
+          { n: "TD10-11", titre: "Champ magnétique, Laplace et induction (TD10 et TD11 corrigés)", url: "aem2-physique/td10-11-magnetisme-induction.html" },
           { n: "Fiche", titre: "Fiche ALI — montages à connaître", url: "aem2-electronique/fiche-ali.html" },
           { n: "Fiche", titre: "Fiche filtres RC et RLC", url: "aem2-electronique/fiche-filtres-rlc.html" }
         ] }
@@ -84,6 +85,7 @@ window.CATALOGUE = {
           { n: "Ch6", titre: "Réduction des endomorphismes (CM 6, TD6)", url: "aem2-mathematiques/ch6-reduction-endomorphismes.html" },
           { n: "Ch7", titre: "Systèmes différentiels (CM 7, TD7)", url: "aem2-mathematiques/ch7-systemes-differentiels.html" },
           { n: "Fiche", titre: "Révision éval Ch7 : systèmes X'=AX+B en 3×3 (méthode + sujet blanc 45 min)", url: "aem2-mathematiques/ch7-fiche-revision.html" },
+          { n: "Révision", titre: "Exercices de révision (DL, asymptotes, cycloïde, sous-espaces) + problème bonus puissances de matrices", url: "aem2-mathematiques/revision-exercices-bonus.html" },
           { n: "Méth.", titre: "Fiches méthodes par exercice", url: "aem2-mathematiques/methodes-par-exercice.html" }
         ] }
       ],
