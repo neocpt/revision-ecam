@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prépa éval C06 (30 min) : questions classiques — Révision ECAM</title>
+<link rel="stylesheet" href="../assets/style.css?v=4">
+<script>
+window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']],tags:'none'},svg:{fontCache:'global'}};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js" id="MathJax-script" async></script>
+</head>
+<body class="theme-am2">
+
+<div id="site-nav"></div>
+<nav class="subnav"><a href="#memo">Fiche mémo</a><a href="#sujet">Sujet 2025-2026</a><a href="#corr">Questions corrigées</a><a href="#flash">Questions flash</a></nav>
+
+<main class="wrap">
+<span class="chip">SI AM2 (2ᵉ année) · Chapitre C06 · Préparation éval</span>
+<h1 class="title">Prépa éval C06 (30 min) : les questions classiques</h1>
+<p class="lead">L'éval de l'an dernier tenait sur une page : table de vérité, logigramme, conversions de base, complément d'une expression, justesse et fidélité, code Gray, et une simplification en bonus. Chaque type de question est corrigé ici par étapes. Les expressions sont refaites dans le même format (la photo est trop floue pour les relire à l'identique). Cours complet : <a href="c06-systemes-evenements-discrets.html">C06 Systèmes à événements discrets</a> et, pour justesse et fidélité, <a href="c05-capteurs.html">C05 Capteurs</a>.</p>
+
+<section class="memo-sheet" id="memo">
+<div class="memo-head">Fiche mémo — ce qu'il faut savoir par cœur</div>
+<div class="memo-grid">
+<div class="memo-item">Décimal vers binaire : diviser par 2 jusqu'à un quotient nul, lire les restes <b>du dernier au premier</b></div>
+<div class="memo-item">Base X vers décimal : \((abcd)_X=aX^3+bX^2+cX+d\). Hexa : A = 10 … F = 15</div>
+<div class="memo-item">Hexa ↔ binaire : 1 chiffre hexa = 4 bits. \((28F)_{16}=0010\;1000\;1111\)</div>
+<div class="memo-item">\(n\) variables : table de vérité de \(2^n\) lignes. \(n\) bits : \(2^n\) valeurs</div>
+<div class="memo-item">De Morgan : \(\overline{a+b}=\overline{a}\cdot\overline{b}\) et \(\overline{a\cdot b}=\overline{a}+\overline{b}\)</div>
+<div class="memo-item">Complémenter : + devient ·, · devient +, chaque variable est complémentée. <b>Garder les parenthèses</b></div>
+<div class="memo-item">\(a+\overline{a}=1\) ; \(a\,b+a\,\overline{b}=a\) ; \(a+a\,b=a\) ; \(a+\overline{a}\,b=a+b\)</div>
+<div class="memo-item">Portes : 1 = NON (rond en sortie), &amp; = ET, ≥1 = OU, =1 = OU exclusif</div>
+<div class="memo-item">Justesse : la moyenne tombe sur la valeur vraie. Fidélité : les mesures sont serrées entre elles. Précision = les deux</div>
+<div class="memo-item">Gray : un seul bit change entre deux valeurs voisines. Exemple : <b>codeur absolu rotatif</b></div>
+<div class="memo-item">Binaire vers Gray : \(g_i=b_i\oplus b_{i+1}\) (le bit de gauche est recopié)</div>
+<div class="memo-item">Combinatoire : sortie = f(entrées). Séquentiel : dépend aussi du passé (mémoire)</div>
+<div class="memo-item method">En 30 min : ~3 min par question. Écrire la méthode en une ligne, puis le calcul, puis encadrer le résultat. Vérifier une conversion en refaisant le calcul inverse.</div>
+</div>
+</section>
+
+<section class="block" id="sujet">
+<h2>Le sujet de l'an dernier (2025-2026)</h2>
+<figure><img src="../documents/aem2-si/c06-systemes-evenements-discrets/eval-c06-2025-2026.png" alt="Copie de l'éval C06 2025-2026" style="width:100%;max-width:520px;display:block;margin:12px auto;border-radius:8px"></figure>
+<p>Les questions, dans l'ordre :</p>
+<ol>
+<li>Donner la table de vérité d'une expression logique (4 variables).</li>
+<li>Tracer le logigramme d'une équation logique.</li>
+<li>Convertir en binaire \((207)_{10}\).</li>
+<li>Convertir en décimal \((28F)_{16}\).</li>
+<li>Calculer le complémentaire d'une expression logique.</li>
+<li>Quelle est la différence entre justesse et fidélité ? (avec l'exemple du tir sur une cible)</li>
+<li>Donner un exemple de codeur utilisant le code Gray.</li>
+<li>BONUS : simplifier l'expression de la question 1.</li>
+</ol>
+<div class="warnbox"><span class="lab">Vu sur la copie</span> La conversion de 207 en binaire est barrée : l'erreur classique est de lire les restes dans le mauvais sens (voir question 3).</div>
+</section>
+
+<section class="block" id="corr">
+<h2>Questions corrigées, par étapes</h2>
+
+<div class="exo-card" id="q1">
+<div class="exo-head">Question 1 — Table de vérité</div>
+<div class="exo-body">
+<p class="enonce">Donner la table de vérité de \(S=(a+\overline{b}\,c+\overline{b}\,\overline{c})\cdot(\overline{c}+d)\).</p>
+<p class="q">Table de vérité de S</p>
+<p class="etape">Étape 1 : compter les lignes</p>
+<p>4 variables (a, b, c, d) donnent \(2^4=16\) lignes. On les écrit dans l'ordre binaire, de 0000 à 1111.</p>
+<p class="etape">Étape 2 : simplifier avant de remplir (gain de temps)</p>
+<div class="rappel"><span class="lab">Rappel · inclusion</span>\[ x\,c+x\,\overline{c}=x \]</div>
+\[ \overline{b}\,c+\overline{b}\,\overline{c}=\overline{b} \]
+\[ S=(a+\overline{b})\cdot(\overline{c}+d) \]
+<p class="etape">Étape 3 : une colonne par parenthèse</p>
+<p>\(a+\overline{b}\) vaut 0 seulement si a = 0 et b = 1. \(\overline{c}+d\) vaut 0 seulement si c = 1 et d = 0. S est le ET des deux colonnes.</p>
+<div style="overflow-x:auto"><table><thead><tr><th>a</th><th>b</th><th>c</th><th>d</th><th>\(a+\overline{b}\)</th><th>\(\overline{c}+d\)</th><th>S</th></tr></thead><tbody><tr><td>0</td><td>0</td><td>0</td><td>0</td><td>1</td><td>1</td><td style="background:#dcfce7;font-weight:700">1</td></tr><tr><td>0</td><td>0</td><td>0</td><td>1</td><td>1</td><td>1</td><td style="background:#dcfce7;font-weight:700">1</td></tr><tr><td>0</td><td>0</td><td>1</td><td>0</td><td>1</td><td>0</td><td>0</td></tr><tr><td>0</td><td>0</td><td>1</td><td>1</td><td>1</td><td>1</td><td style="background:#dcfce7;font-weight:700">1</td></tr><tr><td>0</td><td>1</td><td>0</td><td>0</td><td>0</td><td>1</td><td>0</td></tr><tr><td>0</td><td>1</td><td>0</td><td>1</td><td>0</td><td>1</td><td>0</td></tr><tr><td>0</td><td>1</td><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr><td>0</td><td>1</td><td>1</td><td>1</td><td>0</td><td>1</td><td>0</td></tr><tr><td>1</td><td>0</td><td>0</td><td>0</td><td>1</td><td>1</td><td style="background:#dcfce7;font-weight:700">1</td></tr><tr><td>1</td><td>0</td><td>0</td><td>1</td><td>1</td><td>1</td><td style="background:#dcfce7;font-weight:700">1</td></tr><tr><td>1</td><td>0</td><td>1</td><td>0</td><td>1</td><td>0</td><td>0</td></tr><tr><td>1</td><td>0</td><td>1</td><td>1</td><td>1</td><td>1</td><td style="background:#dcfce7;font-weight:700">1</td></tr><tr><td>1</td><td>1</td><td>0</td><td>0</td><td>1</td><td>1</td><td style="background:#dcfce7;font-weight:700">1</td></tr><tr><td>1</td><td>1</td><td>0</td><td>1</td><td>1</td><td>1</td><td style="background:#dcfce7;font-weight:700">1</td></tr><tr><td>1</td><td>1</td><td>1</td><td>0</td><td>1</td><td>0</td><td>0</td></tr><tr><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td style="background:#dcfce7;font-weight:700">1</td></tr></tbody></table></div>
+<div class="res">S = 1 sur 9 lignes. S = 0 dès que (a = 0 et b = 1) ou (c = 1 et d = 0).</div>
+<div class="warnbox"><span class="lab">Piège</span> Oublier une ligne : toujours vérifier qu'on en a bien \(2^n\). Ajouter des colonnes intermédiaires évite les erreurs.</div>
+</div>
+</div>
+
+<div class="exo-card" id="q2">
+<div class="exo-head">Question 2 — Logigramme</div>
+<div class="exo-body">
+<p class="enonce">Tracer le logigramme de \(P=a\cdot\overline{b}+\overline{c}\cdot d\).</p>
+<p class="q">Logigramme de P</p>
+<p class="etape">Étape 1 : repérer les opérations</p>
+<p>Deux NON (sur b et sur c), deux ET (\(a\,\overline{b}\) et \(\overline{c}\,d\)), un OU final.</p>
+<p class="etape">Étape 2 : tracer de gauche à droite</p>
+<p>Une ligne verticale ou horizontale par entrée, les NON d'abord, puis les ET, puis le OU qui donne P.</p>
+<figure><svg viewBox="0 0 680 280" role="img" aria-label="Logigramme de P égal a et non b, ou non c et d" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:680px;display:block;margin:12px auto;background:#fff;border-radius:8px" font-family="Segoe UI, sans-serif" font-size="20" fill="#111"><text x="22" y="67" text-anchor="middle" fill="#111" font-size="22" font-weight="700">a</text><text x="22" y="117" text-anchor="middle" fill="#111" font-size="22" font-weight="700">b</text><text x="22" y="187" text-anchor="middle" fill="#111" font-size="22" font-weight="700">c</text><text x="22" y="237" text-anchor="middle" fill="#111" font-size="22" font-weight="700">d</text><line x1="40" y1="60" x2="260" y2="60" stroke="#111" stroke-width="2.2"/><line x1="40" y1="230" x2="260" y2="230" stroke="#111" stroke-width="2.2"/><line x1="40" y1="110" x2="90" y2="110" stroke="#111" stroke-width="2.2"/><rect x="90" y="90" width="60" height="40" fill="#eef2ff" stroke="#111" stroke-width="2"/><text x="120.0" y="118" text-anchor="middle" fill="#111" font-size="20" font-weight="700">1</text><circle cx="156" cy="110" r="6" fill="#fff" stroke="#111" stroke-width="2"/><line x1="162" y1="110" x2="260" y2="110" stroke="#111" stroke-width="2.2"/><line x1="40" y1="180" x2="90" y2="180" stroke="#111" stroke-width="2.2"/><rect x="90" y="160" width="60" height="40" fill="#eef2ff" stroke="#111" stroke-width="2"/><text x="120.0" y="188" text-anchor="middle" fill="#111" font-size="20" font-weight="700">1</text><circle cx="156" cy="180" r="6" fill="#fff" stroke="#111" stroke-width="2"/><line x1="162" y1="180" x2="260" y2="180" stroke="#111" stroke-width="2.2"/><text x="205" y="102" text-anchor="middle" fill="#1d4ed8" font-size="20">b̄</text><text x="205" y="172" text-anchor="middle" fill="#1d4ed8" font-size="20">c̄</text><rect x="260" y="40" width="80" height="90" fill="#eef2ff" stroke="#111" stroke-width="2"/><text x="300.0" y="68" text-anchor="middle" fill="#111" font-size="20" font-weight="700">&amp;</text><rect x="260" y="160" width="80" height="90" fill="#eef2ff" stroke="#111" stroke-width="2"/><text x="300.0" y="188" text-anchor="middle" fill="#111" font-size="20" font-weight="700">&amp;</text><rect x="440" y="70" width="80" height="150" fill="#eef2ff" stroke="#111" stroke-width="2"/><text x="480.0" y="98" text-anchor="middle" fill="#111" font-size="20" font-weight="700">≥1</text><line x1="340" y1="85" x2="440" y2="85" stroke="#111" stroke-width="2.2"/><line x1="340" y1="205" x2="440" y2="205" stroke="#111" stroke-width="2.2"/><line x1="520" y1="145" x2="600" y2="145" stroke="#111" stroke-width="2.2"/><text x="390" y="77" text-anchor="middle" fill="#1d4ed8" font-size="19">a·b̄</text><text x="390" y="197" text-anchor="middle" fill="#1d4ed8" font-size="19">c̄·d</text><text x="625" y="152" text-anchor="middle" fill="#111" font-size="24" font-weight="700">P</text></svg></figure>
+<div class="rappel"><span class="lab">Rappel · symboles (norme du cours)</span>Rectangle avec « 1 » et un rond en sortie : NON. « &amp; » : ET. « ≥1 » : OU. « =1 » : OU exclusif.</div>
+<div class="warnbox"><span class="lab">Piège</span> Le petit rond (complément) se met <b>sur la sortie</b> de la porte. Sans lui, la porte « 1 » ne fait que recopier.</div>
+</div>
+</div>
+
+<div class="exo-card" id="q3">
+<div class="exo-head">Question 3 — Décimal vers binaire : (207)₁₀</div>
+<div class="exo-body">
+<p class="enonce">Convertir en binaire le nombre \((207)_{10}\).</p>
+<p class="q">207 en binaire</p>
+<p class="etape">Étape 1 : divisions successives par 2</p>
+<div style="overflow-x:auto"><table><thead><tr><th>Division</th><th>Quotient</th><th>Reste</th></tr></thead><tbody>
+<tr><td>207 ÷ 2</td><td>103</td><td>1</td></tr>
+<tr><td>103 ÷ 2</td><td>51</td><td>1</td></tr>
+<tr><td>51 ÷ 2</td><td>25</td><td>1</td></tr>
+<tr><td>25 ÷ 2</td><td>12</td><td>1</td></tr>
+<tr><td>12 ÷ 2</td><td>6</td><td>0</td></tr>
+<tr><td>6 ÷ 2</td><td>3</td><td>0</td></tr>
+<tr><td>3 ÷ 2</td><td>1</td><td>1</td></tr>
+<tr><td>1 ÷ 2</td><td>0</td><td>1</td></tr>
+</tbody></table></div>
+<p class="etape">Étape 2 : lire les restes de bas en haut</p>
+<div class="res">\((207)_{10}=(1100\,1111)_2\)</div>
+<p class="etape">Étape 3 : vérifier</p>
+\[ 128+64+8+4+2+1=207 \]
+<div class="warnbox"><span class="lab">Piège</span> Lus de haut en bas, les restes donnent 1111 0011 = 243 : faux. Le premier reste est le bit de <b>poids faible</b> (à droite).</div>
+<p class="etape">Méthode plus rapide : soustraire les puissances de 2</p>
+<p>128, 64, 32, 16, 8, 4, 2, 1. On prend 128 (reste 79), 64 (reste 15), pas 32, pas 16, puis 8, 4, 2, 1. Bits : 1 1 0 0 1 1 1 1.</p>
+</div>
+</div>
+
+<div class="exo-card" id="q4">
+<div class="exo-head">Question 4 — Hexadécimal vers décimal : (28F)₁₆</div>
+<div class="exo-body">
+<p class="enonce">Convertir en décimal le nombre \((28F)_{16}\).</p>
+<p class="q">28F en décimal</p>
+<div class="rappel"><span class="lab">Rappel · écriture en base X</span>\[ (abc)_X=a\,X^2+b\,X+c \]</div>
+<p class="etape">Étape 1 : traduire les lettres</p>
+<p>F vaut 15.</p>
+<p class="etape">Étape 2 : appliquer les poids 256, 16, 1</p>
+\[ (28F)_{16}=2\times 256+8\times 16+15 \]
+\[ =512+128+15 \]
+<div class="res">\((28F)_{16}=655\)</div>
+<p class="etape">Bonus : en binaire, 4 bits par chiffre</p>
+\[ (28F)_{16}=(0010\;1000\;1111)_2 \]
+</div>
+</div>
+
+<div class="exo-card" id="q5">
+<div class="exo-head">Question 5 — Complémentaire d'une expression</div>
+<div class="exo-body">
+<p class="enonce">Calculer le complémentaire de \(Q=a+\overline{b}\cdot c\).</p>
+<p class="q">\(\overline{Q}\)</p>
+<div class="rappel"><span class="lab">Rappel · De Morgan</span>\[ \overline{x+y}=\overline{x}\cdot\overline{y} \qquad \overline{x\cdot y}=\overline{x}+\overline{y} \]</div>
+<p class="etape">Étape 1 : casser le OU principal</p>
+\[ \overline{Q}=\overline{a}\cdot\overline{\overline{b}\cdot c} \]
+<p class="etape">Étape 2 : casser le ET</p>
+\[ \overline{\overline{b}\cdot c}=b+\overline{c} \]
+<p class="etape">Étape 3 : assembler, avec les parenthèses</p>
+<div class="res">\(\overline{Q}=\overline{a}\cdot(b+\overline{c})=\overline{a}\,b+\overline{a}\,\overline{c}\)</div>
+<div class="warnbox"><span class="lab">Piège</span> Écrire \(\overline{a}\cdot b+\overline{c}\) sans parenthèses : c'est faux, car le ET est prioritaire. Vérification rapide : pour a = 1, Q = 1, donc \(\overline{Q}\) doit valoir 0 (c'est bien le cas avec le facteur \(\overline{a}\)).</div>
+<p class="q">Autre exemple : complémentaire de \(R=(a+\overline{b})\cdot(\overline{c}+d)\)</p>
+\[ \overline{R}=\overline{a+\overline{b}}+\overline{\overline{c}+d} \]
+<div class="res">\(\overline{R}=\overline{a}\,b+c\,\overline{d}\)</div>
+<p>On retrouve les deux cas où S valait 0 dans la question 1.</p>
+</div>
+</div>
+
+<div class="exo-card" id="q6">
+<div class="exo-head">Question 6 — Justesse et fidélité</div>
+<div class="exo-body">
+<p class="enonce">Quelle est la différence entre justesse et fidélité ? Un tireur tire plusieurs fois sur une cible : illustrer.</p>
+<p class="q">Justesse, fidélité, précision</p>
+<p class="etape">Étape 1 : les définitions</p>
+<ul>
+<li><b>Justesse</b> : la moyenne des mesures est proche de la <b>valeur vraie</b> (pas d'erreur systématique).</li>
+<li><b>Fidélité</b> : en répétant la mesure dans les mêmes conditions, on obtient des valeurs <b>proches entre elles</b>, bonnes ou mauvaises (faible dispersion).</li>
+<li><b>Précision</b> : un capteur précis est à la fois juste et fidèle.</li>
+</ul>
+<p class="etape">Étape 2 : le dessin des cibles</p>
+<figure><svg viewBox="0 0 760 265" role="img" aria-label="Quatre cibles : juste et fidèle, fidèle pas juste, juste pas fidèle, ni l'un ni l'autre" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:760px;display:block;margin:12px auto;background:#fff;border-radius:8px" font-family="Segoe UI, sans-serif" font-size="20" fill="#111"><circle cx="95" cy="110" r="72" fill="#fff" stroke="#111" stroke-width="1.5"/><circle cx="95" cy="110" r="48" fill="#fee2e2" stroke="#111" stroke-width="1.5"/><circle cx="95" cy="110" r="24" fill="#fca5a5" stroke="#111" stroke-width="1.5"/><circle cx="95" cy="110" r="5" fill="#1d4ed8"/><circle cx="100" cy="105" r="5" fill="#1d4ed8"/><circle cx="90" cy="114" r="5" fill="#1d4ed8"/><circle cx="98" cy="116" r="5" fill="#1d4ed8"/><circle cx="92" cy="104" r="5" fill="#1d4ed8"/><text x="95" y="220" text-anchor="middle" fill="#111" font-size="19">Juste et fidèle</text><circle cx="285" cy="110" r="72" fill="#fff" stroke="#111" stroke-width="1.5"/><circle cx="285" cy="110" r="48" fill="#fee2e2" stroke="#111" stroke-width="1.5"/><circle cx="285" cy="110" r="24" fill="#fca5a5" stroke="#111" stroke-width="1.5"/><circle cx="315" cy="80" r="5" fill="#1d4ed8"/><circle cx="320" cy="76" r="5" fill="#1d4ed8"/><circle cx="310" cy="84" r="5" fill="#1d4ed8"/><circle cx="318" cy="86" r="5" fill="#1d4ed8"/><circle cx="312" cy="75" r="5" fill="#1d4ed8"/><text x="285" y="220" text-anchor="middle" fill="#111" font-size="19">Fidèle, pas juste</text><circle cx="475" cy="110" r="72" fill="#fff" stroke="#111" stroke-width="1.5"/><circle cx="475" cy="110" r="48" fill="#fee2e2" stroke="#111" stroke-width="1.5"/><circle cx="475" cy="110" r="24" fill="#fca5a5" stroke="#111" stroke-width="1.5"/><circle cx="455" cy="95" r="5" fill="#1d4ed8"/><circle cx="500" cy="120" r="5" fill="#1d4ed8"/><circle cx="470" cy="140" r="5" fill="#1d4ed8"/><circle cx="490" cy="85" r="5" fill="#1d4ed8"/><circle cx="478" cy="108" r="5" fill="#1d4ed8"/><text x="475" y="220" text-anchor="middle" fill="#111" font-size="19">Juste, pas fidèle</text><circle cx="665" cy="110" r="72" fill="#fff" stroke="#111" stroke-width="1.5"/><circle cx="665" cy="110" r="48" fill="#fee2e2" stroke="#111" stroke-width="1.5"/><circle cx="665" cy="110" r="24" fill="#fca5a5" stroke="#111" stroke-width="1.5"/><circle cx="690" cy="70" r="5" fill="#1d4ed8"/><circle cx="640" cy="150" r="5" fill="#1d4ed8"/><circle cx="705" cy="120" r="5" fill="#1d4ed8"/><circle cx="650" cy="85" r="5" fill="#1d4ed8"/><circle cx="700" cy="160" r="5" fill="#1d4ed8"/><text x="665" y="220" text-anchor="middle" fill="#111" font-size="19">Ni l'un ni l'autre</text><text x="380" y="252" text-anchor="middle" fill="#555" font-size="19">centre de la cible = valeur vraie ; points bleus = mesures répétées</text></svg></figure>
+<div class="res">Fidèle = les impacts sont groupés. Juste = ils sont centrés en moyenne sur la cible.</div>
+<div class="warnbox"><span class="lab">Piège</span> Un tir groupé loin du centre est fidèle mais <b>pas juste</b> : on corrige ce défaut par un réglage (étalonnage), alors qu'on ne corrige pas une dispersion.</div>
+</div>
+</div>
+
+<div class="exo-card" id="q7">
+<div class="exo-head">Question 7 — Exemple de codeur en code Gray</div>
+<div class="exo-body">
+<p class="enonce">Donner un exemple de codeur utilisant le code Gray. Pourquoi ce code ?</p>
+<p class="q">Exemple et justification</p>
+<p class="etape">Étape 1 : l'exemple</p>
+<p><b>Codeur rotatif absolu</b> monté sur l'axe d'un moteur ou d'une articulation de robot (bras robot, girouette, volant de direction). Un disque porte plusieurs anneaux ; un capteur optique lit chaque anneau et donne directement la position angulaire.</p>
+<figure><svg viewBox="0 0 760 400" role="img" aria-label="Disque de codeur absolu 3 bits en code Gray" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:760px;display:block;margin:12px auto;background:#fff;border-radius:8px" font-family="Segoe UI, sans-serif" font-size="20" fill="#111"><path d="M200.0,50.0 A150,150 0 0 1 306.1,93.9 L281.3,118.7 A115,115 0 0 0 200.0,85.0 Z" fill="#fff" stroke="#888" stroke-width="1"/><path d="M200.0,85.0 A115,115 0 0 1 281.3,118.7 L256.6,143.4 A80,80 0 0 0 200.0,120.0 Z" fill="#fff" stroke="#888" stroke-width="1"/><path d="M200.0,120.0 A80,80 0 0 1 256.6,143.4 L231.8,168.2 A45,45 0 0 0 200.0,155.0 Z" fill="#fff" stroke="#888" stroke-width="1"/><text x="266.96960066389073" y="45.32108181052482" text-anchor="middle" fill="#1d4ed8" font-size="20" font-weight="700">0</text><path d="M306.1,93.9 A150,150 0 0 1 350.0,200.0 L315.0,200.0 A115,115 0 0 0 281.3,118.7 Z" fill="#111" stroke="#888" stroke-width="1"/><path d="M281.3,118.7 A115,115 0 0 1 315.0,200.0 L280.0,200.0 A80,80 0 0 0 256.6,143.4 Z" fill="#fff" stroke="#888" stroke-width="1"/><path d="M256.6,143.4 A80,80 0 0 1 280.0,200.0 L245.0,200.0 A45,45 0 0 0 231.8,168.2 Z" fill="#fff" stroke="#888" stroke-width="1"/><text x="361.6789181894752" y="140.03039933610927" text-anchor="middle" fill="#1d4ed8" font-size="20" font-weight="700">1</text><path d="M350.0,200.0 A150,150 0 0 1 306.1,306.1 L281.3,281.3 A115,115 0 0 0 315.0,200.0 Z" fill="#111" stroke="#888" stroke-width="1"/><path d="M315.0,200.0 A115,115 0 0 1 281.3,281.3 L256.6,256.6 A80,80 0 0 0 280.0,200.0 Z" fill="#111" stroke="#888" stroke-width="1"/><path d="M280.0,200.0 A80,80 0 0 1 256.6,256.6 L231.8,231.8 A45,45 0 0 0 245.0,200.0 Z" fill="#fff" stroke="#888" stroke-width="1"/><text x="361.6789181894752" y="273.9696006638907" text-anchor="middle" fill="#1d4ed8" font-size="20" font-weight="700">2</text><path d="M306.1,306.1 A150,150 0 0 1 200.0,350.0 L200.0,315.0 A115,115 0 0 0 281.3,281.3 Z" fill="#fff" stroke="#888" stroke-width="1"/><path d="M281.3,281.3 A115,115 0 0 1 200.0,315.0 L200.0,280.0 A80,80 0 0 0 256.6,256.6 Z" fill="#111" stroke="#888" stroke-width="1"/><path d="M256.6,256.6 A80,80 0 0 1 200.0,280.0 L200.0,245.0 A45,45 0 0 0 231.8,231.8 Z" fill="#fff" stroke="#888" stroke-width="1"/><text x="266.96960066389073" y="368.6789181894752" text-anchor="middle" fill="#1d4ed8" font-size="20" font-weight="700">3</text><path d="M200.0,350.0 A150,150 0 0 1 93.9,306.1 L118.7,281.3 A115,115 0 0 0 200.0,315.0 Z" fill="#fff" stroke="#888" stroke-width="1"/><path d="M200.0,315.0 A115,115 0 0 1 118.7,281.3 L143.4,256.6 A80,80 0 0 0 200.0,280.0 Z" fill="#111" stroke="#888" stroke-width="1"/><path d="M200.0,280.0 A80,80 0 0 1 143.4,256.6 L168.2,231.8 A45,45 0 0 0 200.0,245.0 Z" fill="#111" stroke="#888" stroke-width="1"/><text x="133.03039933610933" y="368.6789181894752" text-anchor="middle" fill="#1d4ed8" font-size="20" font-weight="700">4</text><path d="M93.9,306.1 A150,150 0 0 1 50.0,200.0 L85.0,200.0 A115,115 0 0 0 118.7,281.3 Z" fill="#111" stroke="#888" stroke-width="1"/><path d="M118.7,281.3 A115,115 0 0 1 85.0,200.0 L120.0,200.0 A80,80 0 0 0 143.4,256.6 Z" fill="#111" stroke="#888" stroke-width="1"/><path d="M143.4,256.6 A80,80 0 0 1 120.0,200.0 L155.0,200.0 A45,45 0 0 0 168.2,231.8 Z" fill="#111" stroke="#888" stroke-width="1"/><text x="38.32108181052487" y="273.9696006638908" text-anchor="middle" fill="#1d4ed8" font-size="20" font-weight="700">5</text><path d="M50.0,200.0 A150,150 0 0 1 93.9,93.9 L118.7,118.7 A115,115 0 0 0 85.0,200.0 Z" fill="#111" stroke="#888" stroke-width="1"/><path d="M85.0,200.0 A115,115 0 0 1 118.7,118.7 L143.4,143.4 A80,80 0 0 0 120.0,200.0 Z" fill="#fff" stroke="#888" stroke-width="1"/><path d="M120.0,200.0 A80,80 0 0 1 143.4,143.4 L168.2,168.2 A45,45 0 0 0 155.0,200.0 Z" fill="#111" stroke="#888" stroke-width="1"/><text x="38.321081810524845" y="140.03039933610927" text-anchor="middle" fill="#1d4ed8" font-size="20" font-weight="700">6</text><path d="M93.9,93.9 A150,150 0 0 1 200.0,50.0 L200.0,85.0 A115,115 0 0 0 118.7,118.7 Z" fill="#fff" stroke="#888" stroke-width="1"/><path d="M118.7,118.7 A115,115 0 0 1 200.0,85.0 L200.0,120.0 A80,80 0 0 0 143.4,143.4 Z" fill="#fff" stroke="#888" stroke-width="1"/><path d="M143.4,143.4 A80,80 0 0 1 200.0,120.0 L200.0,155.0 A45,45 0 0 0 168.2,168.2 Z" fill="#111" stroke="#888" stroke-width="1"/><text x="133.03039933610918" y="45.32108181052487" text-anchor="middle" fill="#1d4ed8" font-size="20" font-weight="700">7</text><circle cx="200" cy="200" r="45" fill="#f3f4f6" stroke="#888"/><text x="200" y="207" text-anchor="middle" fill="#111" font-size="19">axe</text><text x="420" y="120" text-anchor="start" fill="#111" font-size="19">noir = 1, blanc = 0</text><text x="420" y="155" text-anchor="start" fill="#111" font-size="19">anneau intérieur = bit de poids fort</text><text x="420" y="190" text-anchor="start" fill="#111" font-size="19">anneau extérieur = bit de poids faible</text><text x="420" y="225" text-anchor="start" fill="#111" font-size="19">1 capteur optique par anneau</text><text x="420" y="260" text-anchor="start" fill="#111" font-size="19">secteur 0 en haut, sens horaire</text></svg></figure>
+<p class="etape">Étape 2 : pourquoi le Gray</p>
+<p>Entre deux positions voisines, <b>un seul bit change</b>. En binaire naturel, passer de 3 (011) à 4 (100) change 3 bits : si les capteurs ne basculent pas exactement en même temps, le codeur peut lire une valeur fausse (par exemple 111 = 7) pendant le passage.</p>
+<div style="overflow-x:auto"><table><thead><tr><th>Décimal</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th></tr></thead><tbody><tr><td>Binaire</td><td>000</td><td>001</td><td>010</td><td>011</td><td>100</td><td>101</td><td>110</td><td>111</td></tr><tr><td>Gray</td><td>000</td><td>001</td><td>011</td><td>010</td><td>110</td><td>111</td><td>101</td><td>100</td></tr></tbody></table></div>
+<div class="res">Codeur absolu de position en code Gray : jamais de valeur aberrante au passage d'un secteur à l'autre.</div>
+<div class="rappel"><span class="lab">Rappel · résolution</span>Avec \(n\) anneaux (bits), le tour est découpé en \(2^n\) secteurs : résolution \(360°/2^n\). 8 bits : 1,4°.</div>
+<p class="q">Convertir 13 en code Gray</p>
+<p class="etape">Étape 1 : binaire</p>
+\[ 13=(1101)_2 \]
+<p class="etape">Étape 2 : OU exclusif avec le nombre décalé d'un rang vers la droite</p>
+\[ 1101\oplus 0110=1011 \]
+<div class="res">13 s'écrit 1011 en Gray</div>
+<p class="etape">Retour Gray vers binaire</p>
+<p>On recopie le premier bit, puis chaque bit binaire = bit binaire précédent ⊕ bit Gray : 1, 1⊕0 = 1, 1⊕1 = 0, 0⊕1 = 1, soit 1101. On retrouve 13.</p>
+</div>
+</div>
+
+<div class="exo-card" id="q8">
+<div class="exo-head">Question 8 (bonus) — Simplifier l'expression de la question 1</div>
+<div class="exo-body">
+<p class="enonce">Simplifier \(S=(a+\overline{b}\,c+\overline{b}\,\overline{c})\cdot(\overline{c}+d)\).</p>
+<p class="q">S simplifiée</p>
+<p class="etape">Étape 1 : mettre \(\overline{b}\) en facteur</p>
+\[ \overline{b}\,c+\overline{b}\,\overline{c}=\overline{b}\,(c+\overline{c}) \]
+<div class="rappel"><span class="lab">Rappel · complémentarité</span>\[ c+\overline{c}=1 \]</div>
+\[ \overline{b}\,c+\overline{b}\,\overline{c}=\overline{b} \]
+<p class="etape">Étape 2 : réécrire S</p>
+<div class="res">\(S=(a+\overline{b})\cdot(\overline{c}+d)\)</div>
+<p class="etape">Étape 3 (si on veut une somme de produits) : développer</p>
+\[ S=a\,\overline{c}+a\,d+\overline{b}\,\overline{c}+\overline{b}\,d \]
+<div class="warnbox"><span class="lab">Piège</span> Développer d'abord tout le produit donne 6 termes et beaucoup d'erreurs. Simplifier <b>dans chaque parenthèse</b> avant de développer.</div>
+</div>
+</div>
+
+<div class="exo-card" id="q9">
+<div class="exo-head">Question classique en plus — Chronogramme</div>
+<div class="exo-body">
+<p class="enonce">On donne a et b. Tracer \(S=a\oplus b\) et le front montant \(\uparrow a\).</p>
+<figure><svg viewBox="0 0 720 160" role="img" aria-label="Chronogramme donné : a et b" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:720px;display:block;margin:12px auto;background:#fff;border-radius:8px" font-family="Segoe UI, sans-serif" font-size="20" fill="#111"><line x1="90" y1="20" x2="90" y2="160" stroke="#ddd" stroke-width="1"/><line x1="150" y1="20" x2="150" y2="160" stroke="#ddd" stroke-width="1"/><line x1="210" y1="20" x2="210" y2="160" stroke="#ddd" stroke-width="1"/><line x1="270" y1="20" x2="270" y2="160" stroke="#ddd" stroke-width="1"/><line x1="330" y1="20" x2="330" y2="160" stroke="#ddd" stroke-width="1"/><line x1="390" y1="20" x2="390" y2="160" stroke="#ddd" stroke-width="1"/><line x1="450" y1="20" x2="450" y2="160" stroke="#ddd" stroke-width="1"/><line x1="510" y1="20" x2="510" y2="160" stroke="#ddd" stroke-width="1"/><line x1="570" y1="20" x2="570" y2="160" stroke="#ddd" stroke-width="1"/><line x1="630" y1="20" x2="630" y2="160" stroke="#ddd" stroke-width="1"/><line x1="690" y1="20" x2="690" y2="160" stroke="#ddd" stroke-width="1"/><text x="40" y="62" text-anchor="middle" fill="#111" font-size="22" font-weight="700">a</text><polyline points="90,70 150,70 150,70 210,70 210,36 270,36 270,36 330,36 330,36 390,36 390,70 450,70 450,70 510,70 510,36 570,36 570,36 630,36 630,70 690,70" fill="none" stroke="#111" stroke-width="2.6"/><text x="40" y="132" text-anchor="middle" fill="#111" font-size="22" font-weight="700">b</text><polyline points="90,140 150,140 150,106 210,106 210,106 270,106 270,140 330,140 330,140 390,140 390,140 450,140 450,106 510,106 510,106 570,106 570,140 630,140 630,140 690,140" fill="none" stroke="#111" stroke-width="2.6"/></svg></figure>
+<p class="q">Chronogrammes de S et de ↑a</p>
+<p class="etape">Étape 1 : S colonne par colonne</p>
+<p>\(a\oplus b\) vaut 1 quand a et b sont <b>différents</b>.</p>
+<p class="etape">Étape 2 : ↑a</p>
+<p>Une impulsion très courte à chaque passage de a de 0 à 1 (durée théoriquement nulle).</p>
+<figure><svg viewBox="0 0 720 305" role="img" aria-label="Chronogramme : a, b, S égal a ou exclusif b, et front montant de a" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:720px;display:block;margin:12px auto;background:#fff;border-radius:8px" font-family="Segoe UI, sans-serif" font-size="20" fill="#111"><line x1="90" y1="20" x2="90" y2="300" stroke="#ddd" stroke-width="1"/><line x1="150" y1="20" x2="150" y2="300" stroke="#ddd" stroke-width="1"/><line x1="210" y1="20" x2="210" y2="300" stroke="#ddd" stroke-width="1"/><line x1="270" y1="20" x2="270" y2="300" stroke="#ddd" stroke-width="1"/><line x1="330" y1="20" x2="330" y2="300" stroke="#ddd" stroke-width="1"/><line x1="390" y1="20" x2="390" y2="300" stroke="#ddd" stroke-width="1"/><line x1="450" y1="20" x2="450" y2="300" stroke="#ddd" stroke-width="1"/><line x1="510" y1="20" x2="510" y2="300" stroke="#ddd" stroke-width="1"/><line x1="570" y1="20" x2="570" y2="300" stroke="#ddd" stroke-width="1"/><line x1="630" y1="20" x2="630" y2="300" stroke="#ddd" stroke-width="1"/><line x1="690" y1="20" x2="690" y2="300" stroke="#ddd" stroke-width="1"/><text x="40" y="62" text-anchor="middle" fill="#111" font-size="22" font-weight="700">a</text><polyline points="90,70 150,70 150,70 210,70 210,36 270,36 270,36 330,36 330,36 390,36 390,70 450,70 450,70 510,70 510,36 570,36 570,36 630,36 630,70 690,70" fill="none" stroke="#111" stroke-width="2.6"/><text x="40" y="132" text-anchor="middle" fill="#111" font-size="22" font-weight="700">b</text><polyline points="90,140 150,140 150,106 210,106 210,106 270,106 270,140 330,140 330,140 390,140 390,140 450,140 450,106 510,106 510,106 570,106 570,140 630,140 630,140 690,140" fill="none" stroke="#111" stroke-width="2.6"/><text x="40" y="202" text-anchor="middle" fill="#b91c1c" font-size="22" font-weight="700">S</text><polyline points="90,210 150,210 150,176 210,176 210,210 270,210 270,176 330,176 330,176 390,176 390,210 450,210 450,176 510,176 510,210 570,210 570,176 630,176 630,210 690,210" fill="none" stroke="#b91c1c" stroke-width="2.6"/><text x="40" y="272" text-anchor="middle" fill="#1d4ed8" font-size="22" font-weight="700">↑a</text><line x1="90" y1="280" x2="690" y2="280" stroke="#1d4ed8" stroke-width="2.6"/><polyline points="210,280 210,246 214,246 214,280" fill="none" stroke="#1d4ed8" stroke-width="2.6"/><polyline points="510,280 510,246 514,246 514,280" fill="none" stroke="#1d4ed8" stroke-width="2.6"/></svg></figure>
+<div class="res">S = 0 1 0 1 1 0 1 0 1 0 ; ↑a à deux instants.</div>
+</div>
+</div>
+</section>
+
+<section class="block" id="flash">
+<h2>Questions flash (1 min chacune)</h2>
+<p class="q">Combien de bits faut-il pour coder 100 valeurs ?</p>
+<div class="res">7 bits, car \(2^6=64\) ne suffit pas et \(2^7=128\) suffit.</div>
+<p class="q">Convertir 154 en binaire puis en hexadécimal.</p>
+\[ 154=128+16+8+2 \]
+<div class="res">\(154=(1001\,1010)_2=(9A)_{16}\)</div>
+<p class="q">Convertir \((1011\,0110)_2\) en hexadécimal et en décimal.</p>
+<p>1011 = B et 0110 = 6.</p>
+<div class="res">\((B6)_{16}=11\times 16+6=182\)</div>
+<p class="q">Écrire 1664 en DCB.</p>
+<div class="res">0001 0110 0110 0100 (4 bits par chiffre décimal)</div>
+<p class="q">Simplifier \(a+\overline{a}\,b\), \(a\,b+a\,\overline{b}\) et \((a+b)(a+\overline{b})\).</p>
+<div class="res">\(a+b\) ; \(a\) ; \(a\)</div>
+<p class="q">Complémentaire de \(a\,b+c\).</p>
+\[ \overline{a\,b+c}=\overline{a\,b}\cdot\overline{c} \]
+<div class="res">\((\overline{a}+\overline{b})\cdot\overline{c}\)</div>
+<p class="q">Combinatoire ou séquentiel : une lampe commandée par un bouton poussoir (un appui allume, l'appui suivant éteint) ?</p>
+<div class="res">Séquentiel : pour la même entrée (bouton relâché), la lampe peut être allumée ou éteinte. Il faut une mémoire.</div>
+<p class="q">Combien de combinaisons pour un code 3 parmi 5 ?</p>
+<div class="res">\(C_5^3=\dfrac{5!}{3!\,2!}=10\) : juste assez pour les chiffres 0 à 9.</div>
+<p class="q">Écrire l'équation de S à partir d'une table : S = 1 pour (a, b) = (0, 1) et (1, 0) seulement.</p>
+<div class="res">\(S=\overline{a}\,b+a\,\overline{b}=a\oplus b\)</div>
+<p class="q">Gray vers binaire : 0111.</p>
+<p>0, 0⊕1 = 1, 1⊕1 = 0, 0⊕1 = 1.</p>
+<div class="res">0101 = 5</div>
+</section>
+</main>
+<script src="../assets/gate.js"></script>
+<script src="../assets/catalogue.js?v=2"></script>
+<script src="../assets/nav.js?v=2"></script>
+<script src="../assets/lecture.js?v=3"></script>
+</body>
+</html>
