@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TD10-11 — Champ magnétique et induction — AM2 Physique — Révision ECAM</title>
+<link rel="stylesheet" href="../assets/style.css?v=4">
+<script>
+window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg:{fontCache:'global'}};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" id="MathJax-script" async></script>
+</head>
+<body class="theme-am2">
+
+<div id="site-nav"></div>
+<nav class="subnav"><a href="ch9-solide-rotation.html">← Ch9</a><a href="#memo">📌 Fiche mémo</a><a href="#cours">Cours</a><a href="#td">TD10-11</a><a href="#docs">Documents</a></nav>
+
+<main class="wrap">
+  <span class="chip">Physique AM2 (2ᵉ année) · Systèmes tournants · Chapitres 10 et 11</span>
+  <h1 class="title">TD10 et TD11 — Champ magnétique, actions de Laplace et induction</h1>
+  <p class="lead">Correction complète des 12 exercices du TD10-11 (D. Courtois, 14/12/2026). Les exercices notés « T1ère » viennent du TD d'Étienne Thibierge (MPSI, chapitres I1 et I2), ceux notés « F1ère » du livre Finot PTSI (chapitre 22) : leurs résultats ont été comparés à ceux de ces corrigés. Les exercices 7, 11 et la question 3 de l'exercice 8 n'ont pas de corrigé de référence : correction maison.</p>
+  <div class="note"><b>Programme annoncé sur le TD</b> : mardi, cours Ch11 §3.2 + Q4, TD exercices 1, 2 et 7 ; jeudi, exercices 4 et 8. Le cours des chapitres 10 et 11 n'est pas encore sur Moodle : le résumé ci-dessous reprend le programme habituel (champ magnétique, Laplace, induction).</div>
+  <div class="toc-mini"><b>Sommaire</b><ul>
+    <li><a href="#memo">📌 Fiche mémo</a></li><li><a href="#cours">1. Résumé de cours</a></li><li><a href="#td">2. Correction du TD10-11 (Ex 1 à 12)</a></li><li><a href="#docs">📂 Documents donnés</a></li></ul></div>
+
+  <section class="memo-sheet" id="memo">
+    <div class="memo-head">📌 Fiche mémo — Champ magnétique et induction</div>
+    <div class="memo-grid">
+      <div class="memo-item"><b>Solénoïde long</b>\(B=\mu_0\dfrac{N}{\ell}\,i\), uniforme à l'intérieur, nul dehors</div>
+      <div class="memo-item"><b>Moment magnétique</b>\(\vec\mu=i\,S\,\vec n\) (A·m²) ; aimant : \(\mu=M\,V\)</div>
+      <div class="memo-item"><b>Force de Laplace</b>\(d\vec F=i\,d\vec\ell\wedge\vec B\) ; tige : \(F=i\ell B\)</div>
+      <div class="memo-item"><b>Couple sur un aimant / une spire</b>\(\vec\Gamma=\vec\mu\wedge\vec B\), \(E_p=-\vec\mu\cdot\vec B\)</div>
+      <div class="memo-item"><b>Flux</b>\(\Phi=\iint\vec B\cdot\vec n\,dS\) ; \(\vec n\) donné par \(i\) (main droite)</div>
+      <div class="memo-item"><b>Faraday</b>\(e=-\dfrac{d\Phi}{dt}\), en convention générateur</div>
+      <div class="memo-item"><b>Lenz</b>les effets du courant induit s'opposent à la cause qui le crée</div>
+      <div class="memo-item"><b>Inductance propre</b>\(\Phi_p=Li\) ; solénoïde \(L=\mu_0\dfrac{N^2S}{\ell}\)</div>
+      <div class="memo-item"><b>Mutuelle</b>\(\Phi_{1\to2}=M\,i_1\) ; \(u_2=L_2\dfrac{di_2}{dt}+M\dfrac{di_1}{dt}\)</div>
+      <div class="memo-item"><b>Tige mobile</b>\(e=\displaystyle\int(\vec v\wedge\vec B)\cdot d\vec\ell\), soit \(|e|=B\ell v\)</div>
+      <div class="memo-item method"><b>Couplage parfait</b>\(\mathcal P_{Laplace}+e\,i=0\)</div>
+      <div class="memo-item method"><b>Méthode rails</b>1) orienter \(i\) ; 2) \(e\) ; 3) loi des mailles ; 4) PFD avec \(F_L\) ; 5) coupler</div>
+    </div>
+  </section>
+
+  <section class="block" id="cours">
+    <h2>1. Résumé de cours</h2>
+    <h3>1.1 Champ magnétique et cartes de champ</h3>
+    <ul><li>Sources : courants électriques et aimants. Unité : le tesla (T). Ordres de grandeur : champ terrestre \(5\cdot10^{-5}\) T, aimant usuel \(10^{-2}\) à 1 T, IRM 1 à 3 T.</li>
+    <li>Les lignes de champ <b>tournent autour des fils</b> (règle de la main droite : pouce = courant, doigts = sens des lignes) et <b>sortent par le pôle Nord</b> d'un aimant.</li>
+    <li>Lignes serrées = champ fort ; lignes écartées = champ faible. Champ <b>uniforme</b> = lignes parallèles et également espacées. Deux lignes ne se coupent jamais, sauf là où \(\vec B=\vec 0\).</li>
+    <li>Solénoïde long (longueur \(\ell\), \(N\) spires) : \(B=\mu_0 N i/\ell\) selon l'axe, \(\mu_0=4\pi\cdot10^{-7}\) H/m.</li></ul>
+    <h3>1.2 Moment magnétique et actions mécaniques</h3>
+    <ul><li>Spire plane de surface \(S\) : \(\vec\mu=iS\vec n\). \(N\) spires : \(\vec\mu=NiS\vec n\). Aimant : \(\mu=MV\), \(M\) = aimantation (A/m).</li>
+    <li>Force de Laplace sur un conducteur : \(d\vec F=i\,d\vec\ell\wedge\vec B\). Sur un circuit fermé dans un champ uniforme, la résultante est nulle, il reste un couple \(\vec\Gamma=\vec\mu\wedge\vec B\).</li>
+    <li>Le couple tend à <b>aligner \(\vec\mu\) sur \(\vec B\)</b> (comme une boussole). Énergie potentielle \(E_p=-\vec\mu\cdot\vec B\).</li></ul>
+    <h3>1.3 Induction</h3>
+    <ul><li>Flux à travers un circuit orienté : \(\Phi=\iint\vec B\cdot\vec n\,dS\), \(\vec n\) donné par le sens positif de \(i\) (main droite).</li>
+    <li><b>Loi de Faraday</b> : un flux variable crée une f.é.m. \(e=-d\Phi/dt\), placée en <b>convention générateur</b> dans le circuit électrique équivalent.</li>
+    <li><b>Loi de Lenz</b> : le courant induit crée des effets qui s'opposent à la variation qui lui a donné naissance.</li>
+    <li>Auto-induction : \(\Phi_p=Li\), d'où \(u_L=L\,di/dt\) en convention récepteur. Mutuelle : \(\Phi_{1\to2}=Mi_1\), \(\Phi_{2\to1}=Mi_2\) (même \(M\)). \(M\) change de signe si on retourne une bobine.</li>
+    <li>Circuit mobile dans un champ fixe : \(e=\int(\vec v\wedge\vec B)\cdot d\vec\ell\). Bilan : la puissance de Laplace et la puissance de la f.é.m. induite se compensent, \(\mathcal P_L+ei=0\) (conversion électromécanique parfaite).</li></ul>
+  </section>
+
+  <section class="block" id="td">
+    <h2>2. Correction du TD10-11</h2>
+
+<div class="exo-card" id="td-ex1"><div class="exo-head"><span>Exercice 1 : Cartes de champ magnétique (T1ère I1.1)</span><span class="diff">♦</span></div>
+<div class="exo-body"><figure><img src="td10-11-img/td-ex1.jpg" alt="Énoncé exercice 1" loading="lazy"></figure>
+<p class="enonce"><b>Exercice 1 : Cartes de champ magnétique</b></p>
+<p class="q">Sources, sens des courants, zones de champ fort et faible, zone uniforme</p>
+<p class="etape">Étape 1 : où sont les sources ?</p>
+<p>Les lignes de champ magnétique <b>s'enroulent autour des fils</b>. Les sources sont donc au centre des petites boucles fermées, là où sont les points noirs.</p>
+<ul><li>Carte de gauche : <b>6 fils</b>, en deux rangées de trois.</li><li>Carte de droite : <b>4 fils</b>, aux quatre coins d'un carré.</li></ul>
+<p class="etape">Étape 2 : sens du courant</p>
+<div class="rappel"><span class="lab">Rappel · règle de la main droite</span>Pouce dans le sens du courant, les doigts repliés donnent le sens des lignes de champ. Courant sortant de la feuille (\(\odot\)) : lignes dans le sens trigonométrique. Courant entrant (\(\otimes\)) : sens horaire.</div>
+<p>On lit le sens des flèches tracées sur les lignes autour de chaque fil :</p>
+<ul><li>Carte de gauche : les 3 fils du bas ont un courant <b>sortant</b> \(\odot\), les 3 fils du haut un courant <b>entrant</b> \(\otimes\).</li>
+<li>Carte de droite : les 2 fils du haut ont un courant <b>sortant</b> \(\odot\), les 2 fils du bas un courant <b>entrant</b> \(\otimes\).</li></ul>
+<p class="etape">Étape 3 : champ fort, champ faible</p>
+<ul><li><b>Champ fort</b> : là où les lignes sont serrées, c'est-à-dire tout près des fils, et entre les deux rangées de la carte de gauche (les champs des deux rangées s'y ajoutent).</li>
+<li><b>Champ faible</b> : loin des fils (lignes très écartées), et aux points où des lignes semblent se croiser (carte de droite, au centre et entre deux fils voisins) : là, le champ est nul.</li></ul>
+<p class="etape">Étape 4 : zone uniforme ?</p>
+<p>Un champ uniforme se voit à des lignes <b>parallèles et régulièrement espacées</b>. Aucune des deux cartes n'en montre vraiment. Entre les deux rangées de la carte de gauche, les lignes sont presque parallèles : le champ y est seulement à peu près uniforme.</p>
+<div class="res">Gauche : 6 fils (haut \(\otimes\), bas \(\odot\)). Droite : 4 fils (haut \(\odot\), bas \(\otimes\)). Pas de zone de champ rigoureusement uniforme (le corrigé de Thibierge dit « aucune »).</div>
+<div class="warnbox">Une ligne de champ ne se coupe jamais avec une autre là où \(\vec B\neq\vec 0\) : un croisement apparent signale un point de champ nul.</div>
+</div></div>
+
+<div class="exo-card" id="td-ex2"><div class="exo-head"><span>Exercice 2 : Aimantation des aimants permanents (T1ère I1.3)</span><span class="diff">♦</span></div>
+<div class="exo-body"><figure><img src="td10-11-img/td-ex2.jpg" alt="Énoncé exercice 2" loading="lazy"></figure>
+<p class="enonce"><b>Exercice 2 : Aimantation des aimants permanents</b></p>
+<p class="q">1) Relation aimantation / moment magnétique, homogénéité</p>
+<p class="etape">Étape 1 : la relation</p>
+<p>L'aimantation est le moment magnétique par unité de volume :</p>
+\[M=\frac{\mu}{V}\qquad\text{soit}\qquad \mu=M\,V\]
+<p class="etape">Étape 2 : unité du moment magnétique</p>
+<div class="rappel"><span class="lab">Rappel · moment d'une spire</span>\[\mu=i\,S\]</div>
+<p>\(i\) en ampères, \(S\) en m² : \(\mu\) s'exprime en <b>A·m²</b>.</p>
+<p class="etape">Étape 3 : unité de l'aimantation</p>
+\[[M]=\frac{\text{A·m}^2}{\text{m}^3}=\text{A·m}^{-1}\]
+<div class="res">\(\mu\) en A·m², donc \(M\) en A/m : l'unité kA·m⁻¹ du tableau est cohérente.</div>
+<p class="q">2) Aimantation forte ou faible ?</p>
+<p>On veut un grand moment magnétique dans un petit volume : il faut une <b>aimantation forte</b>.</p>
+<p>Ce n'est pas le seul critère. Un bon aimant doit aussi :</p>
+<ul><li>garder son aimantation (résister à la désaimantation par un champ extérieur ou un choc : c'est un matériau « dur ») ;</li><li>la garder quand il chauffe (température de Curie élevée) ;</li><li>être peu cher, solide, peu sensible à la corrosion.</li></ul>
+<div class="res">Aimantation forte, mais aussi stabilité (désaimantation, température), coût et tenue mécanique.</div>
+<p class="q">3) Moment de l'aimant NdFeB (e = 1 mm, R = 5 mm)</p>
+<p class="etape">Étape 1 : volume du cylindre</p>
+\[V=\pi R^2 e=\pi\times(5\cdot10^{-3})^2\times10^{-3}=7{,}85\cdot10^{-8}\ \text{m}^3\]
+<p class="etape">Étape 2 : moment</p>
+\[\mu=M\,V=3\cdot10^{6}\times7{,}85\cdot10^{-8}\]
+<div class="res">\(\mu\approx0{,}24\ \text{A·m}^2\) (Thibierge arrondit à 0,2 A·m²)</div>
+<p class="q">4) Nombre de spires pour le même moment (I = 100 mA)</p>
+<p class="etape">Étape 1 : moment de N spires de rayon R</p>
+\[\mu_{bob}=N\,I\,\pi R^2\]
+<p class="etape">Étape 2 : égaler les deux moments</p>
+\[N\,I\,\pi R^2=M\,\pi R^2 e\qquad\Rightarrow\qquad N=\frac{M\,e}{I}\]
+\[N=\frac{3\cdot10^6\times10^{-3}}{0{,}1}\]
+<div class="res">\(N=3\cdot10^{4}\) spires : 30 000 spires pour égaler une petite pastille d'aimant.</div>
+<div class="note">À retenir : le magnétisme de la matière est bien plus intense que celui des courants usuels.</div>
+</div></div>
+
+<div class="exo-card" id="td-ex3"><div class="exo-head"><span>Exercice 3 : Équilibre d'un aimant (T1ère I1.4)</span><span class="diff">♦</span></div>
+<div class="exo-body"><figure><img src="td10-11-img/td-ex3.jpg" alt="Énoncé exercice 3" loading="lazy"></figure>
+<p class="enonce"><b>Exercice 3 : Équilibre d'un aimant</b></p>
+<p class="q">Distance d = OG pour que l'aimant reste en équilibre</p>
+<p class="etape">Étape 1 : le cadre</p>
+<p>Axes : \(\vec u_x\) vers la droite (sens de \(\vec\mu\)), \(\vec u_y\) vers le haut (sens de \(\vec B\)), \(\vec u_z\) sortant de la feuille. L'aimant peut tourner autour de l'axe \((O,\vec u_z)\). \(G\) est à droite de \(O\) : \(\overrightarrow{OG}=d\,\vec u_x\).</p>
+<p class="etape">Étape 2 : couple magnétique</p>
+<div class="rappel"><span class="lab">Rappel · couple sur un moment magnétique</span>\[\vec\Gamma=\vec\mu\wedge\vec B\]</div>
+\[\vec\Gamma=\mu\vec u_x\wedge B\vec u_y=+\mu B\,\vec u_z\]
+<p>Il fait tourner l'aimant dans le sens trigonométrique : il relève la pointe de \(\vec\mu\) vers \(\vec B\).</p>
+<p class="etape">Étape 3 : moment du poids en O</p>
+\[\vec{\mathcal M}_O(\vec P)=\overrightarrow{OG}\wedge m\vec g=d\vec u_x\wedge(-mg\vec u_y)=-d\,mg\,\vec u_z\]
+<p>Le poids fait basculer l'aimant dans le sens horaire.</p>
+<p class="etape">Étape 4 : équilibre</p>
+<p>La réaction de la pointe passe par \(O\) : son moment en \(O\) est nul. À l'équilibre, la somme des moments est nulle :</p>
+\[\mu B-d\,mg=0\]
+<div class="res">\[d=\frac{\mu B}{m\,g}\]</div>
+<div class="warnbox">\(G\) doit être du côté vers lequel pointe \(\vec\mu\). De l'autre côté, poids et couple magnétique tourneraient dans le même sens : pas d'équilibre possible.</div>
+</div></div>
+
+<div class="exo-card" id="td-ex4"><div class="exo-head"><span>Exercice 4 : Rails de Laplace, horizontaux puis inclinés (F1ère 22.10)</span><span class="diff">♦♦</span></div>
+<div class="exo-body"><figure><img src="td10-11-img/td-ex4.jpg" alt="Énoncé exercice 4" loading="lazy"></figure>
+<p class="enonce"><b>Exercice 4 : Rails de Laplace, horizontaux puis inclinés</b></p>
+<p class="q">1) Pôles de l'aimant</p>
+<p>Hors d'un aimant, les lignes de champ <b>sortent du pôle Nord</b> et entrent au pôle Sud. Dans l'entrefer, \(\vec B\) est vertical vers le haut : il va de la branche du bas vers la branche du haut.</p>
+<div class="res">Branche du bas : pôle Nord. Branche du haut : pôle Sud.</div>
+<p class="q">2) Force de Laplace sur la tige</p>
+<div class="rappel"><span class="lab">Rappel · force de Laplace sur une tige rectiligne</span>\[\vec F_L=i\,\vec\ell\wedge\vec B\]\(\vec\ell\) : vecteur de longueur \(\ell\) porté par la tige, dans le sens du courant.</div>
+<p>La tige est horizontale et perpendiculaire aux rails, \(\vec B\) est vertical : \(\vec\ell\perp\vec B\). La force est horizontale, perpendiculaire à la tige, donc <b>parallèle aux rails</b> (sur le schéma, vers la gauche).</p>
+\[F_L=i\,\ell\,B=i\times0{,}12\times0{,}150=0{,}018\,i\ \ (\text{N, avec } i \text{ en A})\]
+<div class="res">\(\vec F_L=i\vec\ell\wedge\vec B\), de norme \(i\ell B=0{,}018\,i\), le long des rails.</div>
+<p class="q">3) Mouvement de la tige</p>
+<p class="etape">Étape 1 : bilan des forces</p>
+<p>Poids et réaction des rails sont verticaux et se compensent (pas de frottement). Il reste \(\vec F_L\), horizontale.</p>
+<p class="etape">Étape 2 : PFD (en négligeant l'induction)</p>
+\[m\,a=i\ell B\qquad\Rightarrow\qquad a=\frac{i\ell B}{m}=\frac{0{,}018\,i}{0{,}008}=2{,}25\,i\ \ \text{m/s}^2\]
+<div class="res">Si \(i\) reste constant : mouvement rectiligne uniformément accéléré le long des rails.</div>
+<div class="note">En réalité, la tige qui bouge crée une f.é.m. induite qui diminue le courant (Lenz) : la vitesse tend vers une valeur limite. C'est ce que la question 6 fait étudier.</div>
+<p class="q">4) Dispositif incliné de 30° : schéma de profil</p>
+<p>On incline <b>tout</b> le dispositif, aimant compris : \(\vec B\) reste perpendiculaire au plan des rails. La tige (vue en bout, courant entrant \(\otimes\)) subit trois forces :</p>
+<ul><li>le poids \(\vec P=m\vec g\), vertical ;</li><li>la réaction des rails \(\vec R\), perpendiculaire aux rails (pas de frottement) ;</li><li>la force de Laplace \(\vec F_L\), parallèle aux rails, vers le haut de la pente (côté générateur) si le courant a le bon sens.</li></ul>
+<figure><svg viewBox="0 0 600 380" width="100%" style="max-width:640px;background:#fff;border-radius:8px" font-size="20" font-family="Segoe UI, sans-serif" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ar4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="context-stroke"/></marker></defs>
+<line x1="40" y1="340" x2="560" y2="340" stroke="#999" stroke-width="2"/>
+<line x1="60" y1="340" x2="540" y2="63" stroke="#111" stroke-width="4"/>
+<path d="M 140 340 A 80 80 0 0 0 129 300" stroke="#111" stroke-width="2" fill="none"/><text x="150" y="325">α = 30°</text>
+<text x="330" y="30">générateur (en haut) ↗</text>
+<circle cx="300" cy="185" r="14" fill="#fff" stroke="#111" stroke-width="2.5"/><line x1="290" y1="175" x2="310" y2="195" stroke="#111" stroke-width="2"/><line x1="310" y1="175" x2="290" y2="195" stroke="#111" stroke-width="2"/>
+<line x1="300" y1="185" x2="300" y2="300" stroke="#dc2626" stroke-width="3.5" marker-end="url(#ar4)"/><text x="310" y="300" fill="#dc2626">P = mg</text>
+<line x1="300" y1="185" x2="250" y2="98" stroke="#2563eb" stroke-width="3.5" marker-end="url(#ar4)"/><text x="200" y="90" fill="#2563eb">R</text>
+<line x1="300" y1="185" x2="352" y2="155" stroke="#0f766e" stroke-width="3.5" marker-end="url(#ar4)"/><text x="345" y="138" fill="#0f766e">F<tspan baseline-shift="sub" font-size="19">L</tspan></text>
+<line x1="80" y1="200" x2="40" y2="131" stroke="#7c3aed" stroke-width="3" marker-end="url(#ar4)"/><text x="50" y="215" fill="#7c3aed">B ⊥ rails</text>
+<text x="330" y="230">tige vue en bout (⊗ = i)</text>
+</svg><figcaption>Question 4 : profil du dispositif incliné, forces sur la tige.</figcaption></figure>
+<p class="q">5) Courant qui maintient la tige en équilibre</p>
+<p class="etape">Étape 1 : condition d'équilibre</p>
+\[\vec P+\vec R+\vec F_L=\vec 0\]
+<p class="etape">Étape 2 : projection sur l'axe des rails (vers le haut de la pente)</p>
+<p>\(\vec R\) n'a pas de composante sur cet axe. Le poids a la composante \(-mg\sin\alpha\) :</p>
+\[i\ell B-mg\sin\alpha=0\qquad\Rightarrow\qquad i=\frac{mg\sin\alpha}{\ell B}\]
+<p class="etape">Étape 3 : application numérique</p>
+\[i=\frac{8{,}0\cdot10^{-3}\times9{,}81\times0{,}5}{0{,}12\times0{,}150}\]
+<div class="res">\(i\approx2{,}2\ \text{A}\) (avec \(\vec B\) perpendiculaire aux rails)</div>
+<div class="warnbox">Dans le livre Finot (exercice 22.10), seuls les rails sont inclinés et \(\vec B\) reste <b>vertical</b>. Alors \(\vec F_L\) est horizontale, seule sa composante \(F_L\cos\alpha\) retient la tige : \(i\ell B\cos\alpha=mg\sin\alpha\), soit \(i=\dfrac{mg\tan\alpha}{\ell B}\approx2{,}5\) A (réponse du livre). Lire l'énoncé : « tout le dispositif » incliné veut dire aimant compris, d'où 2,2 A ici.</div>
+<p class="q">6) Tige lancée vers le haut avec v₀ : deux modèles</p>
+<p class="etape">Étape 1 : sans induction</p>
+<p>Le courant reste égal à la valeur d'équilibre. Les forces se compensent toujours, donc (principe d'inertie) :</p>
+<div class="res">Sans induction : mouvement rectiligne uniforme à \(v_0\), vers le haut, jusqu'au bout des rails.</div>
+<p class="etape">Étape 2 : avec induction, la f.é.m.</p>
+<p>On modélise le générateur par une f.é.m. \(E\) et le circuit par une résistance totale \(R\). À l'équilibre, \(i_0=E/R\) vérifie \(i_0\ell B=mg\sin\alpha\). Quand la tige avance à la vitesse \(v\) (comptée vers le haut), elle coupe les lignes de champ :</p>
+<div class="rappel"><span class="lab">Rappel · f.é.m. d'une tige mobile</span>\[|e|=B\,\ell\,v\]</div>
+<p>D'après Lenz, cette f.é.m. s'oppose au mouvement, donc elle diminue le courant qui pousse la tige vers le haut :</p>
+\[i=\frac{E-B\ell v}{R}=i_0-\frac{B\ell v}{R}\]
+<p class="etape">Étape 3 : PFD sur l'axe des rails</p>
+\[m\frac{dv}{dt}=i\ell B-mg\sin\alpha=\underbrace{i_0\ell B-mg\sin\alpha}_{=0}-\frac{B^2\ell^2}{R}v\]
+\[\frac{dv}{dt}+\frac{v}{\tau}=0\qquad\text{avec}\qquad\tau=\frac{mR}{B^2\ell^2}\]
+<p class="etape">Étape 4 : solution</p>
+\[v(t)=v_0\,e^{-t/\tau}\]
+<div class="res">Avec induction : la tige monte en ralentissant (exponentielle), et s'arrête après une distance \(v_0\tau\). Elle reste ensuite immobile, à l'équilibre.</div>
+<div class="note">Le terme \(-\frac{B^2\ell^2}{R}v\) est un <b>frottement fluide d'origine électromagnétique</b> : c'est le principe du freinage par induction.</div>
+</div></div>
+
+<div class="exo-card" id="td-ex5"><div class="exo-head"><span>Exercice 5 : Mesure du champ magnétique terrestre (F1ère 22.2)</span><span class="diff">♦</span></div>
+<div class="exo-body"><figure><img src="td10-11-img/td-ex5.jpg" alt="Énoncé exercice 5" loading="lazy"></figure>
+<p class="enonce"><b>Exercice 5 : Mesure du champ magnétique terrestre</b></p>
+<p class="q">1) Explication qualitative</p>
+<p>L'aiguille aimantée est un moment magnétique \(\vec\mu\). Le couple \(\vec\mu\wedge\vec B\) l'oriente <b>selon le champ total</b>, comme une boussole.</p>
+<ul><li>Sans courant : le seul champ est la composante horizontale du champ terrestre \(\vec B_T\), perpendiculaire à l'axe du solénoïde. L'aiguille est donc perpendiculaire à l'axe.</li>
+<li>Avec courant : le solénoïde ajoute un champ \(\vec B_s\) <b>selon son axe</b>. Le champ total \(\vec B_T+\vec B_s\) est incliné : l'aiguille tourne et s'aligne dessus. Plus \(i\) est grand, plus elle se rapproche de l'axe.</li></ul>
+<figure><svg viewBox="0 0 600 330" width="100%" style="max-width:600px;background:#fff;border-radius:8px" font-size="20" font-family="Segoe UI, sans-serif" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ar5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="context-stroke"/></marker></defs>
+<line x1="60" y1="280" x2="580" y2="280" stroke="#999" stroke-width="2" stroke-dasharray="7 5"/><text x="440" y="310">axe du solénoïde</text>
+<line x1="150" y1="280" x2="150" y2="110" stroke="#2563eb" stroke-width="3.5" marker-end="url(#ar5)"/><text x="40" y="160" fill="#2563eb">B<tspan baseline-shift="sub" font-size="19">T</tspan></text>
+<line x1="150" y1="280" x2="376" y2="280" stroke="#dc2626" stroke-width="3.5" marker-end="url(#ar5)"/><text x="250" y="258" fill="#dc2626">B<tspan baseline-shift="sub" font-size="19">s</tspan></text>
+<line x1="150" y1="280" x2="376" y2="110" stroke="#0f766e" stroke-width="3.5" marker-end="url(#ar5)"/><text x="385" y="105" fill="#0f766e">B total (aiguille)</text>
+<line x1="376" y1="280" x2="376" y2="110" stroke="#999" stroke-width="1.5" stroke-dasharray="5 4"/>
+<path d="M 230 280 A 80 80 0 0 0 214 232" stroke="#111" stroke-width="2" fill="none"/><text x="236" y="248">α</text>
+</svg><figcaption>Le champ total est la somme de B<sub>T</sub> (perpendiculaire à l'axe) et de B<sub>s</sub> (selon l'axe) ; α est mesuré depuis l'axe.</figcaption></figure>
+<p class="q">2) Valeur de B<sub>Terre</sub></p>
+<p class="etape">Étape 1 : champ du solénoïde</p>
+<div class="rappel"><span class="lab">Rappel · solénoïde infini</span>\[B_s=\mu_0\frac{N}{L}\,i\]</div>
+\[B_s=4\pi\cdot10^{-7}\times\frac{130}{0{,}60}\times0{,}096=2{,}61\cdot10^{-5}\ \text{T}\]
+<p class="etape">Étape 2 : relation avec l'angle</p>
+<p>Sur la figure de l'énoncé, \(\alpha\) est l'angle entre l'aiguille et <b>l'axe</b> du solénoïde. Dans le triangle rectangle des champs :</p>
+\[\tan\alpha=\frac{B_T}{B_s}\qquad\Rightarrow\qquad B_T=B_s\tan\alpha\]
+<p class="etape">Étape 3 : application numérique</p>
+\[B_T=2{,}61\cdot10^{-5}\times\tan37^\circ=2{,}61\cdot10^{-5}\times0{,}754\]
+<div class="res">\(B_T\approx2{,}0\cdot10^{-5}\ \text{T}=20\ \mu\text{T}\) (même résultat que le livre Finot)</div>
+<div class="warnbox">Bien regarder où est mesuré \(\alpha\). Mesuré depuis la direction sans courant, on aurait \(B_T=B_s/\tan\alpha=35\ \mu\)T. C'est l'ordre de grandeur attendu pour la composante horizontale à Lyon ou Paris (≈ 20 µT) qui confirme la bonne lecture.</div>
+</div></div>
+
+<div class="exo-card" id="td-ex6"><div class="exo-head"><span>Exercice 6 : Signe du courant induit (T1ère I2.1)</span><span class="diff">♦</span></div>
+<div class="exo-body"><figure><img src="td10-11-img/td-ex6.jpg" alt="Énoncé exercice 6" loading="lazy"></figure>
+<p class="enonce"><b>Exercice 6 : Signe du courant induit</b></p>
+<p class="q">Signe de i dans les 6 cas</p>
+<p class="etape">Étape 1 : la méthode du flux</p>
+<div class="rappel"><span class="lab">Rappel · Faraday + orientation</span>La flèche \(i\) fixe la normale \(\vec n\) de la spire (main droite). Puis \(\Phi=B_n S\) et \(e=-\dfrac{d\Phi}{dt}\). Le courant induit a le signe de \(e\).</div>
+<ul><li>Flèche \(i\) <b>vers le bas</b> sur l'arc visible : \(\vec n\) pointe <b>vers la droite</b> (vers l'aimant), comme l'a noté l'étudiant sur le cas 1.</li>
+<li>Flèche \(i\) <b>vers le haut</b> : \(\vec n\) pointe vers la gauche.</li>
+<li>Le champ <b>sort par le pôle Nord</b> : un pôle N tourné vers la spire donne, dans la spire, un champ vers la gauche ; un pôle S donne un champ vers la droite (vers l'aimant).</li>
+<li>Le champ vu par la spire augmente quand spire et aimant se rapprochent.</li></ul>
+<p class="etape">Étape 2 : cas par cas</p>
+<div class="overflow"><table>
+<tr><th>Cas</th><th>Pôle face à la spire</th><th>\(\vec n\)</th><th>Signe de \(\Phi\)</th><th>Mouvement</th><th>\(\frac{d\Phi}{dt}\)</th><th>\(i\)</th></tr>
+<tr><td>1</td><td>N (B vers la gauche)</td><td>droite</td><td>\(\Phi\lt0\)</td><td>aimant approche : \(|\Phi|\) augmente</td><td>\(\lt0\)</td><td><b>\(i>0\)</b></td></tr>
+<tr><td>2</td><td>N (B vers la gauche)</td><td>gauche</td><td>\(\Phi>0\)</td><td>aimant approche</td><td>\(>0\)</td><td><b>\(i\lt0\)</b></td></tr>
+<tr><td>3</td><td>S (B vers la droite)</td><td>droite</td><td>\(\Phi>0\)</td><td>aimant approche</td><td>\(>0\)</td><td><b>\(i\lt0\)</b></td></tr>
+<tr><td>4</td><td>N (B vers la gauche)</td><td>gauche</td><td>\(\Phi>0\)</td><td>spire approche</td><td>\(>0\)</td><td><b>\(i\lt0\)</b></td></tr>
+<tr><td>5</td><td>N</td><td>gauche</td><td>constant</td><td>les deux bougent ensemble</td><td>\(0\)</td><td><b>\(i=0\)</b></td></tr>
+<tr><td>6</td><td>N (B vers la gauche)</td><td>droite</td><td>\(\Phi\lt0\)</td><td>ils s'éloignent : \(|\Phi|\) diminue</td><td>\(>0\)</td><td><b>\(i\lt0\)</b></td></tr>
+</table></div>
+<div class="res">1 : \(i>0\) ; 2 : \(i\lt0\) ; 3 : \(i\lt0\) ; 4 : \(i\lt0\) ; 5 : \(i=0\) ; 6 : \(i\lt0\) (identique au corrigé de Thibierge).</div>
+<p class="etape">Vérification avec Lenz (cas 1)</p>
+<p>Le pôle Nord approche : la spire « refuse » ce rapprochement en présentant elle aussi une face Nord à l'aimant. Son champ induit pointe donc vers l'aimant (vers la droite), c'est-à-dire selon \(\vec n\) : le courant circule dans le sens de la flèche, \(i>0\).</p>
+<div class="warnbox">Ce qui compte est la <b>variation</b> du champ, pas son sens. Et dans le cas 5, aucun mouvement relatif : pas de courant induit, même si tout bouge.</div>
+</div></div>
+
+<div class="exo-card" id="td-ex7"><div class="exo-head"><span>Exercice 7 : Solénoïdes imbriqués</span><span class="diff">♦♦</span></div>
+<div class="exo-body"><figure><img src="td10-11-img/td-ex7.jpg" alt="Énoncé exercice 7" loading="lazy"></figure>
+<p class="enonce"><b>Exercice 7 : Solénoïdes imbriqués</b> (correction maison, pas de corrigé de référence)</p>
+<p class="q">1) Coefficients L₁, L₂ et M</p>
+<p class="etape">Étape 1 : champ de chaque solénoïde</p>
+<div class="rappel"><span class="lab">Rappel · solénoïde long</span>\[B=\mu_0\frac{N}{\ell}i\ \text{à l'intérieur},\qquad B=0\ \text{à l'extérieur}\]</div>
+<p class="etape">Étape 2 : inductance propre (flux propre à travers ses N spires)</p>
+\[\Phi_{1}=N_1\times\mu_0\frac{N_1}{\ell}i_1\times\pi r_1^2\qquad\Rightarrow\qquad L_1=\mu_0\frac{N_1^2\,\pi r_1^2}{\ell}\]
+\[L_2=\mu_0\frac{N_2^2\,\pi r_2^2}{\ell}\]
+<p class="etape">Étape 3 : mutuelle</p>
+<p>Le plus simple : le flux du solénoïde 1 à travers le solénoïde 2. Le champ \(B_1\) n'existe que dans le petit cylindre de rayon \(r_1\) :</p>
+\[\Phi_{1\to2}=N_2\times\mu_0\frac{N_1}{\ell}i_1\times\pi r_1^2\]
+<div class="res">\[L_1=\frac{\mu_0N_1^2\pi r_1^2}{\ell},\quad L_2=\frac{\mu_0N_2^2\pi r_2^2}{\ell},\quad M=\frac{\mu_0N_1N_2\pi r_1^2}{\ell}\]</div>
+<div class="warnbox">Pour \(M\), la surface est celle du <b>petit</b> solénoïde (\(\pi r_1^2\)) : hors de lui, son champ est nul. On vérifie avec l'autre sens : \(\Phi_{2\to1}=N_1\mu_0\frac{N_2}{\ell}i_2\pi r_1^2\), même \(M\).</div>
+<p class="q">2) Courant i₂(t) dans la bobine en court-circuit</p>
+<p class="etape">Étape 1 : loi des mailles dans le circuit 2</p>
+<p>Bobine 2 sans résistance, fermée sur elle-même : la tension à ses bornes est nulle.</p>
+\[0=L_2\frac{di_2}{dt}+M\frac{di_1}{dt}\]
+<p class="etape">Étape 2 : intégrer</p>
+<p>En régime sinusoïdal établi (pas de composante continue) :</p>
+\[i_2(t)=-\frac{M}{L_2}\,i_1(t)=-\frac{N_1r_1^2}{N_2r_2^2}\,I_1\cos(\omega t)\]
+<div class="res">\(i_2(t)=-\dfrac{N_1 r_1^2}{N_2 r_2^2}I_1\cos\omega t\), amplitude \(\dfrac{N_1r_1^2}{N_2r_2^2}\times1\ \text{A}\), en opposition de phase avec \(i_1\).</div>
+<p class="q">3) Champ à l'intérieur du solénoïde central</p>
+<p>Dans le petit cylindre, les deux champs s'ajoutent :</p>
+\[B=\mu_0\frac{N_1i_1+N_2i_2}{\ell}=\frac{\mu_0N_1}{\ell}\,i_1\left(1-\frac{r_1^2}{r_2^2}\right)\]
+<div class="res">\(B=\dfrac{\mu_0N_1I_1}{\ell}\left(1-\dfrac{r_1^2}{r_2^2}\right)\cos\omega t\) : plus faible que sans la bobine extérieure.</div>
+<div class="note">Interprétation (Lenz) : la bobine en court-circuit garde un flux total nul (\(L_2i_2+Mi_1=0\)). Elle s'oppose à la variation du champ : c'est le principe du <b>blindage magnétique</b>.</div>
+</div></div>
+
+<div class="exo-card" id="td-ex8"><div class="exo-head"><span>Exercice 8 : Mesure d'une inductance mutuelle (T1ère I2.3)</span><span class="diff">♦</span></div>
+<div class="exo-body"><figure><img src="td10-11-img/td-ex8.jpg" alt="Énoncé exercice 8" loading="lazy"></figure>
+<p class="enonce"><b>Exercice 8 : Mesure d'une inductance mutuelle</b></p>
+<p class="q">1) Sens de « harmonique »</p>
+<div class="res">Harmonique = sinusoïdal : \(e_0(t)=E\cos(\omega t+\varphi)\), une seule fréquence (ici 2,0 kHz).</div>
+<p class="q">2) Valeurs lues sur des voltmètres</p>
+<p>Un voltmètre (en mode AC) affiche la <b>valeur efficace</b>. Pour un signal sinusoïdal :</p>
+<div class="rappel"><span class="lab">Rappel · valeur efficace d'une sinusoïde</span>\[U_{eff}=\frac{U_{max}}{\sqrt2}\]</div>
+<div class="res">\(U_{1,eff}=3{,}00/\sqrt2=2{,}12\) V et \(U_{2,eff}=0{,}50/\sqrt2=0{,}35\) V</div>
+<p class="q">3) Montage possible avec les bobines du TP ?</p>
+<p>Il faut deux bobines <b>distinctes</b> que l'on peut placer face à face, pour qu'une partie du champ de la bobine 1 traverse la bobine 2. Si les bobines L₁ et L₂ du TP sont deux bobines séparées (et non une seule bobine), le montage est réalisable.</p>
+<div class="warnbox">Réponse à confirmer avec le matériel du TP (correction maison : le TP n'est pas sur Moodle).</div>
+<p class="q">4) Intensité dans la bobine 2 et loi habituelle</p>
+<p class="etape">Étape 1 : le courant</p>
+<p>La bobine 2 n'est reliée qu'à l'oscilloscope, de résistance d'entrée infinie : <b>\(i_2=0\)</b>.</p>
+<p class="etape">Étape 2 : la loi habituelle</p>
+\[u_2=L_2\frac{di_2}{dt}=0\]
+<p>Or on mesure 0,50 V. Cette loi ne tient compte que du flux <b>propre</b> de la bobine. Ici, la bobine 2 reçoit aussi le flux créé par la bobine 1 : il faut ajouter le terme de mutuelle.</p>
+<div class="res">\(i_2=0\) ; la loi \(u_2=L_2\,di_2/dt\) donnerait 0 V : elle oublie le couplage \(M\,di_1/dt\).</div>
+<p class="q">5) u₂ en fonction de M et u₁, calcul de M</p>
+<p class="etape">Étape 1 : loi complète</p>
+\[u_2=L_2\frac{di_2}{dt}+M\frac{di_1}{dt}=M\frac{di_1}{dt}\]
+<p class="etape">Étape 2 : courant dans la bobine 1</p>
+<p>\(u_1\) est la tension aux bornes de \(R\) (loi d'Ohm) : \(i_1=u_1/R\).</p>
+\[u_2=\frac{M}{R}\frac{du_1}{dt}\]
+<p class="etape">Étape 3 : en complexes</p>
+<p>Dériver revient à multiplier par \(j\omega\) :</p>
+\[\underline U_2=\frac{j\omega M}{R}\,\underline U_1\qquad\Rightarrow\qquad U_{2max}=\frac{\omega M}{R}U_{1max}\]
+\[M=\frac{R\,U_{2max}}{2\pi f\,U_{1max}}=\frac{100\times0{,}50}{2\pi\times2000\times3{,}00}\]
+<div class="res">\(M\approx1{,}3\cdot10^{-3}\) H = 1,3 mH (au signe près, \(u_2\) est en quadrature avance sur \(u_1\))</div>
+<p class="q">6) Rotation de la bobine 2 de 180° puis de 90°</p>
+<ul><li><b>180°</b> : même géométrie, mais la bobine est retournée. Le flux reçu change de signe : <b>\(M\) devient \(-M\)</b>, \(|M|\) ne change pas.</li>
+<li><b>90°</b> : l'axe de la bobine 2 devient perpendiculaire au champ de la bobine 1. Presque plus de lignes de champ ne la traversent : <b>\(M\approx0\)</b>.</li></ul>
+<p class="q">7) Axes des deux bobines alignés</p>
+<div class="res">Bobines coaxiales : le maximum de lignes de champ de la bobine 1 traverse la bobine 2, \(|M|\) est maximal.</div>
+</div></div>
+
+<div class="exo-card" id="td-ex9"><div class="exo-head"><span>Exercice 9 : Plaque de cuisson à induction (T1ère I2.8)</span><span class="diff">♦♦</span></div>
+<div class="exo-body"><figure><img src="td10-11-img/td-ex9.jpg" alt="Énoncé exercice 9" loading="lazy"></figure>
+<p class="enonce"><b>Exercice 9 : Plaque de cuisson à induction</b></p>
+<div class="warnbox">L'énoncé de l'ECAM ne donne pas la fréquence. L'énoncé original de Thibierge donne \(f=25\) kHz, soit \(\omega=2\pi f=1{,}57\cdot10^{5}\) rad/s : c'est la valeur utilisée en question 5.</div>
+<p class="q">1) Schémas</p>
+<p>Dispositif : la bobine inductrice est sous la plaque en vitrocéramique ; le fond de la casserole est juste au-dessus. Le schéma électrique équivalent comporte deux mailles couplées par la mutuelle \(M\) :</p>
+<figure><svg viewBox="0 0 600 300" width="100%" style="max-width:640px;background:#fff;border-radius:8px" font-size="20" font-family="Segoe UI, sans-serif" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ar9" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="context-stroke"/></marker></defs>
+<polyline points="60,150 60,60 250,60 250,105" fill="none" stroke="#111" stroke-width="2.5"/><polyline points="250,205 250,250 60,250 60,190" fill="none" stroke="#111" stroke-width="2.5"/>
+<circle cx="60" cy="170" r="20" fill="#fff" stroke="#111" stroke-width="2.5"/><text x="8" y="176">v<tspan baseline-shift="sub" font-size="19">1</tspan></text>
+<rect x="120" y="48" width="70" height="24" fill="#fff" stroke="#111" stroke-width="2.5"/><text x="135" y="38">R<tspan baseline-shift="sub" font-size="19">1</tspan></text>
+<path d="M250 105 q22 12 0 25 q22 12 0 25 q22 12 0 25 q22 12 0 25" fill="none" stroke="#111" stroke-width="2.5"/><text x="200" y="165">L<tspan baseline-shift="sub" font-size="19">1</tspan></text>
+<line x1="90" y1="60" x2="115" y2="60" stroke="#dc2626" stroke-width="3" marker-end="url(#ar9)"/><text x="85" y="95" fill="#dc2626">i<tspan baseline-shift="sub" font-size="19">1</tspan></text>
+<polyline points="350,105 350,60 540,60 540,250 350,250 350,205" fill="none" stroke="#111" stroke-width="2.5"/>
+<path d="M350 105 q-22 12 0 25 q-22 12 0 25 q-22 12 0 25 q-22 12 0 25" fill="none" stroke="#111" stroke-width="2.5"/><text x="365" y="165">L<tspan baseline-shift="sub" font-size="19">2</tspan></text>
+<rect x="528" y="120" width="24" height="70" fill="#fff" stroke="#111" stroke-width="2.5"/><text x="482" y="160">R<tspan baseline-shift="sub" font-size="19">2</tspan></text>
+<line x1="420" y1="60" x2="445" y2="60" stroke="#dc2626" stroke-width="3" marker-end="url(#ar9)"/><text x="425" y="95" fill="#dc2626">i<tspan baseline-shift="sub" font-size="19">2</tspan></text>
+<path d="M270 40 Q300 15 330 40" fill="none" stroke="#0f766e" stroke-width="2.5" marker-start="url(#ar9)" marker-end="url(#ar9)"/><text x="292" y="30" fill="#0f766e">M</text>
+<text x="90" y="290">inducteur</text><text x="380" y="290">induit (casserole)</text>
+</svg><figcaption>Schéma électrique équivalent : inducteur (R₁, L₁) alimenté par v₁, induit (R₂, L₂) fermé sur lui-même, couplés par M.</figcaption></figure>
+<p class="q">2) Équations électriques</p>
+<div class="rappel"><span class="lab">Rappel · bobines couplées (convention récepteur)</span>\[u_1=L_1\frac{di_1}{dt}+M\frac{di_2}{dt},\qquad u_2=L_2\frac{di_2}{dt}+M\frac{di_1}{dt}\]</div>
+\[v_1=R_1i_1+L_1\frac{di_1}{dt}+M\frac{di_2}{dt}\]
+\[0=R_2i_2+L_2\frac{di_2}{dt}+M\frac{di_1}{dt}\]
+<p class="q">3) Fonction de transfert H = I₂/I₁</p>
+<p>En complexes, la deuxième équation donne :</p>
+\[0=(R_2+jL_2\omega)\underline I_2+jM\omega\,\underline I_1\]
+<div class="res">\[\underline H=\frac{\underline I_2}{\underline I_1}=-\frac{jM\omega}{R_2+jL_2\omega}\]</div>
+<p class="q">4) Impédance d'entrée Z<sub>e</sub> = V₁/I₁</p>
+\[\underline V_1=(R_1+jL_1\omega)\underline I_1+jM\omega\,\underline I_2=(R_1+jL_1\omega+jM\omega\underline H)\underline I_1\]
+<div class="res">\[\underline Z_e=R_1+jL_1\omega+\frac{(M\omega)^2}{R_2+jL_2\omega}\]</div>
+<p class="q">5) Haute fréquence : simplifications et valeurs</p>
+<p class="etape">Étape 1 : simplifier</p>
+<p>Si \(\omega\gg R_2/L_2\), alors \(R_2+jL_2\omega\approx jL_2\omega\). De même \(R_1\) est négligeable devant \(L_1\omega\).</p>
+\[\underline H\approx-\frac{jM\omega}{jL_2\omega}=-\frac{M}{L_2}\]
+\[\underline Z_e\approx jL_1\omega+\frac{(M\omega)^2}{jL_2\omega}=j\omega\left(L_1-\frac{M^2}{L_2}\right)\]
+<p class="etape">Étape 2 : valeurs numériques (f = 25 kHz)</p>
+\[|\underline H|\approx\frac{2}{0{,}24}=8{,}3\]
+\[L_1-\frac{M^2}{L_2}=30-\frac{2^2}{0{,}24}=13{,}3\ \mu\text{H}\qquad|\underline Z_e|\approx1{,}57\cdot10^5\times13{,}3\cdot10^{-6}=2{,}1\ \Omega\]
+<div class="res">\(|\underline H|\approx8{,}3\) (le courant dans la casserole est 8 fois plus grand que dans l'inducteur) et \(|\underline Z_e|\approx2{,}1\ \Omega\).</div>
+<div class="warnbox">Ici \(R_2/L_2=3{,}5\cdot10^4\) rad/s, seulement 4,5 fois plus petit que \(\omega\) : l'approximation est grossière. Le calcul exact donne \(|\underline H|=8{,}1\) et \(\underline Z_e=0{,}57+2{,}2j\ \Omega\), soit \(|\underline Z_e|=2{,}3\ \Omega\). La partie réelle 0,57 Ω, oubliée par l'approximation, est justement celle qui chauffe la casserole.</div>
+<p class="q">6) On soulève la casserole</p>
+<p>La casserole s'éloigne de l'inducteur : moins de lignes de champ la traversent, <b>\(M\) diminue</b>. Alors \(L_1-M^2/L_2\) augmente, donc \(|\underline Z_e|\) augmente (jusqu'à \(L_1\omega=4{,}7\ \Omega\) sans casserole).</p>
+<div class="res">À tension \(V_1\) fixée, \(I_1=V_1/|\underline Z_e|\) diminue : l'amplitude du courant dans l'inducteur baisse (et \(I_2\) encore plus, car \(|\underline H|\) baisse aussi).</div>
+</div></div>
+
+<div class="exo-card" id="td-ex10"><div class="exo-head"><span>Exercice 10 : Cadre mobile en courant alternatif (F1ère 22.14)</span><span class="diff">♦♦</span></div>
+<div class="exo-body"><figure><img src="td10-11-img/td-ex10.jpg" alt="Énoncé exercice 10" loading="lazy"></figure>
+<p class="enonce"><b>Exercice 10 : Cadre mobile en courant alternatif</b></p>
+<p class="q">1) Sens du couple quand i = I<sub>m</sub></p>
+<div class="rappel"><span class="lab">Rappel · couple sur une spire</span>\[\vec\Gamma=\vec\mu\wedge\vec B,\qquad\vec\mu=i\,S\,\vec n\]</div>
+<p>On repère la position par \(\theta=(\vec B,\vec n)\), orienté autour de \(\Delta\). Alors :</p>
+\[\Gamma_\Delta=-i\,S\,B\sin\theta\]
+<p>Avec \(i=I_m>0\), le couple tend à <b>ramener \(\vec n\) sur \(\vec B\)</b> (il fait diminuer \(\theta\) si \(0\lt\theta\lt\pi\)). Sur les deux côtés parallèles à \(\Delta\), les forces de Laplace sont opposées et forment ce couple ; sur les deux autres côtés, elles sont parallèles à \(\Delta\) et ne font pas tourner.</p>
+<p class="q">2) Position pour un couple maximal, sens de rotation</p>
+<p class="etape">Étape 1 : maximum</p>
+<p>\(|\Gamma|=I_mSB|\sin\theta|\) est maximal pour \(\sin\theta=\pm1\) :</p>
+<div class="res">Quand \(i=I_m\), il faut \(\theta=\pm\pi/2\) : le plan de la spire <b>contient</b> \(\vec B\) (\(\vec n\perp\vec B\)).</div>
+<p class="etape">Étape 2 : sens de rotation</p>
+<p>Pour que le couple soit moteur en moyenne, la spire doit tourner <b>dans le sens du couple</b>, à la pulsation \(\omega\) du courant. Un demi-tour plus tard, la spire est retournée et le courant a changé de signe : le couple garde le même sens.</p>
+<div class="warnbox">Le livre Finot écrit « \(\theta=0\) » car il mesure l'angle entre \(\vec B\) et le <b>plan</b> de la spire. Avec l'angle de l'énoncé (entre \(\vec B\) et \(\vec S\)), c'est \(\theta=\pi/2\) : même position physique.</div>
+<p class="q">3) Valeur moyenne du couple</p>
+<p class="etape">Étape 1 : écrire i et θ</p>
+<p>On prend \(i=I_m\cos\omega t\) et, pour que \(\theta=\pi/2\) quand \(i=I_m\) et que la spire tourne dans le sens du couple : \(\theta(t)=\frac{\pi}{2}-\omega t\).</p>
+\[\Gamma_\Delta=-I_m\cos(\omega t)\,S\,B\sin\left(\tfrac{\pi}{2}-\omega t\right)=-I_mSB\cos^2(\omega t)\]
+<p>Le couple a toujours le signe de \(\dot\theta=-\omega\) : il est toujours moteur.</p>
+<p class="etape">Étape 2 : moyenne</p>
+<div class="rappel"><span class="lab">Rappel · moyenne de cos²</span>\[\langle\cos^2\omega t\rangle=\frac12\]</div>
+<div class="res">\(\langle|\Gamma|\rangle=\dfrac{I_m S B}{2}\), dans le sens de la rotation.</div>
+</div></div>
+
+<div class="exo-card" id="td-ex11"><div class="exo-head"><span>Exercice 11 : Haut-parleur de Laplace</span><span class="diff">♦♦♦</span></div>
+<div class="exo-body"><figure><img src="td10-11-img/td-ex11.jpg" alt="Énoncé exercice 11" loading="lazy"></figure>
+<p class="enonce"><b>Exercice 11 : Haut-parleur de Laplace</b> (correction maison)</p>
+<p class="etape">Étape 0 : conventions</p>
+<p>Axes : \(\vec e_x\) vers la droite (mouvement de la tige), \(\vec e_y\) de A vers A' (vers le haut), \(\vec e_z\) sortant (\(\vec B=B\vec e_z\)). On oriente \(i\) dans la tige <b>de A vers A'</b>, et \(u_0\) en convention générateur dans ce sens.</p>
+<p class="q">1) F.é.m. induite</p>
+<div class="rappel"><span class="lab">Rappel · f.é.m. de mouvement</span>\[e=\int_A^{A'}(\vec v\wedge\vec B)\cdot d\vec\ell\]</div>
+\[\vec v\wedge\vec B=\dot x\vec e_x\wedge B\vec e_z=-\dot xB\,\vec e_y\]
+\[e=\int_0^a(-\dot xB)\,dy\]
+<div class="res">\(e=-aB\dot x\)</div>
+<p class="q">2) Équations électrique et mécanique</p>
+<p class="etape">Étape 1 : loi des mailles (auto-induction négligée)</p>
+<p>Le circuit équivaut à \(u_0\) et \(e\) en série avec \(R\) :</p>
+\[u_0+e=Ri\qquad\Rightarrow\qquad u_0-aB\dot x=Ri\]
+<p class="etape">Étape 2 : force de Laplace</p>
+\[\vec F_L=i\,a\vec e_y\wedge B\vec e_z=iaB\,\vec e_x\]
+<p class="etape">Étape 3 : PFD sur la tige + membrane (projection sur \(\vec e_x\))</p>
+<p>Forces : rappel du ressort \(-kx\), frottement \(-\alpha\dot x\), Laplace \(iaB\) (poids et réactions verticaux).</p>
+\[m\ddot x=-kx-\alpha\dot x+iaB\]
+<p class="q">3) Équation différentielle en x</p>
+<p class="etape">Étape 1 : éliminer i</p>
+\[i=\frac{u_0-aB\dot x}{R}\]
+\[m\ddot x=-kx-\alpha\dot x+\frac{aB}{R}u_0-\frac{a^2B^2}{R}\dot x\]
+<div class="res">\[m\ddot x+\left(\alpha+\frac{a^2B^2}{R}\right)\dot x+kx=\frac{aB}{R}\,u_0\]</div>
+<p>C'est l'équation d'un <b>oscillateur amorti du second ordre en régime forcé</b> (la tension \(u_0\) est l'excitation).</p>
+<p class="etape">Étape 2 : interprétation</p>
+<p>L'induction ajoute le terme \(\frac{a^2B^2}{R}\dot x\), toujours <b>positif</b> (carré) : c'est un frottement supplémentaire. Lenz : le courant induit s'oppose au mouvement qui le crée, il freine la membrane, quel que soit le sens choisi pour \(i\).</p>
+<p class="q">4) Bilan de puissance</p>
+<p class="etape">Étape 1 : électrique (× i)</p>
+\[u_0 i=Ri^2+aB\dot x\,i\]
+<p class="etape">Étape 2 : mécanique (× ẋ)</p>
+\[m\ddot x\dot x+kx\dot x=-\alpha\dot x^2+iaB\dot x\qquad\Leftrightarrow\qquad\frac{d}{dt}\left(\frac12m\dot x^2+\frac12kx^2\right)=-\alpha\dot x^2+iaB\dot x\]
+<p class="etape">Étape 3 : combiner</p>
+<div class="res">\[\underbrace{u_0i}_{\text{fournie}}=\underbrace{Ri^2}_{\text{Joule}}+\underbrace{\alpha\dot x^2}_{\text{rayonnée (son)}}+\underbrace{\frac{d}{dt}\left(\frac12m\dot x^2+\frac12kx^2\right)}_{\text{énergie mécanique stockée}}\]</div>
+<p>La puissance de Laplace \(iaB\dot x\) et celle de la f.é.m. \(ei=-aB\dot x i\) se compensent exactement : le couplage convertit l'énergie électrique en énergie mécanique sans perte. Le terme \(\alpha\dot x^2\) est l'énergie transmise à l'air, c'est-à-dire le son produit.</p>
+</div></div>
+
+<div class="exo-card" id="td-ex12"><div class="exo-head"><span>Exercice 12 : Moteur synchrone (T1ère I1.6)</span><span class="diff">♦♦</span></div>
+<div class="exo-body"><figure><img src="td10-11-img/td-ex12.jpg" alt="Énoncé exercice 12" loading="lazy"></figure>
+<p class="enonce"><b>Exercice 12 : Moteur synchrone</b></p>
+<p class="q">1) Dispositif pour un champ tournant</p>
+<p>Trois bobines dont les axes sont à 120° les unes des autres, alimentées par les trois phases du réseau (courants déphasés de \(2\pi/3\)) : c'est le stator U, V, W de la figure. On peut aussi utiliser deux bobines à 90° alimentées par des courants déphasés de \(\pi/2\).</p>
+<div class="res">Bobines décalées dans l'espace et alimentées par des courants décalés dans le temps : leur champ total a une norme constante et tourne à la pulsation du courant.</div>
+<p class="q">2) Angle interne à vide</p>
+<p class="etape">Étape 1 : théorème du moment cinétique sur le rotor</p>
+\[J\frac{d\omega}{dt}=\Gamma_{mag}=\mu B\sin\theta\]
+<p class="etape">Étape 2 : régime permanent à vide</p>
+<p>\(\omega\) constante et pas de frottement : \(\mu B\sin\theta=0\).</p>
+<div class="res">\(\theta=0\) : \(\vec\mu\) est aligné sur \(\vec B\) et tourne avec lui.</div>
+<p class="q">3) Charge de 0,65 N·m : angle et puissance</p>
+<p class="etape">Étape 1 : équilibre des couples</p>
+\[\mu B\sin\theta=\Gamma_r\qquad\Rightarrow\qquad\sin\theta=\frac{\Gamma_r}{\mu B}=\frac{0{,}65}{8\times0{,}2}=0{,}406\]
+<div class="res">\(\theta=24^\circ\) (\(\vec\mu\) est en retard sur \(\vec B\))</div>
+<p class="etape">Étape 2 : puissance</p>
+<div class="rappel"><span class="lab">Rappel · puissance d'un couple</span>\[\mathcal P=\Gamma\,\omega\]</div>
+\[\omega=50\times2\pi=314\ \text{rad/s}\]
+\[\mathcal P=0{,}65\times314\]
+<div class="res">\(\mathcal P\approx204\) W (le corrigé de Thibierge arrondit à 205 W)</div>
+<p>Cette puissance vient du <b>générateur électrique</b> qui alimente les bobines du stator.</p>
+<div class="warnbox">\(\omega=50\) tours/s, pas 50 rad/s : il faut multiplier par \(2\pi\).</div>
+<p class="q">4) Vitesse et charge, couple maximal</p>
+<p>La vitesse est imposée par celle du champ tournant (donc par la fréquence du réseau) : elle <b>ne dépend pas de la charge</b>. La charge change seulement l'angle interne \(\theta\).</p>
+<div class="res">\(\Gamma_{max}=\mu B=8\times0{,}2=1{,}6\) N·m, atteint pour \(\theta=90^\circ\). Au-delà, le moteur « décroche » et s'arrête.</div>
+</div></div>
+
+  </section>
+
+  <section class="block" id="docs">
+    <h2>📂 Documents donnés</h2>
+    <ul class="doc-list">
+      <li><a class="doc-item" href="../assets/pdf.html?f=../documents/aem2-physique/ch10-11-magnetisme-induction/TD10-11_magnetisme_induction.pdf" target="_blank" rel="noopener"><span class="ic">PDF</span><span class="nm">TD10 et TD11 — Champ magnétique et induction (scan)</span><span class="badge">TD</span><span class="arrow">↗</span></a></li>
+    </ul>
+    <p class="docs-note">Références : É. Thibierge, TD I1 « Champ magnétique » et I2 « Circuit fixe dans un champ variable » (etienne-thibierge.fr) ; Finot, Physique-Chimie PTSI, chapitre 22.</p>
+  </section>
+</main>
+
+<script src="../assets/gate.js"></script>
+<script src="../assets/catalogue.js?v=2"></script>
+<script src="../assets/nav.js?v=2"></script>
+<script src="../assets/lecture.js?v=3"></script>
+</body>
+</html>
