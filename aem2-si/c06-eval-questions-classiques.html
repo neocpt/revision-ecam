@@ -13,7 +13,7 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']],tags
 <body class="theme-am2">
 
 <div id="site-nav"></div>
-<nav class="subnav"><a href="#memo">Fiche mémo</a><a href="#sujet">Sujet 2025-2026</a><a href="#corr">Questions corrigées</a><a href="#flash">Questions flash</a></nav>
+<nav class="subnav"><a href="#memo">Fiche mémo</a><a href="#boole">Règles de Boole</a><a href="#sujet">Sujet 2025-2026</a><a href="#corr">Questions corrigées</a><a href="#flash">Questions flash</a></nav>
 
 <main class="wrap">
 <span class="chip">SI AM2 (2ᵉ année) · Chapitre C06 · Préparation éval</span>
@@ -36,6 +36,132 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']],tags
 <div class="memo-item">Binaire vers Gray : \(g_i=b_i\oplus b_{i+1}\) (le bit de gauche est recopié)</div>
 <div class="memo-item">Combinatoire : sortie = f(entrées). Séquentiel : dépend aussi du passé (mémoire)</div>
 <div class="memo-item method">En 30 min : ~3 min par question. Écrire la méthode en une ligne, puis le calcul, puis encadrer le résultat. Vérifier une conversion en refaisant le calcul inverse.</div>
+</div>
+</section>
+
+<section class="block" id="boole">
+<h2>Le tableau des règles de Boole (à connaître par cœur)</h2>
+<p>Toutes les simplifications de l'éval se font avec ces lignes. Chaque règle existe en deux versions : une avec le OU (+), une avec le ET (·). On passe de l'une à l'autre en échangeant + ↔ · et 0 ↔ 1 (c'est la <b>dualité</b>).</p>
+<div style="overflow-x:auto"><table><thead><tr><th>Règle</th><th>Version OU (+)</th><th>Version ET (·)</th><th>Comment s'en souvenir</th></tr></thead><tbody>
+<tr><td>Élément neutre</td><td>\(a+0=a\)</td><td>\(a\cdot 1=a\)</td><td>Comme en calcul normal</td></tr>
+<tr><td>Élément absorbant</td><td>\(a+1=1\)</td><td>\(a\cdot 0=0\)</td><td>Un seul 1 suffit pour le OU, un seul 0 suffit pour le ET</td></tr>
+<tr><td>Idempotence</td><td>\(a+a=a\)</td><td>\(a\cdot a=a\)</td><td>Pas de « 2a » ni de « a² » en logique</td></tr>
+<tr><td>Complémentarité</td><td>\(a+\overline{a}=1\)</td><td>\(a\cdot\overline{a}=0\)</td><td>a ou pas a : toujours vrai. a et pas a : impossible</td></tr>
+<tr><td>Double complément</td><td colspan="2" style="text-align:center">\(\overline{\overline{a}}=a\)</td><td>Deux barres s'annulent</td></tr>
+<tr><td>Commutativité</td><td>\(a+b=b+a\)</td><td>\(a\cdot b=b\cdot a\)</td><td>L'ordre ne compte pas</td></tr>
+<tr><td>Associativité</td><td>\((a+b)+c=a+(b+c)\)</td><td>\((a\,b)\,c=a\,(b\,c)\)</td><td>Les parenthèses entre mêmes opérations ne comptent pas</td></tr>
+<tr><td>Distributivité</td><td>\(a+b\,c=(a+b)(a+c)\)</td><td>\(a\,(b+c)=a\,b+a\,c\)</td><td>La version OU n'existe pas en calcul normal : c'est le piège</td></tr>
+<tr><td>Absorption</td><td>\(a+a\,b=a\)</td><td>\(a\,(a+b)=a\)</td><td>Le petit terme \(a\,b\) est « mangé » par \(a\)</td></tr>
+<tr><td>Allègement</td><td>\(a+\overline{a}\,b=a+b\)</td><td>\(a\,(\overline{a}+b)=a\,b\)</td><td>La barre en trop disparaît</td></tr>
+<tr><td>Inclusion (adjacence)</td><td>\(a\,b+a\,\overline{b}=a\)</td><td>\((a+b)(a+\overline{b})=a\)</td><td>b et pas b se compensent : il reste a</td></tr>
+<tr><td>Consensus</td><td>\(a\,b+\overline{a}\,c+b\,c=a\,b+\overline{a}\,c\)</td><td>\((a+b)(\overline{a}+c)(b+c)=(a+b)(\overline{a}+c)\)</td><td>Le terme sans a (\(b\,c\)) est en trop</td></tr>
+<tr><td>De Morgan</td><td>\(\overline{a+b}=\overline{a}\cdot\overline{b}\)</td><td>\(\overline{a\cdot b}=\overline{a}+\overline{b}\)</td><td>On casse la barre, on change le signe</td></tr>
+</tbody></table></div>
+
+<h3>Le OU exclusif (XOR)</h3>
+<div style="overflow-x:auto"><table><thead><tr><th>Formule</th><th>En clair</th></tr></thead><tbody>
+<tr><td>\(a\oplus b=\overline{a}\,b+a\,\overline{b}\)</td><td>Vaut 1 quand a et b sont <b>différents</b></td></tr>
+<tr><td>\(\overline{a\oplus b}=\overline{a}\,\overline{b}+a\,b\)</td><td>Vaut 1 quand a et b sont <b>identiques</b></td></tr>
+<tr><td>\(a\oplus 0=a\) ; \(a\oplus 1=\overline{a}\)</td><td>XOR avec 1 = inverser</td></tr>
+<tr><td>\(a\oplus a=0\) ; \(a\oplus\overline{a}=1\)</td><td>Pareil donne 0, contraire donne 1</td></tr>
+</tbody></table></div>
+
+<h3>D'où viennent les trois règles les plus utiles</h3>
+<p class="etape">Absorption : \(a+a\,b=a\)</p>
+\[ a+a\,b=a\cdot 1+a\,b \]
+\[ a+a\,b=a\,(1+b) \]
+\[ a+a\,b=a\cdot 1=a \]
+<p class="etape">Allègement : \(a+\overline{a}\,b=a+b\)</p>
+<div class="rappel"><span class="lab">Rappel · distributivité du OU</span>\[ x+y\,z=(x+y)(x+z) \]</div>
+\[ a+\overline{a}\,b=(a+\overline{a})(a+b) \]
+\[ a+\overline{a}\,b=1\cdot(a+b)=a+b \]
+<p class="etape">Inclusion : \(a\,b+a\,\overline{b}=a\)</p>
+\[ a\,b+a\,\overline{b}=a\,(b+\overline{b}) \]
+\[ a\,b+a\,\overline{b}=a\cdot 1=a \]
+<div class="warnbox"><span class="lab">Piège</span> \(a+\overline{a}\,b\) ne vaut <b>pas</b> \(a\) : c'est \(a+b\). L'absorption ne marche que si c'est <b>le même</b> \(a\) (sans barre) dans le produit.</div>
+<div class="warnbox"><span class="lab">Piège</span> \(\overline{a+b}\neq\overline{a}+\overline{b}\). En cassant la barre, le + devient ·.</div>
+
+<h3>Entraînement sur le tableau</h3>
+
+<div class="exo-card" id="b1">
+<div class="exo-head">Entraînement 1 — Simplifier \(S=\overline{a}\,\overline{b}+\overline{a}\,b+a\,b\)</div>
+<div class="exo-body">
+<p class="q">S simplifiée</p>
+<p class="etape">Étape 1 : mettre \(\overline{a}\) en facteur dans les deux premiers termes</p>
+\[ S=\overline{a}\,(\overline{b}+b)+a\,b \]
+<div class="rappel"><span class="lab">Rappel · complémentarité</span>\[ b+\overline{b}=1 \]</div>
+\[ S=\overline{a}+a\,b \]
+<p class="etape">Étape 2 : allègement (avec \(\overline{a}\) à la place de \(a\))</p>
+<div class="rappel"><span class="lab">Rappel · allègement</span>\[ x+\overline{x}\,y=x+y \]</div>
+<div class="res">\(S=\overline{a}+b\)</div>
+</div>
+</div>
+
+<div class="exo-card" id="b2">
+<div class="exo-head">Entraînement 2 — Simplifier \(S=a\,b+a\,\overline{b}\,c\)</div>
+<div class="exo-body">
+<p class="q">S simplifiée</p>
+<p class="etape">Étape 1 : mettre \(a\) en facteur</p>
+\[ S=a\,(b+\overline{b}\,c) \]
+<p class="etape">Étape 2 : allègement dans la parenthèse</p>
+\[ b+\overline{b}\,c=b+c \]
+<div class="res">\(S=a\,(b+c)=a\,b+a\,c\)</div>
+</div>
+</div>
+
+<div class="exo-card" id="b3">
+<div class="exo-head">Entraînement 3 — Simplifier \(S=(a+b)(a+c)\)</div>
+<div class="exo-body">
+<p class="q">S simplifiée</p>
+<p class="etape">Étape 1 : reconnaître la distributivité du OU, lue à l'envers</p>
+<div class="rappel"><span class="lab">Rappel</span>\[ x+y\,z=(x+y)(x+z) \]</div>
+<div class="res">\(S=a+b\,c\)</div>
+<p class="etape">Vérification en développant</p>
+\[ S=a\,a+a\,c+a\,b+b\,c \]
+\[ S=a+a\,c+a\,b+b\,c \]
+<p>Absorption : \(a+a\,c+a\,b=a\), il reste bien \(a+b\,c\).</p>
+</div>
+</div>
+
+<div class="exo-card" id="b4">
+<div class="exo-head">Entraînement 4 — Simplifier \(S=a\,b+\overline{a}\,c+b\,c\) (consensus)</div>
+<div class="exo-body">
+<p class="q">S simplifiée</p>
+<p class="etape">Étape 1 : multiplier le terme \(b\,c\) par \(1=a+\overline{a}\)</p>
+\[ b\,c=b\,c\,(a+\overline{a}) \]
+\[ b\,c=a\,b\,c+\overline{a}\,b\,c \]
+<p class="etape">Étape 2 : chaque morceau est absorbé</p>
+\[ a\,b+a\,b\,c=a\,b \]
+\[ \overline{a}\,c+\overline{a}\,b\,c=\overline{a}\,c \]
+<div class="res">\(S=a\,b+\overline{a}\,c\)</div>
+<div class="warnbox"><span class="lab">Repère</span> Deux termes où une variable apparaît une fois avec et une fois sans barre (\(a\) et \(\overline{a}\)) : le produit des « restes » (\(b\,c\)) est inutile.</div>
+</div>
+</div>
+
+<div class="exo-card" id="b5">
+<div class="exo-head">Entraînement 5 — Complémentaire de \(S=\overline{a}+b\,c\)</div>
+<div class="exo-body">
+<p class="q">\(\overline{S}\)</p>
+<p class="etape">Étape 1 : De Morgan sur le + (le + devient ·)</p>
+<div class="rappel"><span class="lab">Rappel · De Morgan</span>\[ \overline{x+y}=\overline{x}\cdot\overline{y} \qquad \overline{x\cdot y}=\overline{x}+\overline{y} \]</div>
+\[ \overline{S}=\overline{\overline{a}}\cdot\overline{b\,c} \]
+<p class="etape">Étape 2 : double complément et De Morgan sur le produit</p>
+\[ \overline{S}=a\cdot(\overline{b}+\overline{c}) \]
+<div class="res">\(\overline{S}=a\,\overline{b}+a\,\overline{c}\)</div>
+</div>
+</div>
+
+<div class="exo-card" id="b6">
+<div class="exo-head">Entraînement 6 — Simplifier \(S=(a+\overline{b})(a+b)+\overline{a}\,b\)</div>
+<div class="exo-body">
+<p class="q">S simplifiée</p>
+<p class="etape">Étape 1 : inclusion, version ET</p>
+<div class="rappel"><span class="lab">Rappel · inclusion</span>\[ (x+y)(x+\overline{y})=x \]</div>
+\[ (a+\overline{b})(a+b)=a \]
+<p class="etape">Étape 2 : allègement</p>
+\[ S=a+\overline{a}\,b \]
+<div class="res">\(S=a+b\)</div>
+</div>
 </div>
 </section>
 
