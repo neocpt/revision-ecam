@@ -104,3 +104,5 @@ Une entrée par document traité (date, source, pages créées ou modifiées, er
 - 2026-12-12 : vidéos de méthode en ligne pour la physique AM2 ch7, ch8 et ch9 (6 à 7 min chacune).
 
 - 2026-12-14 : resynchro Moodle. SI C06 (questions 3-5), C07, C08 ; physique DS2, Test3, corrigés Ch7/Ch9, page `aem2-physique/ch10-11-cours-tp.html` (cours Ch10-11, TP10, TP11, CNPE, correction maison). Incertain : Ch11 Q2 (lecture de la perspective), aide du TP11 (surface de la grande bobine).
+
+- 2026-12-17 : SI AM2 C07, correction du prof en classe (TD exercice 1, Q1 à Q5, 2 photos du cahier) rangée dans `documents/aem2-si/c07-conversion-electromecanique/correction-prof-td1-p1.jpg` et `-p2.jpg`, liée dans « Documents donnés ». `aem2-si/c07-conversion-electromecanique.html` aligné sur sa démarche : Q1 refaite (modèle de l'induit en SVG, loi des mailles, régime permanent, arrêt donc E = 0), Q4 avec le bilan de puissances du prof en SVG (Pa, Pem = EI = Cem.Omega, Pu, pertes Joule et fer + méca). Résultats identiques à Bigeard (33 V ; Ke = 1,66 V.s/rad ; rendement 0,78 ; Pfm = 75, 175, 275, 325 W), aucune erreur trouvée. Le prof s'arrête à la Q5 : la suite reste d'après Bigeard.
