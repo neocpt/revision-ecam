@@ -457,64 +457,234 @@ Exemple, avec des valeurs de bobine à remplacer par les vôtres : \(N=130\), \(
   <section class="block" id="tp11">
     <h2>4. TP11 — Induction magnétique</h2>
 
-<div class="exo-card" id="tp11-all"><div class="exo-head"><span>TP11 : Lenz, nombre de spires, Faraday, auto-induction</span></div>
-<div class="exo-body"><figure><img src="ch10-11-img/tp11-p1.png" alt="Énoncé TP11 page 1" loading="lazy"></figure>
-<figure><img src="ch10-11-img/tp11-p2.png" alt="Énoncé TP11 page 2" loading="lazy"></figure>
-<p class="enonce"><b>TP11 Induction magnétique</b></p>
-<p class="q">Partie 1 : étude qualitative, loi de Lenz</p>
-<p class="etape">Étape 1 : aimant immobile dans la bobine</p>
-<p>Le flux est constant : aucune tension n'apparaît.</p>
-<p class="etape">Étape 2 : aimant qu'on rentre vivement</p>
-<p>Le flux varie : on voit une <b>impulsion de tension</b> pendant le mouvement seulement.</p>
-<p class="etape">Étape 3 : tableau des variantes</p>
-<ul><li>Plus vite : impulsion plus haute et plus courte (\(|e|\) augmente avec \(|d\Phi/dt|\)).</li>
-<li>On retire l'aimant : impulsion de <b>signe opposé</b>.</li>
-<li>Pôle sud vers le bas : signe opposé au cas pôle nord.</li>
-<li>Pôle sud vers le bas et on retire : même signe que pôle nord qu'on rentre.</li></ul>
-<p class="etape">Étape 4 : vocabulaire</p>
-<div class="res">Inducteur : l'aimant (il crée le champ). Induit : la bobine (siège du courant induit). Le circuit est fixe et le champ varie : <b>induction de Neumann</b> (vue depuis la bobine).</div>
-<p>Pour le sens de bobinage : avec le signe de la tension et la loi de Lenz (face tournée vers l'aimant qui approche = face de même nom), on remonte au sens de circulation du courant, donc à celui de l'enroulement.</p>
-<p class="q">Partie 2 : nombre de spires de la grande bobine</p>
-<p class="etape">Méthode 1 : au teslamètre</p>
-<p>On envoie un courant continu \(i\) connu et on mesure \(B\) au centre.</p>
-<div class="rappel"><span class="lab">Rappel · solénoïde long</span>\[ B=\mu_0\frac{N}{l}\,i \]</div>
-\[ N=\frac{B\,l}{\mu_0\,i} \]
-<p>La bobine fait 116 mm pour au moins 47 mm de diamètre : elle n'est pas très longue. La formule sous-estime un peu \(N\) ; on peut corriger par le facteur \(l/\sqrt{l^2+D^2}\approx0{,}93\) du champ au centre d'une bobine de longueur finie.</p>
-<p class="etape">Méthode 2 : à l'ohmmètre</p>
-<p>On mesure la résistance \(R\) du fil, de diamètre \(d=0{,}19\) mm.</p>
-\[ R=\rho\frac{\ell}{s} \qquad \ell=N\,\pi D \qquad s=\frac{\pi d^2}{4} \]
-<div class="res">\[ N=\frac{R\,d^2}{4\,\rho\,D} \]
-avec \(D\) le diamètre moyen des spires.</div>
-<p class="q">Partie 3 : étude quantitative, loi de Faraday</p>
-<p class="etape">Étape 1 : forme du signal attendu</p>
-<p>Le courant est triangulaire : sur chaque demi-période, \(di/dt\) est constant.</p>
-<p>La tension induite \(e=-d\Phi/dt\) est donc constante par morceaux : un <b>signal carré</b> (créneau).</p>
-<p class="etape">Étape 2 : amplitude théorique</p>
-\[ \frac{di}{dt}=\frac{i_{cc}}{T/2}=2f\,i_{cc} \qquad n_{pb}=\frac{N_{pb}}{l_{pb}} \]
-\[ \frac{dB}{dt}=\mu_0\,n_{pb}\,\frac{di}{dt} \]
-\[ |e|=N_{gb}\,S\,\frac{dB}{dt}=N_{gb}\,S\,\mu_0\,n_{pb}\,2f\,i_{cc} \]
-<div class="warnbox"><span class="lab">Piège</span> L'aide du TP prend la surface de la grande bobine \(S_{gb}\). Mais le champ de la petite bobine est quasi nul en dehors d'elle : le flux à travers chaque grande spire vaut \(B_{pb}\,S_{pb}\). Avec \(S_{gb}\), on surestime \(e\) d'un facteur \((47/19)^2\approx6\). Utiliser \(S=S_{pb}\) (section de la petite bobine, ou de son noyau).</div>
-<p class="etape">Étape 3 : effet de la fréquence</p>
-<ul><li>À \(i_{cc}\) fixé, \(|e|\) est proportionnel à \(f\) : multiplier \(f\) par 10 multiplie \(e\) par 10.</li>
-<li>En pratique, à haute fréquence, l'inductance de la petite bobine limite le courant et le triangle se déforme : l'écart à la théorie grandit. On mesure donc \(i\) à chaque fréquence.</li></ul>
-<p class="etape">Étape 4 : écarts et améliorations</p>
-<p>Effets de bord des bobines, résistance de sortie du générateur (50 Ω) qui limite \(i\), position relative des bobines, bande passante de l'ampèremètre. Améliorations : mesurer \(i\) à l'oscilloscope aux bornes d'une résistance connue, centrer la petite bobine dans la grande.</p>
-<p class="q">Partie 4 : auto-induction</p>
-<p class="etape">Étape 1 : inducteur et induit</p>
-<div class="res">La petite bobine est à la fois inducteur et induit : son propre champ variable traverse ses propres spires.</div>
-<p class="etape">Étape 2 : tension induite et inductance</p>
-\[ \Phi_p=N_{pb}\,B\,S_{pb}=\mu_0\frac{N_{pb}^2S_{pb}}{l_{pb}}\,i \]
-\[ e_{ind}=-\mu_0\frac{N_{pb}^2S_{pb}}{l_{pb}}\frac{di}{dt} \qquad u_L=-e_{ind}=L\frac{di}{dt} \]
-<div class="res">\[ L=\mu_0\frac{N_{pb}^2\,S_{pb}}{l_{pb}} \]
-Sans noyau : \(N=250\), \(l=0{,}112\) m, \(S=\pi(9{,}5\cdot10^{-3})^2\approx2{,}8\cdot10^{-4}\ \text{m}^2\), d'où \(L\approx0{,}20\) mH.</div>
-<p class="etape">Étape 3 : déphasage et rapport des amplitudes</p>
-<ul><li>\(u_R=R\,i\) est en phase avec \(i\) ; \(u_L=L\,di/dt\) est <b>en avance de 90°</b> sur \(i\), donc sur \(u_R\).</li>
-<li>\(\dfrac{u_{L,max}}{u_{R,max}}=\dfrac{L\omega}{R}\) : le rapport augmente proportionnellement à \(f\).</li></ul>
-<p class="etape">Étape 4 : mesure de L</p>
-<p>Quand les deux tensions ont la même amplitude, \(L\omega=R\) :</p>
-\[ L_{exp}=\frac{R}{2\pi f_{égal}} \]
-<p>Sans noyau, avec \(R=200\ \Omega\), on attend \(f_{égal}\approx160\) kHz. Avec le noyau de fer, \(L\) est bien plus grand et la fréquence d'égalité beaucoup plus basse.</p>
-<div class="warnbox"><span class="lab">Piège</span> La résistance propre de la bobine et celle du générateur s'ajoutent à \(R\) ; la bobine réelle n'est pas une inductance pure, le déphasage mesuré est un peu inférieur à 90°.</div>
+<p>Correction rédigée par nous (pas de corrigé du professeur). Les valeurs « attendues » sont calculées avec les données du matériel ; les mesures réelles dépendent de ta paillasse : remplace-les par tes propres relevés dans le compte rendu.</p>
+
+<div class="exo-card" id="tp11-p1"><div class="exo-head"><span>Partie 1 : étude qualitative, loi de Lenz</span></div>
+<div class="exo-body"><figure><img src="ch10-11-img/tp11-partie1.png" alt="Énoncé TP11 partie 1" loading="lazy"></figure>
+<p class="enonce"><b>TP11, partie 1</b> : aimant droit et grande bobine reliée à l'oscilloscope.</p>
+<p class="q">1) Expérience 2 : aimant immobile dans la bobine</p>
+<p class="etape">Étape 1 : ce qu'on observe</p>
+<p>La trace reste plate : aucune tension.</p>
+<p class="etape">Étape 2 : pourquoi</p>
+<div class="rappel"><span class="lab">Rappel · loi de Faraday</span>\[ e=-\frac{d\Phi}{dt} \]</div>
+<p>L'aimant ne bouge pas, donc le flux \(\Phi\) à travers les spires est constant.</p>
+\[ \frac{d\Phi}{dt}=0 \quad\Rightarrow\quad e=0 \]
+<div class="res">Un champ magnétique, même intense, ne crée rien s'il ne varie pas. C'est la <b>variation</b> du flux qui compte.</div>
+
+<p class="q">2) Expérience 3 : schéma, aimant qu'on rentre vivement (nord vers le bas)</p>
+<p class="etape">Étape 1 : ce qu'on observe</p>
+<p>Une <b>impulsion</b> de tension (un pic de quelques centaines de mV) pendant le mouvement seulement. Dès que l'aimant s'arrête, la tension revient à 0.</p>
+<p class="etape">Étape 2 : raisonnement de Lenz</p>
+<ul><li>Le pôle nord descend : le champ de l'aimant dans la bobine est dirigé vers le bas et il augmente.</li>
+<li>Le flux vers le bas augmente : la bobine s'y oppose.</li>
+<li>Le courant induit crée un champ <b>vers le haut</b> dans la bobine.</li>
+<li>La face du haut de la bobine devient une face <b>nord</b> : elle repousse l'aimant qui arrive.</li></ul>
+<svg viewBox="0 0 760 420" role="img" aria-label="Schéma de l'expérience 3">
+<rect x="300" y="20" width="60" height="120" fill="#dc2626"/><rect x="300" y="140" width="60" height="0" fill="#2563eb"/>
+<rect x="300" y="80" width="60" height="60" fill="#2563eb"/><rect x="300" y="20" width="60" height="60" fill="#dc2626"/>
+<text x="330" y="58" font-size="22" fill="#fff" text-anchor="middle">S</text><text x="330" y="118" font-size="22" fill="#fff" text-anchor="middle">N</text>
+<path d="M395 40 L395 130" stroke="#111" stroke-width="3" marker-end="url(#fl)"/><text x="405" y="90" font-size="20">l'aimant descend</text>
+<g fill="none" stroke="#b45309" stroke-width="4">
+<ellipse cx="330" cy="190" rx="90" ry="16"/><ellipse cx="330" cy="225" rx="90" ry="16"/><ellipse cx="330" cy="260" rx="90" ry="16"/><ellipse cx="330" cy="295" rx="90" ry="16"/><ellipse cx="330" cy="330" rx="90" ry="16"/></g>
+<path d="M200 330 L200 180" stroke="#0d9488" stroke-width="4" marker-end="url(#fv)"/><text x="40" y="260" font-size="20" fill="#0f766e">B induit</text><text x="40" y="285" font-size="20" fill="#0f766e">vers le haut</text>
+<text x="440" y="195" font-size="20" fill="#0f766e">face du haut = nord :</text><text x="440" y="220" font-size="20" fill="#0f766e">elle repousse l'aimant</text>
+<path d="M420 330 L560 330 L560 380 L640 380" stroke="#111" stroke-width="2" fill="none"/><path d="M240 330 L240 395 L640 395" stroke="#111" stroke-width="2" fill="none"/>
+<rect x="640" y="365" width="90" height="45" fill="#fff" stroke="#111" stroke-width="2"/><text x="685" y="395" font-size="20" text-anchor="middle">oscillo</text>
+<defs><marker id="fl" markerWidth="10" markerHeight="10" refX="5" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#111"/></marker>
+<marker id="fv" markerWidth="10" markerHeight="10" refX="5" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#0d9488"/></marker></defs>
+</svg>
+<div class="res">Schéma à recopier : aimant (nord en bas) qui descend, champ induit vers le haut dans la bobine, face supérieure nord, impulsion de tension sur l'oscilloscope.</div>
+
+<p class="q">3) Expérience 4 : tableau des variantes</p>
+<p class="etape">Étape 1 : la règle qui permet de tout prévoir</p>
+<p>Le signe de \(e\) dépend du signe de \(d\Phi/dt\). Sa hauteur dépend de la vitesse (plus vite = flux qui varie plus vite).</p>
+<p class="etape">Étape 2 : le tableau (on prend comme référence « nord en bas, on rentre » = pic positif)</p>
+<div class="overflow"><table>
+<tr><th>Expérience</th><th>Flux vers le bas</th><th>Signe du pic</th><th>Hauteur</th></tr>
+<tr><td>Nord en bas, on rentre vite</td><td>augmente</td><td>+ (référence)</td><td>grande, pic court</td></tr>
+<tr><td>Nord en bas, on rentre lentement</td><td>augmente</td><td>+</td><td>petite, pic long</td></tr>
+<tr><td>Nord en bas, on retire</td><td>diminue</td><td>−</td><td>selon la vitesse</td></tr>
+<tr><td>Sud en bas, on rentre</td><td>diminue (flux vers le haut qui augmente)</td><td>−</td><td>selon la vitesse</td></tr>
+<tr><td>Sud en bas, on retire</td><td>augmente</td><td>+</td><td>selon la vitesse</td></tr>
+<tr><td>Aimant immobile</td><td>constant</td><td>0</td><td>aucune tension</td></tr>
+</table></div>
+<div class="note">Si on rentre puis ressort l'aimant, l'aire du pic positif est égale à celle du pic négatif : \(\int e\,dt=-\Delta\Phi\), et le flux revient à sa valeur de départ.</div>
+
+<p class="q">4) Conclusion : loi de Lenz, vocabulaire, sens de bobinage</p>
+<p class="etape">Étape 1 : la loi de Lenz</p>
+<div class="rappel"><span class="lab">Rappel · loi de Lenz</span>Les effets du courant induit s'opposent, par leurs conséquences, à la cause qui leur a donné naissance.</div>
+<p class="etape">Étape 2 : inducteur, induit, type d'induction</p>
+<div class="res">Inducteur : l'<b>aimant</b> (il crée le champ). Induit : la <b>bobine</b> (le courant induit y circule).<br>Dans le référentiel de la bobine, le circuit est fixe et le champ varie : induction de <b>Neumann</b>.</div>
+<div class="warnbox"><span class="lab">Piège</span> Ici c'est l'aimant qui bouge, pas le circuit. Ce n'est donc pas de l'induction de Lorentz (circuit mobile dans un champ fixe), même s'il y a un mouvement.</div>
+<p class="etape">Étape 3 : retrouver le sens de bobinage</p>
+<ul><li>On repère quelle borne de la bobine est sur la voie 1 et laquelle est à la masse.</li>
+<li>Nord en bas qui rentre : le courant induit crée un champ vers le haut. Vu de dessus, il tourne donc dans le sens <b>trigonométrique</b> (règle de la main droite).</li>
+<li>Pic positif : le courant induit sort de la bobine par la borne reliée à la voie 1 (la bobine joue le rôle de générateur).</li>
+<li>On en déduit dans quel sens le fil s'enroule, vu de dessus, en partant de la borne de masse. On le vérifie en regardant le fil sur la bobine.</li></ul>
+</div></div>
+
+<div class="exo-card" id="tp11-p2"><div class="exo-head"><span>Partie 2 : nombre de spires de la grande bobine</span></div>
+<div class="exo-body"><figure><img src="ch10-11-img/tp11-partie2.png" alt="Énoncé TP11 partie 2" loading="lazy"></figure>
+<p class="enonce"><b>TP11, partie 2</b> : deux mesures de \(N\), au teslamètre et à l'ohmmètre.</p>
+<p class="q">1) Méthode 1 : au teslamètre</p>
+<p class="etape">Étape 1 : montage</p>
+<p>On alimente la grande bobine en courant continu avec l'alimentation, on mesure \(i\) à l'ampèremètre et \(B\) au centre avec la sonde du teslamètre (sonde dans l'axe).</p>
+<div class="warnbox"><span class="lab">Piège</span> Le fil fait 0,19 mm : il chauffe vite. Limiter le courant à environ 0,2 A (réglage de la limite de courant de l'alim), pas 3 A. Faire aussi une mesure à \(i=0\) pour retrancher le champ terrestre et le décalage de la sonde.</div>
+<p class="etape">Étape 2 : formule</p>
+<div class="rappel"><span class="lab">Rappel · champ au centre d'un solénoïde de longueur finie</span>\[ B=\mu_0\,\frac{N\,i}{\sqrt{l^2+D^2}} \]</div>
+<p>Si la bobine était très longue, on aurait \(B=\mu_0 N i/l\). Ici \(l=116\) mm et \(D\approx47\) mm : la correction n'est pas négligeable.</p>
+\[ N=\frac{B\,\sqrt{l^2+D^2}}{\mu_0\,i} \]
+<p class="etape">Étape 3 : ordre de grandeur</p>
+\[ \sqrt{l^2+D^2}=\sqrt{0{,}116^2+0{,}047^2}=0{,}125\ \text{m} \]
+<p>Par exemple, si on lit \(B=1{,}0\) mT pour \(i=0{,}10\) A :</p>
+\[ N=\frac{1{,}0\cdot10^{-3}\times0{,}125}{4\pi\cdot10^{-7}\times0{,}10}\approx1{,}0\cdot10^{3}\ \text{spires} \]
+<div class="res">\(N=\dfrac{B\sqrt{l^2+D^2}}{\mu_0\,i}\). Avec la formule du solénoïde infini, on trouverait un \(N\) trop petit d'environ 7 %.</div>
+
+<p class="q">2) Méthode 2 : à l'ohmmètre</p>
+<p class="etape">Étape 1 : mesure</p>
+<p>Bobine débranchée de tout, on mesure sa résistance \(R_{gb}\) à l'ohmmètre.</p>
+<p class="etape">Étape 2 : formule</p>
+<div class="rappel"><span class="lab">Rappel · résistance d'un fil</span>\[ R=\rho\,\frac{\ell}{s} \]</div>
+<p>Longueur totale du fil : \(N\) spires de périmètre \(\pi D\).</p>
+\[ \ell=N\,\pi D \]
+<p>Section du fil, de diamètre \(d=0{,}19\) mm :</p>
+\[ s=\frac{\pi d^2}{4} \]
+<p>On remplace et on isole \(N\) :</p>
+\[ R=\rho\,\frac{4ND}{d^2} \quad\Rightarrow\quad N=\frac{R\,d^2}{4\,\rho\,D} \]
+<p class="etape">Étape 3 : ordre de grandeur</p>
+\[ \frac{R}{N}=\frac{4\rho D}{d^2}=\frac{4\times1{,}65\cdot10^{-8}\times0{,}047}{(0{,}19\cdot10^{-3})^2}\approx0{,}086\ \Omega\ \text{par spire} \]
+<div class="res">\(N=\dfrac{R\,d^2}{4\rho D}\) : chaque spire ajoute environ 0,086 Ω. Par exemple, 86 Ω mesurés donnent environ 1000 spires.</div>
+<div class="warnbox"><span class="lab">Piège</span> L'énoncé donne « diam &gt; 47 mm » : c'est le diamètre intérieur. Les couches extérieures sont plus grandes, donc le vrai diamètre moyen est un peu plus grand. Avec 47 mm, on surestime \(N\) avec l'ohmmètre et on le sous-estime au teslamètre. Les deux résultats encadrent la vraie valeur.</div>
+</div></div>
+
+<div class="exo-card" id="tp11-p3"><div class="exo-head"><span>Partie 3 : étude quantitative, loi de Faraday</span></div>
+<div class="exo-body"><figure><img src="ch10-11-img/tp11-partie3.png" alt="Énoncé TP11 partie 3" loading="lazy"></figure>
+<p class="enonce"><b>TP11, partie 3</b> : petite bobine alimentée en triangle dans la grande bobine.</p>
+<p class="q">1) Résistance de la petite bobine et schéma du circuit</p>
+<p class="etape">Étape 1 : résistance attendue</p>
+\[ \ell=N\pi D=250\times\pi\times0{,}0195\approx15{,}3\ \text{m} \]
+\[ R_{pb}=\rho\,\frac{4\ell}{\pi d^2}=1{,}65\cdot10^{-8}\times\frac{4\times15{,}3}{\pi\,(0{,}85\cdot10^{-3})^2}\approx0{,}45\ \Omega \]
+<p>On doit donc lire moins de 1 Ω à l'ohmmètre (retrancher la résistance des fils de mesure).</p>
+<p class="etape">Étape 2 : schéma</p>
+<svg viewBox="0 0 760 330" role="img" aria-label="Circuit de la partie 3">
+<g stroke="#111" stroke-width="3" fill="none">
+<circle cx="90" cy="170" r="38"/><path d="M70 170 l7 -14 l12 28 l12 -28 l7 14"/>
+<path d="M90 132 L90 60 L170 60"/><rect x="170" y="45" width="80" height="30"/><path d="M250 60 L320 60"/>
+<circle cx="350" cy="60" r="28"/><path d="M378 60 L470 60 L470 110"/>
+<path d="M470 230 L470 280 L90 280 L90 208"/>
+<path d="M470 110 q25 10 0 20 q25 10 0 20 q25 10 0 20 q25 10 0 20 q25 10 0 20 q25 10 0 20"/>
+<rect x="420" y="95" width="120" height="150" stroke="#b45309" stroke-dasharray="8 6"/>
+<path d="M540 130 L640 130"/><path d="M540 210 L640 210"/><rect x="640" y="110" width="100" height="120"/></g>
+<text x="350" y="68" font-size="22" text-anchor="middle">A</text><text x="210" y="30" font-size="20" text-anchor="middle">50 Ω (GF)</text>
+<text x="20" y="240" font-size="20">GF</text><text x="20" y="320" font-size="20">triangle 10 V c-c</text>
+<text x="355" y="180" font-size="20" text-anchor="end">petite</text><text x="355" y="205" font-size="20" text-anchor="end">bobine</text>
+<text x="480" y="270" font-size="20" fill="#b45309">grande bobine</text><text x="690" y="165" font-size="20" text-anchor="middle">oscillo</text><text x="690" y="190" font-size="20" text-anchor="middle">voie 1</text>
+</svg>
+<div class="warnbox"><span class="lab">Piège</span> Le générateur a une résistance interne de 50 Ω, cent fois plus grande que celle de la bobine. C'est elle qui fixe le courant : le GF « s'écroule » et sa tension à vide n'est pas celle aux bornes de la bobine.</div>
+\[ i_{cc}\approx\frac{10}{50+0{,}45}\approx0{,}20\ \text{A crête à crête} \]
+
+<p class="q">2) Allure du signal en voie 1</p>
+<p class="etape">Étape 1 : dérivée d'un triangle</p>
+<p>Sur une demi-période, le courant monte en ligne droite : \(di/dt\) est constant et positif. Sur l'autre, il descend : \(di/dt\) est constant et négatif.</p>
+<p class="etape">Étape 2 : conséquence</p>
+<p>\(e=-d\Phi/dt\) est proportionnelle à \(-di/dt\) : elle vaut \(-E\) quand \(i\) monte et \(+E\) quand \(i\) descend.</p>
+<svg viewBox="0 0 760 330" role="img" aria-label="Courant triangulaire et tension induite en créneau">
+<g stroke="#999" stroke-width="1.5"><path d="M80 90 L740 90"/><path d="M80 250 L740 250"/><path d="M80 20 L80 310"/></g>
+<path d="M80 140 L160 40 L320 140 L480 40 L640 140 L720 90" stroke="#2563eb" stroke-width="4" fill="none" transform="translate(0,0)"/>
+<path d="M80 290 L160 290 L160 210 L320 210 L320 290 L480 290 L480 210 L640 210 L640 290 L720 290" stroke="#0d9488" stroke-width="4" fill="none"/>
+<text x="10" y="95" font-size="22" fill="#2563eb">i(t)</text><text x="10" y="255" font-size="22" fill="#0d9488">e(t)</text>
+<text x="170" y="200" font-size="20" fill="#0f766e">+E quand i descend</text><text x="500" y="320" font-size="20" fill="#0f766e">−E quand i monte</text>
+</svg>
+<div class="res">Courant triangulaire ⇒ tension induite <b>en créneau</b> (signal carré), de même fréquence, en quadrature avec \(i\) : ses fronts tombent aux sommets du triangle.</div>
+
+<p class="q">3) Amplitude théorique et effet de la fréquence</p>
+<p class="etape">Étape 1 : champ dans la petite bobine</p>
+<div class="rappel"><span class="lab">Rappel · solénoïde long</span>\[ B=\mu_0\,n\,i \qquad n=\frac{N}{l} \]</div>
+\[ n_{pb}=\frac{250}{0{,}112}\approx2{,}23\cdot10^{3}\ \text{spires/m} \]
+<p class="etape">Étape 2 : variation du courant</p>
+<p>Le courant passe de \(-i_{cc}/2\) à \(+i_{cc}/2\) en une demi-période \(T/2\) :</p>
+\[ \frac{di}{dt}=\frac{i_{cc}}{T/2}=2f\,i_{cc} \]
+<p>(L'aide du TP écrit \(i_{cc}=2\sqrt3\,i_{eff}\) : pour un triangle, l'amplitude vaut \(\sqrt3\,i_{eff}\), c'est ce que lit l'ampèremètre en mode AC.)</p>
+<p class="etape">Étape 3 : flux dans la grande bobine</p>
+<p>Le champ de la petite bobine n'existe pratiquement qu'à l'intérieur d'elle. Chaque spire de la grande bobine reçoit donc le flux \(B\,S_{pb}\), avec \(S_{pb}\) la section de la petite.</p>
+\[ \Phi=N_{gb}\,B\,S_{pb} \]
+\[ |e|=N_{gb}\,S_{pb}\,\mu_0\,n_{pb}\,2f\,i_{cc} \]
+<div class="warnbox"><span class="lab">Piège</span> L'aide du TP prend \(S_{gb}\), la section de la grande bobine. C'est faux : à l'extérieur de la petite bobine le champ est quasi nul. Avec \(S_{gb}\), on surestime \(e\) d'un facteur \((47/19)^2\approx6\).</div>
+<p class="etape">Étape 4 : application numérique</p>
+\[ S_{pb}=\pi\,(9{,}5\cdot10^{-3})^2\approx2{,}8\cdot10^{-4}\ \text{m}^2 \]
+\[ \frac{|e|}{N_{gb}}=2{,}8\cdot10^{-4}\times4\pi\cdot10^{-7}\times2{,}23\cdot10^{3}\times2\times200\times0{,}20\approx6{,}3\cdot10^{-5}\ \text{V} \]
+<div class="overflow"><table>
+<tr><th>f</th><th>|e| / N<sub>gb</sub></th><th>|e| si N<sub>gb</sub> = 1000</th></tr>
+<tr><td>200 Hz</td><td>6,3·10⁻⁵ V</td><td>≈ 63 mV</td></tr>
+<tr><td>2,0 kHz</td><td>6,3·10⁻⁴ V</td><td>≈ 0,63 V</td></tr>
+<tr><td>20 kHz</td><td>6,3·10⁻³ V</td><td>≈ 6 V en théorie, moins en pratique</td></tr></table></div>
+<div class="res">À courant fixé, \(|e|\) est proportionnelle à \(f\) : ×10 sur la fréquence donne ×10 sur la tension induite. Remplacer \(N_{gb}\) par la valeur trouvée en partie 2.</div>
+
+<p class="q">4) Écarts entre expérience et théorie, améliorations</p>
+<p class="etape">Étape 1 : à 20 kHz, la bobine n'est plus une simple résistance</p>
+\[ L_{pb}\,\omega=2{,}0\cdot10^{-4}\times2\pi\times20\cdot10^{3}\approx25\ \Omega \]
+<p>Ce n'est plus négligeable devant 50 Ω : le courant baisse et le triangle s'arrondit. Les créneaux de \(e\) ne sont plus plats. À 200 Hz (0,25 Ω) et 2 kHz (2,5 Ω), l'effet est faible.</p>
+<p class="etape">Étape 2 : autres causes</p>
+<ul><li>Bobines de longueur finie : le champ n'est pas uniforme, il diminue près des extrémités.</li>
+<li>Petite bobine mal centrée dans la grande, ou qui dépasse.</li>
+<li>Diamètres donnés comme « &gt; » : \(S_{pb}\) est mal connue.</li>
+<li>Ampèremètre peu précis en alternatif à haute fréquence.</li></ul>
+<p class="etape">Étape 3 : améliorations</p>
+<ul><li>Mesurer \(i\) à l'oscilloscope, aux bornes d'une petite résistance connue, plutôt qu'à l'ampèremètre.</li>
+<li>Mesurer précisément les diamètres au pied à coulisse.</li>
+<li>Centrer la petite bobine et vérifier que \(e\) est maximal.</li>
+<li>Rester à des fréquences où \(L\omega\ll R_{total}\).</li></ul>
+</div></div>
+
+<div class="exo-card" id="tp11-p4"><div class="exo-head"><span>Partie 4 : auto-induction</span></div>
+<div class="exo-body"><figure><img src="ch10-11-img/tp11-partie4.png" alt="Énoncé TP11 partie 4" loading="lazy"></figure>
+<p class="enonce"><b>TP11, partie 4</b> : circuit GF + résistance 200 Ω + petite bobine, signal sinusoïdal.</p>
+<p class="q">1) Inducteur et induit</p>
+<p class="etape">Étape 1 : qui crée le champ, qui le subit</p>
+<p>Le courant de la petite bobine crée un champ variable. Ce champ traverse les spires de cette même bobine.</p>
+<div class="res">La petite bobine est à la fois l'<b>inducteur</b> et l'<b>induit</b> : c'est l'<b>auto-induction</b>.</div>
+
+<p class="q">2) Tension induite et inductance L</p>
+<p class="etape">Étape 1 : flux propre</p>
+\[ B=\mu_0\,\frac{N_{pb}}{l_{pb}}\,i \]
+\[ \Phi_p=N_{pb}\,B\,S_{pb}=\mu_0\,\frac{N_{pb}^2\,S_{pb}}{l_{pb}}\,i \]
+<p class="etape">Étape 2 : loi de Faraday</p>
+\[ e_{ind}=-\frac{d\Phi_p}{dt}=-\mu_0\,\frac{N_{pb}^2\,S_{pb}}{l_{pb}}\,\frac{di}{dt} \]
+<p class="etape">Étape 3 : lien avec la loi de la bobine</p>
+<div class="rappel"><span class="lab">Rappel · bobine en convention récepteur</span>\[ u_L=L\,\frac{di}{dt} \]</div>
+<p>La bobine est vue comme un générateur de f.é.m. \(e_{ind}\) ; en convention récepteur, \(u_L=-e_{ind}\).</p>
+\[ u_L=\mu_0\,\frac{N_{pb}^2\,S_{pb}}{l_{pb}}\,\frac{di}{dt} \]
+<div class="res">\[ L=\mu_0\,\frac{N_{pb}^2\,S_{pb}}{l_{pb}} \]</div>
+<p class="etape">Étape 4 : application numérique (sans noyau)</p>
+\[ L=4\pi\cdot10^{-7}\times\frac{250^2\times2{,}8\cdot10^{-4}}{0{,}112}\approx2{,}0\cdot10^{-4}\ \text{H}=0{,}20\ \text{mH} \]
+<p>Avec le noyau de fer, \(L\) est multipliée par la perméabilité relative effective du noyau (de l'ordre de quelques dizaines pour un barreau ouvert).</p>
+
+<p class="q">3) Déphasage entre uL et uR</p>
+<p class="etape">Étape 1 : écrire les deux tensions</p>
+<p>On pose \(i=I_m\cos(\omega t)\).</p>
+\[ u_R=R\,I_m\cos(\omega t) \]
+\[ u_L=L\,\frac{di}{dt}=-L\omega I_m\sin(\omega t)=L\omega I_m\cos\!\left(\omega t+\frac{\pi}{2}\right) \]
+<svg viewBox="0 0 760 280" role="img" aria-label="uL en avance d'un quart de période sur uR">
+<path d="M60 140 L740 140" stroke="#999" stroke-width="1.5"/>
+<path id="ur" d="M60 60 C110 60 150 220 220 220 S330 60 380 60 S490 220 540 220 S650 60 700 60" stroke="#2563eb" stroke-width="4" fill="none"/>
+<path d="M60 140 C80 60 110 60 140 60 S200 220 300 220 S410 60 460 60 S570 220 620 220 S700 100 720 90" stroke="#0d9488" stroke-width="4" fill="none" transform="translate(-80,0)" opacity="0"/>
+<path d="M60 140 C90 220 110 220 140 220 S250 60 300 60 S410 220 460 220 S570 60 620 60 S690 140 700 140" stroke="#0d9488" stroke-width="4" fill="none"/>
+<text x="600" y="40" font-size="22" fill="#2563eb">uR (en phase avec i)</text><text x="380" y="265" font-size="22" fill="#0f766e">uL</text>
+<text x="70" y="30" font-size="20">uL atteint son maximum un quart de période avant uR</text>
+</svg>
+<div class="res">\(u_L\) est <b>en avance de 90°</b> (un quart de période) sur \(u_R\), donc sur \(i\).</div>
+<div class="warnbox"><span class="lab">Piège</span> La bobine réelle a une résistance (environ 0,45 Ω) : le déphasage mesuré est légèrement inférieur à 90°, surtout aux basses fréquences.</div>
+
+<p class="q">4) Rapport uL,max / uR,max et mesure de L</p>
+<p class="etape">Étape 1 : rapport des amplitudes</p>
+\[ \frac{u_{L,max}}{u_{R,max}}=\frac{L\omega I_m}{R\,I_m}=\frac{L\omega}{R}=\frac{2\pi f L}{R} \]
+<p>Le rapport est proportionnel à \(f\) : à basse fréquence presque toute la tension est sur \(R\), à haute fréquence sur la bobine.</p>
+<p class="etape">Étape 2 : fréquence où les deux tensions sont égales</p>
+\[ L\omega=R \quad\Rightarrow\quad L_{exp}=\frac{R}{2\pi f_{=}} \]
+<p class="etape">Étape 3 : valeur attendue</p>
+\[ f_{=}=\frac{R}{2\pi L}=\frac{200}{2\pi\times2{,}0\cdot10^{-4}}\approx1{,}6\cdot10^{5}\ \text{Hz}=160\ \text{kHz} \]
+<div class="res">Sans noyau, on attend \(f_{=}\approx160\) kHz et \(L_{exp}=R/(2\pi f_{=})\) à comparer à 0,20 mH. Avec le noyau de fer, \(L\) est bien plus grande et \(f_{=}\) bien plus basse (quelques kHz).</div>
+<div class="warnbox"><span class="lab">Piège</span> À la place de \(R=200\ \Omega\), il faut utiliser la résistance totale vue par le courant si on lit les tensions sur le GF. Avec la méthode « \(u_L=u_R\) », seules \(R\) et la bobine comptent, mais la résistance de la bobine fausse un peu la mesure, et à 160 kHz les capacités parasites des câbles ne sont plus négligeables.</div>
 </div></div>
   </section>
 
