@@ -457,7 +457,7 @@ Exemple, avec des valeurs de bobine à remplacer par les vôtres : \(N=130\), \(
   <section class="block" id="tp11">
     <h2>4. TP11 — Induction magnétique</h2>
 
-<p>Correction rédigée par nous (pas de corrigé du professeur). Les valeurs « attendues » sont calculées avec les données du matériel ; les mesures réelles dépendent de ta paillasse : remplace-les par tes propres relevés dans le compte rendu.</p>
+<p>Correction rédigée par nous (pas de corrigé du professeur). La version papier distribuée en séance inverse les parties : 3 = auto-induction, 4 = induction mutuelle (ordre suivi ici). Les valeurs « attendues » sont calculées avec les données du matériel ; les mesures réelles dépendent de ta paillasse : remplace-les par tes propres relevés dans le compte rendu.</p>
 
 <div class="exo-card" id="tp11-p1"><div class="exo-head"><span>Partie 1 : étude qualitative, loi de Lenz</span></div>
 <div class="exo-body"><figure><img src="ch10-11-img/tp11-partie1.png" alt="Énoncé TP11 partie 1" loading="lazy"></figure>
@@ -557,9 +557,67 @@ Exemple, avec des valeurs de bobine à remplacer par les vôtres : \(N=130\), \(
 <div class="warnbox"><span class="lab">Piège</span> L'énoncé donne « diam &gt; 47 mm » : c'est le diamètre intérieur. Les couches extérieures sont plus grandes, donc le vrai diamètre moyen est un peu plus grand. Avec 47 mm, on surestime \(N\) avec l'ohmmètre et on le sous-estime au teslamètre. Les deux résultats encadrent la vraie valeur.</div>
 </div></div>
 
-<div class="exo-card" id="tp11-p3"><div class="exo-head"><span>Partie 3 : étude quantitative, loi de Faraday</span></div>
+<div class="exo-card" id="tp11-p4"><div class="exo-head"><span>Partie 3 : auto-induction</span></div>
+<div class="exo-body"><figure><img src="ch10-11-img/tp11-partie4.png" alt="Énoncé TP11 partie 4" loading="lazy"></figure>
+<p class="enonce"><b>TP11, partie 3 (partie 4 dans le PDF Moodle)</b> : circuit GF + résistance 200 Ω + petite bobine, signal sinusoïdal.</p>
+<p class="q">0) Montage et masses</p>
+<p class="etape">Étape 1 : ordre des composants</p>
+<p>GF (borne +) → petite bobine → résistance 200 Ω → masse du GF. La résistance est côté masse.</p>
+<p class="etape">Étape 2 : voies de l'oscilloscope</p>
+<ul><li>Voie 1 : borne + du GF (tension totale).</li><li>Voie 2 : point entre la bobine et la résistance (\(u_R\), image de \(i\)).</li><li>Fonction « math » : voie 1 − voie 2 = tension aux bornes de la bobine.</li></ul>
+<div class="warnbox"><span class="lab">Piège</span> Les deux voies de l'oscilloscope ont la même masse, reliée à la masse du GF. Si la résistance n'est pas côté masse, on court-circuite un composant.</div>
+<p class="etape">Étape 3 : ce qu'on voit à 200 Hz</p>
+<p>Avec 50 Ω (GF) + 200 Ω, \(I_m\approx5/250=20\) mA. Sans noyau, \(L\omega\approx0{,}25\ \Omega\) : la tension de la bobine fait quelques mV, presque invisible. Il faut monter en fréquence (ou mettre le noyau de fer).</p>
+<p class="q">1) Inducteur et induit</p>
+<p class="etape">Étape 1 : qui crée le champ, qui le subit</p>
+<p>Le courant de la petite bobine crée un champ variable. Ce champ traverse les spires de cette même bobine.</p>
+<div class="res">La petite bobine est à la fois l'<b>inducteur</b> et l'<b>induit</b> : c'est l'<b>auto-induction</b>.</div>
+
+<p class="q">2) Tension induite et inductance L</p>
+<p class="etape">Étape 1 : flux propre</p>
+\[ B=\mu_0\,\frac{N_{pb}}{l_{pb}}\,i \]
+\[ \Phi_p=N_{pb}\,B\,S_{pb}=\mu_0\,\frac{N_{pb}^2\,S_{pb}}{l_{pb}}\,i \]
+<p class="etape">Étape 2 : loi de Faraday</p>
+\[ e_{ind}=-\frac{d\Phi_p}{dt}=-\mu_0\,\frac{N_{pb}^2\,S_{pb}}{l_{pb}}\,\frac{di}{dt} \]
+<p class="etape">Étape 3 : lien avec la loi de la bobine</p>
+<div class="rappel"><span class="lab">Rappel · bobine en convention récepteur</span>\[ u_L=L\,\frac{di}{dt} \]</div>
+<p>La bobine est vue comme un générateur de f.é.m. \(e_{ind}\) ; en convention récepteur, \(u_L=-e_{ind}\).</p>
+\[ u_L=\mu_0\,\frac{N_{pb}^2\,S_{pb}}{l_{pb}}\,\frac{di}{dt} \]
+<div class="res">\[ L=\mu_0\,\frac{N_{pb}^2\,S_{pb}}{l_{pb}} \]</div>
+<p class="etape">Étape 4 : application numérique (sans noyau)</p>
+\[ L=4\pi\cdot10^{-7}\times\frac{250^2\times2{,}8\cdot10^{-4}}{0{,}112}\approx2{,}0\cdot10^{-4}\ \text{H}=0{,}20\ \text{mH} \]
+<p>Avec le noyau de fer, \(L\) est multipliée par la perméabilité relative effective du noyau (de l'ordre de quelques dizaines pour un barreau ouvert).</p>
+
+<p class="q">3) Déphasage entre uL et uR</p>
+<p class="etape">Étape 1 : écrire les deux tensions</p>
+<p>On pose \(i=I_m\cos(\omega t)\).</p>
+\[ u_R=R\,I_m\cos(\omega t) \]
+\[ u_L=L\,\frac{di}{dt}=-L\omega I_m\sin(\omega t)=L\omega I_m\cos\!\left(\omega t+\frac{\pi}{2}\right) \]
+<svg viewBox="0 0 760 280" role="img" aria-label="uL en avance d'un quart de période sur uR">
+<path d="M60 140 L740 140" stroke="#999" stroke-width="1.5"/>
+<path id="ur" d="M60 60 C110 60 150 220 220 220 S330 60 380 60 S490 220 540 220 S650 60 700 60" stroke="#2563eb" stroke-width="4" fill="none"/>
+<path d="M60 140 C80 60 110 60 140 60 S200 220 300 220 S410 60 460 60 S570 220 620 220 S700 100 720 90" stroke="#0d9488" stroke-width="4" fill="none" transform="translate(-80,0)" opacity="0"/>
+<path d="M60 140 C90 220 110 220 140 220 S250 60 300 60 S410 220 460 220 S570 60 620 60 S690 140 700 140" stroke="#0d9488" stroke-width="4" fill="none"/>
+<text x="600" y="40" font-size="22" fill="#2563eb">uR (en phase avec i)</text><text x="380" y="265" font-size="22" fill="#0f766e">uL</text>
+<text x="70" y="30" font-size="20">uL atteint son maximum un quart de période avant uR</text>
+</svg>
+<div class="res">\(u_L\) est <b>en avance de 90°</b> (un quart de période) sur \(u_R\), donc sur \(i\).</div>
+<div class="warnbox"><span class="lab">Piège</span> La bobine réelle a une résistance (environ 0,45 Ω) : le déphasage mesuré est légèrement inférieur à 90°, surtout aux basses fréquences.</div>
+
+<p class="q">4) Rapport uL,max / uR,max et mesure de L</p>
+<p class="etape">Étape 1 : rapport des amplitudes</p>
+\[ \frac{u_{L,max}}{u_{R,max}}=\frac{L\omega I_m}{R\,I_m}=\frac{L\omega}{R}=\frac{2\pi f L}{R} \]
+<p>Le rapport est proportionnel à \(f\) : à basse fréquence presque toute la tension est sur \(R\), à haute fréquence sur la bobine.</p>
+<p class="etape">Étape 2 : fréquence où les deux tensions sont égales</p>
+\[ L\omega=R \quad\Rightarrow\quad L_{exp}=\frac{R}{2\pi f_{=}} \]
+<p class="etape">Étape 3 : valeur attendue</p>
+\[ f_{=}=\frac{R}{2\pi L}=\frac{200}{2\pi\times2{,}0\cdot10^{-4}}\approx1{,}6\cdot10^{5}\ \text{Hz}=160\ \text{kHz} \]
+<div class="res">Sans noyau, on attend \(f_{=}\approx160\) kHz et \(L_{exp}=R/(2\pi f_{=})\) à comparer à 0,20 mH. Avec le noyau de fer, \(L\) est bien plus grande et \(f_{=}\) bien plus basse (quelques kHz).</div>
+<div class="warnbox"><span class="lab">Piège</span> À la place de \(R=200\ \Omega\), il faut utiliser la résistance totale vue par le courant si on lit les tensions sur le GF. Avec la méthode « \(u_L=u_R\) », seules \(R\) et la bobine comptent, mais la résistance de la bobine fausse un peu la mesure, et à 160 kHz les capacités parasites des câbles ne sont plus négligeables.</div>
+</div></div>
+<div class="exo-card" id="tp11-p3"><div class="exo-head"><span>Partie 4 : induction mutuelle (loi de Faraday)</span></div>
 <div class="exo-body"><figure><img src="ch10-11-img/tp11-partie3.png" alt="Énoncé TP11 partie 3" loading="lazy"></figure>
-<p class="enonce"><b>TP11, partie 3</b> : petite bobine alimentée en triangle dans la grande bobine.</p>
+<p class="enonce"><b>TP11, partie 4 (partie 3 dans le PDF Moodle)</b> : petite bobine alimentée en triangle dans la grande bobine.</p>
 <p class="q">1) Résistance de la petite bobine et schéma du circuit</p>
 <p class="etape">Étape 1 : résistance attendue</p>
 \[ \ell=N\pi D=250\times\pi\times0{,}0195\approx15{,}3\ \text{m} \]
@@ -636,56 +694,6 @@ Exemple, avec des valeurs de bobine à remplacer par les vôtres : \(N=130\), \(
 <li>Rester à des fréquences où \(L\omega\ll R_{total}\).</li></ul>
 </div></div>
 
-<div class="exo-card" id="tp11-p4"><div class="exo-head"><span>Partie 4 : auto-induction</span></div>
-<div class="exo-body"><figure><img src="ch10-11-img/tp11-partie4.png" alt="Énoncé TP11 partie 4" loading="lazy"></figure>
-<p class="enonce"><b>TP11, partie 4</b> : circuit GF + résistance 200 Ω + petite bobine, signal sinusoïdal.</p>
-<p class="q">1) Inducteur et induit</p>
-<p class="etape">Étape 1 : qui crée le champ, qui le subit</p>
-<p>Le courant de la petite bobine crée un champ variable. Ce champ traverse les spires de cette même bobine.</p>
-<div class="res">La petite bobine est à la fois l'<b>inducteur</b> et l'<b>induit</b> : c'est l'<b>auto-induction</b>.</div>
-
-<p class="q">2) Tension induite et inductance L</p>
-<p class="etape">Étape 1 : flux propre</p>
-\[ B=\mu_0\,\frac{N_{pb}}{l_{pb}}\,i \]
-\[ \Phi_p=N_{pb}\,B\,S_{pb}=\mu_0\,\frac{N_{pb}^2\,S_{pb}}{l_{pb}}\,i \]
-<p class="etape">Étape 2 : loi de Faraday</p>
-\[ e_{ind}=-\frac{d\Phi_p}{dt}=-\mu_0\,\frac{N_{pb}^2\,S_{pb}}{l_{pb}}\,\frac{di}{dt} \]
-<p class="etape">Étape 3 : lien avec la loi de la bobine</p>
-<div class="rappel"><span class="lab">Rappel · bobine en convention récepteur</span>\[ u_L=L\,\frac{di}{dt} \]</div>
-<p>La bobine est vue comme un générateur de f.é.m. \(e_{ind}\) ; en convention récepteur, \(u_L=-e_{ind}\).</p>
-\[ u_L=\mu_0\,\frac{N_{pb}^2\,S_{pb}}{l_{pb}}\,\frac{di}{dt} \]
-<div class="res">\[ L=\mu_0\,\frac{N_{pb}^2\,S_{pb}}{l_{pb}} \]</div>
-<p class="etape">Étape 4 : application numérique (sans noyau)</p>
-\[ L=4\pi\cdot10^{-7}\times\frac{250^2\times2{,}8\cdot10^{-4}}{0{,}112}\approx2{,}0\cdot10^{-4}\ \text{H}=0{,}20\ \text{mH} \]
-<p>Avec le noyau de fer, \(L\) est multipliée par la perméabilité relative effective du noyau (de l'ordre de quelques dizaines pour un barreau ouvert).</p>
-
-<p class="q">3) Déphasage entre uL et uR</p>
-<p class="etape">Étape 1 : écrire les deux tensions</p>
-<p>On pose \(i=I_m\cos(\omega t)\).</p>
-\[ u_R=R\,I_m\cos(\omega t) \]
-\[ u_L=L\,\frac{di}{dt}=-L\omega I_m\sin(\omega t)=L\omega I_m\cos\!\left(\omega t+\frac{\pi}{2}\right) \]
-<svg viewBox="0 0 760 280" role="img" aria-label="uL en avance d'un quart de période sur uR">
-<path d="M60 140 L740 140" stroke="#999" stroke-width="1.5"/>
-<path id="ur" d="M60 60 C110 60 150 220 220 220 S330 60 380 60 S490 220 540 220 S650 60 700 60" stroke="#2563eb" stroke-width="4" fill="none"/>
-<path d="M60 140 C80 60 110 60 140 60 S200 220 300 220 S410 60 460 60 S570 220 620 220 S700 100 720 90" stroke="#0d9488" stroke-width="4" fill="none" transform="translate(-80,0)" opacity="0"/>
-<path d="M60 140 C90 220 110 220 140 220 S250 60 300 60 S410 220 460 220 S570 60 620 60 S690 140 700 140" stroke="#0d9488" stroke-width="4" fill="none"/>
-<text x="600" y="40" font-size="22" fill="#2563eb">uR (en phase avec i)</text><text x="380" y="265" font-size="22" fill="#0f766e">uL</text>
-<text x="70" y="30" font-size="20">uL atteint son maximum un quart de période avant uR</text>
-</svg>
-<div class="res">\(u_L\) est <b>en avance de 90°</b> (un quart de période) sur \(u_R\), donc sur \(i\).</div>
-<div class="warnbox"><span class="lab">Piège</span> La bobine réelle a une résistance (environ 0,45 Ω) : le déphasage mesuré est légèrement inférieur à 90°, surtout aux basses fréquences.</div>
-
-<p class="q">4) Rapport uL,max / uR,max et mesure de L</p>
-<p class="etape">Étape 1 : rapport des amplitudes</p>
-\[ \frac{u_{L,max}}{u_{R,max}}=\frac{L\omega I_m}{R\,I_m}=\frac{L\omega}{R}=\frac{2\pi f L}{R} \]
-<p>Le rapport est proportionnel à \(f\) : à basse fréquence presque toute la tension est sur \(R\), à haute fréquence sur la bobine.</p>
-<p class="etape">Étape 2 : fréquence où les deux tensions sont égales</p>
-\[ L\omega=R \quad\Rightarrow\quad L_{exp}=\frac{R}{2\pi f_{=}} \]
-<p class="etape">Étape 3 : valeur attendue</p>
-\[ f_{=}=\frac{R}{2\pi L}=\frac{200}{2\pi\times2{,}0\cdot10^{-4}}\approx1{,}6\cdot10^{5}\ \text{Hz}=160\ \text{kHz} \]
-<div class="res">Sans noyau, on attend \(f_{=}\approx160\) kHz et \(L_{exp}=R/(2\pi f_{=})\) à comparer à 0,20 mH. Avec le noyau de fer, \(L\) est bien plus grande et \(f_{=}\) bien plus basse (quelques kHz).</div>
-<div class="warnbox"><span class="lab">Piège</span> À la place de \(R=200\ \Omega\), il faut utiliser la résistance totale vue par le courant si on lit les tensions sur le GF. Avec la méthode « \(u_L=u_R\) », seules \(R\) et la bobine comptent, mais la résistance de la bobine fausse un peu la mesure, et à 160 kHz les capacités parasites des câbles ne sont plus négligeables.</div>
-</div></div>
   </section>
 
   <section class="block" id="cnpe">
