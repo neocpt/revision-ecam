@@ -122,3 +122,5 @@ Une entrée par document traité (date, source, pages créées ou modifiées, er
 - 2026-12-19 : Maths Ch4 : TD4 ex 1, 2, 4, 5, 6, 7 réécrits (réduction du domaine pas à pas, tableaux conjoints, pente au point singulier, position par le signe), ex 3 et 8 complétés.
 
 - 2026-12-19 : Maths annexes : methodes-par-exercice alignée (racines en facteur, systèmes, noyau puis théorème du rang, B=C+N), un DL précisé dans ch4-exos ; revision-exercices-bonus gardée telle quelle.
+
+- 2026-12-19 : Électronique Ch1 : TD1 ex 2, 3 (3), 4, 5 (1, 2, 4) réécrits (schémas BF et HF côte à côte, forme canonique par identification, loi des mailles et des nœuds) ; ex 1, 6 gardés.
