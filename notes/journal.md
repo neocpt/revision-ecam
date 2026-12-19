@@ -110,3 +110,5 @@ Une entrée par document traité (date, source, pages créées ou modifiées, er
 - 2026-12-19 : maths AM2 Ch7 réécrit à la méthode du cours : exemples 4, 6, 12 (étape 1), 13, TD7 ex 1, 2, 4, 5, 6 et 8 (Q9). 3e vecteur pris dans ker(A-λI)², T colonne par colonne, Y=P⁻¹X, variation de la constante. Déterminants développés. Ex 3, 7, 8 (Q1-8) et 9 gardés.
 
 - 2026-12-19 : maths AM2 Ch5 : TD5 ex 1, 2 et 4 réécrits (déterminants par opérations puis développement, systèmes complets pour les vecteurs propres, det 4×4 détaillé, Aⁿ par récurrence). Ex 3, 5 et 6 gardés.
+
+- 2026-12-19 : maths AM2 Ch6 : TD6 ex 1, 2 (Q2), 4, 5 (Q4) et 7 réécrits, ex 3 complété (cas a=1). Plus d'astuce de matrice semblable ni de polynôme annulateur : déterminant, systèmes, dim E comparée à la multiplicité. Démonstration Y'=DY ajoutée. Ex 6 gardé.
