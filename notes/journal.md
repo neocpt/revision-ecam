@@ -128,3 +128,5 @@ Une entrée par document traité (date, source, pages créées ou modifiées, er
 - 2026-12-19 : Électronique Ch2 : TD2 ex 1 (2), 2 et 5 (2c) réécrits (rapport des raies Sn/En, dérivateur avec ω₀, |H| = 1/√(1+(ω₀/ω)²)), ex 4 (6) complété par la méthode du rapport des fondamentaux ; ex 3 gardé.
 
 - 2026-12-19 : Électronique Ch3 : TD3 ex 3 (2), 4, 5 (1, 2, 4) réécrits (Millman à chaque nœud, schéma du suiveur tracé, forme canonique, tableau BF / x=1 / HF) ; ex 1, 2, 6 gardés. Énoncé de l'ex 3 corrigé : v_e est le potentiel de l'entrée −.
+
+- 2026-12-19 : Électronique Ch4 : activité C4 ex 1 (2), 2 (1, 2) et 3 (1) réécrits (Millman en (+) et en (−), équation différentielle, signes des coefficients) ; questions de cours gardées.

@@ -730,26 +730,32 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg
         <div class="res">On regarde les signes de \(a_0\) et \(a_1\) : même signe, stable ; signes opposés, instable (l'ALI sature).</div>
 
         <p class="q">Question 2 — Application au montage</p>
-        <p class="etape">Étape 1 : le montage</p>
-        <p>\(R\) entre \(e\) et (+) ; \(R\) entre \(s\) et (+) ; \(R\) entre (−) et la masse ; \(kR\) entre \(s\) et (−), avec \(k &gt; 0\). Courants d'entrée nuls.</p>
-        <p class="etape">Étape 2 : potentiel de (+)</p>
-        <div class="rappel"><span class="lab">Rappel · théorème de Millman</span>\[ V_A = \frac{\sum_k V_k/R_k}{\sum_k 1/R_k} \]</div>
-        \[ \underline v_+ = \frac{\dfrac{\underline e}{R} + \dfrac{\underline s}{R}}{\dfrac1R + \dfrac1R} = \frac{\underline e + \underline s}{2} \]
-        <p class="etape">Étape 3 : potentiel de (−)</p>
-        <div class="rappel"><span class="lab">Rappel · pont diviseur de tension</span>\[ \underline v_- = \underline s\,\frac{R}{R + kR} \]</div>
-        \[ \underline v_- = \frac{\underline s}{1 + k} \]
-        <p class="etape">Étape 4 : expression de \(\underline\varepsilon\)</p>
-        \[ \underline\varepsilon = \frac{\underline e}{2} + \underline s\left(\frac12 - \frac{1}{1 + k}\right) = \frac{\underline e}{2} + \underline s\,\frac{k - 1}{2(k + 1)} \]
-        <p class="etape">Étape 5 : fonction de transfert</p>
-        <p>On remplace dans \(\underline s\,(1 + j\omega\tau) = \mu_0\,\underline\varepsilon\) et on regroupe les termes en \(\underline s\) :</p>
-        \[ \underline s\left(1 - \mu_0\,\frac{k - 1}{2(k + 1)} + j\omega\tau\right) = \frac{\mu_0}{2}\,\underline e \]
-        \[ \underline H = \frac{\mu_0/2}{1 - \mu_0\,\dfrac{k - 1}{2(k + 1)} + j\omega\tau} \]
-        <p class="etape">Étape 6 : condition de stabilité</p>
-        <p>\(a_1 = \tau &gt; 0\). Il faut donc \(a_0 &gt; 0\) :</p>
-        \[ 1 - \mu_0\,\frac{k - 1}{2(k + 1)} &gt; 0 \iff 2(k + 1) &gt; \mu_0(k - 1) \iff k\,(\mu_0 - 2) &lt; \mu_0 + 2 \]
-        \[ k &lt; \frac{\mu_0 + 2}{\mu_0 - 2} \approx 1 + \frac{4}{\mu_0} \]
-        <p>Avec \(\mu_0 = 2\times10^5\) : \(\dfrac{\mu_0 + 2}{\mu_0 - 2} \approx 1{,}00002\).</p>
-        <div class="res">Stable si \(k &lt; 1{,}00002\), c'est-à-dire en pratique si \(k \le 1\). Instable dès que \(k &gt; 1\) : l'ALI sature.</div>
+<p class="etape">Étape 1 : le montage</p>
+<p>\(R\) relie \(e\) à (+), et une autre \(R\) relie \(s\) à (+). \(R\) relie (−) à la masse, et \(kR\) relie \(s\) à (−), avec \(k&gt;0\). On note \(\omega_0=\dfrac1\tau\).</p>
+<p class="etape">Étape 2 : Millman en (+)</p>
+<div class="rappel"><span class="lab">Rappel · théorème de Millman</span>\[ V_A = \frac{\sum_k V_k/R_k}{\sum_k 1/R_k} \]</div>
+\[ \underline v_+=\frac{\dfrac{\underline e}R+\dfrac{\underline s}R}{\dfrac1R+\dfrac1R}=\frac{\underline e+\underline s}2 \]
+<p class="etape">Étape 3 : Millman en (−)</p>
+\[ \underline v_-=\frac{\dfrac0R+\dfrac{\underline s}{kR}}{\dfrac1R+\dfrac1{kR}}=\frac{\dfrac{\underline s}{kR}}{\dfrac{k+1}{kR}}=\frac{\underline s}{k+1} \]
+<p class="etape">Étape 4 : expression de \(\underline\varepsilon\)</p>
+<p>Attention, ici \(\varepsilon\) n'est pas nul :</p>
+\[ \underline\varepsilon=\underline v_+-\underline v_-=\frac{\underline e+\underline s}2-\frac{\underline s}{k+1} \]
+<p class="etape">Étape 5 : on remplace dans \(\underline s=\underline A_d\,\underline\varepsilon\)</p>
+\[ \underline s=\frac{\mu_0}{1+j\frac\omega{\omega_0}}\left(\frac{\underline e+\underline s}2-\frac{\underline s}{k+1}\right) \]
+\[ \underline s\left(1+j\frac\omega{\omega_0}\right)=\frac{\mu_0}2\,\underline e+\frac{\mu_0}2\,\underline s-\frac{\mu_0}{k+1}\,\underline s \]
+<p>On met tous les termes en \(\underline s\) à gauche :</p>
+\[ \underline s\left[1+\mu_0\left(\frac1{k+1}-\frac12\right)\right]+\frac{j\omega}{\omega_0}\,\underline s=\frac{\mu_0}2\,\underline e \]
+<p class="etape">Étape 6 : équation différentielle</p>
+<p>\(j\omega\,\underline s\) devient \(\dot s(t)\) :</p>
+\[ \frac1{\omega_0}\,\dot s(t)+\left[1+\mu_0\left(\frac1{k+1}-\frac12\right)\right]s(t)=\frac{\mu_0}2\,e(t) \]
+<p class="etape">Étape 7 : condition de stabilité</p>
+<p>Stable si les deux coefficients de gauche sont de même signe. \(\dfrac1{\omega_0}&gt;0\), donc il faut :</p>
+\[ 1+\mu_0\left(\frac1{k+1}-\frac12\right)&gt;0 \]
+<p>\(\mu_0\approx2\times10^5\) est énorme : le 1 est négligeable, et c'est la parenthèse qui donne le signe.</p>
+\[ \frac1{k+1}-\frac12&gt;0\iff\frac1{k+1}&gt;\frac12\iff k+1&lt;2\iff k&lt;1 \]
+<div class="res">Stable si \(k&lt;1\), instable si \(k&gt;1\) (l'ALI sature).</div>
+<p>Sans négliger le 1, on trouve \(k&lt;\dfrac{\mu_0+2}{\mu_0-2}\approx1{,}00002\) : c'est la même chose en pratique.</p>
+
         <div class="note"><span class="lab">Interprétation</span> La part de la sortie renvoyée sur (+) vaut \(\beta_+ = \dfrac12\), celle renvoyée sur (−) vaut \(\beta_- = \dfrac{1}{1 + k}\). La rétroaction négative l'emporte (stable) si \(\beta_- &gt; \beta_+\), soit \(k &lt; 1\).</div>
         <div class="note"><span class="lab">Vérification</span> Pour \(k &lt; 1\) et \(\mu_0 \to \infty\) : \(\underline H \to \dfrac{1 + k}{1 - k}\). Le modèle de gain infini (\(v_+ = v_-\)) donne \((e + s)(1 + k) = 2s\), soit le même résultat.</div>
         <div class="warnbox"><span class="lab">Piège</span> On ne pose pas \(\varepsilon = 0\) dès le départ : on perdrait le terme en \(\mu_0\) qui décide du signe de \(a_0\). La règle « rétroaction sur (−), donc linéaire » ne vaut que si la boucle sur (−) est seule.</div>
@@ -763,20 +769,24 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg
         <figure class="enonce-img"><img src="td4-img/ex2.jpg" alt="Énoncé activité Ch4, exercice 2" style="max-width:100%"><figcaption>Énoncé (Exos4.pdf, feuille officielle)</figcaption></figure>
 
         <p class="q">Question 1 — Conditions de stabilité</p>
-        <p class="etape">Étape 1 : le montage et le modèle</p>
-        <p>\(v_e\) alimente \(R\) vers (−) ; \(C\) relie (−) à la sortie ; sur (+), deux résistances \(R\) (une vers la masse, une vers \(s\)). On note \(\theta = RC\). Modèle de gain infini en régime linéaire : \(v_+ = v_-\).</p>
-        <p class="etape">Étape 2 : potentiel de (+)</p>
-        <p>Pont de deux résistances égales : \(v_+ = \dfrac{v_s}{2}\), donc \(v_- = \dfrac{v_s}{2}\).</p>
-        <p class="etape">Étape 3 : loi des nœuds en (−)</p>
-        <div class="rappel"><span class="lab">Rappel · condensateur</span>\[ i_C = C\,\frac{du_C}{dt} \]</div>
-        <p>Le courant qui arrive par \(R\) traverse \(C\) (courant d'entrée nul) :</p>
-        \[ \frac{v_e - v_-}{R} = C\,\frac{d(v_- - v_s)}{dt} \]
-        \[ \frac{v_e - \frac{v_s}{2}}{R} = C\,\frac{d}{dt}\left(\frac{v_s}{2} - v_s\right) = -\frac{C}{2}\,\frac{dv_s}{dt} \]
-        <p>On multiplie par \(2R\) :</p>
-        \[ RC\,\frac{dv_s}{dt} - v_s = -2\,v_e \]
-        <p class="etape">Étape 4 : stabilité</p>
-        <p>En complexes : \(\underline H = \dfrac{2}{1 - j\omega RC}\). Dénominateur \(a_0 + a_1\,j\omega\) avec \(a_0 = 1 &gt; 0\) et \(a_1 = -RC &lt; 0\) : signes opposés.</p>
-        <p>La solution homogène \(v_s = A\,e^{t/RC}\) diverge.</p>
+<p class="etape">Étape 1 : le modèle</p>
+<p>Gain infini et régime linéaire : \(\underline A_d\to\infty\), donc \(\varepsilon=0\) et \(\underline v_+=\underline v_-\).</p>
+<p class="etape">Étape 2 : Millman en (+)</p>
+<p>(+) est relié à la masse par \(R\) et à \(v_s\) par \(R\) :</p>
+\[ \underline v_+=\frac{\dfrac0R+\dfrac{\underline v_s}R}{\dfrac1R+\dfrac1R}=\frac{\underline v_s}2 \]
+<p class="etape">Étape 3 : Millman en (−)</p>
+<p>(−) est relié à \(v_e\) par \(R\) et à \(v_s\) par \(C\), d'admittance \(jC\omega\) :</p>
+\[ \underline v_-=\frac{\dfrac{\underline v_e}R+jC\omega\,\underline v_s}{\dfrac1R+jC\omega} \]
+<p>On multiplie en haut et en bas par \(R\) :</p>
+\[ \underline v_-=\frac{\underline v_e+jRC\omega\,\underline v_s}{1+jRC\omega} \]
+<p class="etape">Étape 4 : on égalise</p>
+\[ \frac{\underline v_s}2=\frac{\underline v_e+jRC\omega\,\underline v_s}{1+jRC\omega} \]
+\[ \frac{\underline v_s}2\,(1+jRC\omega)-jRC\omega\,\underline v_s=\underline v_e \]
+\[ \underline v_s\left(\frac12-\frac{jRC\omega}2\right)=\underline v_e \]
+<p class="etape">Étape 5 : équation différentielle et stabilité</p>
+\[ \frac12\,v_s(t)-\frac{RC}2\,\dot v_s(t)=v_e(t) \]
+<p>\(\dfrac12&gt;0\) et \(-\dfrac{RC}2&lt;0\) : les deux coefficients sont de signes opposés. La solution homogène \(A\,e^{t/RC}\) diverge.</p>
+
         <figure>
         <svg viewBox="0 0 760 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Réponse instable (exponentielle croissante puis saturation) et réponse stable">
 <defs><marker id="fl-140632952020768" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#334155"/></marker></defs>
@@ -797,15 +807,16 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg
         <div class="note"><span class="lab">Interprétation</span> En basse fréquence, \(C\) est un interrupteur ouvert : la boucle sur (−) disparaît, il ne reste que la rétroaction sur (+). Le pôle \(p = +1/(RC)\) a une partie réelle positive.</div>
 
         <p class="q">Question 2 — Pourquoi se passer du modèle de gain dynamique ?</p>
-        <p class="etape">Étape 1 : refaire le calcul avec \(\underline A_d\)</p>
-        <p>Millman en (−) : \(\underline v_- = \dfrac{\underline e + j\omega\theta\,\underline s}{1 + j\omega\theta}\). Donc :</p>
-        \[ \underline\varepsilon = \frac{\underline s}{2} - \frac{\underline e + j\omega\theta\,\underline s}{1 + j\omega\theta} = \frac{\underline s\,(1 - j\omega\theta)/2 - \underline e}{1 + j\omega\theta} \]
-        <p class="etape">Étape 2 : le dénominateur de \(\underline H\)</p>
-        <p>Avec \(\underline s\,(1 + j\omega\tau) = \mu_0\,\underline\varepsilon\) et \(p = j\omega\) :</p>
-        \[ \tau\theta\,p^2 + \left(\tau + \theta + \frac{\mu_0\theta}{2}\right)p + \left(1 - \frac{\mu_0}{2}\right) \]
-        <div class="rappel"><span class="lab">Rappel · stabilité d'un 2ᵉ ordre</span>Stable si et seulement si les trois coefficients du dénominateur sont de même signe.</div>
-        <p>Le terme constant est négatif (\(\mu_0 \gg 2\)), les deux autres positifs : instable. Les racines valent environ \(p \approx +\dfrac{1}{RC}\) (pôle instable, lent) et \(p \approx -\dfrac{\mu_0}{2\tau}\) (pôle stable, très rapide).</p>
-        <div class="res">Le modèle de gain infini suffit : l'instabilité vient du pôle lent \(1/(RC)\), bien sous la bande passante de l'ALI. La dynamique de l'ALI n'ajoute qu'un pôle rapide stable, qui ne change pas la conclusion.</div>
+<p class="etape">Étape 1 : à quoi sert le modèle dynamique ?</p>
+<p>Pour étudier la stabilité, il faut une équation différentielle, donc des termes en \(j\omega\). Dans l'exercice 1, il n'y a que des résistances : ces termes ne peuvent venir que du gain dynamique de l'ALI.</p>
+<p class="etape">Étape 2 : ici</p>
+<p>Le montage contient déjà un condensateur : il apporte lui-même le terme en \(j\omega\).</p>
+<div class="res">Le condensateur donne déjà une équation différentielle du 1ᵉʳ ordre : on n'a pas besoin du gain dynamique de l'ALI.</div>
+<p class="etape">Pour aller plus loin : vérification avec \(\underline A_d\)</p>
+<p>Avec le modèle dynamique, le dénominateur devient, en posant \(p=j\omega\) et \(\theta=RC\) :</p>
+\[ \tau\theta\,p^2+\left(\tau+\theta+\frac{\mu_0\theta}2\right)p+\left(1-\frac{\mu_0}2\right) \]
+<p>Le dernier coefficient est négatif, les deux autres sont positifs : instable aussi. La conclusion est la même.</p>
+
         <div class="warnbox"><span class="lab">Piège</span> Le modèle de gain infini est fiable pour conclure à l'<b>instabilité</b>. Pour conclure à la <b>stabilité</b>, il faut le modèle dynamique.</div>
       </div>
     </div>
@@ -819,19 +830,22 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg
         <div class="enonce"><b>Lecture du schéma.</b> \(e(t)\) attaque le condensateur \(C\) ; le nœud suivant a la tension \(v'(t)\). L'amplificateur idéal (en pointillé) a une entrée \(v'\) sans courant d'entrée et une sortie \(s = G\,v'\) (source de tension commandée, gain constant \(G\)) ; \(R\) relie le nœud \(v'\) à la sortie. Le même courant \(i(t)\) traverse \(C\) puis \(R\).</div>
 
         <p class="q">Question 1 — Fonction de transfert et équation différentielle</p>
-        <p class="etape">Étape 1 : les lois de comportement</p>
-        <div class="rappel"><span class="lab">Rappel · condensateur et loi d'Ohm</span>\[ i = C\,\frac{du_C}{dt} \qquad\qquad i = \frac{u_R}{R} \]</div>
-        \[ i = C\,\frac{d(e - v')}{dt} \qquad\qquad i = \frac{v' - s}{R} \qquad\qquad s = G\,v' \]
-        <p class="etape">Étape 2 : on égalise les deux expressions de \(i\)</p>
-        \[ C\,\frac{de}{dt} - C\,\frac{dv'}{dt} = \frac{v'\,(1 - G)}{R} \]
-        \[ RC\,\frac{dv'}{dt} + (1 - G)\,v' = RC\,\frac{de}{dt} \]
-        <p class="etape">Étape 3 : on passe à \(s\)</p>
-        <p>On multiplie par \(G\), avec \(s = G\,v'\) :</p>
-        \[ RC\,\frac{ds}{dt} + (1 - G)\,s = G\,RC\,\frac{de}{dt} \]
-        <p class="etape">Étape 4 : en complexes</p>
-        <div class="rappel"><span class="lab">Rappel · du temporel au complexe</span>\[ \frac{d}{dt} \;\longleftrightarrow\; j\omega \]</div>
-        \[ \underline H = \frac{\underline s}{\underline e} = \frac{G\,j\omega RC}{(1 - G) + j\omega RC} \]
-        <div class="res">\(RC\,\dot s + (1 - G)\,s = G\,RC\,\dot e\) et \(\underline H = \dfrac{G\,j\omega RC}{(1 - G) + j\omega RC}\). Pour \(G &lt; 1\), c'est un passe-haut du 1ᵉʳ ordre de gain HF \(G\) et de pulsation de coupure \(\omega_c = \dfrac{1 - G}{RC}\).</div>
+<p class="etape">Étape 1 : Millman au nœud \(v'\)</p>
+<p>L'amplificateur ne prend aucun courant. Le nœud \(v'\) est relié à \(s\) par \(R\) et à \(e\) par \(C\), d'admittance \(jC\omega\) :</p>
+\[ \underline v'=\frac{\dfrac{\underline s}R+jC\omega\,\underline e}{\dfrac1R+jC\omega} \]
+<p>On multiplie en haut et en bas par \(R\) :</p>
+\[ \underline v'=\frac{\underline s+jRC\omega\,\underline e}{1+jRC\omega} \]
+<p class="etape">Étape 2 : l'amplificateur</p>
+<p>\(\underline s=G\,\underline v'\) :</p>
+\[ \underline s=G\,\frac{\underline s+jRC\omega\,\underline e}{1+jRC\omega} \]
+\[ \underline s\,(1+jRC\omega)=G\,\underline s+G\,jRC\omega\,\underline e \]
+\[ \underline s\,(1-G+jRC\omega)=G\,jRC\omega\,\underline e \]
+<p class="etape">Étape 3 : fonction de transfert</p>
+\[ \underline H=\frac{\underline s}{\underline e}=\frac{G\,jRC\omega}{(1-G)+jRC\omega} \]
+<p class="etape">Étape 4 : équation différentielle</p>
+<p>\(j\omega\) devient une dérivée :</p>
+\[ RC\,\dot s(t)+(1-G)\,s(t)=G\,RC\,\dot e(t) \]
+<div class="res">\(\underline H=\dfrac{G\,jRC\omega}{(1-G)+jRC\omega}\) et \(RC\,\dot s+(1-G)\,s=G\,RC\,\dot e\). Pour \(G&lt;1\), c'est un passe-haut du 1ᵉʳ ordre.</div>
 
         <p class="q">Question 2 — Stabilité en fonction de \(G\)</p>
         <p class="etape">Étape 1 : le critère</p>
