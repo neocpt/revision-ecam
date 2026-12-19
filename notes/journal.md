@@ -126,3 +126,5 @@ Une entrée par document traité (date, source, pages créées ou modifiées, er
 - 2026-12-19 : Électronique Ch1 : TD1 ex 2, 3 (3), 4, 5 (1, 2, 4) réécrits (schémas BF et HF côte à côte, forme canonique par identification, loi des mailles et des nœuds) ; ex 1, 6 gardés.
 
 - 2026-12-19 : Électronique Ch2 : TD2 ex 1 (2), 2 et 5 (2c) réécrits (rapport des raies Sn/En, dérivateur avec ω₀, |H| = 1/√(1+(ω₀/ω)²)), ex 4 (6) complété par la méthode du rapport des fondamentaux ; ex 3 gardé.
+
+- 2026-12-19 : Électronique Ch3 : TD3 ex 3 (2), 4, 5 (1, 2, 4) réécrits (Millman à chaque nœud, schéma du suiveur tracé, forme canonique, tableau BF / x=1 / HF) ; ex 1, 2, 6 gardés. Énoncé de l'ex 3 corrigé : v_e est le potentiel de l'entrée −.

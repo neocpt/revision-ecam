@@ -1062,7 +1062,7 @@ cards();start();
     <figcaption>Énoncé (TD3) — montage à résistance négative</figcaption>
   </figure>
 
-  <div class="enonce"><b>Le circuit.</b> Le point \(A\) est directement l'entrée − de l'ALI (le courant \(i_e\) y entre) ; \(R_1\) relie la sortie \(S\) à \(A\). L'entrée + est reliée à un diviseur : \(R_2\) vers la sortie \(S\), et \(R_3\) (rhéostat) vers la masse \(M\). On note \(v_e\) le potentiel de l'entrée + par rapport à \(M\).</div>
+  <div class="enonce"><b>Le circuit.</b> Le point \(A\) est directement l'entrée − de l'ALI (le courant \(i_e\) y entre) ; \(R_1\) relie la sortie \(S\) à \(A\). L'entrée + est reliée à un diviseur : \(R_2\) vers la sortie \(S\), et \(R_3\) (rhéostat) vers la masse \(M\). \(v_e\) est la tension entre \(A\) et \(M\) : c'est donc le potentiel de l'entrée −.</div>
 
   <p class="q">1) Régime linéaire supposé : peut-on le prévoir au premier coup d'œil ?</p>
   <ul>
@@ -1073,21 +1073,25 @@ cards();start();
   <div class="warnbox"><span class="lab">Piège</span> Un chemin de retour vers (−) ne suffit pas à conclure au régime linéaire s'il existe aussi un chemin vers (+).</div>
 
   <p class="q">2) Relation \(v_e\)–\(s\) par pont diviseur ; relation \(v_e\)–\(i_e\) ; nom du montage</p>
-  <p class="etape">Étape 1 : pont diviseur sur l'entrée (+)</p>
-  <div class="rappel"><span class="lab">Rappel · pont diviseur de tension</span>\[ u = U\,\frac{R_{bas}}{R_{haut} + R_{bas}} \]</div>
-  <p>L'entrée (+) n'absorbe aucun courant : \(R_2\) et \(R_3\) sont en série entre \(S\) et la masse.</p>
-  \[ v_e = s\,\frac{R_3}{R_2 + R_3} \qquad\Longleftrightarrow\qquad s = v_e\,\frac{R_2 + R_3}{R_3} \]
-  <p class="etape">Étape 2 : potentiel de \(A\)</p>
-  <p>En régime linéaire, \(v_- = v_+\). Or \(v_- = v_A\) :</p>
-  \[ v_A = v_e \]
-  <p class="etape">Étape 3 : courant \(i_e\)</p>
-  <p>Au nœud \(A\), l'ALI n'absorbe rien : tout \(i_e\) repart par \(R_1\) vers \(S\).</p>
-  \[ i_e = \frac{v_A - s}{R_1} = \frac{v_e - s}{R_1} \]
-  <p>On remplace \(s\) :</p>
-  \[ i_e = \frac{v_e}{R_1}\left(1 - \frac{R_2 + R_3}{R_3}\right) = -\frac{v_e}{R_1}\times\frac{R_2}{R_3} \]
-  <div class="res">\[ \frac{v_e}{i_e} = -\frac{R_1R_3}{R_2} \]
-  Vu de l'entrée, le montage se comporte comme une <b>résistance négative</b> \(-R_{eq}\), avec \(R_{eq} = R_1R_3/R_2\), réglable par le rhéostat \(R_3\). C'est un <b>convertisseur à résistance négative</b> (indice : le titre de l'exercice).</div>
-      </div>
+<p class="etape">Étape 1 : potentiel de l'entrée (−)</p>
+<p>Le point \(A\) est relié directement à l'entrée (−) :</p>
+\[ V_-=v_e \]
+<p class="etape">Étape 2 : potentiel de l'entrée (+)</p>
+<div class="rappel"><span class="lab">Rappel · pont diviseur de tension</span>\[ u = U\,\frac{R_{bas}}{R_{haut} + R_{bas}} \]</div>
+<p>L'entrée (+) n'absorbe aucun courant : \(R_2\) et \(R_3\) sont en série entre \(S\) et la masse.</p>
+\[ V_+=s\,\frac{R_3}{R_2+R_3} \]
+<p class="etape">Étape 3 : régime linéaire</p>
+<p>L'énoncé suppose le régime linéaire, donc \(V_-=V_+\) :</p>
+\[ v_e=s\,\frac{R_3}{R_2+R_3}\quad\Rightarrow\quad s=v_e\,\frac{R_2+R_3}{R_3} \]
+<p class="etape">Étape 4 : courant \(i_e\)</p>
+<p>L'entrée (−) n'absorbe aucun courant : tout \(i_e\) passe dans \(R_1\), de \(A\) vers \(S\). Loi d'Ohm :</p>
+\[ i_e=\frac{v_e-s}{R_1} \]
+<p>On remplace \(s\) :</p>
+\[ i_e=\frac{v_e}{R_1}\left(1-\frac{R_2+R_3}{R_3}\right)=\frac{v_e}{R_1}\times\frac{R_3-R_2-R_3}{R_3}=-v_e\,\frac{R_2}{R_1R_3} \]
+<div class="res">\[ \frac{v_e}{i_e}=-\frac{R_1R_3}{R_2} \]</div>
+<p>Le rapport tension sur courant est négatif : vu de l'entrée, le montage se comporte comme une <b>résistance négative</b>, réglable avec le rhéostat \(R_3\). C'est un convertisseur à résistance négative (l'indice était le titre de l'exercice).</p>
+
+        </div>
   </div>
   </section>
 
@@ -1104,25 +1108,24 @@ cards();start();
   <div class="enonce"><b>Le circuit.</b> ALI n°1 : \(v_1\) directement sur l'entrée + ; l'entrée − (nœud \(A\)) est reliée à la masse par \(R\) et à la sortie \(v'\) par \(R/\alpha\). ALI n°2 : \(v_2\) directement sur l'entrée + ; l'entrée − (nœud \(B\)) est reliée à \(v'\) par \(R\) et à la sortie \(v_s\) par \(\alpha R\). Les deux ALI fonctionnent en régime linéaire.</div>
 
   <p class="q">Exprimer \(v_s\) en fonction de \(\alpha\), \(v_1\) et \(v_2\)</p>
-  <p class="etape">Étape 1 : étage 1</p>
-  <div class="rappel"><span class="lab">Rappel · ALI idéal en régime linéaire</span>\[ v_+ = v_- \qquad\text{et}\qquad i_+ = i_- = 0 \]</div>
-  <p>\(v_{+1} = v_1\), donc \(v_A = v_1\). Le courant qui descend dans \(R\) (de \(A\) vers la masse) arrive par \(R/\alpha\) (de \(v'\) vers \(A\)) :</p>
-  \[ \frac{v' - v_1}{R/\alpha} = \frac{v_1 - 0}{R} \]
-  \[ \alpha\,(v' - v_1) = v_1 \qquad\Longrightarrow\qquad v' = v_1\,\frac{1 + \alpha}{\alpha} \]
-  <p>On reconnaît le gain du non inverseur : \(1 + \dfrac{R/\alpha}{R} = \dfrac{1 + \alpha}{\alpha}\).</p>
-
-  <p class="etape">Étape 2 : étage 2</p>
-  <p>\(v_{+2} = v_2\), donc \(v_B = v_2\). LNTP au nœud \(B\) :</p>
-  \[ \frac{v_B - v'}{R} + \frac{v_B - v_s}{\alpha R} = 0 \]
-  <p>On multiplie par \(\alpha R\) :</p>
-  \[ \alpha\,(v_B - v') + (v_B - v_s) = 0 \qquad\Longrightarrow\qquad v_s = (1 + \alpha)\,v_B - \alpha\,v' \]
-
-  <p class="etape">Étape 3 : on remplace</p>
-  \[ v_s = (1 + \alpha)\,v_2 - \alpha\times v_1\,\frac{1 + \alpha}{\alpha} = (1 + \alpha)\,v_2 - (1 + \alpha)\,v_1 \]
-  <div class="res">\[ v_s = (1 + \alpha)\,(v_2 - v_1) \]
-  Amplificateur de différence, de gain \(1 + \alpha\) réglable.</div>
-  <p class="etape">Étape 4 : vérification avec \(\alpha = 1\)</p>
-  <p>\(v' = 2v_1\), puis \(v_s = 2v_2 - v' = 2v_2 - 2v_1\). La formule donne \((1 + 1)(v_2 - v_1)\) : c'est cohérent.</p>
+<p class="etape">Étape 1 : régime des ALI</p>
+<p>Régime linéaire, donc \(V_-=V_+\) pour chaque ALI :</p>
+\[ V_A=v_1\qquad\text{et}\qquad V_B=v_2 \]
+<div class="rappel"><span class="lab">Rappel · Millman</span>\[ V_N=\frac{\sum V_k/R_k}{\sum 1/R_k} \]</div>
+<p class="etape">Étape 2 : Millman en \(A\)</p>
+<p>\(A\) est relié à la masse par \(R\) et à \(v'\) par \(R/\alpha\) :</p>
+\[ V_A=\frac{\dfrac0R+\dfrac{\alpha v'}{R}}{\dfrac1R+\dfrac{\alpha}{R}}=\frac{\alpha v'}{\alpha+1} \]
+<p>Or \(V_A=v_1\) :</p>
+\[ v_1=\frac{\alpha v'}{\alpha+1}\iff \alpha v'=(\alpha+1)\,v_1 \]
+<p class="etape">Étape 3 : Millman en \(B\)</p>
+<p>\(B\) est relié à \(v'\) par \(R\) et à \(v_s\) par \(\alpha R\) :</p>
+\[ V_B=\frac{\dfrac{v'}{R}+\dfrac{v_s}{\alpha R}}{\dfrac1R+\dfrac1{\alpha R}}=\frac{\alpha v'+v_s}{\alpha+1} \]
+<p class="etape">Étape 4 : on remplace</p>
+<p>\(V_B=v_2\) et \(\alpha v'=(\alpha+1)v_1\) :</p>
+\[ v_2=\frac{(\alpha+1)v_1+v_s}{\alpha+1} \]
+\[ (\alpha+1)v_2=(\alpha+1)v_1+v_s \]
+<div class="res">\[ v_s=(\alpha+1)(v_2-v_1) \] C'est un amplificateur de différence.</div>
+<div class="warnbox"><span class="lab">Piège</span> En \(B\), il n'y a que <b>deux</b> branches (\(v'\) et \(v_s\)), pas de résistance vers la masse. Ne pas ajouter de terme \(\dfrac0R\) au numérateur ni de \(\dfrac1R\) au dénominateur.</div>
       </div>
   </div>
   </section>
@@ -1142,33 +1145,39 @@ cards();start();
      \underline{H_2}=\frac{jR_2C_2\omega}{1+jR_2C_2\omega}\ \text{(passe-haut CR)}. \]</div>
 
   <p class="q">1) Montage à intercaler pour obtenir \(\underline H=\underline{H_1}\times\underline{H_2}\)</p>
-  <p class="etape">Étape 1 : le problème</p>
-  <p>Si on branche \(F_2\) directement après \(F_1\), \(F_2\) tire du courant sur \(F_1\) : il le « charge ». \(\underline H_1\) n'est alors plus la fonction de transfert en sortie ouverte.</p>
-  <p class="etape">Étape 2 : ce qu'il faut</p>
-  <ul>
-    <li>Un étage qui ne tire aucun courant sur \(F_1\) : impédance d'entrée infinie.</li>
-    <li>Un étage qui alimente \(F_2\) sans que sa tension change : impédance de sortie nulle.</li>
-    <li>Un gain 1, pour ne rien modifier d'autre.</li>
-  </ul>
-  <div class="res">On intercale un <b>montage suiveur</b> entre \(F_1\) et \(F_2\). Alors \(\underline H = \underline H_1\times1\times\underline H_2\).</div>
+<p class="etape">Étape 1 : le problème</p>
+<p>Si on branche \(F_2\) directement après \(F_1\), \(F_2\) prend du courant à \(F_1\). La sortie de \(F_1\) n'est plus « ouverte », donc \(\underline H_1\) n'est plus valable.</p>
+<p class="etape">Étape 2 : la solution</p>
+<p>On place un suiveur entre les deux :</p>
+<ul>
+<li>son entrée (+) ne prend aucun courant : \(F_1\) reste en sortie ouverte ;</li>
+<li>la rétroaction arrive sur (−), donc le régime est linéaire : \(V_-=V_+\), et la sortie recopie l'entrée (gain 1).</li>
+</ul>
+<figure>
+<svg viewBox="0 0 740 295" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Schéma F1, suiveur, F2" style="width:100%;max-width:740px;background:#fff;border-radius:8px" font-family="Segoe UI, sans-serif"><line x1="38" y1="262" x2="38" y2="128" stroke="#b03a2e" stroke-width="2.4"/><polygon points="32,130 44,130 38,118" fill="#b03a2e"/><text x="28" y="197.0" text-anchor="end" fill="#b03a2e" font-size="20">vₑ</text><circle cx="60" cy="110" r="4" fill="#1f3b57"/><circle cx="60" cy="270" r="4" fill="#1f3b57"/><line x1="60" y1="110" x2="90" y2="110" stroke="#1f3b57" stroke-width="2.4"/><rect x="90" y="97" width="62" height="26" fill="#fff" stroke="#1f3b57" stroke-width="2.4"/><text x="121" y="89" text-anchor="middle" fill="#1f3b57" font-size="20">R₁</text><line x1="152" y1="110" x2="320" y2="110" stroke="#1f3b57" stroke-width="2.4"/><circle cx="200" cy="110" r="4" fill="#1f3b57"/><line x1="200" y1="110" x2="200" y2="180" stroke="#1f3b57" stroke-width="2.4"/><line x1="180" y1="180" x2="220" y2="180" stroke="#1f3b57" stroke-width="2.4"/><line x1="180" y1="192" x2="220" y2="192" stroke="#1f3b57" stroke-width="2.4"/><line x1="200" y1="192" x2="200" y2="270" stroke="#1f3b57" stroke-width="2.4"/><text x="228" y="193" text-anchor="start" fill="#1f3b57" font-size="20">C₁</text><circle cx="200" cy="270" r="4" fill="#1f3b57"/><path d="M320 80 L320 180 L420 130 Z" fill="#eef5f3" stroke="#0b6e4f" stroke-width="2.4"/><text x="336" y="118" text-anchor="middle" fill="#0b6e4f" font-size="20">+</text><text x="336" y="160" text-anchor="middle" fill="#0b6e4f" font-size="20">−</text><line x1="320" y1="152" x2="290" y2="152" stroke="#1f3b57" stroke-width="2.4"/><line x1="290" y1="152" x2="290" y2="215" stroke="#1f3b57" stroke-width="2.4"/><line x1="290" y1="215" x2="460" y2="215" stroke="#1f3b57" stroke-width="2.4"/><line x1="460" y1="215" x2="460" y2="130" stroke="#1f3b57" stroke-width="2.4"/><line x1="420" y1="130" x2="500" y2="130" stroke="#1f3b57" stroke-width="2.4"/><circle cx="460" cy="130" r="4" fill="#1f3b57"/><line x1="500" y1="110" x2="500" y2="150" stroke="#1f3b57" stroke-width="2.4"/><line x1="512" y1="110" x2="512" y2="150" stroke="#1f3b57" stroke-width="2.4"/><text x="506" y="98" text-anchor="middle" fill="#1f3b57" font-size="20">C₂</text><line x1="512" y1="130" x2="640" y2="130" stroke="#1f3b57" stroke-width="2.4"/><circle cx="590" cy="130" r="4" fill="#1f3b57"/><line x1="590" y1="130" x2="590" y2="165" stroke="#1f3b57" stroke-width="2.4"/><rect x="577" y="165" width="26" height="62" fill="#fff" stroke="#1f3b57" stroke-width="2.4"/><text x="610" y="203" text-anchor="start" fill="#1f3b57" font-size="20">R₂</text><line x1="590" y1="227" x2="590" y2="270" stroke="#1f3b57" stroke-width="2.4"/><circle cx="590" cy="270" r="4" fill="#1f3b57"/><circle cx="640" cy="130" r="4" fill="#1f3b57"/><circle cx="640" cy="270" r="4" fill="#1f3b57"/><line x1="60" y1="270" x2="640" y2="270" stroke="#1f3b57" stroke-width="2.4"/><line x1="664" y1="262" x2="664" y2="148" stroke="#b03a2e" stroke-width="2.4"/><polygon points="658,150 670,150 664,138" fill="#b03a2e"/><text x="674" y="207.0" text-anchor="start" fill="#b03a2e" font-size="20">vₛ</text><text x="130" y="40" text-anchor="middle" fill="#b03a2e" font-size="20">F₁ : passe-bas</text><text x="390" y="40" text-anchor="middle" fill="#0b6e4f" font-size="20">suiveur</text><text x="600" y="40" text-anchor="middle" fill="#b03a2e" font-size="20">F₂ : passe-haut</text></svg>
+<figcaption>Les deux filtres séparés par un suiveur : la sortie de l'ALI est reliée directement à son entrée (−).</figcaption>
+</figure>
+<div class="res">On intercale un montage suiveur. Les fonctions de transfert se multiplient : \(\underline H=\underline H_1\times1\times\underline H_2\).</div>
 
-  <p class="q">2) Avec \(R_1=R_2=R\), \(C_1=C_2=C\), \(\omega_0=1/RC\) : comportement asymptotique et \(\underline H\)</p>
-  <p class="etape">Étape 1 : fonction de transfert</p>
-  <p>On pose \(x = \omega/\omega_0 = RC\omega\) :</p>
-  \[ \underline H = \frac{1}{1 + jx}\times\frac{jx}{1 + jx} = \frac{jx}{(1 + jx)^2} \]
-  <p class="etape">Étape 2 : en basse fréquence (\(x \ll 1\))</p>
-  <p>\(1 + jx \approx 1\) :</p>
-  \[ \underline H \approx jx \]
-  <p>Gain proportionnel à \(\omega\) : pente +20 dB/déc, phase \(+90^\circ\).</p>
-  <p class="etape">Étape 3 : en haute fréquence (\(x \gg 1\))</p>
-  <p>\((1 + jx)^2 \approx (jx)^2 = -x^2\) :</p>
-  \[ \underline H \approx \frac{jx}{-x^2} = \frac{1}{jx} \]
-  <p>Gain proportionnel à \(1/\omega\) : pente −20 dB/déc, phase \(-90^\circ\).</p>
-  <p class="etape">Étape 4 : module exact</p>
-  \[ |\underline H| = \frac{1}{\sqrt{1 + x^2}}\times\frac{x}{\sqrt{1 + x^2}} = \frac{x}{1 + x^2} \]
-  <div class="res">\(\underline H = \dfrac{jx}{(1 + jx)^2}\), \(|\underline H| = \dfrac{x}{1 + x^2}\). Le gain monte à +20 dB/déc puis redescend à −20 dB/déc : c'est un <b>passe-bande</b> du 2ᵉ ordre.</div>
+        <p class="q">2) Avec \(R_1=R_2=R\), \(C_1=C_2=C\), \(\omega_0=1/RC\) : comportement asymptotique et \(\underline H\)</p>
+<p class="etape">Étape 1 : les deux filtres avec \(x\)</p>
+<p>On pose \(x=\dfrac\omega{\omega_0}=RC\omega\) :</p>
+\[ \underline H_1=\frac1{1+jx}\qquad\qquad\underline H_2=\frac{jx}{1+jx} \]
+<p class="etape">Étape 2 : comportement asymptotique</p>
+<ul>
+<li>En BF (\(x\ll1\)) : \(\underline H_1\approx1\) et \(\underline H_2\approx jx\), donc \(\underline H\approx jx\).</li>
+<li>En HF (\(x\gg1\)) : \(\underline H_1\approx\dfrac1{jx}\) et \(\underline H_2\approx1\), donc \(\underline H\approx\dfrac1{jx}\).</li>
+</ul>
+<p>Le gain est petit aux deux bouts : c'est un passe-bande.</p>
+<p class="etape">Étape 3 : calcul de \(\underline H\)</p>
+\[ \underline H=\frac1{1+jx}\times\frac{jx}{1+jx}=\frac{jx}{(1+jx)^2}=\frac{jx}{1+2jx-x^2} \]
+<p class="etape">Étape 4 : forme canonique</p>
+<div class="rappel"><span class="lab">Rappel · passe-bande du 2ᵉ ordre</span>\[ \underline H=\frac{H_0\,\frac{jx}Q}{1+\frac{jx}Q-x^2} \]</div>
+<p>On identifie. Au dénominateur : \(\dfrac1Q=2\), donc \(Q=\dfrac12\). Au numérateur : \(\dfrac{H_0}Q=1\), donc \(H_0=Q=\dfrac12\).</p>
+\[ \underline H=\frac{\frac12\times2jx}{1+2jx-x^2} \]
+<div class="res">Passe-bande du 2ᵉ ordre : \(H_0=\dfrac12\), \(Q=\dfrac12\), \(\omega_0=\dfrac1{RC}\). On retrouve bien \(jx\) en BF et \(\dfrac1{jx}\) en HF.</div>
 
-  <p class="q">3) Pour quelles fréquences \(F\) se comporte-t-il en dérivateur ? en intégrateur ?</p>
+        <p class="q">3) Pour quelles fréquences \(F\) se comporte-t-il en dérivateur ? en intégrateur ?</p>
   <div class="rappel"><span class="lab">Rappel · dérivateur et intégrateur</span>\[ \underline H \propto j\omega \;\Longleftrightarrow\; \text{dérivation} \qquad\qquad \underline H \propto \frac{1}{j\omega} \;\Longleftrightarrow\; \text{intégration} \]</div>
   <ul>
     <li>BF (\(\omega \ll \omega_0\)) : \(\underline H \approx jRC\omega\), soit \(v_s = RC\,\dfrac{dv_e}{dt}\).</li>
@@ -1177,12 +1186,15 @@ cards();start();
   <div class="res"><b>Dérivateur</b> pour \(\omega \ll \omega_0\), <b>intégrateur</b> pour \(\omega \gg \omega_0\).</div>
 
   <p class="q">4) Diagrammes de Bode asymptotiques de \(F\)</p>
-  <p class="etape">Étape 1 : gain</p>
-  <ul>
-    <li>Asymptote BF : \(20\log x\), pente +20 dB/déc, passe par 0 dB en \(x = 1\).</li>
-    <li>Asymptote HF : \(-20\log x\), pente −20 dB/déc, passe aussi par 0 dB en \(x = 1\).</li>
-    <li>Courbe réelle en \(x = 1\) : \(|\underline H| = 1/2\), soit −6 dB, sous le croisement des asymptotes.</li>
-  </ul>
+  <p class="etape">Étape 1 : tableau des limites</p>
+  <p>En \(x=1\) : \(\underline H=\dfrac{j}{1+2j-1}=\dfrac12\), soit \(20\log\dfrac12\approx-6\) dB.</p>
+  <div class="overflow"><table>
+    <tr><th></th><th>BF</th><th>\(x=1\)</th><th>HF</th></tr>
+    <tr><td>\(\underline H\)</td><td>\(jx\)</td><td>\(\dfrac12\)</td><td>\(\dfrac1{jx}=-\dfrac jx\)</td></tr>
+    <tr><td>\(G_{dB}\)</td><td>\(20\log x\) (+20 dB/déc)</td><td>\(-6\) dB</td><td>\(-20\log x\) (−20 dB/déc)</td></tr>
+    <tr><td>\(\varphi\)</td><td>\(+90^\circ\)</td><td>\(0^\circ\)</td><td>\(-90^\circ\)</td></tr>
+  </table></div>
+  <p>Les deux asymptotes du gain se croisent à 0 dB en \(x=1\). La courbe réelle passe 6 dB plus bas.</p>
   <p class="etape">Étape 2 : phase</p>
   <div class="rappel"><span class="lab">Rappel · argument d'un produit et d'un quotient</span>\[ \arg\frac{ab}{c} = \arg a + \arg b - \arg c \]</div>
   \[ \varphi = 90^\circ - 2\arctan x \]
@@ -1241,7 +1253,7 @@ cards();start();
   <p class="etape">Étape 1 : maximum</p>
   <div class="rappel"><span class="lab">Rappel · dérivée d'un quotient</span>\[ \left(\frac{u}{v}\right)' = \frac{u'v - uv'}{v^2} \]</div>
   \[ \frac{d}{dx}\left(\frac{x}{1 + x^2}\right) = \frac{(1 + x^2) - 2x^2}{(1 + x^2)^2} = \frac{1 - x^2}{(1 + x^2)^2} \]
-  <p>Elle s'annule pour \(x = 1\) (on garde \(x &gt; 0\)) :</p>
+  <p>On part du module \(|\underline H|=\dfrac1{\sqrt{1+x^2}}\times\dfrac x{\sqrt{1+x^2}}=\dfrac x{1+x^2}\). Sa dérivée s'annule pour \(x = 1\) (on garde \(x &gt; 0\)) :</p>
   \[ |\underline H|_{max} = |\underline H(1)| = \frac12 \quad(-6{,}0\ \text{dB}) \]
   <p class="etape">Étape 2 : coupures à −3 dB</p>
   <p>On cherche \(|\underline H| = \dfrac{H_{max}}{\sqrt2} = \dfrac{1}{2\sqrt2}\) :</p>
