@@ -130,3 +130,5 @@ Une entrée par document traité (date, source, pages créées ou modifiées, er
 - 2026-12-19 : Électronique Ch3 : TD3 ex 3 (2), 4, 5 (1, 2, 4) réécrits (Millman à chaque nœud, schéma du suiveur tracé, forme canonique, tableau BF / x=1 / HF) ; ex 1, 2, 6 gardés. Énoncé de l'ex 3 corrigé : v_e est le potentiel de l'entrée −.
 
 - 2026-12-19 : Électronique Ch4 : activité C4 ex 1 (2), 2 (1, 2) et 3 (1) réécrits (Millman en (+) et en (−), équation différentielle, signes des coefficients) ; questions de cours gardées.
+
+- 2026-12-19 : Électronique Ch5 : TD5 ex 1 (3, 5, 6), 2 (2, 5) et 3 (6) réécrits (pont diviseur réel ≠ complexe, solution homogène + particulière, intégrale du courant, parties réelle et imaginaire) ; ex 4 gardé.
