@@ -134,3 +134,5 @@ Une entrée par document traité (date, source, pages créées ou modifiées, er
 - 2026-12-19 : Électronique Ch5 : TD5 ex 1 (3, 5, 6), 2 (2, 5) et 3 (6) réécrits (pont diviseur réel ≠ complexe, solution homogène + particulière, intégrale du courant, parties réelle et imaginaire) ; ex 4 gardé.
 
 - 2026-12-19 : Électronique Ch6 : TD6 ex 1 (2), 2 (2 à 4) réécrits, ex 4 (linéarisation de e et f) détaillé, ex 3 : absence de raie à 50 Hz expliquée (deux composantes égales en opposition). Ex 5 et 6 gardés, fiches ALI et RLC cohérentes.
+
+- 2026-12-19 : Physique Ch7 : TD7 ex 1, 2, 3 et 5 (2, 3) réécrits (bilan des moments signés, PFS, TMC vectoriel en base polaire, schémas tracés) ; ex 4 gardé. Erreurs corrigées : ex 3 « verticale descendante » au lieu d'ascendante, ex 1 moment de F compté positif dans la vérification.
