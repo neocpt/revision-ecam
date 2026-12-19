@@ -118,3 +118,5 @@ Une entrée par document traité (date, source, pages créées ou modifiées, er
 - 2026-12-19 : Maths Ch2 : TD2 ex 1 (1,4,6,7), 2, 3 (2), 5, 6 et 9 réécrits (racines en facteur, système libre puis générateur, antécédents par système) ; ex 4, 7, 8, 10 gardés.
 
 - 2026-12-19 : Maths Ch3 : TD3 ex 1 (3), 2, 3, 4, 5 (4), 6, 7, 9 (3), 10, 11, 12 réécrits (systèmes complets, linéarité, B=C+N et binôme, décomposition cherchée) ; ex 8 complété, ex 13 gardé.
+
+- 2026-12-19 : Maths Ch4 : TD4 ex 1, 2, 4, 5, 6, 7 réécrits (réduction du domaine pas à pas, tableaux conjoints, pente au point singulier, position par le signe), ex 3 et 8 complétés.
