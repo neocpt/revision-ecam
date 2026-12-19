@@ -117,15 +117,18 @@ window.MathJax = {
         \(A=\begin{pmatrix}3&3&1\\-2&-2&-1\\2&1&0\end{pmatrix}\), \(B=\begin{pmatrix}1&-1&2\\3&-3&6\\2&-2&4\end{pmatrix}\), \(C=\begin{pmatrix}0&1&0\\-4&4&0\\-2&1&2\end{pmatrix}\), \(M=\begin{pmatrix}0&a&a^2\\a^{-1}&0&a\\a^{-2}&a^{-1}&0\end{pmatrix}\).</p>
 
         <p class="q">1) La matrice \(A\)</p>
-        <p class="etape">Étape 1 : polynôme caractéristique. On développe \(\det(A-XI)\).</p>
-        \[ \chi_A(X)=-(X-1)^2(X+1) \]
-        <div class="res">Contrôle : \(\mathrm{tr}A=3-2+0=1=1+1-1\) et \(\det A=-1\) ; valeurs propres \(1\) (double) et \(-1\) (simple).</div>
-        <p class="etape">Étape 2 : sous-espace propre de la valeur propre double \(1\).</p>
-        \[ A-I=\begin{pmatrix}2&3&1\\-2&-3&-1\\2&1&-1\end{pmatrix}\]
-        <p>Les lignes 1 et 2 sont opposées, la ligne 3 n'est pas proportionnelle à la 1 : \(\mathrm{rg}(A-I)=2\), donc \(\dim E_1=3-2=1\).</p>
-        <p class="etape">Étape 3 : comparaison avec la multiplicité. \(\dim E_1=1<2=m(1)\).</p>
-        <div class="res">\(A\) n'est <b>pas diagonalisable</b>. (Pour info : \(E_1=\mathrm{Vect}(1,-1,1)\), \(E_{-1}=\mathrm{Vect}(-1,1,1)\).)</div>
-
+        <p class="etape">Étape 1 : polynôme caractéristique.</p>
+<p>On fait \(L_1\leftarrow L_1+L_2\) : la ligne 1 devient \((1-X,\;1-X,\;0)\), on factorise.</p>
+\[ \chi_A(X)=\begin{vmatrix}3-X&3&1\\-2&-2-X&-1\\2&1&-X\end{vmatrix}=(1-X)\begin{vmatrix}1&1&0\\-2&-2-X&-1\\2&1&-X\end{vmatrix} \]
+<p>Puis \(C_2\leftarrow C_2-C_1\), et on développe selon la ligne 1.</p>
+\[ \chi_A(X)=(1-X)\begin{vmatrix}1&0&0\\-2&-X&-1\\2&-1&-X\end{vmatrix}=(1-X)(X^2-1) \]
+\[ \chi_A(X)=-(X-1)^2(X+1) \]
+<div class="res">Valeurs propres : \(1\) (m.a. = 2) et \(-1\) (m.a. = 1). Contrôle : \(\mathrm{tr}A=3-2+0=1=1+1-1\).</div>
+<p class="etape">Étape 2 : espace propre de la valeur propre double \(1\).</p>
+\[ \begin{cases}2x+3y+z=0\\-2x-3y-z=0\\2x+y-z=0\end{cases}\iff\begin{cases}y=-x\\z=x\end{cases}\qquad E_1=\mathrm{Vect}\begin{pmatrix}1\\-1\\1\end{pmatrix} \]
+<p>(\(L_1+L_3\) donne \(4x+4y=0\), puis \(L_3\) donne \(z=2x+y=x\).)</p>
+<p class="etape">Étape 3 : comparaison. \(\dim E_1=1\) mais m.a. = 2.</p>
+<div class="res">\(\dim E_1&lt;\) m.a. : \(A\) n'est <b>pas diagonalisable</b>.</div>
         <p class="q">2) La matrice \(B\)</p>
         <p class="etape">Étape 1 : \(B\) est de rang 1.</p>
         <p>Ligne 2 \(=3\times\) ligne 1 et ligne 3 \(=2\times\) ligne 1. Donc \(\dim\ker B=2\) : \(0\) est valeur propre avec \(\dim E_0=2\).</p>
@@ -133,29 +136,41 @@ window.MathJax = {
         \[ \chi_B(X)=-X^2(X-2) \]
         <p class="etape">Étape 3 : critère. \(\dim E_0=2=m(0)\) et \(2\) est simple : \(B\) est diagonalisable.</p>
         <p class="etape">Étape 4 : vecteurs propres.</p>
-        <ul>
-          <li>\(\lambda=0\) : \(x-y+2z=0\). Base \(V_1=(1,1,0)\), \(V_2=(-2,0,1)\).</li>
-          <li>\(\lambda=2\) : \(V_3=(1,3,2)\) ; on vérifie \(BV_3=(1-3+4,\,3-9+12,\,2-6+8)=(2,6,4)=2V_3\).</li>
-        </ul>
+<p>Pour \(\lambda=0\), les trois lignes donnent la même équation \(x=y-2z\) :</p>
+\[ \begin{pmatrix}y-2z\\y\\z\end{pmatrix}=y\begin{pmatrix}1\\1\\0\end{pmatrix}+z\begin{pmatrix}-2\\0\\1\end{pmatrix} \]
+<p>Pour \(\lambda=2\) :</p>
+\[ \begin{cases}-x-y+2z=0\\3x-5y+6z=0\\2x-2y+2z=0\end{cases}\iff\begin{cases}z=y-x\\y=3x\end{cases}\qquad V_3=\begin{pmatrix}1\\3\\2\end{pmatrix} \]
         <div class="res">\(P=\begin{pmatrix}1&-2&1\\1&0&3\\0&1&2\end{pmatrix}\) et \(P^{-1}BP=\mathrm{diag}(0,0,2)\).</div>
 
         <p class="q">3) La matrice \(C\)</p>
-        <p class="etape">Étape 1 : valeurs propres. \(\chi_C(X)=(2-X)^3\) (on développe selon la 3ᵉ colonne puis le bloc \(2\times2\)). Seule valeur propre : \(2\), de multiplicité 3.</p>
-        <p class="etape">Étape 2 : sous-espace propre.</p>
-        \[ C-2I=\begin{pmatrix}-2&1&0\\-4&2&0\\-2&1&0\end{pmatrix} \]
-        <p>Toutes les lignes sont proportionnelles à \((-2,1,0)\) : \(\mathrm{rg}=1\), \(\dim E_2=2<3\).</p>
-        <div class="res">\(C\) n'est <b>pas diagonalisable</b> (\(E_2=\mathrm{Vect}\{(1,2,0),(0,0,1)\}\), de dimension 2 seulement).</div>
-
+        <p class="etape">Étape 1 : polynôme caractéristique, en développant selon la colonne 3.</p>
+\[ \chi_C(X)=(2-X)\begin{vmatrix}-X&1\\-4&4-X\end{vmatrix}=(2-X)(X^2-4X+4)=(2-X)^3 \]
+<p>Seule valeur propre : \(2\), de multiplicité 3.</p>
+<p class="etape">Étape 2 : espace propre.</p>
+\[ \begin{cases}-2x+y=0\\-4x+2y=0\\-2x+y=0\end{cases}\iff y=2x,\quad z\text{ quelconque} \]
+\[ \begin{pmatrix}x\\2x\\z\end{pmatrix}=x\begin{pmatrix}1\\2\\0\end{pmatrix}+z\begin{pmatrix}0\\0\\1\end{pmatrix}\qquad\text{donc}\qquad\dim E_2=2 \]
+<div class="res">\(\dim E_2=2\) mais m.a. = 3 : \(C\) n'est <b>pas diagonalisable</b>.</div>
+<div class="warnbox"><span class="lab">Piège</span> \(z\) n'apparaît dans aucune équation : cela veut dire qu'il est libre, pas qu'il vaut 0.</div>
         <p class="q">4) La matrice \(M\) (avec \(a\neq0\))</p>
-        <p class="etape">Étape 1 : une écriture qui simplifie. Soit \(D=\mathrm{diag}(1,a,a^2)\) et \(J\) la matrice dont tous les coefficients valent 1. Le coefficient \((i,j)\) de \(D^{-1}(J-I)D\) est \(a^{-(i-1)}\,a^{\,j-1}=a^{\,j-i}\) pour \(i\neq j\) et \(0\) pour \(i=j\). C'est exactement \(M\).</p>
-        \[ M=D^{-1}(J-I)D \]
-        <p class="etape">Étape 2 : \(M\) et \(J-I\) sont semblables, donc ont les mêmes valeurs propres. \(J\) est de rang 1 : valeurs propres \(0,0,3\) (trace \(3\)). Donc \(J-I\) a pour valeurs propres \(-1,-1,2\).</p>
-        \[ \chi_M(X)=-(X-2)(X+1)^2 \]
-        <p class="etape">Étape 3 : sous-espaces propres.</p>
-        <ul>
-          <li>\(\lambda=-1\) : \(M+I\) a toutes ses lignes proportionnelles (rang 1), donc \(\dim E_{-1}=2\). Équation \(x+ay+a^2z=0\), base \((-a,1,0)\), \((-a^2,0,1)\).</li>
-          <li>\(\lambda=2\) : \(V=(a^2,a,1)\). Vérification : \(MV=(a\cdot a+a^2,\ a^{-1}a^2+a,\ a^{-2}a^2+a^{-1}a)=(2a^2,2a,2)=2V\).</li>
-        </ul>
+        <p class="etape">Étape 1 : polynôme caractéristique, en développant selon la ligne 1.</p>
+\[ \chi_M(X)=\begin{vmatrix}-X&a&a^2\\a^{-1}&-X&a\\a^{-2}&a^{-1}&-X\end{vmatrix} \]
+\[ \chi_M(X)=-X(X^2-1)-a\big(-a^{-1}X-a^{-1}\big)+a^2\big(a^{-2}+a^{-2}X\big) \]
+\[ \chi_M(X)=-X^3+X+(X+1)+(1+X)=-X^3+3X+2 \]
+<p class="etape">Étape 2 : factoriser. \(-1\) est racine : \(1-3+2=0\).</p>
+<p>On cherche \(-X^3+3X+2=(X+1)(\alpha X^2+\beta X+\gamma)\) et on identifie :</p>
+\[ \begin{cases}\alpha=-1\\\beta+\alpha=0\\\gamma+\beta=3\\\gamma=2\end{cases}\iff\begin{cases}\alpha=-1\\\beta=1\\\gamma=2\end{cases} \]
+<p>\(-X^2+X+2\) a pour racines \(-1\) et \(2\) (\(\Delta=9\)).</p>
+<div class="res">\(\chi_M(X)=-(X+1)^2(X-2)\). Valeurs propres : \(-1\) (m.a. = 2) et \(2\) (m.a. = 1). Elles ne dépendent pas de \(a\).</div>
+<p class="etape">Étape 3 : espaces propres.</p>
+<p>Pour \(\lambda=-1\) :</p>
+\[ \begin{cases}x+ay+a^2z=0\\a^{-1}x+y+az=0\\a^{-2}x+a^{-1}y+z=0\end{cases}\iff x=-ay-a^2z \]
+<p>(La ligne 1 est \(a\) fois la ligne 2 et \(a^2\) fois la ligne 3.)</p>
+\[ E_{-1}=\mathrm{Vect}\left\{\begin{pmatrix}-a\\1\\0\end{pmatrix},\begin{pmatrix}-a^2\\0\\1\end{pmatrix}\right\},\qquad\dim E_{-1}=2 \]
+<p>Pour \(\lambda=2\) :</p>
+\[ \begin{cases}-2x+ay+a^2z=0\\a^{-1}x-2y+az=0\\a^{-2}x+a^{-1}y-2z=0\end{cases} \]
+<p>\(a\,L_2-L_1\) donne \(3x-3ay=0\), donc \(x=ay\). On reporte dans \(L_1\) : \(-ay+a^2z=0\), donc \(y=az\) et \(x=a^2z\).</p>
+\[ V=\begin{pmatrix}a^2\\a\\1\end{pmatrix} \]
+<p class="etape">Étape 4 : \(\dim E_{-1}+\dim E_2=2+1=3\), donc \(M\) est diagonalisable pour tout \(a\neq0\).</p>
         <div class="res">\(M\) est diagonalisable : \(P=\begin{pmatrix}-a&-a^2&a^2\\1&0&a\\0&1&1\end{pmatrix}\) et \(P^{-1}MP=\mathrm{diag}(-1,-1,2)\).</div>
       </div>
     </div>
@@ -184,14 +199,19 @@ window.MathJax = {
         <div class="res">\(M=\begin{pmatrix}-1&0&0&0\\1&-1&0&1\\0&1&-1&0\\0&0&1&-1\end{pmatrix}\) (colonnes = coordonnées des images).</div>
 
         <p class="q">2) Valeurs propres, vecteurs propres, diagonalisabilité</p>
-        <p class="etape">Étape 1 : deux valeurs propres devinées. \(f(p)=0\) pour \(p=X+X^2+X^3\) car \((X-1)p=X^4-X\) et \(p_3=1\). Donc \(0\) est valeur propre. De même \(p=X^3-1\) : \((X-1)(X^3-1)=X^4-X^3-X+1\), moins \((X^4-X)\), donne \(-X^3+1=-p\). Donc \(-1\) est valeur propre.</p>
-        <p class="etape">Étape 2 : polynôme caractéristique. En développant \(\det(M-XI)\) :</p>
-        \[ \chi_f(X)=X(X+1)(X^2+3X+3) \]
-        <p class="etape">Étape 3 : racines du facteur de degré 2. \(\Delta=9-12=-3<0\), donc \(X=\dfrac{-3\pm i\sqrt3}{2}\), non réelles.</p>
-        <ul>
-          <li>\(\lambda=0\) : \(E_0=\mathrm{Vect}(X+X^2+X^3)\).</li>
-          <li>\(\lambda=-1\) : \(E_{-1}=\mathrm{Vect}(X^3-1)\).</li>
-        </ul>
+        <p class="etape">Étape 1 : polynôme caractéristique. On développe selon la ligne 1.</p>
+<p>Pour alléger, on note \(u=-1-X\).</p>
+\[ \chi_f(X)=\begin{vmatrix}u&0&0&0\\1&u&0&1\\0&1&u&0\\0&0&1&u\end{vmatrix}=u\begin{vmatrix}u&0&1\\1&u&0\\0&1&u\end{vmatrix} \]
+<p>On développe encore selon la ligne 1 :</p>
+\[ \chi_f(X)=u\,(u\times u^2+1\times1)=u(u^3+1)=u(u+1)(u^2-u+1) \]
+<p>On remplace \(u\) : \(u+1=-X\) et \(u^2-u+1=(X+1)^2+(X+1)+1=X^2+3X+3\).</p>
+\[ \chi_f(X)=X(X+1)(X^2+3X+3) \]
+<p class="etape">Étape 2 : racines du facteur de degré 2. \(\Delta=9-12=-3<0\), donc \(X=\dfrac{-3\pm i\sqrt3}{2}\), non réelles.</p>
+<p class="etape">Étape 3 : vecteurs propres réels, avec \(p=p_0+p_1X+p_2X^2+p_3X^3\).</p>
+<p>Pour \(\lambda=0\) :</p>
+\[ \begin{cases}-p_0=0\\p_0-p_1+p_3=0\\p_1-p_2=0\\p_2-p_3=0\end{cases}\iff\begin{cases}p_0=0\\p_1=p_2=p_3\end{cases}\qquad E_0=\mathrm{Vect}(X+X^2+X^3) \]
+<p>Pour \(\lambda=-1\) :</p>
+\[ \begin{cases}0=0\\p_0+p_3=0\\p_1=0\\p_2=0\end{cases}\iff\begin{cases}p_0=-p_3\\p_1=p_2=0\end{cases}\qquad E_{-1}=\mathrm{Vect}(X^3-1) \]
         <div class="res">Sur \(\mathbb R\), \(\chi_f\) n'est pas scindé (deux racines non réelles) : \(f\) n'est <b>pas diagonalisable</b> sur \(\mathbb R_3[X]\). Sur \(\mathbb C\), les 4 valeurs propres sont distinctes : \(f\) est diagonalisable sur \(\mathbb C_3[X]\).</div>
 
         <p class="q">3) Noyau et image</p>
@@ -214,7 +234,9 @@ window.MathJax = {
         <p class="etape">Étape 1 : polynôme caractéristique.</p>
         \[ \chi_A(X)=X^2-\mathrm{tr}(A)\,X+\det A=X^2-(1+a)X+a=(X-1)(X-a) \]
         <p class="etape">Étape 2 : si \(a\neq1\), deux valeurs propres distinctes \(1\) et \(a\) : \(A\) est diagonalisable.</p>
-        <p class="etape">Étape 3 : si \(a=1\), \(A=\begin{pmatrix}0&1\\-1&2\end{pmatrix}\), seule valeur propre \(1\) (double). \(A\neq I\), donc \(\dim E_1=1<2\) : non diagonalisable.</p>
+        <p class="etape">Étape 3 : si \(a=1\), la seule valeur propre est \(1\) (m.a. = 2). On cherche \(E_1\) :</p>
+\[ \begin{cases}-x+y=0\\-x+y=0\end{cases}\iff y=x\qquad E_1=\mathrm{Vect}\begin{pmatrix}1\\1\end{pmatrix} \]
+<p>\(\dim E_1=1<2\) : \(A\) n'est pas diagonalisable.</p>
         <div class="res">\(A\) est diagonalisable si et seulement si \(a\neq1\).</div>
 
         <p class="q">2) Calcul de \(A^n\) pour \(a\neq1\)</p>
@@ -251,9 +273,13 @@ window.MathJax = {
         <p class="q">Diagonalisabilité de \(f\)</p>
         <p class="etape">Étape 1 : matrice de \(f\) dans la base \((E_{11},E_{12},E_{21},E_{22})\). \(f(E_{11})=E_{12}\), \(f(E_{12})=E_{21}\), \(f(E_{21})=E_{22}\), \(f(E_{22})=E_{11}\).</p>
         \[ \begin{pmatrix}0&0&0&1\\1&0&0&0\\0&1&0&0\\0&0&1&0\end{pmatrix} \]
-        <p>C'est une permutation circulaire des 4 coefficients : \(f^4=\mathrm{id}\).</p>
-        <p class="etape">Étape 2 : polynôme annulateur. \(f^4=\mathrm{id}\), donc \(X^4-1\) annule \(f\). Il vaut \((X-1)(X+1)(X-i)(X+i)\), scindé à racines simples sur \(\mathbb C\).</p>
-        <p class="etape">Étape 3 : polynôme caractéristique. En développant, \(\chi_f(X)=X^4-1\). Les 4 valeurs propres sont \(1,-1,i,-i\), distinctes.</p>
+        <p class="etape">Étape 2 : polynôme caractéristique, en développant selon la ligne 1.</p>
+\[ \chi_f(X)=\begin{vmatrix}-X&0&0&1\\1&-X&0&0\\0&1&-X&0\\0&0&1&-X\end{vmatrix} \]
+<p>Deux termes non nuls : \(-X\) en position \((1,1)\), signe \(+\), et \(1\) en position \((1,4)\), signe \((-1)^{1+4}=-1\). Les deux mineurs sont triangulaires.</p>
+\[ \chi_f(X)=-X\times(-X)^3-1\times1=X^4-1 \]
+<p class="etape">Étape 3 : factoriser sur \(\mathbb C\).</p>
+\[ X^4-1=(X^2-1)(X^2+1)=(X-1)(X+1)(X-i)(X+i) \]
+<p>4 valeurs propres distinctes \(1,-1,i,-i\) en dimension 4 : \(f\) est diagonalisable.</p>
         <p class="etape">Étape 4 : vecteurs propres. On cherche \(\begin{pmatrix}a&b\\c&d\end{pmatrix}\) avec \(f(M)=\lambda M\) : \(d=\lambda a\), \(a=\lambda b\), \(b=\lambda c\), \(c=\lambda d\). En prenant \(d=1\), \(c=\lambda\), \(b=\lambda^2\), \(a=\lambda^3\), la dernière condition vaut \(c=\lambda d\) et \(d=\lambda a=\lambda^4=1\) est vraie.</p>
         <div class="res">\(f\) est <b>diagonalisable</b> sur \(\mathcal M_2(\mathbb C)\) : 4 valeurs propres distinctes \(1,-1,i,-i\), vecteurs propres \(\begin{pmatrix}\lambda^3&\lambda^2\\\lambda&1\end{pmatrix}\).</div>
         <div class="warnbox"><span class="lab">Piège</span> Sur \(\mathcal M_2(\mathbb R)\), \(\chi_f=X^4-1\) n'est pas scindé (\(X^2+1\)) : \(f\) ne serait <b>pas</b> diagonalisable. D'où l'importance du corps \(\mathbb C\) dans l'énoncé.</div>
@@ -285,7 +311,12 @@ window.MathJax = {
         <div class="warnbox"><span class="lab">Piège</span> Si les \(c_i\) étaient complexes, \(\|C\|^2=\sum c_i^2\) pourrait être nul avec \(C\neq0\) (ex. \(C=(1,i)\)) : alors \(0\) serait seule valeur propre avec \(\dim E_0=n-1&lt;n\) et \(M\) ne serait pas diagonalisable.</div>
 
         <p class="q">4) Cas \(C=(1,2,3)\)</p>
-        <p class="etape">Étape 1 : \(M=\begin{pmatrix}1&2&3\\2&4&6\\3&6&9\end{pmatrix}\). Méthode usuelle : \(\det(M-XI)\) donne \(-X^3+14X^2=-X^2(X-14)\).</p>
+        <p class="etape">Étape 1 : méthode usuelle.</p>
+\[ M=\begin{pmatrix}1&2&3\\2&4&6\\3&6&9\end{pmatrix}\qquad\chi_M(X)=\begin{vmatrix}1-X&2&3\\2&4-X&6\\3&6&9-X\end{vmatrix} \]
+<p>On fait \(L_2\leftarrow L_2-2L_1\) et \(L_3\leftarrow L_3-3L_1\), puis on factorise \(X\) dans chacune.</p>
+\[ \chi_M(X)=\begin{vmatrix}1-X&2&3\\2X&-X&0\\3X&0&-X\end{vmatrix}=X^2\begin{vmatrix}1-X&2&3\\2&-1&0\\3&0&-1\end{vmatrix} \]
+<p>On fait \(C_1\leftarrow C_1+2C_2+3C_3\) : la matrice devient triangulaire.</p>
+\[ \chi_M(X)=X^2\begin{vmatrix}14-X&2&3\\0&-1&0\\0&0&-1\end{vmatrix}=X^2(14-X) \]
         <p class="etape">Étape 2 : par la question 2. \(\|C\|^2=1+4+9=14\) et \(n=3\) : \(\chi_M=-X^2(X-14)\). On retrouve le même résultat sans développer.</p>
         <p class="etape">Étape 3 : sous-espaces propres.</p>
         <ul>
@@ -334,23 +365,31 @@ window.MathJax = {
         <p class="enonce">\(a\in\mathbb R\), \(A=\begin{pmatrix}0&1&0\\0&a&0\\0&a-2&2\end{pmatrix}\). 1) valeurs de \(a\) rendant \(A\) diagonalisable, base de vecteurs propres ; 2) \(E\) = espace des solutions de \(x'=Ax\) : a) si \(A\) est diagonalisable, une base de \(E\) et la solution générale ; b) sinon, intégrer directement.</p>
 
         <p class="q">1) Diagonalisabilité selon \(a\)</p>
-        <p class="etape">Étape 1 : polynôme caractéristique. La 1ʳᵉ colonne ne contient que des zéros, on développe selon elle (ou la 3ᵉ ligne) :</p>
-        \[ \chi_A(X)=-X\,(X-a)\,(X-2) \]
+        <p class="etape">Étape 1 : polynôme caractéristique, en développant selon la colonne 1.</p>
+\[ \chi_A(X)=\begin{vmatrix}-X&1&0\\0&a-X&0\\0&a-2&2-X\end{vmatrix}=-X\begin{vmatrix}a-X&0\\a-2&2-X\end{vmatrix}=-X(a-X)(2-X) \]
         <p class="etape">Étape 2 : si \(a\notin\{0,2\}\), les trois valeurs propres \(0,a,2\) sont distinctes : \(A\) est diagonalisable.</p>
-        <p class="etape">Étape 3 : \(a=2\). Valeurs propres \(0\) (simple) et \(2\) (double). \(A-2I=\begin{pmatrix}-2&1&0\\0&0&0\\0&0&0\end{pmatrix}\) est de rang 1, donc \(\dim E_2=2=m(2)\) : diagonalisable.</p>
-        <p class="etape">Étape 4 : \(a=0\). Valeurs propres \(0\) (double) et \(2\). \(A=\begin{pmatrix}0&1&0\\0&0&0\\0&-2&2\end{pmatrix}\) a pour lignes \((0,1,0)\), \((0,-2,2)\) indépendantes : rang 2, donc \(\dim E_0=1<2\) : non diagonalisable.</p>
+        <p class="etape">Étape 3 : \(a=2\). Valeurs propres \(0\) (m.a. = 1) et \(2\) (m.a. = 2). On cherche \(E_2\) :</p>
+\[ \begin{cases}-2x+y=0\\0=0\\0=0\end{cases}\iff y=2x\qquad E_2=\mathrm{Vect}\left\{\begin{pmatrix}1\\2\\0\end{pmatrix},\begin{pmatrix}0\\0\\1\end{pmatrix}\right\} \]
+<p>\(\dim E_2=2=\) m.a. : \(A\) est diagonalisable.</p>
+<p class="etape">Étape 4 : \(a=0\). Valeurs propres \(0\) (m.a. = 2) et \(2\) (m.a. = 1). On cherche \(E_0\) :</p>
+\[ \begin{cases}y=0\\0=0\\-2y+2z=0\end{cases}\iff y=z=0\qquad E_0=\mathrm{Vect}\begin{pmatrix}1\\0\\0\end{pmatrix} \]
+<p>\(\dim E_0=1<2\) : \(A\) n'est pas diagonalisable.</p>
         <div class="res">\(A\) est diagonalisable si et seulement si \(a\neq0\).</div>
-        <p class="etape">Étape 5 : vecteurs propres.</p>
-        <ul>
-          <li>\(a\notin\{0,2\}\) : \(V_0=(1,0,0)\) ; \(V_a=(1,a,a)\) (vérifié : \(A(1,a,a)=(a,a^2,a^2)\)) ; \(V_2=(0,0,1)\).</li>
-          <li>\(a=2\) : \(E_0=\mathrm{Vect}(1,0,0)\) ; \(E_2=\mathrm{Vect}\{(1,2,0),(0,0,1)\}\).</li>
-        </ul>
-
+        <p class="etape">Étape 5 : base de vecteurs propres.</p>
+<p>Si \(a\notin\{0,2\}\), pour \(\lambda=0\) et \(\lambda=2\) on trouve \(V_0=(1,0,0)\) et \(V_2=(0,0,1)\). Pour \(\lambda=a\) :</p>
+\[ \begin{cases}-ax+y=0\\0=0\\(a-2)y+(2-a)z=0\end{cases}\iff\begin{cases}y=ax\\z=y\end{cases}\qquad V_a=\begin{pmatrix}1\\a\\a\end{pmatrix} \]
+<p>(On a pu diviser par \(a-2\), car \(a\neq2\).)</p>
+<p>Si \(a=2\) : \(V_0=(1,0,0)\), et les deux vecteurs \((1,2,0)\) et \((0,0,1)\) de \(E_2\).</p>
         <p class="q">2a) Cas où \(A\) est diagonalisable</p>
         <div class="rappel"><span class="lab">Rappel · théorème du cours</span>\[ A\ \text{diagonalisable},\ AV_i=\lambda_iV_i\ \Rightarrow\ \big(e^{\lambda_it}V_i\big)_i\ \text{est une base de }E \]</div>
-        <p class="etape">Étape 1 : \(a\notin\{0,2\}\). Base \(\big((1,0,0),\ e^{at}(1,a,a),\ e^{2t}(0,0,1)\big)\).</p>
+        <p class="etape">Étape 1 : d'où vient ce résultat (démonstration à connaître).</p>
+\[ \begin{aligned}X'&=AX\\X'&=PDP^{-1}X\\P^{-1}X'&=DP^{-1}X\end{aligned} \]
+<p>En posant \(Y=P^{-1}X\), on obtient \(Y'=DY\), soit \(y_i'=\lambda_iy_i\) pour chaque ligne. Donc \(y_i=\mu_ie^{\lambda_it}\).</p>
+<p>On revient à \(X=PY\) : les colonnes de \(P\) sont les vecteurs propres.</p>
+\[ X(t)=\mu_1e^{\lambda_1t}V_1+\mu_2e^{\lambda_2t}V_2+\mu_3e^{\lambda_3t}V_3 \]
+<p class="etape">Étape 2 : \(a\notin\{0,2\}\). Base \(\big((1,0,0),\ e^{at}(1,a,a),\ e^{2t}(0,0,1)\big)\).</p>
         <div class="res">\(x(t)=\alpha\begin{pmatrix}1\\0\\0\end{pmatrix}+\beta e^{at}\begin{pmatrix}1\\a\\a\end{pmatrix}+\gamma e^{2t}\begin{pmatrix}0\\0\\1\end{pmatrix}\), \((\alpha,\beta,\gamma)\in\mathbb R^3\).</div>
-        <p class="etape">Étape 2 : \(a=2\). Base \(\big((1,0,0),\ e^{2t}(1,2,0),\ e^{2t}(0,0,1)\big)\).</p>
+        <p class="etape">Étape 3 : \(a=2\). Base \(\big((1,0,0),\ e^{2t}(1,2,0),\ e^{2t}(0,0,1)\big)\).</p>
         <div class="res">\(x(t)=\alpha\begin{pmatrix}1\\0\\0\end{pmatrix}+e^{2t}\left[\beta\begin{pmatrix}1\\2\\0\end{pmatrix}+\gamma\begin{pmatrix}0\\0\\1\end{pmatrix}\right]\).</div>
 
         <p class="q">2b) Cas \(a=0\) : intégration directe</p>
@@ -358,7 +397,7 @@ window.MathJax = {
         <p class="etape">Étape 2 : \(x_2'=0\) donne \(x_2=c\) (constante).</p>
         <p class="etape">Étape 3 : \(x_1'=c\) donne \(x_1=ct+d\).</p>
         <p class="etape">Étape 4 : \(x_3'-2x_3=-2c\). Solution homogène : \(ke^{2t}\). Solution particulière constante : \(x_3=c\) (car \(0-2c=-2c\)). Donc \(x_3=c+ke^{2t}\).</p>
-        <div class="res">\(x(t)=d\begin{pmatrix}1\\0\\0\end{pmatrix}+c\begin{pmatrix}t\\1\\1\end{pmatrix}+k\,e^{2t}\begin{pmatrix}0\\0\\1\end{pmatrix}\), \((c,d,k)\in\mathbb R^3\). Une base de \(E\) : \((1,0,0)\), \((t,1,1)\), \(e^{2t}(0,0,1)\). Le terme en \(t\) est la signature du bloc de Jordan.</div>
+        <div class="res">\(x(t)=d\begin{pmatrix}1\\0\\0\end{pmatrix}+c\begin{pmatrix}t\\1\\1\end{pmatrix}+k\,e^{2t}\begin{pmatrix}0\\0\\1\end{pmatrix}\), \((c,d,k)\in\mathbb R^3\). Une base de \(E\) : \((1,0,0)\), \((t,1,1)\), \(e^{2t}(0,0,1)\). Le terme en \(t\) apparaît parce que \(A\) n'est pas diagonalisable.</div>
       </div>
     </div>
   </section>
