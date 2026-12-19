@@ -274,19 +274,19 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg
         <div class="res">L'inverseur est le <b>comparateur</b>. Le bloc \(RC\) est un passe-bas du 1ᵉʳ ordre, pas un vrai intégrateur : \(u_1\) est fait d'arcs d'exponentielle (question 8).</div>
 
         <p class="q">3) Montrer que l'ALI est en régime saturé : exprimer \(v_+\) et \(v_-\) en fonction de \(s=u_2\)</p>
-        <p class="etape">Étape 1 : potentiel de (+)</p>
-        <div class="rappel"><span class="lab">Rappel · pont diviseur de tension</span>\[ v_+ = s\,\frac{R_1}{R_1 + R_2} \]</div>
-        <p>On note \(\beta = \dfrac{R_1}{R_1 + R_2}\), avec \(0 &lt; \beta &lt; 1\) :</p>
-        \[ v_+ = \beta\,s \]
-        <p class="etape">Étape 2 : potentiel de (−)</p>
-        <p>Le circuit \(R\)–\(C\) est un pont diviseur en complexes :</p>
-        \[ v_- = \frac{s}{1 + jRC\omega} \]
-        <p class="etape">Étape 3 : on suppose le régime linéaire</p>
-        <p>Alors \(v_+ = v_-\), donc \(v_- = u_1 = \beta s\). On remplace dans \(RC\,\dot u_1 + u_1 = s\) :</p>
-        \[ \beta RC\,\dot s = (1 - \beta)\,s \]
-        \[ s(t) = s(0)\,\exp\left(\frac{t}{\tau'}\right) \qquad\text{avec}\qquad \tau' = \frac{R_1RC}{R_2} \]
-        <div class="res">Une solution linéaire <b>diverge</b> : elle ne peut pas durer. \(s\) croît jusqu'à la saturation : l'ALI est en régime saturé, \(u_2 = \pm V_{sat}\).</div>
-        <div class="warnbox"><span class="lab">Piège</span> Il y a une réaction sur (−) et une sur (+). Celle sur (+) est instantanée (diviseur résistif), celle sur (−) passe par le passe-bas \(RC\) (retardée) : la réaction positive l'emporte. Un fil vers (−) ne suffit pas à conclure au régime linéaire.</div>
+<p class="etape">Étape 1 : potentiel de (+)</p>
+<div class="rappel"><span class="lab">Rappel · pont diviseur de tension</span>\[ v_+=s\,\frac{R_1}{R_1+R_2} \]</div>
+<p>On note \(\alpha=\dfrac{R_1}{R_1+R_2}\), avec \(0&lt;\alpha&lt;1\) : \(v_+=\alpha\,s\).</p>
+<p class="etape">Étape 2 : potentiel de (−)</p>
+<p>\(R\) et \(C\) forment aussi un pont diviseur, en complexes :</p>
+\[ \underline v_-=\underline s\,\frac{\underline Z_C}{R+\underline Z_C}=\underline s\,\frac{\dfrac1{jC\omega}}{R+\dfrac1{jC\omega}}=\frac{\underline s}{1+jRC\omega} \]
+<p class="etape">Étape 3 : le régime linéaire est impossible</p>
+<p>En régime linéaire, on aurait \(\underline v_+=\underline v_-\), donc :</p>
+\[ \frac{R_1}{R_1+R_2}=\frac1{1+jRC\omega} \]
+<p>À gauche, un nombre réel plus petit que 1. À droite, un nombre complexe (il n'est réel que si \(\omega=0\), et il vaut alors 1). L'égalité est impossible.</p>
+<div class="res">L'ALI ne peut pas rester en régime linéaire : il est en régime saturé, \(u_2=\pm V_{sat}\).</div>
+
+    <div class="warnbox"><span class="lab">Piège</span> Il y a une réaction sur (−) et une sur (+). Celle sur (+) est instantanée (diviseur résistif), celle sur (−) passe par le passe-bas \(RC\) (retardée) : la réaction positive l'emporte. Un fil vers (−) ne suffit pas à conclure au régime linéaire.</div>
 
         <p class="q">4) Relation d'hystérésis entre \(u_1\) et \(u_2\), avec \(\pm\alpha V_{sat}\)</p>
         <p class="etape">Étape 1 : expression de \(\varepsilon\)</p>
@@ -320,30 +320,41 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg
         <div class="res">Basculements en \(u_1 = \pm\alpha V_{sat}\), avec \(\alpha = \dfrac{R_1}{R_1 + R_2}\) : comparateur à hystérésis inverseur symétrique.</div>
 
         <p class="q">5) À \(t=0\) l'ALI vient de basculer en saturation basse : équation différentielle de \(u_1(t)\), résolution, instant \(t_{b\to h}\)</p>
-        <p class="etape">Étape 1 : condition initiale</p>
-        <p>L'ALI vient de passer à \(-V_{sat}\) parce que \(u_1\) venait d'atteindre \(+\alpha V_{sat}\). La tension d'un condensateur est continue :</p>
-        \[ u_1(0) = +\alpha V_{sat} \]
-        <p class="etape">Étape 2 : l'équation</p>
-        <p>Pendant cette phase \(u_2 = -V_{sat}\) :</p>
-        \[ RC\,\frac{du_1}{dt} + u_1 = -V_{sat} \]
-        <p class="etape">Étape 3 : la solution</p>
-        <div class="rappel"><span class="lab">Rappel · ED du 1ᵉʳ ordre à second membre constant</span>\[ \tau\,\dot y + y = Y_\infty \;\Longrightarrow\; y(t) = Y_\infty + \left(y(0) - Y_\infty\right)e^{-t/\tau} \]</div>
-        \[ u_1(t) = -V_{sat} + (1 + \alpha)\,V_{sat}\,e^{-t/RC} \]
-        <p>Exponentielle qui descend de \(+\alpha V_{sat}\) vers l'asymptote \(-V_{sat}\).</p>
-        <p class="etape">Étape 4 : instant du basculement</p>
-        <p>L'ALI rebascule quand \(u_1 = -\alpha V_{sat}\) :</p>
-        \[ -\alpha V_{sat} = -V_{sat} + (1 + \alpha)V_{sat}\,e^{-t_{b\to h}/RC} \iff e^{-t_{b\to h}/RC} = \frac{1 - \alpha}{1 + \alpha} \]
-        <div class="res">\[ t_{b\to h} = RC\,\ln\frac{1 + \alpha}{1 - \alpha} = RC\,\ln\left(1 + \frac{2R_1}{R_2}\right) \]</div>
+<p class="etape">Étape 1 : condition initiale</p>
+<p>L'ALI vient de passer à \(-V_{sat}\) parce que \(u_1\) venait d'atteindre \(+\alpha V_{sat}\). La tension d'un condensateur est continue :</p>
+\[ u_1(0)=+\alpha V_{sat} \]
+<p class="etape">Étape 2 : l'équation différentielle</p>
+<p>Pour \(t&gt;0\), \(u_2=-V_{sat}\). L'équation du bloc \(RC\) devient :</p>
+\[ RC\,\frac{du_1}{dt}+u_1=-V_{sat} \]
+<p class="etape">Étape 3 : la solution</p>
+<ul>
+<li>Solution homogène : \(K\,e^{-t/RC}\).</li>
+<li>Solution particulière constante : \(-V_{sat}\).</li>
+</ul>
+\[ u_1(t)=K\,e^{-t/RC}-V_{sat} \]
+<p>Avec la condition initiale : \(\alpha V_{sat}=K-V_{sat}\), donc \(K=(1+\alpha)V_{sat}\).</p>
+\[ u_1(t)=(1+\alpha)V_{sat}\,e^{-t/RC}-V_{sat} \]
+<p class="etape">Étape 4 : instant du basculement</p>
+<p>D'après le cycle de la question 4, l'ALI rebascule quand \(u_1=-\alpha V_{sat}\) :</p>
+\[ -\alpha V_{sat}=(1+\alpha)V_{sat}\,e^{-t_{b\to h}/RC}-V_{sat} \]
+<p>On simplifie par \(V_{sat}\) et on isole l'exponentielle :</p>
+\[ e^{-t_{b\to h}/RC}=\frac{1-\alpha}{1+\alpha} \]
+<p>On prend le logarithme, et \(-\ln\dfrac{1-\alpha}{1+\alpha}=\ln\dfrac{1+\alpha}{1-\alpha}\) :</p>
+<div class="res">\[ t_{b\to h}=RC\,\ln\frac{1+\alpha}{1-\alpha} \]</div>
+<p>Avec \(\alpha=\dfrac{R_1}{R_1+R_2}\) : \(\dfrac{1+\alpha}{1-\alpha}=\dfrac{2R_1+R_2}{R_2}=1+\dfrac{2R_1}{R_2}\).</p>
 
-        <p class="q">6) Instant \(t_{h\to b}\) du rebasculement en saturation basse</p>
-        <p class="etape">Étape 1 : la nouvelle phase</p>
-        <p>À \(t_{b\to h}\), \(u_2 = +V_{sat}\) et \(u_1 = -\alpha V_{sat}\). On pose \(t' = t - t_{b\to h}\) :</p>
-        \[ u_1 = V_{sat} - (1 + \alpha)V_{sat}\,e^{-t'/RC} \]
-        <p class="etape">Étape 2 : quand \(u_1\) atteint \(+\alpha V_{sat}\)</p>
-        <p>Même calcul qu'en 5) : \(t' = RC\,\ln\dfrac{1 + \alpha}{1 - \alpha}\). On le voit aussi par symétrie : le montage est symétrique par \((u_1, u_2) \to (-u_1, -u_2)\).</p>
-        <div class="res">\[ t_{h\to b} = 2RC\,\ln\frac{1 + \alpha}{1 - \alpha} \]</div>
+    <p class="q">6) Instant \(t_{h\to b}\) du rebasculement en saturation basse</p>
+<p class="etape">Étape 1 : la nouvelle phase</p>
+<p>À \(t_{b\to h}\), \(u_2\) passe à \(+V_{sat}\) et \(u_1=-\alpha V_{sat}\). On repart de zéro avec \(t'=t-t_{b\to h}\) :</p>
+\[ RC\,\frac{du_1}{dt'}+u_1=+V_{sat}\quad\Rightarrow\quad u_1=K'\,e^{-t'/RC}+V_{sat} \]
+<p>En \(t'=0\) : \(-\alpha V_{sat}=K'+V_{sat}\), donc \(K'=-(1+\alpha)V_{sat}\).</p>
+\[ u_1=V_{sat}-(1+\alpha)V_{sat}\,e^{-t'/RC} \]
+<p class="etape">Étape 2 : quand \(u_1\) atteint \(+\alpha V_{sat}\)</p>
+\[ \alpha V_{sat}=V_{sat}-(1+\alpha)V_{sat}\,e^{-t'/RC}\quad\Rightarrow\quad e^{-t'/RC}=\frac{1-\alpha}{1+\alpha} \]
+<p>C'est la même équation qu'à la question 5 : cette phase a la même durée.</p>
+<div class="res">La phase haute dure aussi \(RC\,\ln\dfrac{1+\alpha}{1-\alpha}\), donc le rebasculement a lieu à \[ t_{h\to b}=2RC\,\ln\frac{1+\alpha}{1-\alpha} \]</div>
 
-        <p class="q">7) Période \(T\) et allure des signaux</p>
+    <p class="q">7) Période \(T\) et allure des signaux</p>
         <p class="etape">Étape 1 : la période</p>
         <p>À \(t_{h\to b}\), le circuit retrouve son état initial (\(u_2 = -V_{sat}\), \(u_1 = +\alpha V_{sat}\)) : c'est une période.</p>
         <div class="res">\[ T = 2RC\,\ln\frac{1 + \alpha}{1 - \alpha} = 2RC\,\ln\left(1 + \frac{2R_1}{R_2}\right) \]
@@ -500,18 +511,19 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg
         <div class="res">ALI 1 : intégrateur inverseur à deux résistances d'entrée (linéaire). ALI 2 : comparateur à hystérésis non inverseur (saturé).</div>
 
         <p class="q">2) À \(t=0\), \(u=0\) et \(v_e=+V_{sat}\) : expression de \(u(t)\) pour \(t\ge0\)</p>
-        <p class="etape">Étape 1 : quelle branche conduit ?</p>
-        <p>\(v_e = +V_{sat} &gt; 0\) : \(D_1\) conduit, \(D_2\) est bloquée. L'ALI 1 est linéaire avec (+) à la masse : \(v_- = 0\).</p>
-        <p class="etape">Étape 2 : le courant</p>
-        <div class="rappel"><span class="lab">Rappel · loi d'Ohm</span>\[ i = \frac{U}{R} \]</div>
-        \[ i = \frac{v_e - v_-}{R_1} = \frac{V_{sat}}{R_1} \]
-        <p class="etape">Étape 3 : le condensateur</p>
-        <p>Ce courant traverse \(C\) de la borne (−) vers la sortie. La tension du condensateur vaut \(v_C = v_- - u = -u\) :</p>
-        \[ i = C\,\frac{dv_C}{dt} = -C\,\frac{du}{dt} \qquad\Longrightarrow\qquad \frac{du}{dt} = -\frac{V_{sat}}{R_1C} \]
-        <div class="res">\[ u(t) = -\frac{V_{sat}}{R_1C}\,t \]
-        Rampe descendante, tant que \(v_s\) reste à \(+V_{sat}\).</div>
+<p class="etape">Étape 1 : quelle diode conduit ?</p>
+<p>\(v_e=+V_{sat}&gt;0\) : \(D_1\) est fermée (elle conduit), \(D_2\) est ouverte. Le courant passe par \(R_1\).</p>
+<p class="etape">Étape 2 : le courant</p>
+<p>L'ALI 1 est linéaire avec (+) à la masse, donc \(v_-=v_+=0\) :</p>
+\[ i_e=\frac{v_e-0}{R_1}=\frac{V_{sat}}{R_1} \]
+<p class="etape">Étape 3 : la tension \(u\)</p>
+<p>L'entrée (−) n'absorbe rien : tout \(i_e\) traverse \(C\). La tension aux bornes de \(C\), dans le sens du courant, est \(v_--u=-u\) :</p>
+\[ i_e=C\,\frac{d(-u)}{dt}\quad\Rightarrow\quad u(t)=-\frac1C\int_0^t i_e\,dt'+u(0) \]
+<p>Le condensateur est déchargé au départ, \(u(0)=0\), et \(i_e\) est constant :</p>
+<div class="res">\[ u(t)=-\frac{V_{sat}}{R_1C}\,t \]
+C'est une rampe descendante, tant que \(v_s\) reste à \(+V_{sat}\).</div>
 
-        <p class="q">3) \(v_+\) de l'ALI 2 en fonction de \(u\) et \(v_s\) ; instant \(t_1\) du basculement vers \(-V_{sat}\)</p>
+    <p class="q">3) \(v_+\) de l'ALI 2 en fonction de \(u\) et \(v_s\) ; instant \(t_1\) du basculement vers \(-V_{sat}\)</p>
         <p class="etape">Étape 1 : potentiel de (+)</p>
         <div class="rappel"><span class="lab">Rappel · théorème de Millman</span>\[ V_A = \frac{\sum_k V_k/R_k}{\sum_k 1/R_k} \]</div>
         \[ v_+ = \frac{u/R_3 + v_s/R_4}{1/R_3 + 1/R_4} = \frac{R_4\,u + R_3\,v_s}{R_3 + R_4} \]
@@ -531,17 +543,19 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg
         <div class="res">\(u\) est continue. Seule sa pente change brusquement aux basculements (angle vif, pas de saut).</div>
 
         <p class="q">5) Pour \(t\ge t_1\) : \(u(t)\), puis l'instant \(t_2\) où \(u\) s'annule à nouveau</p>
-        <p class="etape">Étape 1 : nouvelle branche</p>
-        <p>\(v_e = -V_{sat} &lt; 0\) : \(D_2\) conduit. Même calcul qu'en 2) avec \(R_2\) :</p>
-        \[ \frac{du}{dt} = +\frac{V_{sat}}{R_2C} \]
-        <p class="etape">Étape 2 : expression de \(u\)</p>
-        \[ u(t) = -\frac{R_3}{R_4}V_{sat} + \frac{V_{sat}}{R_2C}\,(t - t_1) \qquad (t \ge t_1) \]
-        <p class="etape">Étape 3 : \(u\) s'annule</p>
-        \[ \frac{V_{sat}}{R_2C}\,(t_2 - t_1) = \frac{R_3}{R_4}V_{sat} \]
-        <div class="res">\[ t_2 = t_1 + \frac{R_3}{R_4}\,R_2C = \frac{R_3}{R_4}\,(R_1 + R_2)\,C \]
-        La rampe montante continue jusqu'à \(u = +A\), où l'ALI 2 rebascule à \(+V_{sat}\).</div>
+<p class="etape">Étape 1 : quelle diode conduit ?</p>
+<p>La sortie de l'ALI 2 est passée à \(-V_{sat}\), donc \(v_e=-V_{sat}&lt;0\) : \(D_1\) est ouverte et \(D_2\) est fermée. Le courant change de sens et passe par \(R_2\) :</p>
+\[ i_e=-\frac{V_{sat}}{R_2} \]
+<p class="etape">Étape 2 : expression de \(u\)</p>
+<p>On intègre à partir de \(t_1\), où \(u(t_1)=-\dfrac{R_3}{R_4}V_{sat}\) (la tension \(u\) est continue) :</p>
+\[ u(t)=-\frac1C\int_{t_1}^t i_e\,dt'+u(t_1)=-\frac{R_3}{R_4}V_{sat}+\frac{V_{sat}}{R_2C}(t-t_1) \]
+<p class="etape">Étape 3 : \(u\) s'annule</p>
+\[ \frac{V_{sat}}{R_2C}(t_2-t_1)=\frac{R_3}{R_4}V_{sat}\quad\Rightarrow\quad t_2-t_1=\frac{R_3}{R_4}R_2C \]
+<p>Avec \(t_1=\dfrac{R_3}{R_4}R_1C\) :</p>
+<div class="res">\[ t_2=\frac{R_3}{R_4}(R_1+R_2)\,C \]</div>
+<p>La rampe continue de monter jusqu'à \(u=+\dfrac{R_3}{R_4}V_{sat}\), où l'ALI 2 rebascule à \(+V_{sat}\).</p>
 
-        <p class="q">6) Période \(T\) en fonction de \(R_1,\dots,R_4,C\) ; valeurs de \(R_1\), \(R_2\), \(R_3\)</p>
+    <p class="q">6) Période \(T\) en fonction de \(R_1,\dots,R_4,C\) ; valeurs de \(R_1\), \(R_2\), \(R_3\)</p>
         <p class="etape">Étape 1 : durée de chaque rampe</p>
         <p>En régime établi, \(u\) va de \(+A\) à \(-A\) et retour, soit une excursion \(2A = 2\dfrac{R_3}{R_4}V_{sat}\) :</p>
         <ul>
@@ -752,17 +766,19 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg
         <div class="res">C'est la <b>saturation de l'ALI</b> qui limite l'amplitude.</div>
 
         <p class="q">6) Retrouver les résultats de 3) en notation complexe</p>
-        <div class="rappel"><span class="lab">Rappel · admittances</span>\[ \underline Y_C = jC\omega \qquad \underline Y_L = \frac{1}{jL\omega} \qquad \underline Y_R = \frac1R \]</div>
-        <p>La loi des nœuds s'écrit \(\underline Y\,\underline u = 0\) avec :</p>
-        \[ \underline Y = \left(\frac1R - \frac1r\right) + j\left(C\omega - \frac{1}{L\omega}\right) \]
-        <p>Pour \(\underline u \neq 0\), il faut \(\underline Y = 0\) :</p>
-        <ul>
-          <li>partie réelle nulle : \(r = R\) ;</li>
-          <li>partie imaginaire nulle : \(\omega = \dfrac{1}{\sqrt{LC}} = \omega_0\).</li>
-        </ul>
-        <div class="res">Mêmes résultats qu'en 3) : \(r = R\) et \(\omega = \omega_0\).</div>
+<p class="etape">Étape 1 : loi des nœuds en complexes</p>
+<p>Les quatre dipôles ont la même tension \(\underline u\) :</p>
+\[ \underline i_C+\underline i_L+\underline i_R+\underline i_e=0 \]
+\[ jC\omega\,\underline u+\frac{\underline u}{jL\omega}+\frac{\underline u}R-\frac{\underline u}r=0 \]
+<p class="etape">Étape 2 : on multiplie par \(\dfrac{j\omega}C\)</p>
+\[ (j\omega)^2\,\underline u+j\omega\,\frac1C\left(\frac1R-\frac1r\right)\underline u+\frac1{LC}\,\underline u=0 \]
+<p>C'est bien la traduction de l'équation différentielle de la question 2.</p>
+<p class="etape">Étape 3 : parties réelle et imaginaire</p>
+<p>Il y a un signal, donc \(\underline u\ne0\) : on peut simplifier par \(\underline u\). Un complexe est nul si ses deux parties sont nulles :</p>
+\[ \begin{cases}-\omega^2+\dfrac1{LC}=0\\[2mm]\dfrac\omega C\left(\dfrac1R-\dfrac1r\right)=0\end{cases}\iff\begin{cases}\omega=\dfrac1{\sqrt{LC}}\\[2mm]r=R\end{cases} \]
+<div class="res">Mêmes résultats qu'en 3) : \(r=R\) et \(\omega=\omega_0=\dfrac1{\sqrt{LC}}\).</div>
 
-        <p class="q">7) Montage amplificateur : gain \(\underline A=\underline s/\underline u\)</p>
+    <p class="q">7) Montage amplificateur : gain \(\underline A=\underline s/\underline u\)</p>
         <figure><svg viewBox="-8 0 396 230" xmlns="http://www.w3.org/2000/svg" role="img">
 <polygon points="170,65 170,125 234,95" fill="#e2e8f0" stroke="#1e293b" stroke-width="1.7"/>
 <text x="177" y="85" fill="#1e293b" font-family="Segoe UI,Arial,sans-serif" font-size="15" text-anchor="start" font-weight="700">+</text>
