@@ -674,14 +674,17 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg
         <p>L'oreille entend jusqu'à environ 20 kHz : Nyquist-Shannon impose \(f_e &gt; 40\) kHz. Le filtre anti-repliement n'est pas idéal (il a une pente de transition) : on prend une marge, 44,1 kHz, la valeur du CD audio.</p>
 
         <p class="q">2) Nombre de valeurs et taille mémoire</p>
-        <p class="etape">Étape 1 : nombre de valeurs</p>
-        \[ N = f_e\,\tau = 44\,100\times3\,600 = 158\,760\,000\ \text{par voie} \]
-        \[ N_{tot} = 2\times158\,760\,000 = 3{,}18\times10^8\ \text{valeurs} \]
-        <p class="etape">Étape 2 : taille</p>
-        <p>16 bits par valeur :</p>
-        \[ M = 3{,}1752\times10^8\times16 = 5{,}08\times10^9\ \text{bits} \]
-        \[ \frac{5{,}08\times10^9}{8} = 6{,}35\times10^8\ \text{octets} \]
-        <div class="res">\(N_{tot} \approx 3{,}18\times10^8\) valeurs ; taille ≈ 5,08 Gbit, soit ≈ 635 Mo (≈ 606 Mio).</div>
+<p class="etape">Étape 1 : en mono (une seule voie)</p>
+<div class="rappel"><span class="lab">Rappel · nombre d'échantillons</span>\[ N=f_e\times\tau \]</div>
+\[ N=44\,100\times3\,600\approx1{,}6\times10^8\ \text{échantillons} \]
+<p>Chaque échantillon est codé sur \(p=16\) bits :</p>
+\[ \text{Taille}=N\times p=1{,}5876\times10^8\times16\approx2{,}5\times10^9\ \text{bits}=2{,}5\ \text{Gbit} \]
+<p>Un octet vaut 8 bits, et un Mo vaut \(10^6\) octets :</p>
+\[ \frac{2{,}54\times10^9}{8\times10^6}\approx317\ \text{Mo} \]
+<p class="etape">Étape 2 : en stéréo (deux voies)</p>
+<p>Il y a deux signaux, donc tout est multiplié par 2 :</p>
+\[ N'=2N\approx3{,}2\times10^8\ \text{valeurs}\qquad\qquad\text{Taille}'=2\times317\approx635\ \text{Mo} \]
+<div class="res">En stéréo : \(3{,}2\times10^8\) valeurs, soit environ 5,1 Gbit, ou 635 Mo.</div>
 
         <p class="q">3) Intérêt d'une compression avec perte (type MP3)</p>
         <ul>
@@ -709,24 +712,28 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg
         <div class="res">256 niveaux (codes de 0 à 255).</div>
 
         <p class="q">2) Pas de quantification pour 5 V/div</p>
-        <p>L'écran compte 8 carreaux verticaux : la pleine échelle vaut \(\Delta s = 8\times5 = 40\) V.</p>
-        <div class="rappel"><span class="lab">Rappel · pas de quantification</span>\[ q = \frac{\Delta s}{2^p - 1} \]</div>
-        \[ q = \frac{40}{255} \approx 0{,}157\ \text{V} \]
-        <div class="res">\(q \approx 157\) mV (156 mV avec l'approximation \(\Delta s/2^p\)).</div>
+<p>L'écran compte 8 carreaux verticaux. La largeur de l'intervalle mesuré vaut :</p>
+\[ \Delta s=8\times5=40\ \text{V} \]
+<div class="rappel"><span class="lab">Rappel · pas de quantification</span>\[ q=\frac{\Delta s}{2^p-1}\approx\frac{\Delta s}{2^p} \]</div>
+\[ q\approx\frac{40}{256}\approx0{,}16\ \text{V} \]
+<div class="res">\(q\approx0{,}16\) V (avec 255 au lieu de 256, on trouve 0,157 V : c'est pareil).</div>
+
         <div class="warnbox"><span class="lab">Piège</span> Les dix carreaux horizontaux sont l'axe des temps : ils n'interviennent pas dans la quantification de l'amplitude.</div>
 
         <p class="q">3) Même question pour 200 mV/div</p>
-        \[ \Delta s = 8\times0{,}2 = 1{,}6\ \text{V} \qquad q = \frac{1{,}6}{255} \approx 6{,}3\ \text{mV} \]
-        <div class="res">\(q \approx 6{,}3\) mV : 25 fois plus fin qu'à 5 V/div.</div>
+\[ \Delta s=8\times200\times10^{-3}=1{,}6\ \text{V} \]
+\[ q\approx\frac{1{,}6}{256}=6{,}25\times10^{-3}\ \text{V} \]
+<div class="res">\(q\approx6{,}3\) mV : 25 fois plus fin qu'à 5 V/div.</div>
 
         <p class="q">4) Intérêt d'adapter la fenêtre au signal</p>
-        <ul>
-          <li>Le nombre de bits ne change pas : toujours 8 bits.</li>
-          <li>Si le signal ne remplit qu'une petite partie de l'écran, il n'est décrit que par quelques codes : l'erreur relative est grande.</li>
-          <li>En réglant le calibre pour que le signal occupe presque tout l'écran, on utilise l'essentiel des 256 niveaux.</li>
-        </ul>
-        <div class="res">Adapter la fenêtre, c'est utiliser au mieux les 256 niveaux (meilleure précision de mesure et de FFT), sans écrêter.</div>
-      </div>
+<p>Le nombre de bits ne change pas : il y a toujours 256 niveaux à répartir sur \(\Delta s\).</p>
+<ul>
+<li>Si \(\Delta s\) diminue, \(q\) diminue : la mesure est plus précise.</li>
+<li>Si le signal n'occupe qu'un petit bout de l'écran, il n'utilise que quelques niveaux sur 256 : la mesure est grossière.</li>
+</ul>
+<div class="res">On règle le calibre pour que le signal remplisse presque tout l'écran, sans dépasser : c'est là que \(q\) est le mieux utilisé.</div>
+
+        </div>
     </div>
 
     <!-- ================= EX 3 ================= -->
@@ -839,7 +846,7 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg
 <text x="181.0" y="12.1" fill="#dc2626" font-family="Segoe UI,Arial,sans-serif" font-size="16" font-weight="700" text-anchor="start">attendu ?</text>
 </svg><figcaption>Spectre 2 (lu sur le TD, traits pleins) et raie à 50 Hz attendue par le repliement (pointillés). Amplitudes lues à environ ±0,2 V.</figcaption></figure>
         <div class="res">Spectre 2 = spectre 1 replié autour de \(f_{e2}/2 = 250\) Hz : 100 et 150 Hz inchangées, 300 Hz devient 200 Hz, 450 Hz devient 50 Hz.</div>
-        <div class="warnbox"><span class="lab">Point à vérifier</span> Sur le spectre 2 imprimé, aucune raie n'apparaît à 50 Hz, alors que la théorie en prédit une (raie d'origine et repliement de 450 Hz au même endroit). On ne peut pas l'expliquer à partir du graphe seul ; à confirmer avec le corrigé du professeur. Deux composantes de même fréquence s'ajoutent selon leurs phases : on ne peut pas donner l'amplitude exacte à 50 Hz sans les phases.</div>
+        <div class="warnbox"><span class="lab">Piège</span> Sur le spectre 2 imprimé, il n'y a <b>aucune raie à 50 Hz</b>. Pourtant deux composantes y arrivent : la raie d'origine (50 Hz, 5 V) et le repliement de 450 Hz (\(500-450=50\) Hz, 5 V). Elles ont la même fréquence et la même amplitude : si elles sont en opposition de phase, elles s'annulent. C'est ce que montre l'énoncé.</div>
       </div>
     </div>
 
@@ -867,7 +874,12 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg
           </tbody>
         </table>
         <div class="rappel"><span class="lab">Rappel · produits trigonométriques</span>\[ \cos A\cos B = \tfrac12\left[\cos(A + B) + \cos(A - B)\right] \qquad\qquad \cos^2 x = \tfrac12\left(1 + \cos 2x\right) \]</div>
-        <div class="res">e) vient de la première formule (\(f_1 \pm f_2\)) ; f) de la seconde (composante à \(2f_1 = 2\) kHz).</div>
+        <p>Pour e) et f), il faut d'abord linéariser, car un produit de cosinus contient d'autres fréquences que \(f_1\) et \(f_2\).</p>
+\[ e_5(t)=\frac E2\left[\cos(2\pi(f_1+f_2)t)+\cos(2\pi(f_1-f_2)t)\right] \]
+<p>Fréquences présentes : \(f_1+f_2=1\,200\) Hz et \(f_1-f_2=800\) Hz. La plus haute est 1 200 Hz.</p>
+\[ e_6(t)=\frac E2\left[1+\cos(2\pi\times2f_1\,t)\right] \]
+<p>Fréquences présentes : 0 et \(2f_1=2\,000\) Hz. La plus haute est 2 000 Hz.</p>
+<div class="res">\(f_{e,min}=2f_{max}\) : a) 2 kHz ; b) 400 Hz ; c) 2,4 kHz ; d) 2 kHz ; e) 2,4 kHz ; f) 4 kHz.</div>
 
         <p class="q">g) Créneau de période \(1/f_2\) : fréquence \(f_e=1{,}5\) kHz convenable ?</p>
         <p class="etape">Étape 1 : le spectre du créneau</p>
