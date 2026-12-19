@@ -718,13 +718,12 @@ window.MathJax = {
         <p>On vérifie que \(f\) est à valeurs dans \(\mathbb R_2[X]\) : le terme en \(X^3\) de \(f(X^2)\) s'annule (\(2X^3 - 2X^3 = 0\)).</p>
 
         <p class="q">3) \(f(P)=\displaystyle\int_X^{X+2}P(t)\,dt\), \(E=\mathbb R_2[X]\)</p>
-        <p>Pour \(P = X^k\) : \(\displaystyle\int_X^{X+2} t^k\,dt = \dfrac{(X + 2)^{k+1} - X^{k+1}}{k + 1}\).</p>
-        <ul>
-          <li>\(f(1) = 2\), coordonnées \((2, 0, 0)\) ;</li>
-          <li>\(f(X) = \dfrac{(X + 2)^2 - X^2}{2} = 2X + 2\), coordonnées \((2, 2, 0)\) ;</li>
-          <li>\(f(X^2) = \dfrac{(X + 2)^3 - X^3}{3} = 2X^2 + 4X + \dfrac83\), coordonnées \(\left(\frac83, 4, 2\right)\).</li>
-        </ul>
-        <div class="res">\(\operatorname{Mat}(f) = \begin{pmatrix}2&2&\frac83\\0&2&4\\0&0&2\end{pmatrix}\), triangulaire supérieure : \(f\) conserve le degré.</div>
+<p>On calcule l'image de chaque polynôme de la base, avec une primitive.</p>
+\[ f(1)=\int_X^{X+2}1\,dt=\big[t\big]_X^{X+2}=2 \]
+\[ f(X)=\int_X^{X+2}t\,dt=\left[\frac{t^2}2\right]_X^{X+2}=\frac{(X+2)^2-X^2}2=\frac{4X+4}2=2+2X \]
+\[ f(X^2)=\int_X^{X+2}t^2\,dt=\left[\frac{t^3}3\right]_X^{X+2}=\frac{6X^2+12X+8}3=\frac83+4X+2X^2 \]
+<p>Les coordonnées dans \((1,X,X^2)\) sont \((2,0,0)\), \((2,2,0)\) et \(\left(\frac83,4,2\right)\).</p>
+<div class="res">\(\operatorname{Mat}(f)=\begin{pmatrix}2&2&\frac83\\0&2&4\\0&0&2\end{pmatrix}\)</div>
 
         <p class="q">4) \(f(M)=AM+MB\), \(A=\begin{pmatrix}1&2\\0&-1\end{pmatrix}\), \(B=\begin{pmatrix}0&1\\-2&1\end{pmatrix}\), \(E=\mathcal M_2(\mathbb R)\)</p>
         <p class="etape">Étape 1 : la base</p>
@@ -752,38 +751,46 @@ window.MathJax = {
         <div class="enonce">\(A=\begin{pmatrix}1&-2&-1\\2&0&2\\0&1&1\end{pmatrix}\), matrice de \(f\) dans la base \(e=(e_1,e_2,e_3)\).</div>
 
         <p class="q">1) Base de \(\operatorname{Ker}f\), base de \(\operatorname{Im}f\), supplémentaires ?</p>
-        <p class="etape">Étape 1 : noyau</p>
-        \[ \begin{cases}x - 2y - z = 0\\ 2x + 2z = 0\\ y + z = 0\end{cases} \iff z = -x,\ y = x \]
-        <p>(la première équation donne \(x - 2x + x = 0\), vérifiée). Donc \(\operatorname{Ker}f = \operatorname{Vect}(u)\), avec \(u = (1, 1, -1)\).</p>
-        <p class="etape">Étape 2 : image</p>
-        <p>Les colonnes sont \(f(e_1) = (1, 2, 0)\), \(f(e_2) = (-2, 0, 1)\), \(f(e_3) = (-1, 2, 1)\), avec \(f(e_1) + f(e_2) = f(e_3)\). Les deux premières sont libres, et \(\operatorname{rg}f = 3 - 1 = 2\) (théorème du rang).</p>
-        <p class="etape">Étape 3 : supplémentaires ?</p>
-        <div class="rappel"><span class="lab">Rappel · supplémentaires</span>\(F\) et \(G\) sont supplémentaires si \(F \cap G = \{0\}\) et \(\dim F + \dim G = \dim E\).</div>
-        <p>Ici \(1 + 2 = 3\). Si \(u = af(e_1) + bf(e_2)\), la 3ᵉ coordonnée donne \(b = -1\), la 2ᵉ \(a = \frac12\), et la 1ʳᵉ \(a - 2b = \frac52 \neq 1\) : contradiction. Donc \(u \notin \operatorname{Im}f\) et l'intersection est \(\{0\}\).</p>
-        <div class="res">\(\operatorname{Ker}f = \operatorname{Vect}\big((1, 1, -1)\big)\) ; \(\operatorname{Im}f = \operatorname{Vect}\big((1, 2, 0), (-2, 0, 1)\big)\) ; ils sont <b>supplémentaires</b> : \(\mathbb R^3 = \operatorname{Ker}f \oplus \operatorname{Im}f\).</div>
+<p class="etape">Étape 1 : base du noyau. On résout \(AX=0\).</p>
+\[ \begin{cases}x-2y-z=0\\2x+2z=0\\y+z=0\end{cases}\iff\begin{cases}x-2y+y=0\\x=-z\\z=-y\end{cases}\iff\begin{cases}x=y\\z=-y\end{cases} \]
+\[ (x,y,z)=(y,y,-y)=y\,(1,1,-1) \]
+<p>Donc \(\operatorname{Ker}f=\operatorname{Vect}(u)\) avec \(u=(1,1,-1)\), de dimension 1.</p>
+<p class="etape">Étape 2 : base de l'image. Elle est engendrée par les colonnes de \(A\).</p>
+\[ C_1=\begin{pmatrix}1\\2\\0\end{pmatrix}\qquad C_2=\begin{pmatrix}-2\\0\\1\end{pmatrix}\qquad C_3=\begin{pmatrix}-1\\2\\1\end{pmatrix}=C_1+C_2 \]
+<p>\(C_3\) ne sert à rien, et \(C_1\), \(C_2\) ne sont pas colinéaires : \((C_1,C_2)\) est une base de \(\operatorname{Im}f\).</p>
+<p>Contrôle avec le théorème du rang : \(\dim\operatorname{Im}f=3-1=2\).</p>
+<p class="etape">Étape 3 : supplémentaires ?</p>
+<div class="rappel"><span class="lab">Rappel · supplémentaires</span>\(F\oplus G=E\) si \(F\cap G=\{0\}\) et \(\dim F+\dim G=\dim E\).</div>
+<p>On cherche si \(u\) est dans \(\operatorname{Im}f\) : \(a(1,2,0)+b(-2,0,1)=(1,1,-1)\).</p>
+\[ \begin{cases}a-2b=1\\2a=1\\b=-1\end{cases}\Rightarrow a=\frac12,\ b=-1,\quad\text{mais}\quad a-2b=\frac52\neq1 \]
+<p>Pas de solution : \(u\notin\operatorname{Im}f\), donc \(\operatorname{Ker}f\cap\operatorname{Im}f=\{0\}\). Et \(1+2=3=\dim\mathbb R^3\).</p>
+<div class="res">\(\operatorname{Ker}f=\operatorname{Vect}\big((1,1,-1)\big)\) ; \(\operatorname{Im}f=\operatorname{Vect}\big((1,2,0),(-2,0,1)\big)\) ; ils sont <b>supplémentaires</b> : \(\mathbb R^3=\operatorname{Ker}f\oplus\operatorname{Im}f\).</div>
 
         <p class="q">2) \((u,f(e_1),f(e_2))\) est une base ; matrice de \(f\) dans cette base</p>
-        <p class="etape">Étape 1 : c'est une base</p>
-        <p>\(P = \begin{pmatrix}1&1&-2\\1&2&0\\-1&0&1\end{pmatrix}\), et en développant selon la 3ᵉ ligne :</p>
-        \[ \det P = (-1)\begin{vmatrix}1&-2\\2&0\end{vmatrix} + 1\begin{vmatrix}1&1\\1&2\end{vmatrix} = -4 + 1 = -3 \neq 0 \]
-        <p class="etape">Étape 2 : images des vecteurs de la base</p>
-        <ul>
-          <li>\(f(u) = 0\) : colonne \((0, 0, 0)\).</li>
-          <li>\(f(f(e_1)) = A\begin{pmatrix}1\\2\\0\end{pmatrix} = (-3, 2, 2) = f(e_1) + 2f(e_2)\) : colonne \((0, 1, 2)\).</li>
-          <li>\(f(f(e_2)) = A\begin{pmatrix}-2\\0\\1\end{pmatrix} = (-3, -2, 1) = -f(e_1) + f(e_2)\) : colonne \((0, -1, 1)\).</li>
-        </ul>
-        <div class="res">\(\operatorname{Mat}_{\mathcal B_2}(f) = \begin{pmatrix}0&0&0\\0&1&-1\\0&2&1\end{pmatrix}\), diagonale par blocs : un 0 pour la droite \(\operatorname{Ker}f\), un bloc \(2\times2\) inversible pour le plan \(\operatorname{Im}f\).</div>
+<p class="etape">Étape 1 : c'est une base. 1ʳᵉ méthode, avec le déterminant (développé selon la 3ᵉ ligne).</p>
+\[ \det P=\begin{vmatrix}1&1&-2\\1&2&0\\-1&0&1\end{vmatrix}=(-1)\begin{vmatrix}1&-2\\2&0\end{vmatrix}+1\begin{vmatrix}1&1\\1&2\end{vmatrix}=-4+1=-3\neq0 \]
+<p>2ᵉ méthode, sans calcul : \((u)\) est une base de \(\operatorname{Ker}f\), \((f(e_1),f(e_2))\) est une base de \(\operatorname{Im}f\), et \(\operatorname{Ker}f\oplus\operatorname{Im}f=\mathbb R^3\). En réunissant les deux bases, on obtient une base de \(\mathbb R^3\).</p>
+<p class="etape">Étape 2 : image de chaque vecteur de la base, par linéarité.</p>
+<p>\(f(u)=0\), car \(u\in\operatorname{Ker}f\) : colonne \((0,0,0)\).</p>
+<p>\(f(e_1)=(1,2,0)=e_1+2e_2\), donc :</p>
+\[ f(f(e_1))=f(e_1+2e_2)=f(e_1)+2f(e_2)\qquad\text{colonne }(0,1,2) \]
+<p>\(f(e_2)=(-2,0,1)=-2e_1+e_3\), et \(f(e_3)=f(e_1)+f(e_2)\), donc :</p>
+\[ f(f(e_2))=-2f(e_1)+f(e_3)=-2f(e_1)+f(e_1)+f(e_2)=-f(e_1)+f(e_2)\qquad\text{colonne }(0,-1,1) \]
+<div class="res">\(\operatorname{Mat}_{(u,f(e_1),f(e_2))}(f)=\begin{pmatrix}0&0&0\\0&1&-1\\0&2&1\end{pmatrix}\)</div>
 
         <p class="q">3) \((u,e_1,e_2)\) est une base ; matrice de \(f\) dans cette base</p>
-        <p class="etape">Étape 1 : c'est une base</p>
-        <p>Matrice des colonnes \(u, e_1, e_2\) : \(\begin{pmatrix}1&1&0\\1&0&1\\-1&0&0\end{pmatrix}\), de déterminant \(-1 \neq 0\). Directement : \(e_3 = e_1 + e_2 - u\).</p>
-        <p class="etape">Étape 2 : images</p>
-        <ul>
-          <li>\(f(u) = 0\) : \((0, 0, 0)\).</li>
-          <li>\(f(e_1) = (1, 2, 0) = e_1 + 2e_2\) : \((0, 1, 2)\).</li>
-          <li>\(f(e_2) = (-2, 0, 1) = -2e_1 + e_3 = -u - e_1 + e_2\) : \((-1, -1, 1)\).</li>
-        </ul>
-        <div class="res">\(\operatorname{Mat}_{(u,e_1,e_2)}(f) = \begin{pmatrix}0&0&-1\\0&1&-1\\0&2&1\end{pmatrix}\).</div>
+<p class="etape">Étape 1 : la famille est libre. On résout \(\lambda u+\mu e_1+\gamma e_2=0\).</p>
+\[ \begin{cases}\lambda+\mu=0\\\lambda+\gamma=0\\-\lambda=0\end{cases}\iff\lambda=\mu=\gamma=0 \]
+<p>3 vecteurs libres dans \(\mathbb R^3\), de dimension 3 : c'est une base.</p>
+<p class="etape">Étape 2 : image de chaque vecteur, exprimée dans \((u,e_1,e_2)\).</p>
+<p>Comme \(u=e_1+e_2-e_3\), on a \(e_3=e_1+e_2-u\).</p>
+<ul>
+<li>\(f(u)=0\) : colonne \((0,0,0)\).</li>
+<li>\(f(e_1)=e_1+2e_2\) : colonne \((0,1,2)\).</li>
+<li>\(f(e_2)=-2e_1+e_3=-2e_1+(e_1+e_2-u)=-u-e_1+e_2\) : colonne \((-1,-1,1)\).</li>
+</ul>
+<div class="res">\(\operatorname{Mat}_{(u,e_1,e_2)}(f)=\begin{pmatrix}0&0&-1\\0&1&-1\\0&2&1\end{pmatrix}\)</div>
+
         <div class="warnbox"><span class="lab">Piège</span> La 1ʳᵉ colonne est nulle dans les deux bases (\(f(u) = 0\)). Dans la base de la question 2, la 1ʳᵉ ligne est aussi nulle (l'image est dans \(\operatorname{Vect}(f(e_1), f(e_2))\)) ; pas dans la question 3, où \(e_1, e_2\) ne sont pas dans l'image : c'est la différence entre une base adaptée et une base quelconque.</div>
       </div>
     </div>
@@ -799,37 +806,48 @@ window.MathJax = {
         <div class="enonce"><b>Convention.</b> \(\operatorname{Mat}_{\mathcal B',\mathcal B}(f)\) : base de départ \(\mathcal B'\), base d'arrivée \(\mathcal B\) ; \(\operatorname{Mat}_{\mathcal B'}(f) = \operatorname{Mat}_{\mathcal B',\mathcal B'}(f)\). \(f\) est la projection sur l'axe des abscisses \(\mathbb R\vec\imath\) parallèlement à \(\mathbb R(\vec\imath + \vec\jmath)\).</div>
 
         <p class="q">1) \(\operatorname{Mat}_{\mathcal B,\mathcal B}(f)\)</p>
-        <p class="etape">Étape 1 : ce que fait \(f\)</p>
-        <p>\(f(\vec\imath) = \vec\imath\) (vecteur de l'axe, fixé) et \(f(\vec\imath + \vec\jmath) = \vec0\) (vecteur de la direction).</p>
-        <p class="etape">Étape 2 : en déduire \(f(\vec\jmath)\)</p>
-        \[ f(\vec\jmath) = f\big((\vec\imath + \vec\jmath) - \vec\imath\big) = \vec0 - \vec\imath = -\vec\imath \]
-        <div class="res">\(\operatorname{Mat}_{\mathcal B,\mathcal B}(f) = \begin{pmatrix}1&-1\\0&0\end{pmatrix}\), soit \(f(x, y) = (x - y, 0)\). Vérification : \(f(1, 1) = (0, 0)\) et \(f(x, 0) = (x, 0)\).</div>
+<p class="etape">Étape 1 : trouver l'expression de \(f(x,y)\). On décompose \(x\vec\imath+y\vec\jmath\) sur l'axe et sur la direction.</p>
+\[ x\vec\imath+y\vec\jmath=a\,\vec\imath+b\,(\vec\imath+\vec\jmath)=(a+b)\,\vec\imath+b\,\vec\jmath \]
+\[ \begin{cases}a+b=x\\b=y\end{cases}\iff\begin{cases}a=x-y\\b=y\end{cases} \]
+<p>La projection garde la partie sur l'axe et supprime l'autre :</p>
+\[ f(x,y)=(x-y,\ 0) \]
+<p class="etape">Étape 2 : images de \(\vec\imath\) et de \(\vec\jmath\).</p>
+\[ f(\vec\imath)=f(1,0)=(1,0)\qquad f(\vec\jmath)=f(0,1)=(-1,0) \]
+<div class="res">\(\operatorname{Mat}_{\mathcal B,\mathcal B}(f)=\begin{pmatrix}1&-1\\0&0\end{pmatrix}\)</div>
+<p>Autre façon : \(f(\vec\imath)=\vec\imath\) et \(f(\vec\imath+\vec\jmath)=\vec0\), donc \(f(\vec\jmath)=\vec0-\vec\imath=-\vec\imath\).</p>
 
         <p class="q">2) \(\operatorname{Mat}_{\mathcal B',\mathcal B}(f)\), \(\mathcal B'=(\vec\imath-\vec\jmath,\,-2\vec\imath+3\vec\jmath)\)</p>
-        <p class="etape">Étape 1 : la base \(\mathcal B'\)</p>
-        <p>\(b_1' = (1, -1)\), \(b_2' = (-2, 3)\), avec \(\det\begin{pmatrix}1&-2\\-1&3\end{pmatrix} = 1 \neq 0\).</p>
-        <p class="etape">Étape 2 : images, exprimées dans la base d'arrivée \(\mathcal B\)</p>
-        \[ f(b_1') = f(1, -1) = (2, 0) = 2\vec\imath \qquad f(b_2') = f(-2, 3) = (-5, 0) = -5\vec\imath \]
-        <div class="res">\(\operatorname{Mat}_{\mathcal B',\mathcal B}(f) = \begin{pmatrix}2&-5\\0&0\end{pmatrix} = \operatorname{Mat}_{\mathcal B,\mathcal B}(f)\cdot P\), avec \(P = \begin{pmatrix}1&-2\\-1&3\end{pmatrix}\).</div>
+<p>Base de départ : \(\mathcal B'=(\vec u,\vec v)\) avec \(\vec u=\vec\imath-\vec\jmath\) et \(\vec v=-2\vec\imath+3\vec\jmath\). Base d'arrivée : la base canonique \(\mathcal B\).</p>
+<p>On met donc en colonnes \(f(\vec u)\) et \(f(\vec v)\), écrits dans \(\mathcal B\). Avec \(f(x,y)=(x-y,0)\) :</p>
+\[ f(\vec u)=f(1,-1)=(1-(-1),\,0)=(2,0) \]
+\[ f(\vec v)=f(-2,3)=(-2-3,\,0)=(-5,0) \]
+<div class="res">\(\operatorname{Mat}_{\mathcal B',\mathcal B}(f)=\begin{pmatrix}2&-5\\0&0\end{pmatrix}\)</div>
 
         <p class="q">3) \(\operatorname{Mat}_{\mathcal B'}(f)=\operatorname{Mat}_{\mathcal B',\mathcal B'}(f)\)</p>
-        <p class="etape">Étape 1 : l'inverse de \(P\)</p>
-        <div class="rappel"><span class="lab">Rappel · inverse d'une matrice \(2\times2\)</span>\[ \begin{pmatrix}a&b\\c&d\end{pmatrix}^{-1} = \frac{1}{ad - bc}\begin{pmatrix}d&-b\\-c&a\end{pmatrix} \]</div>
-        <p>\(P^{-1} = \begin{pmatrix}3&2\\1&1\end{pmatrix}\), donc \(\vec\imath = 3b_1' + b_2'\) et \(\vec\jmath = 2b_1' + b_2'\).</p>
-        <p class="etape">Étape 2 : exprimer les images dans \(\mathcal B'\)</p>
-        \[ f(b_1') = 2\vec\imath = 6b_1' + 2b_2' \qquad f(b_2') = -5\vec\imath = -15b_1' - 5b_2' \]
-        <div class="res">\(\operatorname{Mat}_{\mathcal B'}(f) = P^{-1}\operatorname{Mat}_{\mathcal B}(f)\,P = \begin{pmatrix}6&-15\\2&-5\end{pmatrix}\).</div>
-        <p>Contrôle : trace \(6 - 5 = 1\) et déterminant \(-30 + 30 = 0\), comme pour \(\begin{pmatrix}1&-1\\0&0\end{pmatrix}\) (la trace et le déterminant ne changent pas par changement de base).</p>
+<p>On connaît déjà \(f(\vec u)=2\vec\imath\) et \(f(\vec v)=-5\vec\imath\). Il faut maintenant les écrire dans \(\mathcal B'\).</p>
+<p class="etape">Étape 1 : exprimer \(\vec\imath\) dans \(\mathcal B'\). On cherche \(\vec\imath=\alpha\vec u+\beta\vec v\).</p>
+\[ \alpha(\vec\imath-\vec\jmath)+\beta(-2\vec\imath+3\vec\jmath)=\vec\imath\iff\begin{cases}\alpha-2\beta=1\\-\alpha+3\beta=0\end{cases}\iff\begin{cases}\beta=1\\\alpha=3\end{cases} \]
+<p>Donc \(\vec\imath=3\vec u+\vec v\).</p>
+<p class="etape">Étape 2 : écrire les deux images dans \(\mathcal B'\).</p>
+\[ f(\vec u)=2\vec\imath=6\vec u+2\vec v\qquad f(\vec v)=-5\vec\imath=-15\vec u-5\vec v \]
+<div class="res">\(\operatorname{Mat}_{\mathcal B'}(f)=\begin{pmatrix}6&-15\\2&-5\end{pmatrix}\)</div>
+<p class="etape">Étape 3 : vérifier avec la formule de changement de base.</p>
+\[ P=\begin{pmatrix}1&-2\\-1&3\end{pmatrix}\qquad\det P=1\qquad P^{-1}=\begin{pmatrix}3&2\\1&1\end{pmatrix} \]
+\[ P^{-1}\begin{pmatrix}1&-1\\0&0\end{pmatrix}P=\begin{pmatrix}3&-3\\1&-1\end{pmatrix}\begin{pmatrix}1&-2\\-1&3\end{pmatrix}=\begin{pmatrix}6&-15\\2&-5\end{pmatrix} \]
 
         <p class="q">4) Image de \(\vec w=2\vec u-\vec v\) (avec \(\vec u=b_1'\), \(\vec v=b_2'\)) : trois méthodes</p>
-        <p>Les coordonnées de \(\vec w\) dans \(\mathcal B'\) sont \((2, -1)\) ; dans la base canonique, \(\vec w = 2(1, -1) - (-2, 3) = (4, -5)\).</p>
-        <ul>
-          <li><b>Méthode 1</b> (matrice canonique) : \(\begin{pmatrix}1&-1\\0&0\end{pmatrix}\binom{4}{-5} = \binom90\).</li>
-          <li><b>Méthode 2</b> (\(\operatorname{Mat}_{\mathcal B',\mathcal B}\), départ \(\mathcal B'\), arrivée canonique) : \(\begin{pmatrix}2&-5\\0&0\end{pmatrix}\binom{2}{-1} = \binom90\).</li>
-          <li><b>Méthode 3</b> (\(\operatorname{Mat}_{\mathcal B'}\), résultat dans \(\mathcal B'\)) : \(\begin{pmatrix}6&-15\\2&-5\end{pmatrix}\binom{2}{-1} = \binom{27}{9}_{\mathcal B'}\), soit \(27(1, -1) + 9(-2, 3) = (9, 0)\).</li>
-          <li><b>Contrôle par linéarité</b> : \(2f(\vec u) - f(\vec v) = 2(2, 0) - (-5, 0) = (9, 0)\).</li>
-        </ul>
-        <div class="res">\(f(\vec w) = (9, 0) = 9\vec\imath\) : les quatre calculs concordent.</div>
+<p class="etape">1ʳᵉ méthode : dans la base canonique.</p>
+\[ \vec w=2(1,-1)-(-2,3)=(4,-5)\qquad f(4,-5)=(4+5,\,0)=(9,0) \]
+<p class="etape">2ᵉ méthode : par linéarité.</p>
+\[ f(\vec w)=2f(\vec u)-f(\vec v)=4\vec\imath+5\vec\imath=9\vec\imath \]
+<p class="etape">3ᵉ méthode : avec les matrices. \(\vec w\) a pour coordonnées \((2,-1)\) dans \(\mathcal B'\).</p>
+<p>Avec \(\operatorname{Mat}_{\mathcal B',\mathcal B}(f)\), le résultat est directement dans la base canonique :</p>
+\[ \begin{pmatrix}2&-5\\0&0\end{pmatrix}\begin{pmatrix}2\\-1\end{pmatrix}=\begin{pmatrix}9\\0\end{pmatrix} \]
+<p>Avec \(\operatorname{Mat}_{\mathcal B'}(f)\), le résultat est dans \(\mathcal B'\) :</p>
+\[ \begin{pmatrix}6&-15\\2&-5\end{pmatrix}\begin{pmatrix}2\\-1\end{pmatrix}=\begin{pmatrix}27\\9\end{pmatrix} \]
+\[ f(\vec w)=27\vec u+9\vec v=27(\vec\imath-\vec\jmath)+9(-2\vec\imath+3\vec\jmath)=9\vec\imath \]
+<div class="res">\(f(\vec w)=9\vec\imath=(9,0)\) : les trois méthodes donnent le même résultat.</div>
+
         <div class="warnbox"><span class="lab">Piège</span> Avec \(\operatorname{Mat}_{\mathcal B'}(f)\), le résultat \((27, 9)\) est exprimé dans \(\mathcal B'\) et non dans la base canonique : oublier de reconvertir donne un résultat faux. Avec \(\operatorname{Mat}_{\mathcal B',\mathcal B}(f)\), la base d'arrivée est déjà la canonique.</div>
       </div>
     </div>
@@ -845,41 +863,46 @@ window.MathJax = {
         <div class="enonce">\(\varphi(P) = (X^2 + X + 1)P' - (2X - 1)P\) sur \(\mathbb R_2[X]\).</div>
 
         <p class="q">1) \(\varphi\) est un endomorphisme ; matrice dans la base canonique</p>
-        <p class="etape">Étape 1 : linéarité</p>
-        <p>La dérivation est linéaire, donc \(\varphi(\lambda P + Q) = \lambda\varphi(P) + \varphi(Q)\).</p>
-        <p class="etape">Étape 2 : à valeurs dans \(\mathbb R_2[X]\)</p>
-        <p>Pour \(P = aX^2 + bX + c\), le terme en \(X^3\) de \((X^2 + X + 1)(2aX + b) - (2X - 1)(aX^2 + bX + c)\) vaut \(2a - 2a = 0\).</p>
-        <p class="etape">Étape 3 : images de \((1, X, X^2)\)</p>
-        <ul>
-          <li>\(\varphi(1) = -(2X - 1) = 1 - 2X\), coordonnées \((1, -2, 0)\) ;</li>
-          <li>\(\varphi(X) = (X^2 + X + 1) - (2X - 1)X = -X^2 + 2X + 1\), coordonnées \((1, 2, -1)\) ;</li>
-          <li>\(\varphi(X^2) = 2X(X^2 + X + 1) - (2X - 1)X^2 = 3X^2 + 2X\), coordonnées \((0, 2, 3)\).</li>
-        </ul>
-        <div class="res">\(\varphi\) est un endomorphisme de \(\mathbb R_2[X]\), de matrice \(M = \begin{pmatrix}1&1&0\\-2&2&2\\0&-1&3\end{pmatrix}\).</div>
+<p>Un endomorphisme de \(\mathbb R_2[X]\) est une application linéaire dont les images restent dans \(\mathbb R_2[X]\). Il faut vérifier les deux.</p>
+<p class="etape">Étape 1 : \(\varphi\) est linéaire. Pour \(\lambda\in\mathbb R\), on utilise \((\lambda P+Q)'=\lambda P'+Q'\).</p>
+\[ \varphi(\lambda P+Q)=(X^2+X+1)(\lambda P'+Q')-(2X-1)(\lambda P+Q)=\lambda\varphi(P)+\varphi(Q) \]
+<p class="etape">Étape 2 : \(\varphi(P)\) reste dans \(\mathbb R_2[X]\). On écrit \(P=a+bX+cX^2\), donc \(P'=b+2cX\).</p>
+\[ (X^2+X+1)P'=2cX^3+(b+2c)X^2+(b+2c)X+b \]
+\[ (2X-1)P=2cX^3+(2b-c)X^2+(2a-b)X-a \]
+<p>On soustrait : les \(X^3\) disparaissent.</p>
+\[ \varphi(P)=(a+b)+(-2a+2b+2c)X+(-b+3c)X^2\in\mathbb R_2[X] \]
+<p class="etape">Étape 3 : matrice. On calcule les images de \(1\), \(X\) et \(X^2\).</p>
+\[ \varphi(1)=1-2X\qquad\varphi(X)=1+2X-X^2\qquad\varphi(X^2)=2X+3X^2 \]
+<div class="res">\(\varphi\) est un endomorphisme de \(\mathbb R_2[X]\), de matrice \(M=\begin{pmatrix}1&1&0\\-2&2&2\\0&-1&3\end{pmatrix}\).</div>
 
         <p class="q">2) \(\varphi\) bijective ? Antécédent de \(X^2-1\)</p>
-        <p class="etape">Étape 1 : déterminant</p>
-        \[ \det M = 1\begin{vmatrix}2&2\\-1&3\end{vmatrix} - 1\begin{vmatrix}-2&2\\0&3\end{vmatrix} = 8 + 6 = 14 \neq 0 \]
-        <p>\(M\) est inversible : \(\varphi\) est bijective.</p>
-        <p class="etape">Étape 2 : antécédent de \(X^2 - 1\)</p>
-        <p>Pour \(P = aX^2 + bX + c\), on résout \(M\begin{pmatrix}c\\b\\a\end{pmatrix} = \begin{pmatrix}-1\\0\\1\end{pmatrix}\) :</p>
-        \[ \begin{cases}c + b = -1\\ -2c + 2b + 2a = 0\\ -b + 3a = 1\end{cases} \]
-        <p>(1) donne \(c = -1 - b\). (2) donne \(a = -1 - 2b\). (3) donne \(-b + 3(-1 - 2b) = 1\), soit \(b = -\frac47\), puis \(a = \frac17\) et \(c = -\frac37\).</p>
-        <div class="res">\(\varphi\) est bijective, et \(P_0 = \dfrac{X^2 - 4X - 3}{7}\) est l'unique antécédent de \(X^2 - 1\).</div>
-        <p>Vérification : \((X^2 + X + 1)(2X - 4) - (2X - 1)(X^2 - 4X - 3) = (2X^3 - 2X^2 - 2X - 4) - (2X^3 - 9X^2 - 2X + 3) = 7X^2 - 7\), donc \(\varphi(P_0) = X^2 - 1\).</p>
+<p class="etape">Étape 1 : noyau. On résout \(\varphi(P)=0\).</p>
+\[ \begin{cases}a+b=0\\-2a+2b+2c=0\\-b+3c=0\end{cases}\iff\begin{cases}b=3c\\a=-3c\\6c+6c+2c=0\end{cases}\iff a=b=c=0 \]
+<p>\(\operatorname{Ker}\varphi=\{0\}\) : \(\varphi\) est injective.</p>
+<p class="etape">Étape 2 : conclure avec le théorème du rang.</p>
+\[ \dim\operatorname{Im}\varphi=3-0=3=\dim\mathbb R_2[X] \]
+<p>Donc \(\varphi\) est aussi surjective. (À retenir : en dimension finie, un endomorphisme injectif est bijectif.)</p>
+<p class="etape">Étape 3 : antécédent de \(X^2-1\). On résout \(\varphi(P)=-1+0X+X^2\).</p>
+\[ \begin{cases}a+b=-1\\-2a+2b+2c=0\\-b+3c=1\end{cases}\iff\begin{cases}a=-1-b\\c=a-b=-1-2b\\-b-3-6b=1\end{cases}\iff\begin{cases}b=-\dfrac47\\[2mm]a=-\dfrac37\\[2mm]c=\dfrac17\end{cases} \]
+<div class="res">\(\varphi\) est bijective, et \(P_0=\dfrac{X^2-4X-3}7\) est l'unique antécédent de \(X^2-1\).</div>
 
         <p class="q">3) Résoudre \((x^2+x+1)y'-(2x-1)y=x^2-1\)</p>
-        <p class="etape">Étape 1 : structure des solutions</p>
-        <div class="rappel"><span class="lab">Rappel · équation différentielle linéaire</span>Solution générale = solution particulière + solution générale de l'équation homogène.</div>
-        <p>\(x^2 + x + 1 &gt; 0\) (discriminant \(-3\)), donc on résout sur \(\mathbb R\). Une solution particulière est le polynôme \(P_0\) de la question 2.</p>
-        <p class="etape">Étape 2 : équation homogène</p>
-        <p>\(\dfrac{y'}{y} = \dfrac{2x - 1}{x^2 + x + 1}\). On écrit \(2x - 1 = (2x + 1) - 2\), avec \((x^2 + x + 1)' = 2x + 1\) :</p>
-        \[ \int\frac{2x - 1}{x^2 + x + 1}\,dx = \ln(x^2 + x + 1) - 2\int\frac{dx}{x^2 + x + 1} \]
-        <p>Forme canonique \(x^2 + x + 1 = \left(x + \frac12\right)^2 + \frac34\), d'où \(\displaystyle\int\frac{dx}{x^2 + x + 1} = \frac{2}{\sqrt3}\arctan\frac{2x + 1}{\sqrt3}\) :</p>
-        \[ y_h(x) = C\,(x^2 + x + 1)\exp\left(-\frac{4}{\sqrt3}\arctan\frac{2x + 1}{\sqrt3}\right) \]
-        <div class="res">\(y(x) = \dfrac{x^2 - 4x - 3}{7} + C\,(x^2 + x + 1)\,e^{-\frac{4}{\sqrt3}\arctan\frac{2x + 1}{\sqrt3}}\), \(C \in \mathbb R\), \(x \in \mathbb R\).</div>
-        <div class="note"><span class="lab">Lien avec l'algèbre linéaire</span> Parmi les polynômes de degré au plus 2, l'unique solution est \(P_0\), car \(\varphi\) y est injective. Les solutions homogènes ne sont pas polynomiales dès que \(C \neq 0\) : cohérent avec \(\ker\varphi = \{0\}\) sur \(\mathbb R_2[X]\).</div>
-      </div>
+<div class="rappel"><span class="lab">Rappel · équation différentielle linéaire</span>Solution générale = solution particulière + solution de l'équation homogène. Pour \(y'=a(x)\,y\), les solutions sont \(y=Ke^{A(x)}\), avec \(A\) une primitive de \(a\).</div>
+<p class="etape">Étape 1 : solution particulière. D'après la question 2, \(\varphi(P_0)=X^2-1\). Donc :</p>
+\[ y_p(x)=\frac{x^2-4x-3}7 \]
+<p class="etape">Étape 2 : équation homogène. \(x^2+x+1\) ne s'annule pas (\(\Delta=-3\)), on peut diviser.</p>
+\[ y'=\frac{2x-1}{x^2+x+1}\,y \]
+<p class="etape">Étape 3 : primitive. On fait apparaître \((x^2+x+1)'=2x+1\) : \(2x-1=(2x+1)-2\).</p>
+\[ A(x)=\int\frac{2x+1}{x^2+x+1}\,dx-2\int\frac{dx}{x^2+x+1} \]
+<p>La première intégrale vaut \(\ln(x^2+x+1)\). Pour la seconde, on met sous forme canonique :</p>
+\[ x^2+x+1=\left(x+\frac12\right)^2+\frac34 \]
+<div class="rappel"><span class="lab">Rappel · primitive avec arctan</span>\[ \int\frac{du}{u^2+k^2}=\frac1k\arctan\frac uk \]</div>
+<p>Ici \(u=x+\frac12\) et \(k=\frac{\sqrt3}2\) :</p>
+\[ A(x)=\ln(x^2+x+1)-\frac4{\sqrt3}\arctan\left(\frac{2x+1}{\sqrt3}\right) \]
+<p class="etape">Étape 4 : solution générale. \(e^{\ln(x^2+x+1)}=x^2+x+1\).</p>
+<div class="res">\(y(x)=\dfrac{x^2-4x-3}7+K\,(x^2+x+1)\,e^{-\frac4{\sqrt3}\arctan\frac{2x+1}{\sqrt3}}\), avec \(K\in\mathbb R\).</div>
+
+        </div>
     </div>
 
     <!-- ======================= EX 5 ======================= -->
@@ -916,14 +939,17 @@ window.MathJax = {
         <div class="res">\(B = \operatorname{Mat}_{(f)}(\Phi) = \operatorname{diag}(0, 1, 1)\). \(\Phi\) est la <b>projection</b> sur \(\operatorname{Vect}(f_2, f_3) = \operatorname{Im}\Phi\) parallèlement à \(\operatorname{Vect}(f_1) = \ker\Phi\) (on vérifie \(B^2 = B\)).</div>
 
         <p class="q">4) \(P\) inversible, \(P^{-1}\), relation entre \(A,B,P,P^{-1}\)</p>
-        <p class="etape">Étape 1 : la matrice de passage</p>
-        <p>Les colonnes de \(P\) sont les coordonnées de \(f_1, f_2, f_3\) dans \((e)\) :</p>
-        \[ P = \begin{pmatrix}1&1&-1\\0&-1&1\\-1&0&1\end{pmatrix} \qquad \det P = 1\begin{vmatrix}-1&1\\0&1\end{vmatrix} + 0 + (-1)\begin{vmatrix}1&-1\\-1&1\end{vmatrix} = -1 - 0 = -1 \neq 0 \quad(\text{développement selon la 1ʳᵉ colonne}) \]
-        <p class="etape">Étape 2 : l'inverse</p>
-        <p>D'après la question 2, les colonnes de \(P^{-1}\) donnent \(e_1, e_2, e_3\) dans la base \((f)\) :</p>
-        \[ P^{-1} = \begin{pmatrix}1&1&0\\1&0&1\\1&1&1\end{pmatrix} \]
-        <div class="res">\(B = P^{-1}AP\), ou \(A = PBP^{-1}\).</div>
-      </div>
+<p class="etape">Étape 1 : \(P\) est inversible. Ses colonnes sont \(f_1\), \(f_2\), \(f_3\) dans la base \((e)\). On développe selon la 1ʳᵉ colonne.</p>
+\[ \det P=\begin{vmatrix}1&1&-1\\0&-1&1\\-1&0&1\end{vmatrix}=1\begin{vmatrix}-1&1\\0&1\end{vmatrix}+(-1)\begin{vmatrix}1&-1\\-1&1\end{vmatrix}=-1+0=-1\neq0 \]
+<p class="etape">Étape 2 : \(P^{-1}\). Ses colonnes sont \(e_1\), \(e_2\), \(e_3\) dans la base \((f)\) : on les lit dans la question 2.</p>
+\[ P^{-1}=\begin{pmatrix}1&1&0\\1&0&1\\1&1&1\end{pmatrix} \]
+<p>(On peut aussi passer par la comatrice : \(P^{-1}=\dfrac1{\det P}\,{}^t\!\operatorname{com}(P)\), on trouve la même matrice.)</p>
+<p class="etape">Étape 3 : la relation. Un vecteur \(x\) vérifie \([x]_e=P[x]_f\). On calcule \([\Phi(x)]_e\) de deux façons.</p>
+\[ [\Phi(x)]_e=A[x]_e=AP[x]_f\qquad\text{et}\qquad[\Phi(x)]_e=P[\Phi(x)]_f=PB[x]_f \]
+<p>C'est vrai pour tout \(x\), donc \(AP=PB\). On multiplie par \(P^{-1}\).</p>
+<div class="res">\(B=P^{-1}AP\) et \(A=PBP^{-1}\).</div>
+
+        </div>
     </div>
 
     <!-- ======================= EX 6 ======================= -->
@@ -937,35 +963,42 @@ window.MathJax = {
         <div class="enonce">\(A=\begin{pmatrix}-1&0&1\\-1&-2&1\\-1&-1&1\end{pmatrix}\), \(B=\begin{pmatrix}0&0&0\\0&-1&1\\0&0&-1\end{pmatrix}\).</div>
 
         <p class="q">1) Base \((b_1,b_2,b_3)\) dans laquelle la matrice de \(f\) est \(B\)</p>
-        <p class="etape">Étape 1 : lire les colonnes de \(B\)</p>
-        \[ f(b_1) = 0 \qquad f(b_2) = -b_2 \qquad f(b_3) = b_2 - b_3 \]
-        <p>Il faut \(b_1 \in \ker f\), \(b_2\) vecteur propre pour \(-1\), et \(b_3\) tel que \((f + \mathrm{id})(b_3) = b_2\).</p>
-        <p class="etape">Étape 2 : \(b_1\)</p>
-        <p>\(Av = 0\) donne \(z = x\), \(y = 0\) : on prend \(b_1 = (1, 0, 1)\).</p>
-        <p class="etape">Étape 3 : \(b_2\)</p>
-        <p>\((A + I)v = 0\) avec \(A + I = \begin{pmatrix}0&0&1\\-1&-1&1\\-1&-1&2\end{pmatrix}\) donne \(z = 0\) et \(x + y = 0\) : \(b_2 = (1, -1, 0)\).</p>
-        <p class="etape">Étape 4 : \(b_3\)</p>
-        <p>\((A + I)b_3 = b_2\) donne \(z = 1\), \(-x - y + z = -1\), soit \(x + y = 2\) : \(b_3 = (2, 0, 1)\).</p>
-        <p class="etape">Étape 5 : vérifications</p>
-        <ul>
-          <li>\(Ab_1 = 0\) ;</li>
-          <li>\(Ab_2 = (-1, 1, 0) = -b_2\) ;</li>
-          <li>\(Ab_3 = (-1, -1, -1) = b_2 - b_3\).</li>
-        </ul>
-        <p>\(P = \begin{pmatrix}1&1&2\\0&-1&0\\1&0&1\end{pmatrix}\), \(\det P = 1 \neq 0\) : c'est une base.</p>
-        <div class="res">Base \(\big((1, 0, 1), (1, -1, 0), (2, 0, 1)\big)\) ; dans cette base \(\operatorname{Mat}(f) = B\), soit \(B = P^{-1}AP\).</div>
-        <div class="note"><span class="lab">Pourquoi pas diagonale ?</span> \(-1\) est valeur propre double (polynôme caractéristique \(\lambda(\lambda + 1)^2\)), mais \(\ker(f + \mathrm{id})\) n'est qu'une droite : \(f\) n'est pas diagonalisable. La meilleure forme est le bloc de Jordan \(\begin{pmatrix}-1&1\\0&-1\end{pmatrix}\).</div>
+<p class="etape">Étape 1 : lire les colonnes de \(B\). On cherche trois vecteurs \(u\), \(v\), \(w\) tels que :</p>
+\[ f(u)=0\qquad f(v)=-v\qquad f(w)=v-w \]
+<p>L'application s'écrit \(f(x,y,z)=(-x+z,\ -x-2y+z,\ -x-y+z)\).</p>
+<p class="etape">Étape 2 : chercher \(u\), avec \(f(u)=0\).</p>
+\[ \begin{cases}-x+z=0\\-x-2y+z=0\\-x-y+z=0\end{cases}\iff\begin{cases}x=z\\y=0\end{cases} \]
+<p>On prend \(u=(1,0,1)\).</p>
+<p class="etape">Étape 3 : chercher \(v\), avec \(f(v)=-v\).</p>
+\[ \begin{cases}-x+z=-x\\-x-2y+z=-y\\-x-y+z=-z\end{cases}\iff\begin{cases}z=0\\y=-x\end{cases} \]
+<p>On prend \(v=(1,-1,0)\).</p>
+<p class="etape">Étape 4 : chercher \(w\), avec \(f(w)=v-w\).</p>
+\[ \begin{cases}-x+z=1-x\\-x-2y+z=-1-y\\-x-y+z=-z\end{cases}\iff\begin{cases}z=1\\y=2-x\end{cases} \]
+<p>Il reste un choix libre. On prend \(x=1\) : \(w=(1,1,1)\).</p>
+<p class="etape">Étape 5 : vérifier que \((u,v,w)\) est une base. On développe selon la 1ʳᵉ colonne.</p>
+\[ \det P=\begin{vmatrix}1&1&1\\0&-1&1\\1&0&1\end{vmatrix}=1\begin{vmatrix}-1&1\\0&1\end{vmatrix}+1\begin{vmatrix}1&1\\-1&1\end{vmatrix}=-1+2=1\neq0 \]
+<div class="res">Dans la base \(u=(1,0,1)\), \(v=(1,-1,0)\), \(w=(1,1,1)\), la matrice de \(f\) est \(B\).</div>
+<p>Une autre valeur de \(x\) donne un autre \(w\), par exemple \((2,0,1)\) : c'est juste aussi.</p>
 
         <p class="q">2) Puissances de \(B\), puis de \(A\)</p>
-        <p class="etape">Étape 1 : puissances de \(B\)</p>
-        <p>\(B\) est diagonale par blocs : le bloc \(1\times1\) vaut 0, et le bloc \(T = -I_2 + N\) avec \(N = \begin{pmatrix}0&1\\0&0\end{pmatrix}\), \(N^2 = 0\).</p>
-        <div class="rappel"><span class="lab">Rappel · binôme de Newton</span>Si deux matrices commutent, \((X + Y)^n = \sum_k \binom nk X^{n-k}Y^k\).</div>
-        \[ T^n = (-I_2 + N)^n = (-1)^nI_2 + n(-1)^{n-1}N \qquad B^n = \begin{pmatrix}0&0&0\\0&(-1)^n&n(-1)^{n-1}\\0&0&(-1)^n\end{pmatrix}\ (n \ge 1) \]
-        <p class="etape">Étape 2 : \(A^n = PB^nP^{-1}\)</p>
-        <p>\(P^{-1} = \begin{pmatrix}-1&-1&2\\0&-1&0\\1&1&-1\end{pmatrix}\). Avec \(s = (-1)^n\), donc \(n(-1)^{n-1} = -ns\) :</p>
-        \[ PB^n = \begin{pmatrix}0&s&(2 - n)s\\0&-s&ns\\0&0&s\end{pmatrix} \qquad A^n = PB^nP^{-1} = s\begin{pmatrix}2 - n&1 - n&n - 2\\n&n + 1&-n\\1&1&-1\end{pmatrix} \]
-        <div class="res">Pour tout \(n \ge 1\) : \(A^n = (-1)^n\begin{pmatrix}2 - n&1 - n&n - 2\\n&n + 1&-n\\1&1&-1\end{pmatrix}\).</div>
-        <p>Contrôles : \(n = 1\) redonne \(A\) ; \(n = 2\) donne \(\begin{pmatrix}0&-1&0\\2&3&-2\\1&1&-1\end{pmatrix} = A^2\).</p>
+<p class="etape">Étape 1 : couper \(B\) en deux matrices, \(B=C+N\).</p>
+\[ C=\begin{pmatrix}0&0&0\\0&-1&0\\0&0&-1\end{pmatrix}\qquad N=\begin{pmatrix}0&0&0\\0&0&1\\0&0&0\end{pmatrix} \]
+<p>\(N^2=0\), et \(CN=NC=-N\) : les deux matrices commutent.</p>
+<p class="etape">Étape 2 : \(B^n\) avec la formule du binôme.</p>
+<div class="rappel"><span class="lab">Rappel · binôme de Newton (si \(CN=NC\))</span>\[ (C+N)^n=\sum_{k=0}^n\binom nkC^{n-k}N^k \]</div>
+<p>Comme \(N^2=0\), il ne reste que \(k=0\) et \(k=1\) :</p>
+\[ B^n=C^n+n\,C^{n-1}N=\begin{pmatrix}0&0&0\\0&(-1)^n&n(-1)^{n-1}\\0&0&(-1)^n\end{pmatrix}\qquad(n\ge1) \]
+<p class="etape">Étape 3 : montrer que \(A^n=PB^nP^{-1}\), par récurrence.</p>
+<ul>
+<li>Pour \(n=1\) : \(A=PBP^{-1}\), c'est la formule de changement de base.</li>
+<li>On suppose \(A^n=PB^nP^{-1}\). Alors \(A^{n+1}=A\,A^n=PBP^{-1}\,PB^nP^{-1}=PB^{n+1}P^{-1}\).</li>
+</ul>
+<p class="etape">Étape 4 : faire le produit. On utilise \(n(-1)^{n-1}=-n(-1)^n\).</p>
+\[ P=\begin{pmatrix}1&1&1\\0&-1&1\\1&0&1\end{pmatrix}\qquad P^{-1}=\begin{pmatrix}-1&-1&2\\1&0&-1\\1&1&-1\end{pmatrix} \]
+\[ PB^n=(-1)^n\begin{pmatrix}0&1&1-n\\0&-1&n+1\\0&0&1\end{pmatrix} \]
+<div class="res">Pour tout \(n\ge1\) : \(A^n=(-1)^n\begin{pmatrix}2-n&1-n&n-2\\n&n+1&-n\\1&1&-1\end{pmatrix}\).</div>
+<p>Contrôles : \(n=1\) redonne \(A\) ; \(n=2\) donne \(\begin{pmatrix}0&-1&0\\2&3&-2\\1&1&-1\end{pmatrix}=A^2\).</p>
+
         <div class="warnbox"><span class="lab">Piège</span> La formule vaut pour \(n \ge 1\) : pour \(n = 0\) elle donnerait une matrice différente de \(I_3\), car le bloc nul de \(B\) vaut \(0^n = 0\) pour \(n \ge 1\) mais \(B^0 = I_3\).</div>
       </div>
     </div>
@@ -985,27 +1018,40 @@ window.MathJax = {
         <div class="res">\(\det P = 1 \neq 0\) et \(\dim\mathbb R_2[X] = 3\) : \(\mathcal B\) est une <b>base</b>.</div>
 
         <p class="q">2) Matrices de passage canonique \(\to\mathcal B\) et \(\mathcal B\to\) canonique</p>
-        <p>Les colonnes sont les coordonnées de la nouvelle base dans l'ancienne :</p>
-        \[ P_{\text{can}\to\mathcal B} = P = \begin{pmatrix}1&1&0\\0&1&-1\\1&0&2\end{pmatrix} \qquad P_{\mathcal B\to\text{can}} = P^{-1} = \begin{pmatrix}2&-2&-1\\-1&2&1\\-1&1&1\end{pmatrix} \]
-        <p>Vérification de \(PP^{-1} = I_3\) : première ligne \((1, 1, 0)\) donne \((2 - 1, -2 + 2, -1 + 1)\) ; deuxième ligne \((0, 1, -1)\) donne \((-1 + 1, 2 - 1, 1 - 1)\) ; troisième ligne \((1, 0, 2)\) donne \((2 - 2, -2 + 2, -1 + 2)\).</p>
-        <div class="res">Les colonnes de \(P^{-1}\) expriment \(1, X, X^2\) dans \(\mathcal B\). Exemple : \(1 = 2(X^2 + 1) - (X + 1) - (2X^2 - X)\).</div>
+<p class="etape">Étape 1 : de la base canonique vers \(\mathcal B\). On met en colonnes les vecteurs de \(\mathcal B\), écrits dans \((1,X,X^2)\).</p>
+\[ P=\begin{pmatrix}1&1&0\\0&1&-1\\1&0&2\end{pmatrix} \]
+<p class="etape">Étape 2 : de \(\mathcal B\) vers la base canonique. On écrit \(1\), \(X\), \(X^2\) dans \(\mathcal B\).</p>
+\[ a(X^2+1)+b(X+1)+c(2X^2-X)=(a+b)+(b-c)X+(a+2c)X^2 \]
+<p>Pour \(1\) :</p>
+\[ \begin{cases}a+b=1\\b-c=0\\a+2c=0\end{cases}\iff\begin{cases}b=c\\a=-2c\\-c=1\end{cases}\iff(a,b,c)=(2,-1,-1) \]
+<p>Pour \(X\) :</p>
+\[ \begin{cases}a+b=0\\b-c=1\\a+2c=0\end{cases}\iff\begin{cases}a=-2c\\b=2c\\c=1\end{cases}\iff(a,b,c)=(-2,2,1) \]
+<p>Pour \(X^2\) :</p>
+\[ \begin{cases}a+b=0\\b-c=0\\a+2c=1\end{cases}\iff\begin{cases}b=c\\a=-c\\c=1\end{cases}\iff(a,b,c)=(-1,1,1) \]
+<div class="res">\(P_{\text{can}\to\mathcal B}=\begin{pmatrix}1&1&0\\0&1&-1\\1&0&2\end{pmatrix}\) et \(P_{\mathcal B\to\text{can}}=P^{-1}=\begin{pmatrix}2&-2&-1\\-1&2&1\\-1&1&1\end{pmatrix}\).</div>
+<p>On peut aussi calculer directement l'inverse de \(P\). Contrôle : \(PP^{-1}=I_3\).</p>
 
         <p class="q">3) Coordonnées de \(P=X^2-X+2\) dans \(\mathcal B\)</p>
-        <div class="rappel"><span class="lab">Rappel · changement de coordonnées</span>\[ X_{\mathcal B} = P^{-1}X_{\text{can}} \]</div>
-        <p>Coordonnées canoniques : \((2, -1, 1)\).</p>
-        \[ \begin{pmatrix}2&-2&-1\\-1&2&1\\-1&1&1\end{pmatrix}\begin{pmatrix}2\\-1\\1\end{pmatrix} = \begin{pmatrix}4 + 2 - 1\\-2 - 2 + 1\\-2 - 1 + 1\end{pmatrix} = \begin{pmatrix}5\\-3\\-2\end{pmatrix} \]
-        <div class="res">\(X^2 - X + 2 = 5(X^2 + 1) - 3(X + 1) - 2(2X^2 - X)\).</div>
-        <p>Vérification : \(5X^2 + 5 - 3X - 3 - 4X^2 + 2X = X^2 - X + 2\).</p>
+<p>On cherche \(a\), \(b\), \(c\) tels que \((a+b)+(b-c)X+(a+2c)X^2=2-X+X^2\).</p>
+\[ \begin{cases}a+b=2\\b-c=-1\\a+2c=1\end{cases}\iff\begin{cases}a=2-b\\c=b+1\\2-b+2b+2=1\end{cases}\iff\begin{cases}b=-3\\a=5\\c=-2\end{cases} \]
+<div class="res">\(X^2-X+2=5(X^2+1)-3(X+1)-2(2X^2-X)\) : coordonnées \((5,-3,-2)\) dans \(\mathcal B\).</div>
+<p>Avec la matrice, on trouve pareil :</p>
+\[ P^{-1}\begin{pmatrix}2\\-1\\1\end{pmatrix}=\begin{pmatrix}4+2-1\\-2-2+1\\-2-1+1\end{pmatrix}=\begin{pmatrix}5\\-3\\-2\end{pmatrix} \]
 
         <p class="q">4) \(\varphi(P)=XP'\) : matrice dans la canonique puis dans \(\mathcal B\)</p>
-        <p class="etape">Étape 1 : dans la base canonique</p>
-        <p>\(\varphi(1) = 0\), \(\varphi(X) = X\), \(\varphi(X^2) = 2X^2\) :</p>
-        \[ D = \operatorname{Mat}_{\text{can}}(\varphi) = \begin{pmatrix}0&0&0\\0&1&0\\0&0&2\end{pmatrix} \]
-        <p class="etape">Étape 2 : dans \(\mathcal B\)</p>
-        <p>\(\operatorname{Mat}_{\mathcal B}(\varphi) = P^{-1}DP\). On a \(DP = \begin{pmatrix}0&0&0\\0&1&-1\\2&0&4\end{pmatrix}\), puis :</p>
-        \[ P^{-1}(DP) = \begin{pmatrix}2&-2&-1\\-1&2&1\\-1&1&1\end{pmatrix}\begin{pmatrix}0&0&0\\0&1&-1\\2&0&4\end{pmatrix} = \begin{pmatrix}-2&-2&-2\\2&2&2\\2&1&3\end{pmatrix} \]
-        <div class="res">\(\operatorname{Mat}_{\mathcal B}(\varphi) = \begin{pmatrix}-2&-2&-2\\2&2&2\\2&1&3\end{pmatrix}\).</div>
-        <p>Vérification : \(\varphi(X^2 + 1) = 2X^2\), de coordonnées \(P^{-1}(0, 0, 2) = (-2, 2, 2)\), la première colonne. Trace conservée : \(-2 + 2 + 3 = 3 = 0 + 1 + 2\).</p>
+<p class="etape">Étape 1 : dans la base canonique. \(\varphi(1)=0\), \(\varphi(X)=X\), \(\varphi(X^2)=2X^2\).</p>
+\[ D=\operatorname{Mat}_{\text{can}}(\varphi)=\begin{pmatrix}0&0&0\\0&1&0\\0&0&2\end{pmatrix} \]
+<p class="etape">Étape 2 : images des vecteurs de \(\mathcal B\).</p>
+\[ \varphi(X^2+1)=2X^2\qquad\varphi(X+1)=X\qquad\varphi(2X^2-X)=X(4X-1)=4X^2-X \]
+<p class="etape">Étape 3 : les écrire dans \(\mathcal B\). On résout \((a+b)+(b-c)X+(a+2c)X^2=\dots\)</p>
+<p>Pour \(2X^2\) :</p>
+\[ \begin{cases}a+b=0\\b-c=0\\a+2c=2\end{cases}\iff(a,b,c)=(-2,2,2) \]
+<p>Pour \(X\), c'est le calcul de la question 2 : \((-2,2,1)\).</p>
+<p>Pour \(4X^2-X\) :</p>
+\[ \begin{cases}a+b=0\\b-c=-1\\a+2c=4\end{cases}\iff\begin{cases}a=-b\\c=b+1\\-b+2b+2=4\end{cases}\iff(a,b,c)=(-2,2,3) \]
+<div class="res">\(\operatorname{Mat}_{\mathcal B}(\varphi)=\begin{pmatrix}-2&-2&-2\\2&2&2\\2&1&3\end{pmatrix}\)</div>
+<p>Contrôle : \(P^{-1}DP\) donne la même matrice, et la trace est conservée (\(-2+2+3=3=0+1+2\)).</p>
+
         <div class="warnbox"><span class="lab">Piège</span> Dans une base peu naturelle, la matrice d'un endomorphisme simple (ici diagonale dans la base canonique) devient pleine. On choisit une base adaptée pour simplifier, jamais l'inverse.</div>
       </div>
     </div>
@@ -1039,7 +1085,8 @@ window.MathJax = {
         <p>Théorème du rang : \(\dim\operatorname{Ker}f = 3 - 1 = 2\). Les trois lignes sont proportionnelles à \((1, -1, 2)\) : le noyau est le plan \(x - y + 2z = 0\), soit \((x, y, z) = y(1, 1, 0) + z(-2, 0, 1)\). On vérifie \(c_1 \in \operatorname{Ker}f\) : \(3 - 1 - 2 = 0\).</p>
         <div class="res">\(\operatorname{rg}f = 1\), \(\dim\operatorname{Ker}f = 2\) ; base de \(\operatorname{Im}f\) : \((3, 1, -1)\) ; base de \(\operatorname{Ker}f\) : \(\big((1, 1, 0), (-2, 0, 1)\big)\).</div>
 
-        <p class="q">3) \(A\) est semblable à \(\begin{pmatrix}0&0&0\\1&0&0\\0&0&0\end{pmatrix}\)</p>
+        <p>Autre méthode pour le rang, sans regarder les colonnes : on pose \(r=\operatorname{rg}f\). Le théorème du rang donne \(\dim\operatorname{Ker}f=3-r\). Comme \(\operatorname{Im}f\subset\operatorname{Ker}f\), on a \(r\le3-r\), donc \(r\le\frac32\). Et \(f\neq0\), donc \(r=1\).</p>
+<p class="q">3) \(A\) est semblable à \(\begin{pmatrix}0&0&0\\1&0&0\\0&0&0\end{pmatrix}\)</p>
         <p class="etape">Étape 1 : la base cherchée</p>
         <p>On veut \(f(b_1) = b_2\), \(f(b_2) = 0\), \(f(b_3) = 0\) : la matrice a alors sa colonne 1 égale à \((0, 1, 0)\) et ses colonnes 2 et 3 nulles.</p>
         <p class="etape">Étape 2 : le choix</p>
@@ -1079,14 +1126,17 @@ window.MathJax = {
         <p>Contrôles : \(n = 0\) donne \(I_2\) ; \(n = 1\) donne \(A\). Limite : \(A^n \to \begin{pmatrix}\frac52&1\\-\frac{15}{4}&-\frac32\end{pmatrix}\), projecteur sur \(\operatorname{Vect}(e_1)\) parallèlement à \(\operatorname{Vect}(e_2)\).</p>
 
         <p class="q">3) Suites telles que \(x_{n+1}=2x_n+\frac23y_n\), \(y_{n+1}=-\frac52x_n-\frac23y_n\)</p>
-        <p class="etape">Étape 1 : écriture matricielle</p>
-        <p>Avec \(X_n = \binom{x_n}{y_n}\) : \(X_{n+1} = AX_n\), donc \(X_n = A^nX_0\) pour tout \((x_0, y_0) \in \mathbb R^2\).</p>
-        <p class="etape">Étape 2 : forme géométrique</p>
-        <p>On décompose \(X_0 = ae_1 + be_2\). Comme \(f(e_1) = e_1\) et \(f(e_2) = \frac13e_2\) :</p>
-        \[ X_n = a\,e_1 + b\,3^{-n}e_2 \]
-        <div class="res">\(x_n = -2a - 2b\,3^{-n}\) et \(y_n = 3a + 5b\,3^{-n}\), \((a, b) \in \mathbb R^2\). Les suites solutions forment un plan vectoriel (engendré par la suite constante \((-2, 3)\) et la suite \(3^{-n}(-2, 5)\)) ; elles convergent toutes vers \((-2a, 3a)\).</div>
-        <p>Vérification : \(AX_n = a\,Ae_1 + b\,3^{-n}Ae_2 = a\,e_1 + b\,3^{-(n+1)}e_2 = X_{n+1}\).</p>
-      </div>
+<p class="etape">Étape 1 : écriture matricielle. On pose \(X_n=\begin{pmatrix}x_n\\y_n\end{pmatrix}\).</p>
+\[ X_{n+1}=AX_n\qquad\text{donc}\qquad X_n=A^nX_0 \]
+<p class="etape">Étape 2 : remplacer \(A^n\) par le résultat de la question 2.</p>
+\[ x_n=\left(\frac52-\frac32\,3^{-n}\right)x_0+\left(1-3^{-n}\right)y_0 \]
+\[ y_n=-\frac{15}4\left(1-3^{-n}\right)x_0+\left(-\frac32+\frac52\,3^{-n}\right)y_0 \]
+<p class="etape">Étape 3 : regrouper les termes en \(3^{-n}\).</p>
+<div class="res">\(x_n=\left(\dfrac52x_0+y_0\right)-\left(\dfrac32x_0+y_0\right)3^{-n}\) et \(y_n=-\left(\dfrac{15}4x_0+\dfrac32y_0\right)+\left(\dfrac{15}4x_0+\dfrac52y_0\right)3^{-n}\), avec \(x_0\), \(y_0\) quelconques.</div>
+<p>Contrôle : pour \(n=0\), on retrouve \(x_0\) et \(y_0\).</p>
+<p>Autre écriture : si on décompose \(X_0=a\,e_1+b\,e_2\), alors \(X_n=a\,e_1+b\,3^{-n}e_2\), soit \(x_n=-2a-2b\,3^{-n}\) et \(y_n=3a+5b\,3^{-n}\). Quand \(n\to+\infty\), \(X_n\to a\,e_1\).</p>
+
+        </div>
     </div>
 
     <!-- ======================= EX 10 ======================= -->
@@ -1105,23 +1155,31 @@ window.MathJax = {
         <div class="res">\((M - I)(M + 3I) = 0\), soit \(M^2 + 2M - 3I = 0\).</div>
 
         <p class="q">2) En déduire \(\operatorname{Ker}(f-\mathrm{id})\oplus\operatorname{Ker}(f+3\,\mathrm{id})=\mathbb R^3\)</p>
-        <p class="etape">Étape 1 : décomposer \(x\)</p>
-        <p>On pose \(a = \frac14(M + 3I)x\) et \(b = \frac14(I - M)x\) : \(a + b = x\).</p>
-        <p class="etape">Étape 2 : \(a\) et \(b\) sont dans les bons noyaux</p>
-        <ul>
-          <li>\((M - I)a = \frac14(M - I)(M + 3I)x = 0\) : \(a \in \operatorname{Ker}(f - \mathrm{id})\).</li>
-          <li>\((M + 3I)b = \frac14(M + 3I)(I - M)x = \frac14(3I - 2M - M^2)x = 0\) (car \(M^2 = 3I - 2M\)) : \(b \in \operatorname{Ker}(f + 3\,\mathrm{id})\).</li>
-        </ul>
-        <p class="etape">Étape 3 : intersection nulle</p>
-        <p>Si \(v\) est dans les deux noyaux, \(Mv = v\) et \(Mv = -3v\), donc \(4v = 0\).</p>
-        <div class="res">La somme est égale à \(\mathbb R^3\) et directe.</div>
+<p>On note \(E_1=\operatorname{Ker}(f-\mathrm{id})\) et \(E_{-3}=\operatorname{Ker}(f+3\,\mathrm{id})\).</p>
+<p class="etape">Étape 1 : traduire la question 1 avec \(f\).</p>
+\[ (f-\mathrm{id})\circ(f+3\,\mathrm{id})=0\iff f^2+2f-3\,\mathrm{id}=0\iff f^2(x)=-2f(x)+3x \]
+<p class="etape">Étape 2 : chercher un vecteur de \(E_1\) de la forme \(y=\lambda x+\mu f(x)\). Il faut \(f(y)=y\).</p>
+\[ f(y)=\lambda f(x)+\mu f^2(x)=\lambda f(x)+\mu\big(-2f(x)+3x\big)=3\mu\,x+(\lambda-2\mu)f(x) \]
+\[ f(y)=y\ \text{ si }\begin{cases}3\mu=\lambda\\\lambda-2\mu=\mu\end{cases}\iff\lambda=3\mu \]
+<p>Avec \(\mu=1\) : \(y=3x+f(x)\in E_1\).</p>
+<p class="etape">Étape 3 : chercher un vecteur de \(E_{-3}\) de la forme \(z=\alpha x+\beta f(x)\). Il faut \(f(z)=-3z\).</p>
+\[ \begin{cases}3\beta=-3\alpha\\\alpha-2\beta=-3\beta\end{cases}\iff\beta=-\alpha \]
+<p>Avec \(\alpha=1\) : \(z=x-f(x)\in E_{-3}\).</p>
+<p class="etape">Étape 4 : écrire \(x\) comme une somme. \(y+z=4x\), donc :</p>
+\[ x=\underbrace{\frac14\big(3x+f(x)\big)}_{\in E_1}+\underbrace{\frac14\big(x-f(x)\big)}_{\in E_{-3}} \]
+<p>Donc \(E_1+E_{-3}=\mathbb R^3\).</p>
+<p class="etape">Étape 5 : intersection. Si \(x\) est dans les deux, \(f(x)=x\) et \(f(x)=-3x\). Alors \(4x=0\), donc \(x=0\).</p>
+<div class="res">\(\operatorname{Ker}(f-\mathrm{id})\oplus\operatorname{Ker}(f+3\,\mathrm{id})=\mathbb R^3\).</div>
 
         <p class="q">3) Dimension et base de chacun des deux noyaux</p>
-        <ul>
-          <li>\(\operatorname{Ker}(f - \mathrm{id})\) : \((M - I)X = 0 \iff x - 2y - z = 0\) (les lignes sont proportionnelles). Base \(u_1 = (2, 1, 0)\), \(u_2 = (1, 0, 1)\), dimension 2.</li>
-          <li>\(\operatorname{Ker}(f + 3\,\mathrm{id})\) : la ligne 2 donne \(x = z\), la ligne 1 donne \(y = 2x\). Base \(u_3 = (1, 2, 1)\), dimension 1. Contrôle ligne 3 : \(1 - 4 + 3 = 0\).</li>
-        </ul>
-        <div class="res">\(\dim\operatorname{Ker}(f - \mathrm{id}) = 2\) (base \((2, 1, 0), (1, 0, 1)\)) ; \(\dim\operatorname{Ker}(f + 3\,\mathrm{id}) = 1\) (base \((1, 2, 1)\)). Total \(2 + 1 = 3\).</div>
+<p class="etape">Étape 1 : \(\operatorname{Ker}(f-\mathrm{id})\). On résout \((M-I)X=0\).</p>
+\[ \begin{cases}x-2y-z=0\\2x-4y-2z=0\\x-2y-z=0\end{cases}\iff x=2y+z \]
+\[ (x,y,z)=(2y+z,\,y,\,z)=y(2,1,0)+z(1,0,1) \]
+<p class="etape">Étape 2 : \(\operatorname{Ker}(f+3\,\mathrm{id})\). On résout \((M+3I)X=0\).</p>
+\[ \begin{cases}5x-2y-z=0\\2x-2z=0\\x-2y+3z=0\end{cases}\iff\begin{cases}z=x\\4x-2y=0\\4x-2y=0\end{cases}\iff\begin{cases}z=x\\y=2x\end{cases} \]
+\[ (x,y,z)=x(1,2,1) \]
+<div class="res">\(\operatorname{Ker}(f-\mathrm{id})=\operatorname{Vect}\big((2,1,0),(1,0,1)\big)\), de dimension 2 ; \(\operatorname{Ker}(f+3\,\mathrm{id})=\operatorname{Vect}\big((1,2,1)\big)\), de dimension 1.</div>
+<p>Contrôle : \(2+1=3=\dim\mathbb R^3\), comme prévu à la question 2.</p>
 
         <p class="q">4) Base diagonalisante, matrice diagonale (sans calcul)</p>
         <p>En réunissant une base de chaque noyau, on obtient une base de \(\mathbb R^3\) (question 2), avec \(f(u_1) = u_1\), \(f(u_2) = u_2\), \(f(u_3) = -3u_3\).</p>
@@ -1144,17 +1202,24 @@ window.MathJax = {
         <div class="res">\(A^2 = A\), donc \(f \circ f = f\) : \(f\) est un <b>projecteur</b>. Ainsi \(\mathbb R^3 = \operatorname{Ker}f \oplus \operatorname{Im}f\) et \(f\) est l'identité sur \(\operatorname{Im}f\).</div>
 
         <p class="q">2) Base de \(\operatorname{Ker}f\) et de \(\operatorname{Im}f\)</p>
-        <p class="etape">Étape 1 : noyau</p>
-        <p>\(AX = 0\) : la ligne 2 donne \(x = 2z\), la ligne 3 donne \(y = z\), et la ligne 1 est vérifiée (\(6z - 2z - 4z = 0\)).</p>
-        <p class="etape">Étape 2 : image</p>
-        <p>Pour un projecteur, \(\operatorname{Im}f = \operatorname{Ker}(f - \mathrm{id})\) : \((A - I)X = 0\) donne \(x - y - 2z = 0\). Base \((1, 1, 0)\), \((2, 0, 1)\).</p>
-        <p>Contrôle : \(A(1, 1, 0) = (1, 1, 0)\), \(A(2, 0, 1) = (2, 0, 1)\), \(A(2, 1, 1) = 0\).</p>
-        <div class="res">\(\operatorname{Ker}f = \operatorname{Vect}\big((2, 1, 1)\big)\) ; \(\operatorname{Im}f = \operatorname{Vect}\big((1, 1, 0), (2, 0, 1)\big)\).</div>
+<p class="etape">Étape 1 : noyau. On résout \(AX=0\).</p>
+\[ \begin{cases}3x-2y-4z=0\\x-2z=0\\x-y-z=0\end{cases}\iff\begin{cases}x=2z\\y=x-z=z\\6z-2z-4z=0\end{cases}\iff\begin{cases}x=2z\\y=z\end{cases} \]
+\[ \operatorname{Ker}f=\operatorname{Vect}\big((2,1,1)\big) \]
+<p class="etape">Étape 2 : image. On regarde les colonnes de \(A\).</p>
+\[ C_1=\begin{pmatrix}3\\1\\1\end{pmatrix}\qquad C_2=\begin{pmatrix}-2\\0\\-1\end{pmatrix}\qquad C_3=\begin{pmatrix}-4\\-2\\-1\end{pmatrix}=-2C_1-C_2 \]
+<p>\(C_1\) et \(C_2\) ne sont pas colinéaires : elles forment une base de l'image. Contrôle : \(1+2=3\) (théorème du rang).</p>
+<div class="res">\(\operatorname{Ker}f=\operatorname{Vect}\big((2,1,1)\big)\) ; \(\operatorname{Im}f=\operatorname{Vect}\big((3,1,1),(-2,0,-1)\big)\).</div>
 
         <p class="q">3) Matrice de \(f\) dans une base de vecteurs de \(\operatorname{Ker}f\) et \(\operatorname{Im}f\)</p>
-        <p>Base \(u_1 = (2, 1, 1)\) (noyau), \(u_2 = (1, 1, 0)\), \(u_3 = (2, 0, 1)\) (image). \(P = \begin{pmatrix}2&1&2\\1&1&0\\1&0&1\end{pmatrix}\), \(\det P = 2 - 1 - 2 = -1 \neq 0\). Alors \(f(u_1) = 0\), \(f(u_2) = u_2\), \(f(u_3) = u_3\).</p>
-        <div class="res">\(\operatorname{Mat}_{\mathcal B}(f) = \operatorname{diag}(0, 1, 1)\), soit \(P^{-1}AP = \operatorname{diag}(0, 1, 1)\).</div>
-      </div>
+<p class="etape">Étape 1 : la base. On prend \(k=(2,1,1)\) dans le noyau, \(u=(3,1,1)\) et \(v=(-2,0,-1)\) dans l'image. On développe selon la 2ᵉ ligne.</p>
+\[ \begin{vmatrix}2&3&-2\\1&1&0\\1&1&-1\end{vmatrix}=-1\begin{vmatrix}3&-2\\1&-1\end{vmatrix}+1\begin{vmatrix}2&-2\\1&-1\end{vmatrix}=1+0=1\neq0 \]
+<p>\((k,u,v)\) est bien une base de \(\mathbb R^3\).</p>
+<p class="etape">Étape 2 : les images. \(f(k)=0\) car \(k\in\operatorname{Ker}f\). Et \(f\) est l'identité sur son image :</p>
+\[ x=f(y)\ \Rightarrow\ f(x)=f^2(y)=f(y)=x \]
+<p>Donc \(f(u)=u\) et \(f(v)=v\).</p>
+<div class="res">\(\operatorname{Mat}_{(k,u,v)}(f)=\begin{pmatrix}0&0&0\\0&1&0\\0&0&1\end{pmatrix}\)</div>
+
+        </div>
     </div>
 
     <!-- ======================= EX 12 ======================= -->
@@ -1173,14 +1238,23 @@ window.MathJax = {
         <div class="res">\(M^2 = I\), donc \(s \circ s = \mathrm{id}\). Comme \(M \neq \pm I\), \(s\) est une <b>symétrie</b>.</div>
 
         <p class="q">Éléments caractéristiques</p>
-        <p class="etape">Étape 1 : le plan fixe \(\operatorname{Ker}(s - \mathrm{id})\)</p>
-        <p>\(M - I = \begin{pmatrix}-1&-2&-1\\0&0&0\\-1&-2&-1\end{pmatrix}\) donne \(x + 2y + z = 0\). Base \((2, -1, 0)\), \((1, 0, -1)\). Contrôle : \(M(2, -1, 0) = (2, -1, 0)\).</p>
-        <p class="etape">Étape 2 : la direction \(\operatorname{Ker}(s + \mathrm{id})\)</p>
-        <p>\(M + I = \begin{pmatrix}1&-2&-1\\0&2&0\\-1&-2&1\end{pmatrix}\) : la ligne 2 donne \(y = 0\), la ligne 1 donne \(x = z\). Direction \(\operatorname{Vect}(1, 0, 1)\). Contrôle : \(M(1, 0, 1) = -(1, 0, 1)\).</p>
-        <p class="etape">Étape 3 : supplémentaires</p>
-        <p>\((1, 0, 1) \notin \mathcal P\), car \(1 + 0 + 1 = 2 \neq 0\) : \(\mathbb R^3 = \mathcal P \oplus \mathcal D\).</p>
-        <div class="res">\(s\) est la <b>symétrie par rapport au plan \(\mathcal P : x + 2y + z = 0\), parallèlement à la droite \(\mathcal D = \operatorname{Vect}(1, 0, 1)\)</b>.</div>
-      </div>
+<div class="rappel"><span class="lab">Rappel · éléments caractéristiques</span>Une symétrie est déterminée par deux sous-espaces supplémentaires : \(F=\operatorname{Ker}(s-\mathrm{id})\), laissé fixe, et \(G=\operatorname{Ker}(s+\mathrm{id})\), renversé.</div>
+<p class="etape">Étape 1 : le sous-espace fixe \(F\). On résout \((M-I)X=0\).</p>
+\[ \begin{cases}-x-2y-z=0\\0=0\\-x-2y-z=0\end{cases}\iff x=-2y-z \]
+\[ (x,y,z)=y(-2,1,0)+z(-1,0,1) \]
+<p>\(F\) est le plan d'équation \(x+2y+z=0\), de dimension 2.</p>
+<p class="etape">Étape 2 : le sous-espace renversé \(G\). On résout \((M+I)X=0\).</p>
+\[ \begin{cases}x-2y-z=0\\2y=0\\-x-2y+z=0\end{cases}\iff\begin{cases}y=0\\x=z\end{cases} \]
+<p>\(G=\operatorname{Vect}\big((1,0,1)\big)\) est une droite, de dimension 1.</p>
+<p class="etape">Étape 3 : \(F\) et \(G\) sont supplémentaires.</p>
+<ul>
+<li>\(\dim F+\dim G=2+1=3\).</li>
+<li>Si \(x\in F\cap G\), alors \(s(x)=x\) et \(s(x)=-x\). Donc \(2x=0\), soit \(x=0\).</li>
+</ul>
+<div class="res">\(s\) est la <b>symétrie par rapport au plan \(F:x+2y+z=0\), parallèlement à la droite \(G=\operatorname{Vect}\big((1,0,1)\big)\)</b>.</div>
+<p>Dans la base \(\big((-2,1,0),(-1,0,1),(1,0,1)\big)\), la matrice de \(s\) est \(\operatorname{diag}(1,1,-1)\).</p>
+
+        </div>
     </div>
 
     <!-- ======================= EX 13 ======================= -->
