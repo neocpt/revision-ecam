@@ -57,7 +57,7 @@ window.MathJax = {
       <div class="memo-item"><b>Trigonalisable</b>\(\iff\chi_A\) scindé (toujours sur \(\mathbb C\))</div>
       <div class="memo-item"><b>Sous-espace caractéristique</b>\(N_\lambda=\ker(A-\lambda I)^{m}\), \(\dim N_\lambda=m\), \(E=\bigoplus N_\lambda\)</div>
       <div class="memo-item"><b>Dunford</b>\(A=\Delta+N\), \(\Delta\) diagonalisable, \(N\) nilpotente, \(\Delta N=N\Delta\) ; unique</div>
-      <div class="memo-item method"><b>Méthode \(X'=AX\)</b>1) \(\chi_A\) ; 2) \(N_\lambda\) et base adaptée \(P\) ; 3) \(B=P^{-1}AP=D+N\) ; 4) \(Y=\exp(tD)\exp(tN)V\) ; 5) \(X=PY\) (pas besoin de \(P^{-1}\))</div>
+      <div class="memo-item method"><b>Méthode \(X'=AX\)</b>1) \(\chi_A\) ; 2) vecteurs propres ; 3) s'il en manque un, \(v_3\) dans \(\ker(A-\lambda I)^2\) ; 4) \(T=P^{-1}AP\) colonne par colonne ; 5) \(Y=P^{-1}X\), donc \(Y'=TY\), de bas en haut ; 6) \(X=PY\) (pas besoin de \(P^{-1}\))</div>
       <div class="memo-item"><b>Ordre 2</b>\(x''+px'+qx=0\) : \(y=x'\), \(A=\begin{pmatrix}0&1\\-q&-p\end{pmatrix}\), \(\chi=X^2+pX+q\)</div>
       <div class="memo-item"><b>Solutions ordre 2</b>racines réelles distinctes : \(\alpha e^{\lambda_1t}+\beta e^{\lambda_2t}\) ; double : \((\alpha t+\beta)e^{\lambda t}\) ; complexes \(a\pm ib\) : \(e^{at}(\alpha\cos bt+\beta\sin bt)\)</div>
       <div class="memo-item"><b>Ordre \(n\)</b>racine \(\lambda\) de multiplicité \(m\) : \(P(t)e^{\lambda t}\) avec \(\deg P&lt;m\)</div>
@@ -116,7 +116,7 @@ window.MathJax = {
         <p class="etape">Étape 2 : vecteur propre. \(A-2I=\begin{pmatrix}1&1\\-1&-1\end{pmatrix}\), donc \(x+y=0\) et \(V=(1,-1)\).</p>
         <p class="etape">Étape 3 : proposition 1.</p>
         <div class="res">\(X(t)=e^{2t}\begin{pmatrix}1\\-1\end{pmatrix}\) est solution. Vérification : \(X'=2e^{2t}(1,-1)\) et \(AX=e^{2t}(3-1,\,-1-1)=e^{2t}(2,-2)\).</div>
-        <div class="warnbox"><span class="lab">Piège</span> \(A\) n'est pas diagonalisable (\(\dim E_2=1<2\)) : le théorème 1 ne s'applique pas, on ne trouve qu'<b>une</b> solution. La seconde se cherche avec le bloc de Jordan (\(te^{2t}\)).</div>
+        <div class="warnbox"><span class="lab">Piège</span> \(A\) n'est pas diagonalisable (\(\dim E_2=1<2\)) : le théorème 1 ne s'applique pas, on ne trouve qu'<b>une</b> solution. Les autres se trouvent en trigonalisant \(A\) (TD7, exercice 1) : il apparaît un terme en \(te^{2t}\).</div>
       </div>
     </div>
 
@@ -124,21 +124,24 @@ window.MathJax = {
       <div class="exo-head"><span>Exemple 4 — \(X'=AX\), \(X(0)=(1,2,3)\)</span><span class="diff">♦♦◊</span></div>
       <div class="exo-body">
         <p class="enonce">\(A=\begin{pmatrix}1&4&-4\\3&2&-4\\3&-3&1\end{pmatrix}\), \(X_0=\begin{pmatrix}1\\2\\3\end{pmatrix}\).</p>
-        <p class="etape">Étape 1 : valeurs propres.</p>
-        \[ \chi_A(X)=-(X-5)(X-1)(X+2) \]
-        <div class="res">Contrôle : \(\mathrm{tr}A=1+2+1=4=5+1-2\).</div>
-        <p class="etape">Étape 2 : vecteurs propres (trois valeurs propres distinctes, donc diagonalisable).</p>
-        <ul>
-          <li>\(\lambda=5\) : \(V_5=(1,1,0)\) (\(AV_5=(5,5,0)\)).</li>
-          <li>\(\lambda=1\) : \(V_1=(1,1,1)\) (\(AV_1=(1,1,1)\)).</li>
-          <li>\(\lambda=-2\) : \(V_{-2}=(0,1,1)\) (\(AV_{-2}=(0,-2,-2)\)).</li>
-        </ul>
-        <p class="etape">Étape 3 : solution générale (théorème 1).</p>
-        \[ X(t)=k_1e^{5t}\begin{pmatrix}1\\1\\0\end{pmatrix}+k_2e^{t}\begin{pmatrix}1\\1\\1\end{pmatrix}+k_3e^{-2t}\begin{pmatrix}0\\1\\1\end{pmatrix} \]
-        <p class="etape">Étape 4 : condition initiale. \(X(0)=(1,2,3)\) donne le système</p>
-        \[ k_1+k_2=1,\qquad k_1+k_2+k_3=2,\qquad k_2+k_3=3 \]
-        <p>La 2ᵉ ligne moins la 1ʳᵉ donne \(k_3=1\). La 3ᵉ donne \(k_2=2\), puis \(k_1=-1\).</p>
-        <div class="res">\(X(t)=\begin{pmatrix}2e^{t}-e^{5t}\\e^{-2t}+2e^{t}-e^{5t}\\e^{-2t}+2e^{t}\end{pmatrix}\). Contrôle : \(X(0)=(1,2,3)\).</div>
+        <p class="etape">Étape 1 : polynôme caractéristique.</p>
+<p>On fait \(C_1\leftarrow C_1+C_2\) : la colonne 1 devient \((5-\lambda,\;5-\lambda,\;0)\), on factorise.</p>
+\[ \chi_A(\lambda)=\begin{vmatrix}1-\lambda&4&-4\\3&2-\lambda&-4\\3&-3&1-\lambda\end{vmatrix}=(5-\lambda)\begin{vmatrix}1&4&-4\\1&2-\lambda&-4\\0&-3&1-\lambda\end{vmatrix} \]
+<p>Puis \(L_2\leftarrow L_2-L_1\), et on développe selon la colonne 1.</p>
+\[ \chi_A(\lambda)=(5-\lambda)\begin{vmatrix}1&4&-4\\0&-2-\lambda&0\\0&-3&1-\lambda\end{vmatrix}=(5-\lambda)(-2-\lambda)(1-\lambda) \]
+<div class="res">Valeurs propres : \(5\), \(1\) et \(-2\). Elles sont distinctes, donc \(A\) est diagonalisable.</div>
+<p class="etape">Étape 2 : vecteurs propres.</p>
+<p>Pour \(\lambda=5\) :</p>
+\[ \begin{cases}-4x+4y-4z=0\\3x-3y-4z=0\\3x-3y-4z=0\end{cases}\iff\begin{cases}x=y\\z=0\end{cases}\qquad v_1=\begin{pmatrix}1\\1\\0\end{pmatrix} \]
+<p>Pour \(\lambda=1\) :</p>
+\[ \begin{cases}4y-4z=0\\3x+y-4z=0\\3x-3y=0\end{cases}\iff x=y=z\qquad v_2=\begin{pmatrix}1\\1\\1\end{pmatrix} \]
+<p>Pour \(\lambda=-2\) :</p>
+\[ \begin{cases}3x+4y-4z=0\\3x+4y-4z=0\\3x-3y+3z=0\end{cases}\iff\begin{cases}x=0\\y=z\end{cases}\qquad v_3=\begin{pmatrix}0\\1\\1\end{pmatrix} \]
+<p class="etape">Étape 3 : solution générale (théorème 1).</p>
+\[ X(t)=\alpha e^{5t}\begin{pmatrix}1\\1\\0\end{pmatrix}+\beta e^{t}\begin{pmatrix}1\\1\\1\end{pmatrix}+\gamma e^{-2t}\begin{pmatrix}0\\1\\1\end{pmatrix} \]
+<p class="etape">Étape 4 : condition initiale \(X(0)=(1,2,3)\).</p>
+\[ \begin{cases}\alpha+\beta=1\\\alpha+\beta+\gamma=2\\\beta+\gamma=3\end{cases}\iff\begin{cases}\gamma=1\\\beta=2\\\alpha=-1\end{cases} \]
+<div class="res">\[ X(t)=\begin{pmatrix}2e^{t}-e^{5t}\\e^{-2t}+2e^{t}-e^{5t}\\e^{-2t}+2e^{t}\end{pmatrix} \]</div>
       </div>
     </div>
 
@@ -147,20 +150,26 @@ window.MathJax = {
       <div class="exo-body">
         <p class="enonce">\(A=\begin{pmatrix}1&4&-2\\0&6&-3\\-1&4&0\end{pmatrix}\). Justifier que \(A\) est trigonalisable sur \(\mathbb R\) et trouver \(P\) telle que \(P^{-1}AP\) soit triangulaire supérieure.</p>
         <p class="etape">Étape 1 : polynôme caractéristique.</p>
-        \[ \chi_A(X)=-(X-3)(X-2)^2 \]
-        <div class="res">Contrôle : \(\mathrm{tr}A=7=3+2+2\). Le polynôme est scindé sur \(\mathbb R\), donc \(A\) est trigonalisable sur \(\mathbb R\) (théorème 2).</div>
-        <p class="etape">Étape 2 : vecteurs propres.</p>
-        <ul>
-          <li>\(\lambda=3\) : \(V_3=(1,1,1)\) (\(AV_3=(3,3,3)\)).</li>
-          <li>\(\lambda=2\) : \(A-2I=\begin{pmatrix}-1&4&-2\\0&4&-3\\-1&4&-2\end{pmatrix}\), de rang 2, donc \(\dim E_2=1\). \(V_2=(4,3,4)\) (vérif. : \(4y=3z\) et \(-x+4y-2z=0\)).</li>
-        </ul>
-        <p class="etape">Étape 3 : chercher \(w\) tel que \((A-2I)w=V_2\) (vecteur de \(N_2=\ker(A-2I)^2\) hors de \(E_2\)). Le système</p>
-        \[ -x+4y-2z=4,\qquad 4y-3z=3 \]
-        <p>Avec \(y=3\), \(z=3\) : \(12-9=3\) ✓ et \(-x+12-6=4\) donne \(x=2\). Donc \(w=(2,3,3)\) et \(Aw=2w+V_2\).</p>
-        <p class="etape">Étape 4 : matrice de passage dans l'ordre \((V_2,w,V_3)\).</p>
-        \[ P=\begin{pmatrix}4&2&1\\3&3&1\\4&3&1\end{pmatrix},\qquad \det P=-1\neq0 \]
-        <p class="etape">Étape 5 : lecture. Les images des vecteurs de base sont \(AV_2=2V_2\), \(Aw=V_2+2w\), \(AV_3=3V_3\).</p>
-        <div class="res">\(P^{-1}AP=\begin{pmatrix}2&1&0\\0&2&0\\0&0&3\end{pmatrix}\) (triangulaire supérieure ; le bloc \(\begin{pmatrix}2&1\\0&2\end{pmatrix}\) est le bloc de Jordan de la valeur propre double).</div>
+<p>On fait \(L_3\leftarrow L_3-L_1\) : la ligne 3 devient \((\lambda-2,\;0,\;2-\lambda)\), on factorise \((2-\lambda)\).</p>
+\[ \chi_A(\lambda)=(2-\lambda)\begin{vmatrix}1-\lambda&4&-2\\0&6-\lambda&-3\\-1&0&1\end{vmatrix} \]
+<p>Puis \(C_1\leftarrow C_1+C_3\) : la ligne 3 devient \((0,0,1)\). On développe selon elle.</p>
+\[ \chi_A(\lambda)=(2-\lambda)\begin{vmatrix}-1-\lambda&4\\-3&6-\lambda\end{vmatrix}=(2-\lambda)(\lambda^2-5\lambda+6) \]
+<div class="res">\(\chi_A(\lambda)=(3-\lambda)(\lambda-2)^2\). Valeurs propres : \(3\) (m.a. = 1) et \(2\) (m.a. = 2). Le polynôme est scindé sur \(\mathbb R\), donc \(A\) est trigonalisable sur \(\mathbb R\) (théorème 2).</div>
+<p class="etape">Étape 2 : vecteurs propres.</p>
+<p>Pour \(\lambda=3\) :</p>
+\[ \begin{cases}-2x+4y-2z=0\\3y-3z=0\\-x+4y-3z=0\end{cases}\iff x=y=z\qquad v_1=\begin{pmatrix}1\\1\\1\end{pmatrix} \]
+<p>Pour \(\lambda=2\) :</p>
+\[ \begin{cases}-x+4y-2z=0\\4y-3z=0\\-x+4y-2z=0\end{cases}\iff\begin{cases}y=\tfrac34z\\x=z\end{cases}\qquad v_2=\begin{pmatrix}4\\3\\4\end{pmatrix} \]
+<p>\(\dim E_2=1<2\) : \(A\) n'est pas diagonalisable, il manque un vecteur.</p>
+<p class="etape">Étape 3 : le vecteur manquant, pris dans \(\ker(A-2I)^2\).</p>
+\[ (A-2I)^2=\begin{pmatrix}3&4&-6\\3&4&-6\\3&4&-6\end{pmatrix}\qquad (A-2I)^2X=0\iff 3x+4y-6z=0 \]
+<p>On choisit le vecteur le plus simple, non propre : \(v_3=\begin{pmatrix}2\\0\\1\end{pmatrix}\).</p>
+\[ P=\begin{pmatrix}1&4&2\\1&3&0\\1&4&1\end{pmatrix},\qquad \det P=1\neq0 \]
+<p class="etape">Étape 4 : écrire \(T\) colonne par colonne.</p>
+<p>\(Av_1=3v_1\) et \(Av_2=2v_2\). Pour la colonne 3 :</p>
+\[ Av_3=\begin{pmatrix}0\\-3\\-2\end{pmatrix}=av_1+bv_2+cv_3\iff\begin{cases}a+4b+2c=0\\a+3b=-3\\a+4b+c=-2\end{cases}\iff\begin{cases}a=0\\b=-1\\c=2\end{cases} \]
+<div class="res">\[ T=P^{-1}AP=\begin{pmatrix}3&0&0\\0&2&-1\\0&0&2\end{pmatrix} \]</div>
+<p>Contrôle : la diagonale de \(T\) contient les valeurs propres, et \(\mathrm{tr}T=7=\mathrm{tr}A\). Un autre choix de \(v_3\) donne un autre coefficient à la place de \(-1\) : c'est juste aussi.</p>
       </div>
     </div>
 
@@ -189,7 +198,10 @@ window.MathJax = {
       <div class="exo-head"><span>Exemple 12 — Calcul de \(\exp(A)\)</span><span class="diff">♦♦◊</span></div>
       <div class="exo-body">
         <p class="enonce">\(A=\begin{pmatrix}1&1&0\\0&2&-1\\-1&1&3\end{pmatrix}\). Calculer \(\exp(A)\).</p>
-        <p class="etape">Étape 1 : \(\chi_A(X)=(2-X)^3\) (trace \(6=3\times2\) ; développement). Une seule valeur propre : \(2\).</p>
+        <p class="etape">Étape 1 : polynôme caractéristique, en développant selon la colonne 1.</p>
+        \[ \chi_A(\lambda)=(1-\lambda)\begin{vmatrix}2-\lambda&-1\\1&3-\lambda\end{vmatrix}-1\begin{vmatrix}1&0\\2-\lambda&-1\end{vmatrix} \]
+        \[ \chi_A(\lambda)=(1-\lambda)(\lambda^2-5\lambda+7)+1=-\lambda^3+6\lambda^2-12\lambda+8=(2-\lambda)^3 \]
+        <p>Une seule valeur propre : \(2\), de multiplicité 3.</p>
         <p class="etape">Étape 2 : Dunford. Comme il n'y a qu'une valeur propre, \(N_2=\mathbb R^3\) et \(\Delta=2I\) (diagonale, commute avec tout). Donc</p>
         \[ N=A-2I=\begin{pmatrix}-1&1&0\\0&0&-1\\-1&1&1\end{pmatrix} \]
         <p class="etape">Étape 3 : \(N\) est nilpotente.</p>
@@ -205,20 +217,44 @@ window.MathJax = {
       <div class="exo-head"><span>Exemple 13 — Résoudre un système avec condition initiale</span><span class="diff">♦♦♦</span></div>
       <div class="exo-body">
         <p class="enonce">\(x_1'=x_1-3x_3\), \(x_2'=x_1-x_2-6x_3\), \(x_3'=-x_1+2x_2+5x_3\), avec \(x_1(0)=1\), \(x_2(0)=1\), \(x_3(0)=0\).</p>
-        <p class="etape">Étape 1 : matrice et polynôme caractéristique.</p>
-        \[ A=\begin{pmatrix}1&0&-3\\1&-1&-6\\-1&2&5\end{pmatrix},\qquad \chi_A(X)=-(X-1)(X-2)^2 \]
-        <p class="etape">Étape 2 : sous-espaces.</p>
-        <ul>
-          <li>\(E_1\) : \(V_1=(2,1,0)\) (\(AV_1=(2,1,0)\)).</li>
-          <li>\(E_2\) : \(A-2I=\begin{pmatrix}-1&0&-3\\1&-3&-6\\-1&2&3\end{pmatrix}\) est de rang 2, \(\dim E_2=1<2\) : \(A\) non diagonalisable. \(V_2=(-3,-3,1)\).</li>
-          <li>On cherche \(w\) avec \((A-2I)w=V_2\) : \(x=3-3z\), \(y=2-3z\). Avec \(z=0\), \(w=(3,2,0)\) et \(Aw=2w+V_2\).</li>
-        </ul>
-        <p class="etape">Étape 3 : forme des solutions. La base \((V_1,V_2,w)\) donne \(B=\begin{pmatrix}1&0&0\\0&2&1\\0&0&2\end{pmatrix}=D+N\) avec \(\exp(tN)=I+tN\).</p>
-        \[ X(t)=c_1e^{t}V_1+c_2e^{2t}V_2+c_3e^{2t}\,(tV_2+w) \]
-        <p class="etape">Étape 4 : condition initiale. \(c_1(2,1,0)+c_2(-3,-3,1)+c_3(3,2,0)=(1,1,0)\).</p>
-        \[ z:\ c_2=0,\qquad x:\ 2c_1+3c_3=1,\qquad y:\ c_1+2c_3=1 \]
-        <p>On tire \(c_1=1-2c_3\), donc \(2-4c_3+3c_3=1\), soit \(c_3=1\) et \(c_1=-1\).</p>
-        <div class="res">\(x_1(t)=(3-3t)e^{2t}-2e^{t}\), \(x_2(t)=(2-3t)e^{2t}-e^{t}\), \(x_3(t)=t\,e^{2t}\). Contrôle : \(X(0)=(1,1,0)\) et le système est vérifié.</div>
+        <p class="etape">Étape 1 : écriture matricielle \(X'=AX\).</p>
+\[ A=\begin{pmatrix}1&0&-3\\1&-1&-6\\-1&2&5\end{pmatrix} \]
+<p class="etape">Étape 2 : polynôme caractéristique, en développant selon la ligne 1.</p>
+\[ \chi_A(\lambda)=(1-\lambda)\begin{vmatrix}-1-\lambda&-6\\2&5-\lambda\end{vmatrix}-3\begin{vmatrix}1&-1-\lambda\\-1&2\end{vmatrix} \]
+\[ \chi_A(\lambda)=(1-\lambda)(\lambda^2-4\lambda+7)-3(1-\lambda)=(1-\lambda)(\lambda^2-4\lambda+4) \]
+<div class="res">\(\chi_A(\lambda)=(1-\lambda)(\lambda-2)^2\). Valeurs propres : \(1\) (m.a. = 1) et \(2\) (m.a. = 2).</div>
+<p class="etape">Étape 3 : vecteurs propres.</p>
+<p>Pour \(\lambda=1\) :</p>
+\[ \begin{cases}-3z=0\\x-2y-6z=0\\-x+2y+4z=0\end{cases}\iff\begin{cases}z=0\\x=2y\end{cases}\qquad v_1=\begin{pmatrix}2\\1\\0\end{pmatrix} \]
+<p>Pour \(\lambda=2\) :</p>
+\[ \begin{cases}-x-3z=0\\x-3y-6z=0\\-x+2y+3z=0\end{cases}\iff\begin{cases}x=-3z\\y=-3z\end{cases}\qquad v_2=\begin{pmatrix}-3\\-3\\1\end{pmatrix} \]
+<div class="res">\(\dim E_2=1<2\) : \(A\) n'est pas diagonalisable. \(\chi_A\) est scindé, donc on trigonalise.</div>
+<p class="etape">Étape 4 : le vecteur manquant, pris dans \(\ker(A-2I)^2\).</p>
+\[ (A-2I)^2=\begin{pmatrix}4&-6&-6\\2&-3&-3\\0&0&0\end{pmatrix}\qquad (A-2I)^2X=0\iff 2x-3y-3z=0 \]
+<p>On choisit un vecteur simple, non propre : \(v_3=\begin{pmatrix}3\\2\\0\end{pmatrix}\).</p>
+\[ P=\begin{pmatrix}2&-3&3\\1&-3&2\\0&1&0\end{pmatrix},\qquad\det P=-1\neq0 \]
+<p class="etape">Étape 5 : écrire \(T\) colonne par colonne.</p>
+<p>\(Av_1=v_1\) et \(Av_2=2v_2\). Pour la colonne 3 :</p>
+\[ Av_3=\begin{pmatrix}3\\1\\1\end{pmatrix}=av_1+bv_2+cv_3\iff\begin{cases}2a-3b+3c=3\\a-3b+2c=1\\b=1\end{cases}\iff\begin{cases}a=0\\b=1\\c=2\end{cases} \]
+\[ T=\begin{pmatrix}1&0&0\\0&2&1\\0&0&2\end{pmatrix} \]
+<p class="etape">Étape 6 : changement de variable.</p>
+\[ \begin{aligned}X'&=AX\\X'&=PTP^{-1}X\\P^{-1}X'&=TP^{-1}X\end{aligned} \]
+<p>En posant \(Y=P^{-1}X\), on obtient \(Y'=TY\) :</p>
+\[ \begin{cases}y_1'=y_1\\y_2'=2y_2+y_3\\y_3'=2y_3\end{cases} \]
+<p class="etape">Étape 7 : résoudre en partant du bas.</p>
+\[ y_3=\gamma e^{2t}\qquad\text{et}\qquad y_1=\alpha e^{t} \]
+<p>La ligne 2 devient \(y_2'-2y_2=\gamma e^{2t}\). On fait une variation de la constante.</p>
+<ul><li>Homogène : \(y_2'-2y_2=0\) donne \(y_{2h}=\beta e^{2t}\).</li><li>Particulière : on cherche \(y_{2p}=\beta (t)\,e^{2t}\), donc \(y_{2p}'=\beta '(t)e^{2t}+2\beta (t)e^{2t}\).</li></ul>
+<p>On remplace, les termes \(2\beta (t)e^{2t}\) se simplifient :</p>
+\[ \beta '(t)e^{2t}=\gamma e^{2t}\;\Rightarrow\;\beta '(t)=\gamma \;\Rightarrow\;\beta (t)=\gamma t \]
+
+\[ y_2=(\beta+\gamma t)e^{2t} \]
+<p class="etape">Étape 8 : retour à \(X=PY\).</p>
+\[ \begin{cases}x_1=2\alpha e^{t}+(-3\beta-3\gamma t+3\gamma)e^{2t}\\x_2=\alpha e^{t}+(-3\beta-3\gamma t+2\gamma)e^{2t}\\x_3=(\beta+\gamma t)e^{2t}\end{cases} \]
+<p class="etape">Étape 9 : conditions initiales \(X(0)=(1,1,0)\).</p>
+\[ \begin{cases}2\alpha-3\beta+3\gamma=1\\\alpha-3\beta+2\gamma=1\\\beta=0\end{cases}\iff\begin{cases}\beta=0\\\gamma=1\\\alpha=-1\end{cases} \]
+<div class="res">\[ \begin{cases}x_1(t)=-2e^{t}+(3-3t)e^{2t}\\x_2(t)=-e^{t}+(2-3t)e^{2t}\\x_3(t)=te^{2t}\end{cases} \]</div>
+<p>Contrôle : en \(t=0\) on trouve \((1,1,0)\), et \(x_1'(0)=-2-3+6=1\), comme \(x_1(0)-3x_3(0)=1\).</p>
       </div>
     </div>
 
@@ -259,17 +295,46 @@ window.MathJax = {
       <div class="exo-body">
         <p class="enonce">Résoudre dans \(\mathbb R\) : \(x'=2x-y+2z\), \(y'=10x-5y+7z\), \(z'=4x-2y+2z\).</p>
         <p class="q">Résolution de \(X'=AX\)</p>
-        <p class="etape">Étape 1 : matrice et polynôme caractéristique.</p>
-        \[ A=\begin{pmatrix}2&-1&2\\10&-5&7\\4&-2&2\end{pmatrix},\qquad \chi_A(X)=-X^2(X+1) \]
-        <div class="res">Contrôle : \(\mathrm{tr}A=-1=0+0-1\) ; \(\det A=0\).</div>
-        <p class="etape">Étape 2 : sous-espaces propres.</p>
-        <ul>
-          <li>\(\lambda=-1\) : \(V_{-1}=(-1,1,2)\) (\(AV=(1,-1,-2)\)).</li>
-          <li>\(\lambda=0\) : \(AX=0\). On résout \(2x-y+2z=0\) et \(10x-5y+7z=0\) : la 2ᵉ moins 5 fois la 1ʳᵉ donne \(-3z=0\), donc \(z=0\) et \(y=2x\). \(V_0=(1,2,0)\), \(\dim E_0=1<2\) : <b>non diagonalisable</b>.</li>
-        </ul>
-        <p class="etape">Étape 3 : vecteur de la chaîne de Jordan. On cherche \(w\) avec \(Aw=V_0\) : le vecteur \(w=(-\tfrac12,0,1)\) convient (\(Aw=(-1+2,\,-5+7,\,-2+2)=(1,2,0)\)).</p>
-        <p class="etape">Étape 4 : dans la base \((V_{-1},V_0,w)\), \(A\) s'écrit \(\mathrm{diag}(-1)\oplus\begin{pmatrix}0&1\\0&0\end{pmatrix}\). Les solutions sont \(e^{-t}V_{-1}\), \(V_0\), \(tV_0+w\) (vérification : \((tV_0+w)'=V_0\) et \(A(tV_0+w)=tAV_0+Aw=V_0\)).</p>
-        <div class="res">\(\begin{aligned}x(t)&=-c_1e^{-t}+c_2+c_3\left(t-\tfrac12\right)\\y(t)&=c_1e^{-t}+2c_2+2c_3t\\z(t)&=2c_1e^{-t}+c_3\end{aligned}\), \((c_1,c_2,c_3)\in\mathbb R^3\).</div>
+<p class="etape">Étape 1 : écriture matricielle.</p>
+\[ X'(t)=A\,X(t)\quad\text{avec}\quad A=\begin{pmatrix}2&-1&2\\10&-5&7\\4&-2&2\end{pmatrix} \]
+<p class="etape">Étape 2 : polynôme caractéristique.</p>
+\[ \chi_A(\lambda)=\begin{vmatrix}2-\lambda&-1&2\\10&-5-\lambda&7\\4&-2&2-\lambda\end{vmatrix} \]
+<p>On fait \(C_1\leftarrow C_1+2C_2\) : la colonne 1 devient \((-\lambda,\;-2\lambda,\;0)\), on factorise \((-\lambda)\).</p>
+\[ \chi_A(\lambda)=-\lambda\begin{vmatrix}1&-1&2\\2&-5-\lambda&7\\0&-2&2-\lambda\end{vmatrix} \]
+<p>Puis \(L_2\leftarrow L_2-2L_1\), et on développe selon la colonne 1.</p>
+\[ \chi_A(\lambda)=-\lambda\begin{vmatrix}1&-1&2\\0&-3-\lambda&3\\0&-2&2-\lambda\end{vmatrix}=-\lambda\big[(-3-\lambda)(2-\lambda)+6\big] \]
+\[ \chi_A(\lambda)=-\lambda(\lambda^2+\lambda)=-\lambda^2(\lambda+1) \]
+<div class="res">Valeurs propres : \(\lambda_1=-1\) (m.a. = 1) et \(\lambda_2=0\) (m.a. = 2).</div>
+<p class="etape">Étape 3 : vecteurs propres.</p>
+<p>Pour \(\lambda_1=-1\), on résout \(AX=-X\) :</p>
+\[ \begin{cases}3x-y+2z=0\\10x-4y+7z=0\\4x-2y+3z=0\end{cases}\iff\begin{cases}y=-x\\z=-2x\end{cases}\qquad v_1=\begin{pmatrix}1\\-1\\-2\end{pmatrix} \]
+<p>Pour \(\lambda_2=0\), on résout \(AX=0\) :</p>
+\[ \begin{cases}2x-y+2z=0\\10x-5y+7z=0\\4x-2y+2z=0\end{cases}\iff\begin{cases}y=2x\\z=0\end{cases}\qquad v_2=\begin{pmatrix}1\\2\\0\end{pmatrix} \]
+<div class="res">\(\dim E_0=1\) mais m.a. = 2 : \(A\) n'est <b>pas diagonalisable</b>. \(\chi_A\) est scindé, donc on la rend triangulaire.</div>
+<p class="etape">Étape 4 : compléter en une base.</p>
+<p>On complète \((v_1,v_2)\) par un vecteur simple, \(v_3=\begin{pmatrix}0\\0\\1\end{pmatrix}\). En effet, si \(av_1+bv_2=v_3\) :</p>
+\[ \begin{cases}a+b=0\\-a+2b=0\\-2a=1\end{cases} \]
+<p>Les deux premières lignes donnent \(a=b=0\), la troisième \(a=-\tfrac12\) : contradiction. Donc \(\mathcal B=(v_1,v_2,v_3)\) est une base de \(\mathbb R^3\).</p>
+<p class="etape">Étape 5 : écrire \(A\) dans la base \(\mathcal B\).</p>
+<div class="rappel"><span class="lab">Rappel · matrice dans une base</span>La \(j\)-ième colonne de \(T\) contient les coordonnées de \(Av_j\) dans la base \(\mathcal B\).</div>
+<p>Colonnes 1 et 2 : \(Av_1=-v_1\) et \(Av_2=0\). Pour la colonne 3 :</p>
+\[ Av_3=\begin{pmatrix}2\\7\\2\end{pmatrix}=av_1+bv_2+cv_3\iff\begin{cases}2=a+b\\7=-a+2b\\2=-2a+c\end{cases}\iff\begin{cases}a=-1\\b=3\\c=0\end{cases} \]
+<div class="res">\[ T=\begin{pmatrix}-1&0&-1\\0&0&3\\0&0&0\end{pmatrix}\qquad P=\begin{pmatrix}1&1&0\\-1&2&0\\-2&0&1\end{pmatrix} \]</div>
+<p class="etape">Étape 6 : changement de variable.</p>
+\[ \begin{aligned}X'&=AX\\X'&=PTP^{-1}X\\P^{-1}X'&=TP^{-1}X\end{aligned} \]
+<p>En posant \(Y=P^{-1}X\), on obtient \(Y'=TY\) :</p>
+\[ \begin{cases}y_1'=-y_1-y_3\\y_2'=3y_3\\y_3'=0\end{cases} \]
+<p class="etape">Étape 7 : résoudre en partant du bas.</p>
+\[ y_3'=0\;\Rightarrow\;y_3=\gamma \]
+\[ y_2'=3\gamma\;\Rightarrow\;y_2=3\gamma t+\beta \]
+<p>Il reste \(y_1'+y_1=-\gamma\).</p>
+<ul><li>Homogène : \(y_1'+y_1=0\) donne \(\alpha e^{-t}\).</li><li>Particulière constante \(y_p=K\) : \(0+K=-\gamma\), donc \(y_p=-\gamma\).</li></ul>
+\[ y_1=\alpha e^{-t}-\gamma \]
+<p class="etape">Étape 8 : retour à \(X\).</p>
+<p>\(Y=P^{-1}X\) donc \(X=PY\). Pas besoin de calculer \(P^{-1}\).</p>
+\[ \begin{pmatrix}x\\y\\z\end{pmatrix}=\begin{pmatrix}1&1&0\\-1&2&0\\-2&0&1\end{pmatrix}\begin{pmatrix}\alpha e^{-t}-\gamma\\3\gamma t+\beta\\\gamma\end{pmatrix} \]
+<div class="res">\[ \begin{cases}x(t)=\alpha e^{-t}+3\gamma t+\beta-\gamma\\y(t)=-\alpha e^{-t}+6\gamma t+2\beta+\gamma\\z(t)=-2\alpha e^{-t}+3\gamma\end{cases}\qquad(\alpha,\beta,\gamma)\in\mathbb R^3 \]</div>
+<p>Contrôle sur la 1ʳᵉ équation : \(x'=-\alpha e^{-t}+3\gamma\), et \(2x-y+2z=(2+1-4)\alpha e^{-t}+(-2-1+6)\gamma=-\alpha e^{-t}+3\gamma\).</p>
       </div>
     </div>
 
@@ -278,25 +343,39 @@ window.MathJax = {
       <div class="exo-body">
         <p class="enonce">Résoudre : \(x'=2x+z+1\), \(y'=2y-z\), \(z'=x-y+z\), avec \(x(0)=1\), \(y(0)=1\), \(z(0)=0\).</p>
         <p class="q">Résolution de \(X'=AX+B\)</p>
-        <p class="etape">Étape 1 : écriture \(X'=AX+B\) avec \(A=\begin{pmatrix}2&0&1\\0&2&-1\\1&-1&1\end{pmatrix}\) et \(B=\begin{pmatrix}1\\0\\0\end{pmatrix}\).</p>
-        <p class="etape">Étape 2 : valeurs propres. \(\chi_A(X)=-X(X-2)(X-3)\) : trois valeurs propres distinctes, \(A\) est diagonalisable.</p>
-        <ul>
-          <li>\(\lambda=0\) : \(W_0=(-1,1,2)\) (\(AW_0=(0,0,0)\)).</li>
-          <li>\(\lambda=2\) : \(W_2=(1,1,0)\) (\(AW_2=(2,2,0)\)).</li>
-          <li>\(\lambda=3\) : \(W_3=(1,-1,1)\) (\(AW_3=(3,-3,3)\)).</li>
-        </ul>
-        <div class="warnbox"><span class="lab">Piège</span> \(0\) est valeur propre : \(A\) n'est pas inversible. On ne peut pas chercher la solution particulière constante \(-A^{-1}B\). On change de base plutôt.</div>
-        <p class="etape">Étape 3 : on décompose \(X=u_0W_0+u_2W_2+u_3W_3\) et \(B=\beta_0W_0+\beta_2W_2+\beta_3W_3\). Résolution de \(B=(1,0,0)\) :</p>
-        \[ -\beta_0+\beta_2+\beta_3=1,\qquad \beta_0+\beta_2-\beta_3=0,\qquad 2\beta_0+\beta_3=0 \]
-        <p>Avec \(\beta_3=-2\beta_0\) : \(\beta_2=1+3\beta_0\), puis \(\beta_0+1+3\beta_0+2\beta_0=0\) donne \(\beta_0=-\tfrac16\), \(\beta_2=\tfrac12\), \(\beta_3=\tfrac13\).</p>
-        <p class="etape">Étape 4 : le système se découple en trois équations scalaires.</p>
-        \[ u_0'=-\tfrac16,\qquad u_2'=2u_2+\tfrac12,\qquad u_3'=3u_3+\tfrac13 \]
-        \[ u_0=-\tfrac t6+k_0,\qquad u_2=k_2e^{2t}-\tfrac14,\qquad u_3=k_3e^{3t}-\tfrac19 \]
-        <p class="etape">Étape 5 : conditions initiales \(X(0)=(1,1,0)\). On pose \(p=k_2-\tfrac14\), \(q=k_3-\tfrac19\) :</p>
-        \[ -k_0+p+q=1,\qquad k_0+p-q=1,\qquad 2k_0+q=0 \]
-        <p>La somme des deux premières donne \(p=1\) ; alors \(q=-2k_0\) et \(-k_0+1-2k_0=1\), soit \(k_0=0\), \(q=0\). Donc \(k_2=\tfrac54\) et \(k_3=\tfrac19\).</p>
-        <div class="res">\(\begin{aligned}x(t)&=\tfrac t6+\tfrac54e^{2t}-\tfrac14+\tfrac19e^{3t}-\tfrac19\\y(t)&=-\tfrac t6+\tfrac54e^{2t}-\tfrac14-\tfrac19e^{3t}+\tfrac19\\z(t)&=-\tfrac t3+\tfrac19e^{3t}-\tfrac19\end{aligned}\)</div>
-        <p class="etape">Étape 6 : contrôles. \(x(0)=0+1+0=1\), \(y(0)=1\), \(z(0)=0\). Dérivées en 0 : \(X'(0)=AX_0+B=(2,2,0)+(1,0,0)=(3,2,0)\) ; la formule donne \(x'(0)=\tfrac16+\tfrac52+\tfrac13=3\), \(y'(0)=-\tfrac16+\tfrac52-\tfrac13=2\), \(z'(0)=-\tfrac13+\tfrac13=0\).</p>
+<p class="etape">Étape 1 : écriture matricielle.</p>
+\[ X'=AX+B\quad\text{avec}\quad A=\begin{pmatrix}2&0&1\\0&2&-1\\1&-1&1\end{pmatrix},\quad B=\begin{pmatrix}1\\0\\0\end{pmatrix} \]
+<p class="etape">Étape 2 : polynôme caractéristique, en développant selon la ligne 1.</p>
+\[ \chi_A(\lambda)=(2-\lambda)\begin{vmatrix}2-\lambda&-1\\-1&1-\lambda\end{vmatrix}+1\begin{vmatrix}0&2-\lambda\\1&-1\end{vmatrix} \]
+\[ \chi_A(\lambda)=(2-\lambda)\big[(2-\lambda)(1-\lambda)-1\big]-(2-\lambda)=(2-\lambda)(\lambda^2-3\lambda) \]
+<div class="res">\(\chi_A(\lambda)=(2-\lambda)\,\lambda\,(\lambda-3)\). Valeurs propres \(0\), \(2\), \(3\) distinctes : \(A\) est diagonalisable.</div>
+<p class="etape">Étape 3 : vecteurs propres.</p>
+<p>Pour \(\lambda=0\) :</p>
+\[ \begin{cases}2x+z=0\\2y-z=0\\x-y+z=0\end{cases}\iff\begin{cases}z=-2x\\y=-x\end{cases}\qquad v_1=\begin{pmatrix}-1\\1\\2\end{pmatrix} \]
+<p>Pour \(\lambda=2\) :</p>
+\[ \begin{cases}z=0\\-z=0\\x-y-z=0\end{cases}\iff\begin{cases}z=0\\x=y\end{cases}\qquad v_2=\begin{pmatrix}1\\1\\0\end{pmatrix} \]
+<p>Pour \(\lambda=3\) :</p>
+\[ \begin{cases}-x+z=0\\-y-z=0\\x-y-2z=0\end{cases}\iff\begin{cases}z=x\\y=-x\end{cases}\qquad v_3=\begin{pmatrix}1\\-1\\1\end{pmatrix} \]
+<p class="etape">Étape 4 : matrice de passage et son inverse.</p>
+\[ P=\begin{pmatrix}-1&1&1\\1&1&-1\\2&0&1\end{pmatrix},\qquad D=\begin{pmatrix}0&0&0\\0&2&0\\0&0&3\end{pmatrix} \]
+<p>On développe \(\det P\) selon la ligne 3 :</p>
+\[ \det P=2\begin{vmatrix}1&1\\1&-1\end{vmatrix}+1\begin{vmatrix}-1&1\\1&1\end{vmatrix}=-4-2=-6\neq0 \]
+<div class="rappel"><span class="lab">Rappel · inverse par la comatrice</span>\[ P^{-1}=\frac1{\det P}\,\big(\mathrm{Com}\,P\big)^T \]</div>
+\[ \mathrm{Com}\,P=\begin{pmatrix}1&-3&-2\\-1&-3&2\\-2&0&-2\end{pmatrix}\quad\Rightarrow\quad P^{-1}=-\frac16\begin{pmatrix}1&-1&-2\\-3&-3&0\\-2&2&-2\end{pmatrix} \]
+<p class="etape">Étape 5 : changement de variable.</p>
+\[ \begin{aligned}X'&=AX+B\\X'&=PDP^{-1}X+B\\P^{-1}X'&=DP^{-1}X+P^{-1}B\end{aligned} \]
+<p>En posant \(Y=P^{-1}X\) :</p>
+\[ Y'=DY+P^{-1}B\qquad\text{avec}\qquad P^{-1}B=\frac16\begin{pmatrix}-1\\3\\2\end{pmatrix} \]
+<p class="etape">Étape 6 : résolution des équations découplées.</p>
+\[ \begin{cases}y_1'=-\tfrac16\\[1mm]y_2'=2y_2+\tfrac12\\[1mm]y_3'=3y_3+\tfrac13\end{cases}\iff\begin{cases}y_1=-\tfrac t6+\alpha\\[1mm]y_2=\beta e^{2t}-\tfrac14\\[1mm]y_3=\gamma e^{3t}-\tfrac19\end{cases} \]
+<p>Pour \(y_2\) et \(y_3\) : solution homogène, plus une solution particulière constante (\(0=2K+\tfrac12\) donne \(K=-\tfrac14\), \(0=3K+\tfrac13\) donne \(K=-\tfrac19\)).</p>
+<p class="etape">Étape 7 : retour à \(X=PY\).</p>
+\[ X(t)=\underbrace{\begin{pmatrix}-\alpha+\beta e^{2t}+\gamma e^{3t}\\\alpha+\beta e^{2t}-\gamma e^{3t}\\2\alpha+\gamma e^{3t}\end{pmatrix}}_{\text{solution homogène}}+\underbrace{\begin{pmatrix}\frac t6-\frac{13}{36}\\-\frac t6-\frac5{36}\\-\frac t3-\frac19\end{pmatrix}}_{\text{solution particulière}} \]
+<p class="etape">Étape 8 : conditions initiales \(X(0)=(1,1,0)\).</p>
+\[ \begin{cases}-\alpha+\beta+\gamma-\tfrac{13}{36}=1\\[1mm]\alpha+\beta-\gamma-\tfrac5{36}=1\\[1mm]2\alpha+\gamma-\tfrac19=0\end{cases}\iff\begin{cases}\beta=\tfrac54\\\alpha=0\\\gamma=\tfrac19\end{cases} \]
+<p>La somme des deux premières lignes donne \(\beta\). On reporte ensuite \(\gamma=\tfrac19-2\alpha\) dans la 1ʳᵉ.</p>
+<div class="res">\[ \begin{cases}x(t)=\tfrac t6-\tfrac{13}{36}+\tfrac54e^{2t}+\tfrac19e^{3t}\\[1mm]y(t)=-\tfrac t6-\tfrac5{36}+\tfrac54e^{2t}-\tfrac19e^{3t}\\[1mm]z(t)=-\tfrac t3-\tfrac19+\tfrac19e^{3t}\end{cases} \]</div>
+<div class="warnbox"><span class="lab">Piège</span> \(0\) est valeur propre : \(A\) n'est pas inversible. On ne peut pas chercher une solution particulière constante de \(X'=AX+B\) directement. D'où le terme en \(t\).</div>
       </div>
     </div>
 
@@ -366,51 +445,58 @@ window.MathJax = {
         <p>La somme donne \(y=-z\), puis \(x=y-z=-2z\) : \(V_2=(2,1,-1)\).</p>
         <p>\(\dim E_2=1<2\) : \(A\) <b>n'est pas diagonalisable</b>.</p>
 
-        <p class="etape">Étape 3 : troisième vecteur de la base.</p>
-        <p>On cherche \(W\) tel que \(AW=2W+V_2\), c'est-à-dire \((A-2I)W=V_2\) :</p>
-        \[ x+2y+4z=2,\qquad -x+y-z=1 \]
-        <p>La somme donne \(y=1-z\). En choisissant \(z=0\), on obtient \(W=(0,1,0)\).</p>
-        <div class="res">\(P=\begin{pmatrix}1&2&0\\0&1&1\\-1&-1&0\end{pmatrix}\), \(\det P=-1\neq0\), et \(T=P^{-1}AP=\begin{pmatrix}-1&0&0\\0&2&1\\0&0&2\end{pmatrix}\).</div>
+        <p class="etape">Étape 3 : le vecteur manquant, pris dans \(\ker(A-2I)^2\).</p>
+<p>Il manque un vecteur. Pour le trouver sans tâtonner, on calcule :</p>
+\[ (A-2I)^2=\begin{pmatrix}-9&0&-18\\0&0&0\\9&0&18\end{pmatrix}\qquad (A-2I)^2X=0\iff x=-2z \]
+\[ \begin{pmatrix}-2z\\y\\z\end{pmatrix}=y\begin{pmatrix}0\\1\\0\end{pmatrix}+z\begin{pmatrix}-2\\0\\1\end{pmatrix} \]
+<p>On choisit le vecteur le plus simple : \(V_3=\begin{pmatrix}0\\1\\0\end{pmatrix}\).</p>
+<p class="etape">Étape 4 : écrire \(T\) colonne par colonne.</p>
+<p>\(AV_1=-V_1\) et \(AV_2=2V_2\). Pour la colonne 3 :</p>
+\[ AV_3=\begin{pmatrix}2\\3\\-1\end{pmatrix}=aV_1+bV_2+cV_3\iff\begin{cases}a+2b=2\\b+c=3\\-a-b=-1\end{cases}\iff\begin{cases}a=0\\b=1\\c=2\end{cases} \]
+<div class="res">\(P=\begin{pmatrix}1&2&0\\0&1&1\\-1&-1&0\end{pmatrix}\), \(\det P=-1\neq0\), et \(T=P^{-1}AP=\begin{pmatrix}-1&0&0\\0&2&1\\0&0&2\end{pmatrix}\).</div>
+<p class="etape">Étape 5 : changement de variable.</p>
+\[ X'=AX=PTP^{-1}X\quad\Rightarrow\quad P^{-1}X'=TP^{-1}X \]
+<p>En posant \(Y=P^{-1}X\), on obtient \(Y'=TY\) :</p>
+\[ \begin{cases}y_1'=-y_1\\y_2'=2y_2+y_3\\y_3'=2y_3\end{cases} \]
+<p class="etape">Étape 6 : résoudre en partant du bas.</p>
+\[ y_3=\gamma e^{2t}\qquad\text{et}\qquad y_1=\alpha e^{-t} \]
+<p>La ligne 2 devient \(y_2'-2y_2=\gamma e^{2t}\). On fait une variation de la constante.</p>
+<ul><li>Homogène : \(y_2'-2y_2=0\) donne \(y_{2h}=\beta e^{2t}\).</li><li>Particulière : on cherche \(y_{2p}=\beta (t)\,e^{2t}\), donc \(y_{2p}'=\beta '(t)e^{2t}+2\beta (t)e^{2t}\).</li></ul>
+<p>On remplace, les termes \(2\beta (t)e^{2t}\) se simplifient :</p>
+\[ \beta '(t)e^{2t}=\gamma e^{2t}\;\Rightarrow\;\beta '(t)=\gamma \;\Rightarrow\;\beta (t)=\gamma t \]
 
-        <p class="etape">Étape 4 : résolution de \(Y'=TY\), avec \(X=PY\).</p>
-        \[ y_1'=-y_1,\qquad y_2'=2y_2+y_3,\qquad y_3'=2y_3 \]
-        <p>On résout de bas en haut :</p>
-        \[ y_3=c_3e^{2t},\qquad y_2=(c_2+c_3t)e^{2t},\qquad y_1=c_1e^{-t} \]
-        <p class="etape">Étape 5 : retour à \(X=y_1V_1+y_2V_2+y_3W\).</p>
-        <div class="res">Solution générale : \(\begin{aligned}x(t)&=c_1e^{-t}+2(c_2+c_3t)e^{2t}\\y(t)&=(c_2+c_3+c_3t)e^{2t}\\z(t)&=-c_1e^{-t}-(c_2+c_3t)e^{2t}\end{aligned}\)</div>
-
-        <p class="etape">Étape 6 : conditions initiales.</p>
-        \[ c_1+2c_2=1,\qquad c_2+c_3=0,\qquad -c_1-c_2=-1 \]
-        <p>La 3ᵉ donne \(c_1=1-c_2\). La 1ʳᵉ donne alors \(1+c_2=1\). Donc \(c_2=0\), puis \(c_3=0\) et \(c_1=1\).</p>
-        <div class="res">\(x(t)=e^{-t},\qquad y(t)=0,\qquad z(t)=-e^{-t}\)</div>
+\[ y_2=(\beta+\gamma t)e^{2t} \]
+<p class="etape">Étape 7 : retour à \(X=PY\).</p>
+<div class="res">\[ \begin{cases}x(t)=\alpha e^{-t}+2(\beta+\gamma t)e^{2t}\\y(t)=(\beta+\gamma t+\gamma)e^{2t}\\z(t)=-\alpha e^{-t}-(\beta+\gamma t)e^{2t}\end{cases} \]</div>
+<p class="etape">Étape 8 : conditions initiales.</p>
+\[ \begin{cases}\alpha+2\beta=1\\\beta+\gamma=0\\-\alpha-\beta=-1\end{cases}\iff\begin{cases}\beta=0\\\gamma=0\\\alpha=1\end{cases} \]
+<p>(La somme des lignes 1 et 3 donne \(\beta=0\).)</p>
+<div class="res">\(x(t)=e^{-t},\qquad y(t)=0,\qquad z(t)=-e^{-t}\)</div>
         <div class="warnbox"><span class="lab">Résultat très simple : c'est normal</span> \(X(0)=(1,0,-1)\) est exactement le vecteur propre \(V_1\). On a donc \(X(t)=e^{-t}X(0)\). On peut le voir dès le calcul de \(AX(0)=-X(0)\), mais il faut quand même rédiger la méthode demandée.</div>
 
         <p class="q">2) Résolution par la décomposition de Dunford</p>
         <div class="rappel"><span class="lab">Rappel · Dunford et exponentielle</span>\[ A=D+N,\quad D\text{ diagonalisable},\ N\text{ nilpotente},\ DN=ND \]\[ X(t)=\exp(tA)X(0)=\exp(tD)\exp(tN)X(0) \]</div>
-        <p class="etape">Étape 1 : inverse de \(P\).</p>
-        <p>On résout \(P\,(u,v,w)=(a,b,c)\) : \(u+2v=a\), \(v+w=b\), \(-u-v=c\). La 1ʳᵉ plus la 3ᵉ donne \(v=a+c\). Ensuite \(u=-a-2c\) et \(w=b-a-c\).</p>
-        \[ P^{-1}=\begin{pmatrix}-1&0&-2\\1&0&1\\-1&1&-1\end{pmatrix} \]
-        <p class="etape">Étape 2 : \(N\) et \(D\).</p>
-        <p>On écrit \(T=\mathrm{diag}(-1,2,2)+E_{23}\), où \(E_{23}\) a un seul 1, en ligne 2 et colonne 3. Alors \(N=PE_{23}P^{-1}\). C'est le produit de la colonne 2 de \(P\) par la ligne 3 de \(P^{-1}\).</p>
-        \[ N=\begin{pmatrix}2\\1\\-1\end{pmatrix}\begin{pmatrix}-1&1&-1\end{pmatrix}=\begin{pmatrix}-2&2&-2\\-1&1&-1\\1&-1&1\end{pmatrix} \]
-        \[ D=A-N=\begin{pmatrix}5&0&6\\0&2&0\\-3&0&-4\end{pmatrix} \]
-        <p class="etape">Étape 3 : vérifications.</p>
-        <ul>
-          <li>\(N^2=0\), car \((-1,1,-1)\cdot(2,1,-1)=-2+1+1=0\).</li>
-          <li>\(DN=ND=2N=\begin{pmatrix}-4&4&-4\\-2&2&-2\\2&-2&2\end{pmatrix}\).</li>
-          <li>\(D=P\,\mathrm{diag}(-1,2,2)\,P^{-1}\) est diagonalisable.</li>
-        </ul>
-        <p class="etape">Étape 4 : calcul de \(\exp(tN)X(0)\).</p>
-        <p>Comme \(N^2=0\), on a \(\exp(tN)=I+tN\). De plus \(NX(0)=0\), car \((-1,1,-1)\cdot(1,0,-1)=0\).</p>
-        \[ \exp(tN)X(0)=X(0) \]
-        <p class="etape">Étape 5 : calcul de \(\exp(tD)X(0)\).</p>
-        <p>\(DX(0)=(5-6,\;0,\;-3+4)=(-1,0,1)=-X(0)\). Donc \(\exp(tD)X(0)=e^{-t}X(0)\).</p>
-        <div class="res">\(X(t)=e^{-t}\begin{pmatrix}1\\0\\-1\end{pmatrix}\) : <b>même résultat qu'à la question 1</b>.</div>
-        <p class="etape">Complément : l'exponentielle complète, si on la demande.</p>
-        \[ \exp(tD)=P\,\mathrm{diag}(e^{-t},e^{2t},e^{2t})\,P^{-1} \]
-        \[ \exp(tA)=\begin{pmatrix}-e^{-t}+(2-2t)e^{2t}&2te^{2t}&-2e^{-t}+(2-2t)e^{2t}\\-te^{2t}&(1+t)e^{2t}&-te^{2t}\\e^{-t}+(t-1)e^{2t}&-te^{2t}&2e^{-t}+(t-1)e^{2t}\end{pmatrix} \]
-        <p>Contrôle : en \(t=0\) on retrouve \(I\). Appliquée à \((1,0,-1)\), la 1ʳᵉ ligne donne bien \(e^{-t}\).</p>
-      </div>
+        <p class="etape">Étape 1 : décomposer la matrice réduite \(T\).</p>
+<p>La trigonalisation précédente permet de lire une décomposition simple :</p>
+\[ T=D+N=\begin{pmatrix}-1&0&0\\0&2&0\\0&0&2\end{pmatrix}+\begin{pmatrix}0&0&0\\0&0&1\\0&0&0\end{pmatrix} \]
+<ul>
+<li>\(D\) est diagonale.</li>
+<li>\(N^2=0\), donc \(N\) est nilpotente.</li>
+<li>\(DN=\begin{pmatrix}0&0&0\\0&0&2\\0&0&0\end{pmatrix}=ND\), donc \(D\) et \(N\) commutent.</li>
+</ul>
+<p>C'est bien la décomposition de Dunford de \(T\).</p>
+<p class="etape">Étape 2 : calculer l'exponentielle.</p>
+<p>Comme \(N^2=0\), \(\exp(tN)=I+tN\).</p>
+\[ \exp(tT)=\exp(tD)\exp(tN)=\begin{pmatrix}e^{-t}&0&0\\0&e^{2t}&0\\0&0&e^{2t}\end{pmatrix}\begin{pmatrix}1&0&0\\0&1&t\\0&0&1\end{pmatrix}=\begin{pmatrix}e^{-t}&0&0\\0&e^{2t}&te^{2t}\\0&0&e^{2t}\end{pmatrix} \]
+<p class="etape">Étape 3 : résoudre et appliquer la condition initiale.</p>
+\[ Y(t)=\exp(tT)\,Y(0)\qquad\text{avec}\qquad PY(0)=X(0) \]
+<p>\(X(0)=(1,0,-1)\) est la première colonne de \(P\), donc \(Y(0)=(1,0,0)\).</p>
+\[ Y(t)=\begin{pmatrix}e^{-t}\\0\\0\end{pmatrix}\quad\Rightarrow\quad X(t)=PY(t)=e^{-t}\begin{pmatrix}1\\0\\-1\end{pmatrix} \]
+<div class="res">\(X(t)=\begin{pmatrix}e^{-t}\\0\\-e^{-t}\end{pmatrix}\) : <b>même résultat qu'à la question 1</b>.</div>
+<p class="etape">Complément : la décomposition de Dunford de \(A\) elle-même, si on la demande.</p>
+<p>On repasse dans la base canonique : \(A=PDP^{-1}+PNP^{-1}\).</p>
+\[ PNP^{-1}=\begin{pmatrix}-2&2&-2\\-1&1&-1\\1&-1&1\end{pmatrix},\qquad PDP^{-1}=\begin{pmatrix}5&0&6\\0&2&0\\-3&0&-4\end{pmatrix} \]
+        </div>
     </div>
 
     <div class="exo-card" id="td7-ex5">
@@ -419,7 +505,44 @@ window.MathJax = {
         <figure><img src="ch7-img/td7-ex5.png" alt="Énoncé de l'exercice 5 du TD7" style="max-width:100%;height:auto"></figure>
         <p class="enonce">TD7, exercice 5 : \(x''=x'+y'-y\) et \(y''=x'+y'-x\) sur \(\mathbb R\).</p>
 
-        <p class="q">Méthode rapide : somme et différence</p>
+        <p class="q">Méthode du chapitre : se ramener à \(X'=AX\)</p>
+<p class="etape">Étape 1 : passer à l'ordre 1.</p>
+<p>On introduit deux nouvelles inconnues, \(p=x'\) et \(q=y'\). Alors \(x''=p'\) et \(y''=q'\) :</p>
+\[ \begin{cases}x'=p\\y'=q\\p'=p+q-y\\q'=p+q-x\end{cases}\qquad X=\begin{pmatrix}x\\y\\p\\q\end{pmatrix},\quad A=\begin{pmatrix}0&0&1&0\\0&0&0&1\\0&-1&1&1\\-1&0&1&1\end{pmatrix} \]
+<p class="etape">Étape 2 : polynôme caractéristique, en développant selon la ligne 1.</p>
+\[ \chi_A(\lambda)=-\lambda\begin{vmatrix}-\lambda&0&1\\-1&1-\lambda&1\\0&1&1-\lambda\end{vmatrix}+\begin{vmatrix}0&-\lambda&1\\0&-1&1\\-1&0&1-\lambda\end{vmatrix} \]
+<p>Le premier, selon la ligne 1 : \(-\lambda\big[(1-\lambda)^2-1\big]-1=-\lambda^3+2\lambda^2-1\).</p>
+<p>Le second, selon la colonne 1 : \(-1\times(-\lambda+1)=\lambda-1\).</p>
+\[ \chi_A(\lambda)=\lambda^4-2\lambda^3+2\lambda-1=(\lambda-1)^3(\lambda+1) \]
+<div class="res">Valeurs propres : \(1\) (m.a. = 3) et \(-1\) (m.a. = 1).</div>
+<p class="etape">Étape 3 : vecteurs propres.</p>
+<p>Pour \(\lambda=1\) :</p>
+\[ \begin{cases}-x+p=0\\-y+q=0\\-y+q=0\\-x+p=0\end{cases}\iff\begin{cases}p=x\\q=y\end{cases}\qquad v_1=\begin{pmatrix}1\\0\\1\\0\end{pmatrix},\;v_2=\begin{pmatrix}0\\1\\0\\1\end{pmatrix} \]
+<p>Pour \(\lambda=-1\) :</p>
+\[ \begin{cases}x+p=0\\y+q=0\\-y+2p+q=0\\-x+p+2q=0\end{cases}\iff\begin{cases}p=-x\\q=x\\y=-x\end{cases}\qquad v_3=\begin{pmatrix}1\\-1\\-1\\1\end{pmatrix} \]
+<div class="res">\(\dim E_1=2<3\) : \(A\) n'est pas diagonalisable. Son polynôme est scindé, donc on peut la trigonaliser.</div>
+<p class="etape">Étape 4 : le vecteur manquant, pris dans \(\ker(A-I)^2\).</p>
+\[ (A-I)^2X=0\iff x-y-p+q=0 \]
+<p>On choisit le vecteur simple \(v_4=\begin{pmatrix}1\\1\\0\\0\end{pmatrix}\), qui n'est pas propre.</p>
+<p class="etape">Étape 5 : écrire \(T\) colonne par colonne.</p>
+<p>\(Av_1=v_1\), \(Av_2=v_2\), \(Av_3=-v_3\). Pour la colonne 4 :</p>
+\[ Av_4=\begin{pmatrix}0\\0\\-1\\-1\end{pmatrix}=av_1+bv_2+cv_3+dv_4\iff\begin{cases}a+c+d=0\\b-c+d=0\\a-c=-1\\b+c=-1\end{cases}\iff\begin{cases}a=b=-1\\c=0\\d=1\end{cases} \]
+\[ P=\begin{pmatrix}1&0&1&1\\0&1&-1&1\\1&0&-1&0\\0&1&1&0\end{pmatrix},\qquad T=\begin{pmatrix}1&0&0&-1\\0&1&0&-1\\0&0&-1&0\\0&0&0&1\end{pmatrix} \]
+<p class="etape">Étape 6 : \(Y=P^{-1}X\) donne \(Y'=TY\), qu'on résout en partant du bas.</p>
+\[ \begin{cases}y_1'=y_1-y_4\\y_2'=y_2-y_4\\y_3'=-y_3\\y_4'=y_4\end{cases} \]
+\[ y_4=\delta e^{t}\qquad\text{et}\qquad y_3=\gamma e^{-t} \]
+<p>La ligne 2 devient \(y_2'-y_2=-\delta e^t\). On fait une variation de la constante.</p>
+<ul><li>Homogène : \(y_2'-y_2=0\) donne \(y_{2h}=\beta e^t\).</li><li>Particulière : on cherche \(y_{2p}=\beta (t)\,e^t\), donc \(y_{2p}'=\beta '(t)e^t+\beta (t)e^t\).</li></ul>
+<p>On remplace, les termes \(\beta (t)e^t\) se simplifient :</p>
+\[ \beta '(t)e^t=-\delta e^t\;\Rightarrow\;\beta '(t)=-\delta \;\Rightarrow\;\beta (t)=-\delta t \]
+
+\[ y_2=(\beta-\delta t)e^{t} \]
+<p>L'équation de \(y_1\) est la même, avec une autre constante :</p>
+\[ y_1=(\alpha-\delta t)e^{t} \]
+<p class="etape">Étape 7 : retour à \(X=PY\).</p>
+<p>Les deux premières lignes suffisent : \(x=y_1+y_3+y_4\) et \(y=y_2-y_3+y_4\).</p>
+<div class="res">\[ \begin{cases}x(t)=(\alpha+\delta-\delta t)e^{t}+\gamma e^{-t}\\y(t)=(\beta+\delta-\delta t)e^{t}-\gamma e^{-t}\end{cases}\qquad(\alpha,\beta,\gamma,\delta)\in\mathbb R^4 \]</div>
+<p class="q">Autre méthode, plus rapide : somme et différence</p>
         <p class="etape">Étape 1 : changement d'inconnues.</p>
         <p>Les deux équations sont symétriques en \(x\) et \(y\). On pose \(u=x+y\) et \(v=x-y\).</p>
         <p class="etape">Étape 2 : somme des deux équations.</p>
@@ -434,26 +557,7 @@ window.MathJax = {
         <div class="res">\(\begin{aligned}x(t)&=(\alpha+\beta t)e^{t}+\gamma e^{-t}\\y(t)&=(\delta+\beta t)e^{t}-\gamma e^{-t}\end{aligned}\), \((\alpha,\beta,\gamma,\delta)\in\mathbb R^4\).</div>
         <div class="warnbox"><span class="lab">Piège</span> Le coefficient de \(te^t\) est <b>le même</b> (\(\beta\)) dans \(x\) et dans \(y\). Il y a 4 constantes, et pas 5 ou 6 : deux équations d'ordre 2.</div>
 
-        <p class="q">Méthode matricielle (celle du chapitre)</p>
-        <p class="etape">Étape 1 : passage à l'ordre 1 avec \(Z=(x,y,x',y')\).</p>
-        \[ Z'=MZ,\qquad M=\begin{pmatrix}0&0&1&0\\0&0&0&1\\0&-1&1&1\\-1&0&1&1\end{pmatrix} \]
-        <p class="etape">Étape 2 : valeurs propres.</p>
-        <p>\(MZ=\lambda Z\) impose \(x'=\lambda x\) et \(y'=\lambda y\). Les deux dernières lignes deviennent :</p>
-        \[ (\lambda^2-\lambda)x+(1-\lambda)y=0 \]
-        \[ (1-\lambda)x+(\lambda^2-\lambda)y=0 \]
-        <p>Une solution non nulle existe si le déterminant est nul :</p>
-        \[ (\lambda^2-\lambda)^2-(1-\lambda)^2=(\lambda-1)^3(\lambda+1)=0 \]
-        <p>Ici \(M\) est de taille 4 et ce déterminant vaut exactement \(\chi_M(\lambda)\).</p>
-        <p class="etape">Étape 3 : sous-espaces propres.</p>
-        <ul>
-          <li>\(\lambda=-1\) : \(U=(1,-1,-1,1)\).</li>
-          <li>\(\lambda=1\) : \(e_1=(1,0,1,0)\) et \(e_2=(0,1,0,1)\). La dimension vaut 2, alors que la multiplicité vaut 3 : \(M\) n'est pas diagonalisable.</li>
-        </ul>
-        <p class="etape">Étape 4 : vecteur manquant.</p>
-        <p>Pour \(W=(0,0,1,1)\), on a \((M-I)W=(1,1,1,1)=e_1+e_2\).</p>
-        <p class="etape">Étape 5 : solutions.</p>
-        \[ Z=c_1e^{-t}U+e^{t}\big[c_2e_1+c_3e_2+c_4\big(W+t(e_1+e_2)\big)\big] \]
-        <div class="res">En lisant les deux premières coordonnées : \(x=c_1e^{-t}+(c_2+c_4t)e^t\) et \(y=-c_1e^{-t}+(c_3+c_4t)e^t\). On retrouve le même ensemble de solutions.</div>
+        <p>Les deux écritures donnent le même ensemble de solutions : seuls les noms des constantes changent.</p>
       </div>
     </div>
 
@@ -464,31 +568,44 @@ window.MathJax = {
         <p class="enonce">TD7, exercice 6 : système \(X'=AX\) avec \(X(0)=(1,1,0)\).</p>
 
         <p class="q">Résolution</p>
-        <p class="etape">Étape 1 : matrice.</p>
-        \[ A=\begin{pmatrix}1&0&-3\\1&-1&-6\\-1&2&5\end{pmatrix} \]
-        <p class="etape">Étape 2 : polynôme caractéristique, en développant selon la ligne 1.</p>
-        \[ \chi_A(\lambda)=(1-\lambda)\big[(-1-\lambda)(5-\lambda)+12\big]-3\begin{vmatrix}1&-1-\lambda\\-1&2\end{vmatrix} \]
-        \[ \chi_A(\lambda)=(1-\lambda)(\lambda^2-4\lambda+7)-3(1-\lambda) \]
-        <div class="res">\(\chi_A(\lambda)=(1-\lambda)(\lambda-2)^2\). \(1\) est simple, \(2\) est double.</div>
-        <p class="etape">Étape 3 : sous-espaces propres.</p>
-        <ul>
-          <li>\(\lambda=1\) : la ligne 1 de \(A-I\) donne \(z=0\), puis la ligne 2 donne \(x=2y\). \(V_1=(2,1,0)\).</li>
-          <li>\(\lambda=2\) : la ligne 1 de \(A-2I\) donne \(x=-3z\), puis la ligne 2 donne \(y=-3z\). \(V_2=(3,3,-1)\). La dimension vaut 1 : \(A\) n'est pas diagonalisable.</li>
-        </ul>
-        <p class="etape">Étape 4 : vecteur \(W\) tel que \((A-2I)W=V_2\).</p>
-        \[ -x-3z=3,\qquad x-3y-6z=3,\qquad -x+2y+3z=-1 \]
-        <p>Avec \(z=-1\), la 1ʳᵉ donne \(x=0\) et la 2ᵉ donne \(y=1\). La 3ᵉ est vérifiée : \(W=(0,1,-1)\).</p>
-        <p class="etape">Étape 5 : base et matrice triangulaire.</p>
-        \[ P=\begin{pmatrix}2&3&0\\1&3&1\\0&-1&-1\end{pmatrix},\qquad T=\begin{pmatrix}1&0&0\\0&2&1\\0&0&2\end{pmatrix} \]
-        <p class="etape">Étape 6 : solution générale.</p>
-        \[ X(t)=c_1e^{t}V_1+e^{2t}\big[c_2V_2+c_3\,(W+tV_2)\big] \]
-        <p class="etape">Étape 7 : conditions initiales, \(c_1V_1+c_2V_2+c_3W=(1,1,0)\).</p>
-        \[ 2c_1+3c_2=1,\qquad c_1+3c_2+c_3=1,\qquad -c_2-c_3=0 \]
-        <p>La 3ᵉ donne \(c_3=-c_2\). La 2ᵉ devient \(c_1+2c_2=1\). En reportant \(c_1=1-2c_2\) dans la 1ʳᵉ, on obtient \(2-c_2=1\). Donc \(c_2=1\), \(c_1=-1\) et \(c_3=-1\).</p>
-        <div class="res">\(\begin{aligned}x_1(t)&=(3-3t)e^{2t}-2e^{t}\\x_2(t)&=(2-3t)e^{2t}-e^{t}\\x_3(t)&=te^{2t}\end{aligned}\)</div>
-        <p class="etape">Étape 8 : contrôles.</p>
-        <p>En 0 : \(x_1=3-2=1\), \(x_2=2-1=1\), \(x_3=0\).</p>
-        <p>\(AX(0)=(1,0,1)\). La formule donne aussi \(x_1'(0)=6-3-2=1\), \(x_2'(0)=4-3-1=0\) et \(x_3'(0)=1\).</p>
+<p class="etape">Étape 1 : écriture matricielle \(X'=AX\).</p>
+\[ A=\begin{pmatrix}1&0&-3\\1&-1&-6\\-1&2&5\end{pmatrix} \]
+<p class="etape">Étape 2 : polynôme caractéristique, en développant selon la ligne 1.</p>
+\[ \chi_A(\lambda)=(1-\lambda)\begin{vmatrix}-1-\lambda&-6\\2&5-\lambda\end{vmatrix}-3\begin{vmatrix}1&-1-\lambda\\-1&2\end{vmatrix} \]
+\[ \chi_A(\lambda)=(1-\lambda)(\lambda^2-4\lambda+7)-3(1-\lambda)=(1-\lambda)(\lambda^2-4\lambda+4) \]
+<div class="res">\(\chi_A(\lambda)=(1-\lambda)(\lambda-2)^2\). Valeurs propres : \(1\) (m.a. = 1) et \(2\) (m.a. = 2).</div>
+<p class="etape">Étape 3 : vecteurs propres.</p>
+<p>Pour \(\lambda=1\) :</p>
+\[ \begin{cases}-3z=0\\x-2y-6z=0\\-x+2y+4z=0\end{cases}\iff\begin{cases}z=0\\x=2y\end{cases}\qquad v_1=\begin{pmatrix}2\\1\\0\end{pmatrix} \]
+<p>Pour \(\lambda=2\) :</p>
+\[ \begin{cases}-x-3z=0\\x-3y-6z=0\\-x+2y+3z=0\end{cases}\iff\begin{cases}x=-3z\\y=-3z\end{cases}\qquad v_2=\begin{pmatrix}-3\\-3\\1\end{pmatrix} \]
+<div class="res">\(\dim E_2=1<2\) : \(A\) n'est pas diagonalisable. \(\chi_A\) est scindé, donc on trigonalise.</div>
+<p class="etape">Étape 4 : le vecteur manquant, pris dans \(\ker(A-2I)^2\).</p>
+\[ (A-2I)^2=\begin{pmatrix}4&-6&-6\\2&-3&-3\\0&0&0\end{pmatrix}\qquad (A-2I)^2X=0\iff 2x-3y-3z=0 \]
+<p>On choisit un vecteur simple, non propre : \(v_3=\begin{pmatrix}3\\2\\0\end{pmatrix}\).</p>
+\[ P=\begin{pmatrix}2&-3&3\\1&-3&2\\0&1&0\end{pmatrix},\qquad\det P=-1\neq0 \]
+<p class="etape">Étape 5 : écrire \(T\) colonne par colonne.</p>
+<p>\(Av_1=v_1\) et \(Av_2=2v_2\). Pour la colonne 3 :</p>
+\[ Av_3=\begin{pmatrix}3\\1\\1\end{pmatrix}=av_1+bv_2+cv_3\iff\begin{cases}2a-3b+3c=3\\a-3b+2c=1\\b=1\end{cases}\iff\begin{cases}a=0\\b=1\\c=2\end{cases} \]
+\[ T=\begin{pmatrix}1&0&0\\0&2&1\\0&0&2\end{pmatrix} \]
+<p class="etape">Étape 6 : changement de variable.</p>
+\[ \begin{aligned}X'&=AX\\X'&=PTP^{-1}X\\P^{-1}X'&=TP^{-1}X\end{aligned} \]
+<p>En posant \(Y=P^{-1}X\), on obtient \(Y'=TY\) :</p>
+\[ \begin{cases}y_1'=y_1\\y_2'=2y_2+y_3\\y_3'=2y_3\end{cases} \]
+<p class="etape">Étape 7 : résoudre en partant du bas.</p>
+\[ y_3=\gamma e^{2t}\qquad\text{et}\qquad y_1=\alpha e^{t} \]
+<p>La ligne 2 devient \(y_2'-2y_2=\gamma e^{2t}\). On fait une variation de la constante.</p>
+<ul><li>Homogène : \(y_2'-2y_2=0\) donne \(y_{2h}=\beta e^{2t}\).</li><li>Particulière : on cherche \(y_{2p}=\beta (t)\,e^{2t}\), donc \(y_{2p}'=\beta '(t)e^{2t}+2\beta (t)e^{2t}\).</li></ul>
+<p>On remplace, les termes \(2\beta (t)e^{2t}\) se simplifient :</p>
+\[ \beta '(t)e^{2t}=\gamma e^{2t}\;\Rightarrow\;\beta '(t)=\gamma \;\Rightarrow\;\beta (t)=\gamma t \]
+
+\[ y_2=(\beta+\gamma t)e^{2t} \]
+<p class="etape">Étape 8 : retour à \(X=PY\).</p>
+\[ \begin{cases}x_1=2\alpha e^{t}+(-3\beta-3\gamma t+3\gamma)e^{2t}\\x_2=\alpha e^{t}+(-3\beta-3\gamma t+2\gamma)e^{2t}\\x_3=(\beta+\gamma t)e^{2t}\end{cases} \]
+<p class="etape">Étape 9 : conditions initiales \(X(0)=(1,1,0)\).</p>
+\[ \begin{cases}2\alpha-3\beta+3\gamma=1\\\alpha-3\beta+2\gamma=1\\\beta=0\end{cases}\iff\begin{cases}\beta=0\\\gamma=1\\\alpha=-1\end{cases} \]
+<div class="res">\[ \begin{cases}x_1(t)=-2e^{t}+(3-3t)e^{2t}\\x_2(t)=-e^{t}+(2-3t)e^{2t}\\x_3(t)=te^{2t}\end{cases} \]</div>
+<p>Contrôle : en \(t=0\) on trouve \((1,1,0)\), et \(x_1'(0)=-2-3+6=1\), comme \(x_1(0)-3x_3(0)=1\).</p>
       </div>
     </div>
 
@@ -626,20 +743,20 @@ window.MathJax = {
         <p class="q">9) Trigonalisation de \(A_1\)</p>
         \[ A_1=\begin{pmatrix}-1&0&2\\1&-2&0\\-1&1&1\end{pmatrix},\qquad P_{A_1}=(X+1)^2X \]
         <p>Valeurs propres : \(-1\) (double) et \(0\) (simple). Le polynôme est scindé : \(A_1\) est trigonalisable. D'après la question 2, \(A_1\) n'est pas diagonalisable, donc \(T\) ne sera pas diagonale.</p>
-        <p class="etape">Étape 1 : espace propre de \(-1\).</p>
-        \[ A_1+I=\begin{pmatrix}0&0&2\\1&-1&0\\-1&1&2\end{pmatrix}\ \Rightarrow\ z=0,\ x=y:\quad E_{-1}=\mathrm{Vect}\{(1,1,0)\} \]
-        <p class="etape">Étape 2 : un vecteur de \(\ker(A_1+I)^2\) hors de \(E_{-1}\).</p>
-        \[ (A_1+I)^2=\begin{pmatrix}-2&2&4\\-1&1&2\\-1&1&2\end{pmatrix}\ \Rightarrow\ \ker=\{-x+y+2z=0\} \]
-        <p>On prend \(f_2=(2,0,1)\). Il vérifie \(-2+0+2=0\) et n'est pas dans \(E_{-1}\). On pose ensuite \(f_1=(A_1+I)f_2\).</p>
-        \[ f_1=(A_1+I)\begin{pmatrix}2\\0\\1\end{pmatrix}=\begin{pmatrix}2\\2\\0\end{pmatrix}\in E_{-1} \]
-        <p class="etape">Étape 3 : espace propre de \(0\), c'est-à-dire \(\ker A_1\).</p>
-        \[ -x+2z=0,\quad x-2y=0\ \Rightarrow\ x=2z,\ y=z\quad\Rightarrow\quad f_3=(2,1,1) \]
-        <p>La 3ᵉ équation \(-x+y+z=-2+1+1=0\) est bien vérifiée.</p>
-        <p class="etape">Étape 4 : matrice de passage et matrice triangulaire.</p>
-        \[ A_1f_1=-f_1,\qquad A_1f_2=f_1-f_2,\qquad A_1f_3=0 \]
-        <div class="res">\(P=\begin{pmatrix}2&2&2\\2&0&1\\0&1&1\end{pmatrix}\) (\(\det P=-2\neq0\)) et \(T=P^{-1}A_1P=\begin{pmatrix}-1&1&0\\0&-1&0\\0&0&0\end{pmatrix}\)</div>
-        <div class="warnbox"><span class="lab">Piège</span> Choisir \(f_1\) <b>après</b> \(f_2\), par \(f_1=(A_1+I)f_2\). Si on fixe d'abord \(f_1=(1,1,0)\) avec le même \(f_2=(2,0,1)\), on obtient \((A_1+I)f_2=2f_1\), donc un 2 à la place du 1 dans \(T\). Cette \(T\) reste valable (triangulaire), mais elle est moins simple.</div>
-      </div>
+        <p class="etape">Étape 1 : vecteurs propres.</p>
+<p>Pour \(\lambda=0\) :</p>
+\[ \begin{cases}-x+2z=0\\x-2y=0\\-x+y+z=0\end{cases}\iff\begin{cases}x=2z\\y=z\end{cases}\qquad v_1=\begin{pmatrix}2\\1\\1\end{pmatrix} \]
+<p>Pour \(\lambda=-1\) :</p>
+\[ \begin{cases}2z=0\\x-y=0\\-x+y+2z=0\end{cases}\iff\begin{cases}z=0\\x=y\end{cases}\qquad v_2=\begin{pmatrix}1\\1\\0\end{pmatrix} \]
+<p class="etape">Étape 2 : le vecteur manquant, pris dans \(\ker(A_1+I)^2\).</p>
+\[ (A_1+I)^2=\begin{pmatrix}-2&2&4\\-1&1&2\\-1&1&2\end{pmatrix}\qquad (A_1+I)^2X=0\iff -x+y+2z=0 \]
+<p>On choisit \(v_3=\begin{pmatrix}2\\0\\1\end{pmatrix}\), qui n'est pas propre.</p>
+<p class="etape">Étape 3 : écrire \(T\) colonne par colonne.</p>
+<p>\(A_1v_1=0\) et \(A_1v_2=-v_2\). Pour la colonne 3 :</p>
+\[ A_1v_3=\begin{pmatrix}0\\2\\-1\end{pmatrix}=av_1+bv_2+cv_3\iff\begin{cases}2a+b+2c=0\\a+b=2\\a+c=-1\end{cases}\iff\begin{cases}a=0\\b=2\\c=-1\end{cases} \]
+<div class="res">\(P=\begin{pmatrix}2&1&2\\1&1&0\\1&0&1\end{pmatrix}\) (\(\det P=-1\neq0\)) et \(T=P^{-1}A_1P=\begin{pmatrix}0&0&0\\0&-1&2\\0&0&-1\end{pmatrix}\)</div>
+<p>Un autre choix de \(v_3\) change seulement le coefficient \(2\) : la réponse n'est pas unique.</p>
+        </div>
     </div>
 
     <div class="exo-card" id="td7-ex9">
