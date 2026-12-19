@@ -112,3 +112,5 @@ Une entrée par document traité (date, source, pages créées ou modifiées, er
 - 2026-12-19 : maths AM2 Ch5 : TD5 ex 1, 2 et 4 réécrits (déterminants par opérations puis développement, systèmes complets pour les vecteurs propres, det 4×4 détaillé, Aⁿ par récurrence). Ex 3, 5 et 6 gardés.
 
 - 2026-12-19 : maths AM2 Ch6 : TD6 ex 1, 2 (Q2), 4, 5 (Q4) et 7 réécrits, ex 3 complété (cas a=1). Plus d'astuce de matrice semblable ni de polynôme annulateur : déterminant, systèmes, dim E comparée à la multiplicité. Démonstration Y'=DY ajoutée. Ex 6 gardé.
+
+- 2026-12-19 : maths AM2 Ch1 : TD1 ex 2 (1, 3, 5, 6), 3 (1, 3), 4 (1, 3, 7, 8), 5, 6 (3, 10, 11), 8 (7, 12, 14, 15), 10 (1, 3, 5), 12 et 15 réécrits. Corrigé : ex 2.6 (reste en o(1/√n) faux) et 8.12 (termes en x⁴/120 oubliés, résultat inchangé). Autres questions gardées.

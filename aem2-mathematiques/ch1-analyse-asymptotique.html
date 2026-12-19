@@ -374,12 +374,15 @@ window.MathJax = {
         <figure><img src="td1-img/ex2.png" alt="Énoncé — Exercice 2, six suites à équivalenter" loading="lazy"></figure>
 
         <p class="q">1) \(u_n=\dfrac{n^2+e^{-2n}+\sqrt{n^5}}{\ln(2n)+2n-5}\)</p>
-        <div class="rappel"><span class="lab">Rappel · équivalent d'une somme</span>Une somme est équivalente à son terme dominant.</div>
-        <p class="etape">Étape 1 : numérateur</p>
-        <p>\(e^{-2n} \to 0\) et \(\sqrt{n^5} = n^{5/2}\) l'emporte sur \(n^2\) (car \(5/2 &gt; 2\)). Le numérateur est équivalent à \(n^{5/2}\).</p>
-        <p class="etape">Étape 2 : dénominateur</p>
-        <p>\(2n\) l'emporte sur \(\ln(2n)\) et sur \(-5\). Le dénominateur est équivalent à \(2n\).</p>
-        <div class="res">\(u_n \sim \dfrac{n^{5/2}}{2n} = \dfrac12\,n^{3/2}\).</div>
+<div class="rappel"><span class="lab">Rappel · équivalent d'une somme</span>\[ A_n=B_n+o(B_n)\;\Rightarrow\;A_n\sim B_n \]</div>
+<p class="etape">Étape 1 : numérateur. On compare chaque terme à \(\sqrt{n^5}=n^{5/2}\).</p>
+\[ \frac{n^2}{n^{5/2}}=\frac1{\sqrt n}\to0\qquad\frac{e^{-2n}}{n^{5/2}}\to0 \]
+\[ n^2+e^{-2n}+n^{5/2}\sim n^{5/2} \]
+<p class="etape">Étape 2 : dénominateur. On compare à \(2n\).</p>
+\[ \frac{\ln(2n)}{2n}\to0\qquad\frac{5}{2n}\to0 \]
+\[ \ln(2n)+2n-5\sim 2n \]
+<p class="etape">Étape 3 : par quotient.</p>
+<div class="res">\(u_n\sim\dfrac{n^{5/2}}{2n}=\dfrac12\,n^{3/2}\).</div>
 
         <p class="q">2) \(u_n=\ln\!\Big(\dfrac{n^2+1}{n^2+2}\Big)\)</p>
         <p class="etape">Étape 1 : faire apparaître \(\ln(1 + v)\)</p>
@@ -390,8 +393,13 @@ window.MathJax = {
         <div class="res">\(u_n \sim -\dfrac{1}{n^2 + 2} \sim -\dfrac{1}{n^2}\).</div>
 
         <p class="q">3) \(u_n=\dfrac{\ln(n^2+1)}{n^2+2}\)</p>
-        <p>Au numérateur : \(\ln(n^2 + 1) \sim \ln(n^2) = 2\ln n\). Au dénominateur : \(n^2 + 2 \sim n^2\).</p>
-        <div class="res">\(u_n \sim \dfrac{2\ln n}{n^2}\).</div>
+<p class="etape">Étape 1 : factoriser dans le logarithme.</p>
+\[ \ln(n^2+1)=\ln\Big(n^2\Big(1+\frac1{n^2}\Big)\Big)=2\ln n+\ln\Big(1+\frac1{n^2}\Big) \]
+<p class="etape">Étape 2 : comparer les deux termes.</p>
+<p>\(\ln\big(1+\frac1{n^2}\big)\sim\frac1{n^2}\) (car \(\frac1{n^2}\to0\)), et \(\frac1{n^2}=o(\ln n)\). Donc :</p>
+\[ \ln(n^2+1)\sim2\ln n\qquad\text{et}\qquad n^2+2\sim n^2 \]
+<div class="res">\(u_n\sim\dfrac{2\ln n}{n^2}\).</div>
+<div class="warnbox"><span class="lab">Piège</span> On ne prend pas le \(\ln\) d'un équivalent : on factorise d'abord, puis on sépare.</div>
 
         <p class="q">4) \(u_n=\sqrt{n^2+n+1}-\sqrt{n^2-n+1}\)</p>
         <p class="etape">Étape 1 : quantité conjuguée</p>
@@ -402,20 +410,32 @@ window.MathJax = {
         <div class="res">\(u_n \sim \dfrac{2n}{2n} = 1\) (et \(u_n \to 1\)).</div>
 
         <p class="q">5) \(u_n=\displaystyle\sum_{k=0}^n k!\)</p>
-        <p>Le dernier terme écrase les précédents : \(\dfrac{(n-1)!}{n!} = \dfrac1n \to 0\), donc \(\displaystyle\sum_{k=0}^{n-1} k! = o(n!)\) (chaque terme précédent est encore plus petit que \((n-1)!\)).</p>
-        <div class="res">\(u_n = n! + o(n!)\), donc \(u_n \sim n!\).</div>
+<p class="etape">Étape 1 : isoler les deux derniers termes.</p>
+\[ u_n=n!+(n-1)!+\sum_{k=0}^{n-2}k! \]
+<p class="etape">Étape 2 : majorer le reste. Pour \(0\le k\le n-2\), \(k!\le(n-2)!\), et il y a \(n-1\) termes.</p>
+\[ \sum_{k=0}^{n-2}k!\le(n-1)(n-2)!=(n-1)! \]
+<p class="etape">Étape 3 : encadrer, puis diviser par \(n!\).</p>
+\[ n!\le u_n\le n!+2(n-1)! \]
+\[ 1\le\frac{u_n}{n!}\le1+\frac2n \]
+<p>Par le théorème des gendarmes, \(\dfrac{u_n}{n!}\to1\).</p>
+<div class="res">\(u_n\sim n!\).</div>
 
         <p class="q">6) \(u_n=\dfrac{n^{\sqrt{n+1}}}{(n+1)^{\sqrt n}}\) (marqué « à revoir » par l'énoncé)</p>
-        <p class="etape">Étape 1 : passer au logarithme</p>
-        \[ \ln u_n = \sqrt{n+1}\,\ln n - \sqrt n\,\ln(n+1) \]
-        <p class="etape">Étape 2 : développer</p>
-        \[ \sqrt{n+1} = \sqrt n\left(1 + \frac{1}{2n} + o\Big(\frac1n\Big)\right) \qquad \ln(n+1) = \ln n + \frac1n + o\Big(\frac1n\Big) \]
-        \[ \ln u_n = \left(\sqrt n + \frac{1}{2\sqrt n}\right)\ln n - \sqrt n\left(\ln n + \frac1n\right) + o\Big(\frac{1}{\sqrt n}\Big) \]
-        \[ \ln u_n = \frac{\ln n}{2\sqrt n} - \frac{1}{\sqrt n} + o\Big(\frac{1}{\sqrt n}\Big) \]
-        <p class="etape">Étape 3 : limite</p>
-        <p>\(\ln n = o(\sqrt n)\), donc \(\ln u_n \to 0\), c'est-à-dire \(u_n \to 1\).</p>
-        <div class="res">\(u_n \sim 1\) (et \(u_n \to 1\)) : l'équivalent le plus simple est la constante 1.</div>
-      </div>
+<div class="rappel"><span class="lab">Rappel · forme \(f^g\)</span>\[ f_n^{\,g_n}=e^{g_n\ln f_n} \]</div>
+<p class="etape">Étape 1 : passer à l'exponentielle.</p>
+\[ u_n=e^{a_n}\qquad\text{avec}\qquad a_n=\sqrt{n+1}\,\ln n-\sqrt n\,\ln(n+1) \]
+<p class="etape">Étape 2 : ajouter et retrancher \(\sqrt n\ln n\).</p>
+\[ a_n=\sqrt n\,\big(\ln n-\ln(n+1)\big)+\big(\sqrt{n+1}-\sqrt n\big)\ln n \]
+<p class="etape">Étape 3 : premier terme.</p>
+\[ \ln n-\ln(n+1)=\ln\Big(1-\frac1{n+1}\Big)\sim-\frac1{n+1}\sim-\frac1n \]
+\[ \sqrt n\,\big(\ln n-\ln(n+1)\big)\sim-\frac1{\sqrt n}\to0 \]
+<p class="etape">Étape 4 : second terme, avec la quantité conjuguée.</p>
+\[ \sqrt{n+1}-\sqrt n=\frac1{\sqrt{n+1}+\sqrt n}\sim\frac1{2\sqrt n} \]
+\[ \big(\sqrt{n+1}-\sqrt n\big)\ln n\sim\frac{\ln n}{2\sqrt n}\to0 \]
+<p class="etape">Étape 5 : conclure. \(a_n\to0\), donc \(u_n\to e^0=1\).</p>
+<div class="res">\(u_n\sim1\).</div>
+
+        </div>
     </div>
 
     <!-- EX 3 -->
@@ -425,9 +445,12 @@ window.MathJax = {
         <figure><img src="td1-img/ex3.png" alt="Énoncé — Exercice 3, quatre limites de suites" loading="lazy"></figure>
 
         <p class="q">1) \(u_n=\sqrt{n^2-1}-n\)</p>
-        <div class="rappel"><span class="lab">Rappel · DL usuel</span>\[ \sqrt{1 + v} = 1 + \frac{v}{2} + o(v) \]</div>
-        \[ u_n = n\sqrt{1 - \frac{1}{n^2}} - n = n\left(1 - \frac{1}{2n^2} + o\Big(\frac{1}{n^2}\Big)\right) - n = -\frac{1}{2n} + o\Big(\frac1n\Big) \]
-        <div class="res">\(\lim u_n = 0\).</div>
+<div class="rappel"><span class="lab">Rappel · quantité conjuguée</span>\[ \sqrt A-B=\frac{(\sqrt A-B)(\sqrt A+B)}{\sqrt A+B}=\frac{A-B^2}{\sqrt A+B} \]</div>
+<p>\(\sqrt{n^2-1}\sim n\), mais on ne peut pas soustraire des équivalents. On utilise la quantité conjuguée :</p>
+\[ u_n=\frac{n^2-1-n^2}{\sqrt{n^2-1}+n}=\frac{-1}{\sqrt{n^2-1}+n} \]
+<p>Le dénominateur vaut \(n+o(n)+n=2n+o(n)\sim2n\).</p>
+\[ u_n\sim-\frac1{2n} \]
+<div class="res">\(\lim u_n=0\).</div>
 
         <p class="q">2) \(u_n=\dfrac{(n+2)!}{(n^2+1)\,n!}\)</p>
         <p>\((n+2)! = (n+2)(n+1)\,n!\), donc :</p>
@@ -435,10 +458,12 @@ window.MathJax = {
         <div class="res">\(\lim u_n = 1\) (numérateur et dénominateur équivalents à \(n^2\)).</div>
 
         <p class="q">3) \(u_n=n\big(\sqrt[n]3-\sqrt[n]5\big)\)</p>
-        <div class="rappel"><span class="lab">Rappel · DL usuel</span>\[ e^v = 1 + v + o(v) \]</div>
-        \[ \sqrt[n]{3} = e^{\frac{\ln 3}{n}} = 1 + \frac{\ln 3}{n} + o\Big(\frac1n\Big) \qquad \sqrt[n]{5} = 1 + \frac{\ln 5}{n} + o\Big(\frac1n\Big) \]
-        \[ u_n = n\left(\frac{\ln 3 - \ln 5}{n} + o\Big(\frac1n\Big)\right) = \ln 3 - \ln 5 + o(1) \]
-        <div class="res">\(\lim u_n = \ln\dfrac35\) (négatif, car \(3 &lt; 5\)).</div>
+<div class="rappel"><span class="lab">Rappel · équivalent usuel</span>\[ e^x-1\sim x\quad\text{soit}\quad e^x-1=x+o(x)\qquad(x\to0) \]</div>
+<p class="etape">Étape 1 : passer à l'exponentielle, puis ajouter et retrancher 1.</p>
+\[ u_n=n\big(3^{1/n}-5^{1/n}\big)=n\Big[\big(e^{\frac{\ln3}n}-1\big)-\big(e^{\frac{\ln5}n}-1\big)\Big] \]
+<p class="etape">Étape 2 : écrire avec des petits \(o\) (pour pouvoir soustraire).</p>
+\[ u_n=n\Big[\frac{\ln3}n-\frac{\ln5}n+o\Big(\frac1n\Big)\Big]=\ln3-\ln5+o(1) \]
+<div class="res">\(\lim u_n=\ln\dfrac35\) (négatif, car \(3&lt;5\)).</div>
 
         <p class="q">4) \(u_n=\dfrac{\cos(1/n)-1}{\big(e^{1/n}-1\big)\sin(1/n)}\)</p>
         <p>On pose \(h = 1/n \to 0\).</p>
@@ -456,16 +481,14 @@ window.MathJax = {
         <figure><img src="td1-img/ex4.png" alt="Énoncé — Exercice 4, huit suites à étudier" loading="lazy"></figure>
 
         <p class="q">(1) \(u_n=n\Big(\sqrt{1+\sin\tfrac1n}-\cos\tfrac1n\Big)\)</p>
-        <p>On pose \(h = 1/n\), donc \(nh = 1\).</p>
-        <p class="etape">Étape 1 : DL de \(\sqrt{1 + \sin h}\)</p>
-        <p>\(\sin h = h + o(h^2)\), puis :</p>
-        \[ \sqrt{1 + \sin h} = 1 + \frac{h}{2} - \frac{h^2}{8} + o(h^2) \]
-        <p class="etape">Étape 2 : DL de \(\cos h\)</p>
-        \[ \cos h = 1 - \frac{h^2}{2} + o(h^2) \]
-        <p class="etape">Étape 3 : différence et multiplication par \(n\)</p>
-        \[ \sqrt{1 + \sin h} - \cos h = \frac h2 + \frac{3h^2}{8} + o(h^2) \]
-        \[ u_n = n\left(\frac h2 + \frac{3h^2}{8} + o(h^2)\right) = \frac12 + \frac{3h}{8} + o(h) \]
-        <div class="res">\(u_n \to \dfrac12\) : la suite <b>converge</b>.</div>
+<p class="etape">Étape 1 : ajouter et retrancher 1, pour faire apparaître les équivalents usuels.</p>
+\[ u_n=n\,a_n+n\,b_n\qquad a_n=\sqrt{1+\sin\tfrac1n}-1\qquad b_n=1-\cos\tfrac1n \]
+<p class="etape">Étape 2 : premier terme. \(\sqrt{1+x}-1\sim\frac x2\), avec \(x=\sin\frac1n\to0\).</p>
+\[ a_n\sim\frac12\sin\frac1n\sim\frac1{2n}\qquad\Rightarrow\qquad n\,a_n\to\frac12 \]
+<p class="etape">Étape 3 : second terme. \(1-\cos x\sim\frac{x^2}2\), avec \(x=\frac1n\to0\).</p>
+\[ b_n\sim\frac1{2n^2}\qquad\Rightarrow\qquad n\,b_n\sim\frac1{2n}\to0 \]
+<p class="etape">Étape 4 : on additionne les deux limites (pas les équivalents).</p>
+<div class="res">\(u_n\to\dfrac12\) : la suite <b>converge</b>.</div>
 
         <p class="q">(2) \(u_n=\big(e^{1/n}\big)^{\,n\ln(\cos(1/n))}\)</p>
         <p>On simplifie l'exposant :</p>
@@ -473,11 +496,13 @@ window.MathJax = {
         <div class="res">\(u_n \to \cos 0 = 1\) : la suite <b>converge</b> vers 1.</div>
 
         <p class="q">(3) \(u_n=\Big(1+\sin\tfrac1n\Big)^n\)</p>
-        <div class="rappel"><span class="lab">Rappel · forme \(u^v\)</span>\[ u^v = e^{v\ln u} \]</div>
-        <p>\(\ln u_n = n\ln\left(1 + \sin\tfrac1n\right)\). Avec \(h = 1/n\) :</p>
-        \[ \ln(1 + \sin h) = \sin h - \frac{\sin^2 h}{2} + o(h^2) = h - \frac{h^2}{2} + o(h^2) \]
-        \[ n\ln(1 + \sin h) = \frac1h\left(h - \frac{h^2}{2}\right) + o(h) = 1 - \frac h2 + o(h) \to 1 \]
-        <div class="res">\(u_n \to e\) : la suite <b>converge</b> vers \(e\).</div>
+<div class="rappel"><span class="lab">Rappel · forme \(u^v\)</span>\[ u^v=e^{v\ln u} \]</div>
+\[ u_n=e^{\,n\ln\left(1+\sin\frac1n\right)} \]
+<p>\(\sin\frac1n\to0\), donc \(\ln(1+x)\sim x\) s'applique :</p>
+\[ \ln\Big(1+\sin\frac1n\Big)\sim\sin\frac1n\sim\frac1n \]
+<p>L'exposant vérifie \(n\ln\big(1+\sin\frac1n\big)\sim n\times\frac1n=1\), donc il tend vers 1.</p>
+<div class="res">\(u_n\to e^1=e\) : la suite <b>converge</b>.</div>
+<div class="warnbox"><span class="lab">Piège</span> On cherche la limite de l'exposant, puis on compose par l'exponentielle (continue). On n'écrit pas « exponentielle d'un équivalent ».</div>
 
         <p class="q">(4) \(u_n=(5n+1)^2\ln\Big(1+\dfrac1{3n^2}\Big)\)</p>
         <p>\((5n + 1)^2 \sim 25n^2\) et \(\ln\left(1 + \dfrac{1}{3n^2}\right) \sim \dfrac{1}{3n^2}\). Par produit d'équivalents :</p>
@@ -497,14 +522,21 @@ window.MathJax = {
         <div class="res">\(u_n \to -\dfrac12\) : la suite <b>converge</b>.</div>
 
         <p class="q">(7) \(u_n=\Big(\dfrac{2n-1}{2n+1}\Big)^n\)</p>
-        <p>\(\ln u_n = n\ln\left(1 - \dfrac{2}{2n+1}\right) \sim n\times\left(-\dfrac{2}{2n+1}\right) \sim -1\).</p>
-        <div class="res">\(u_n \to e^{-1} = \dfrac1e\) : la suite <b>converge</b>.</div>
+<p class="etape">Étape 1 : passer à l'exponentielle et faire apparaître \(1+x\).</p>
+\[ \frac{2n-1}{2n+1}=\frac{2n+1-2}{2n+1}=1-\frac2{2n+1}\qquad u_n=e^{\,n\ln\left(1-\frac2{2n+1}\right)} \]
+<p class="etape">Étape 2 : équivalent de l'exposant, car \(-\frac2{2n+1}\to0\).</p>
+\[ n\ln\Big(1-\frac2{2n+1}\Big)\sim-\frac{2n}{2n+1}\to-1 \]
+<div class="res">\(u_n\to e^{-1}=\dfrac1e\) : la suite <b>converge</b>.</div>
 
         <p class="q">(8) \(u_n=\Big(\dfrac n{n-x}\Big)^n\), \(x\in\mathbb R\) fixé</p>
-        <p>\(\ln u_n = -n\ln\left(1 - \dfrac xn\right)\). Avec \(\ln(1 + v) = v - \dfrac{v^2}{2} + o(v^2)\) :</p>
-        \[ \ln u_n = -n\left(-\frac xn - \frac{x^2}{2n^2} + o\Big(\frac{1}{n^2}\Big)\right) = x + \frac{x^2}{2n} + o\Big(\frac1n\Big) \to x \]
-        <div class="res">\(u_n \to e^x\) pour tout \(x \in \mathbb R\) : la suite <b>converge</b>.</div>
-      </div>
+<p class="etape">Étape 1 : passer à l'exponentielle et faire apparaître \(1+v\).</p>
+\[ \frac n{n-x}=\frac{n-x+x}{n-x}=1+\frac x{n-x}\qquad u_n=e^{\,n\ln\left(1+\frac x{n-x}\right)} \]
+<p class="etape">Étape 2 : limite de l'exposant (pour \(x\neq0\)), car \(\frac x{n-x}\to0\).</p>
+\[ n\ln\Big(1+\frac x{n-x}\Big)\sim\frac{nx}{n-x}\to x \]
+<p>Pour \(x=0\), \(u_n=1=e^0\) : la formule reste vraie.</p>
+<div class="res">\(u_n\to e^x\) pour tout \(x\in\mathbb R\) : la suite <b>converge</b>.</div>
+
+        </div>
     </div>
 
     <!-- EX 5 -->
@@ -516,18 +548,19 @@ window.MathJax = {
         \(k(x)=\sqrt x\ln x\), \(l(x)=\dfrac{e^x}{\sqrt x}\) au voisinage de \(+\infty\).</div>
 
         <p class="q">Classement en \(+\infty\)</p>
-        <p class="etape">Étape 1 : les comparaisons</p>
-        <ul>
-          <li>\(h(x) \to 0\) alors que \(i = 2\) : \(h \ll i\).</li>
-          <li>\(\ln x \to +\infty\) : \(i \ll j\).</li>
-          <li>\(\dfrac kj = \sqrt x \to \infty\) : \(j \ll k\).</li>
-          <li>\(\dfrac fk = \dfrac{\sqrt x}{\ln x} \to \infty\) : \(k \ll f\).</li>
-          <li>\(\dfrac lf = \dfrac{e^x}{x\sqrt x} \to \infty\) (croissance comparée) : \(f \ll l\).</li>
-          <li>\(\dfrac gl = \sqrt x \to \infty\) : \(l \ll g\).</li>
-        </ul>
-        <div class="res">\[ \frac1x \ll 2 \ll \ln x \ll \sqrt x\ln x \ll x \ll \frac{e^x}{\sqrt x} \ll e^x \]
-        soit \(h \ll i \ll j \ll k \ll f \ll l \ll g\).</div>
-      </div>
+<p class="etape">Étape 1 : comparer deux à deux, en calculant le quotient du plus petit par le plus grand.</p>
+<ul>
+<li>\(\dfrac{h}{i}=\dfrac{1}{2x}\to0\), donc \(h\ll i\).</li>
+<li>\(\dfrac{i}{j}=\dfrac2{\ln x}\to0\), donc \(i\ll j\).</li>
+<li>\(\dfrac jk=\dfrac{\ln x}{\sqrt x\ln x}=\dfrac1{\sqrt x}\to0\), donc \(j\ll k\).</li>
+<li>\(\dfrac kf=\dfrac{\sqrt x\ln x}{x}=\dfrac{\ln x}{\sqrt x}\to0\) (croissance comparée), donc \(k\ll f\).</li>
+<li>\(\dfrac fl=\dfrac{x\sqrt x}{e^x}=\dfrac{x^{3/2}}{e^x}\to0\) (l'exponentielle l'emporte), donc \(f\ll l\).</li>
+<li>\(\dfrac lg=\dfrac{e^x/\sqrt x}{e^x}=\dfrac1{\sqrt x}\to0\), donc \(l\ll g\).</li>
+</ul>
+<div class="res">\[ \frac1x\ll2\ll\ln x\ll\sqrt x\ln x\ll x\ll\frac{e^x}{\sqrt x}\ll e^x \]
+soit \(h\ll i\ll j\ll k\ll f\ll l\ll g\).</div>
+
+        </div>
     </div>
 
     <!-- EX 6 -->
@@ -546,8 +579,12 @@ window.MathJax = {
         <div class="res">\(f(x) \sim \dfrac1x\) : pas de limite en 0 (divergence, du signe de \(1/x\)).</div>
 
         <p class="q">3) \(f(x)=\dfrac{\tan x-\sin3x}{\ln(1+x)}\) en \(a=0\)</p>
-        <p>\(\tan x = x + o(x)\) et \(\sin 3x = 3x + o(x)\) : numérateur \(= -2x + o(x)\). Dénominateur \(\sim x\).</p>
-        <div class="res">\(f(x) \sim -2\) et \(\lim_{x\to0} f(x) = -2\).</div>
+<p class="etape">Étape 1 : dénominateur. \(\ln(1+x)\sim x\).</p>
+<p class="etape">Étape 2 : numérateur. On a une différence : on écrit des petits \(o\), pas des équivalents.</p>
+\[ \tan x=x+o(x)\qquad\sin3x=3x+o(x) \]
+\[ \tan x-\sin3x=-2x+o(x)\sim-2x \]
+<p class="etape">Étape 3 : quotient.</p>
+<div class="res">\(f(x)\sim\dfrac{-2x}{x}=-2\) et \(\lim_{x\to0}f(x)=-2\).</div>
 
         <p class="q">4) \(f(x)=\dfrac{\operatorname{ch}x-1}{\arcsin^2x}\) en \(a=0\)</p>
         <p>\(\operatorname{ch}x - 1 \sim \dfrac{x^2}{2}\) et \(\arcsin x \sim x\), donc \(\arcsin^2 x \sim x^2\).</p>
@@ -581,17 +618,19 @@ window.MathJax = {
         <div class="res">\(f(x) \underset{x\to\pi/2}{\sim} \dfrac12\left(\dfrac\pi2 - x\right)\), et \(\lim_{x\to\pi/2} f(x) = 0\).</div>
 
         <p class="q">10) \(f(x)=\Big(1+\dfrac\lambda x\Big)^x\) en \(a=+\infty\), \(\lambda\in\mathbb R\)</p>
-        \[ \ln f(x) = x\ln\left(1 + \frac\lambda x\right) = x\left(\frac\lambda x - \frac{\lambda^2}{2x^2} + o\Big(\frac{1}{x^2}\Big)\right) = \lambda - \frac{\lambda^2}{2x} + o\Big(\frac1x\Big) \to \lambda \]
-        <div class="res">\(f(x) \sim e^\lambda\), et \(\lim_{x\to+\infty} f(x) = e^\lambda\) (pour \(\lambda = 0\), \(f \equiv 1\)).</div>
+\[ f(x)=e^{\,x\ln\left(1+\frac\lambda x\right)} \]
+<p>Pour \(\lambda\neq0\), on pose \(u=\dfrac\lambda x\to0\). On sait que \(\dfrac{\ln(1+u)}u\to1\) :</p>
+\[ x\ln\Big(1+\frac\lambda x\Big)=\lambda\times\frac{\ln\big(1+\frac\lambda x\big)}{\frac\lambda x}\to\lambda\times1=\lambda \]
+<div class="res">\(f(x)\sim e^\lambda\), et \(\lim_{x\to+\infty}f(x)=e^\lambda\) (pour \(\lambda=0\), \(f\) vaut toujours 1).</div>
 
         <p class="q">11) \(f(x)=\Big(1+\sin\dfrac{\ln x}x\Big)^{x/\ln x}\) en \(a=+\infty\) <em>(marqué « à faire ? »)</em></p>
-        <p class="etape">Étape 1 : variable</p>
-        <p>On pose \(t = \dfrac{\ln x}{x} \to 0^+\), et l'exposant vaut \(1/t\).</p>
-        <p class="etape">Étape 2 : DL de l'exposant</p>
-        \[ \ln(1 + \sin t) = t - \frac{t^2}{2} + o(t^2) \qquad\Longrightarrow\qquad \ln f = \frac1t\left(t - \frac{t^2}{2}\right) + o(t) = 1 - \frac t2 + o(t) \]
-        <p>Donc \(\ln f(x) \to 1\) (on a même \(\dfrac{x}{2\ln x}\,t^2 = \dfrac{\ln x}{2x} \to 0\)).</p>
-        <div class="res">\(\lim_{x\to+\infty} f(x) = e\).</div>
-      </div>
+<p class="etape">Étape 1 : poser \(u=\dfrac{\ln x}x\). Quand \(x\to+\infty\), \(u\to0\), et l'exposant vaut \(\dfrac1u\).</p>
+\[ f(x)=(1+\sin u)^{1/u}\qquad\ln f(x)=\frac{\ln(1+\sin u)}u \]
+<p class="etape">Étape 2 : faire apparaître deux limites usuelles.</p>
+\[ \ln f(x)=\underbrace{\frac{\ln(1+\sin u)}{\sin u}}_{\to1}\times\underbrace{\frac{\sin u}u}_{\to1}\to1 \]
+<div class="res">\(\lim_{x\to+\infty}f(x)=e^1=e\).</div>
+
+        </div>
     </div>
 
     <!-- EX 7 -->
@@ -679,10 +718,15 @@ window.MathJax = {
         <div class="res">\(\dfrac{\operatorname{sh}x - x}{x^3} = \dfrac16 + \dfrac{x^2}{120} + \dfrac{x^4}{5040} + \dfrac{x^6}{362\,880} + o(x^6)\).</div>
 
         <p class="q">7) \(f(x)=e^{\sin x}\) [ordre 4]</p>
-        <p>On pose \(u = \sin x = x - \dfrac{x^3}{6} + o(x^4)\). Alors \(u^2 = x^2 - \dfrac{x^4}{3}\), \(u^3 = x^3\), \(u^4 = x^4\) (à l'ordre 4).</p>
-        \[ e^u = 1 + u + \frac{u^2}{2} + \frac{u^3}{6} + \frac{u^4}{24} = 1 + x - \frac{x^3}{6} + \frac{x^2}{2} - \frac{x^4}{6} + \frac{x^3}{6} + \frac{x^4}{24} \]
-        <p>Les termes en \(x^3\) s'annulent ; en \(x^4\) : \(-\dfrac16 + \dfrac1{24} = -\dfrac18\).</p>
-        <div class="res">\(e^{\sin x} = 1 + x + \dfrac{x^2}{2} - \dfrac{x^4}{8} + o(x^4)\).</div>
+<p class="etape">Étape 1 : poser \(u\). Quand \(x\to0\), \(u=\sin x\to0\).</p>
+\[ u=x-\frac{x^3}6+o(x^4)\qquad e^u=1+u+\frac{u^2}2+\frac{u^3}6+\frac{u^4}{24}+o(u^4) \]
+<p class="etape">Étape 2 : puissances de \(u\), tronquées à l'ordre 4.</p>
+\[ u^2=\Big(x-\frac{x^3}6\Big)\Big(x-\frac{x^3}6\Big)+o(x^4)=x^2-\frac{x^4}3+o(x^4) \]
+\[ u^3=x^3+o(x^4)\qquad u^4=x^4+o(x^4) \]
+<p class="etape">Étape 3 : remplacer.</p>
+\[ e^{\sin x}=1+\Big(x-\frac{x^3}6\Big)+\Big(\frac{x^2}2-\frac{x^4}6\Big)+\frac{x^3}6+\frac{x^4}{24}+o(x^4) \]
+<p>Les termes en \(x^3\) s'annulent ; en \(x^4\) : \(-\dfrac16+\dfrac1{24}=-\dfrac18\).</p>
+<div class="res">\(e^{\sin x}=1+x+\dfrac{x^2}2-\dfrac{x^4}8+o(x^4)\).</div>
 
         <p class="q">8) \(f(x)=\sin^6x\) [ordre 9]</p>
         <p>\(\sin x\) est impaire, donc \(\sin^6 x\) est paire : pas de terme en \(x^7\) ni \(x^9\).</p>
@@ -718,9 +762,17 @@ window.MathJax = {
         <div class="res">\(\tan x = x + \dfrac{x^3}{3} + \dfrac{2}{15}x^5 + o(x^5)\) (DL usuel à connaître).</div>
 
         <p class="q">12) \(f(x)=\dfrac{\sin x}{\operatorname{sh}x}\) [ordre 4]</p>
-        <p>On factorise \(x\) : \(\dfrac{1 - x^2/6}{1 + x^2/6} + o(x^4)\). Avec \(\dfrac{1}{1 + w} = 1 - w + w^2\), \(w = \dfrac{x^2}{6}\) :</p>
-        \[ \left(1 - \frac{x^2}{6}\right)\left(1 - \frac{x^2}{6} + \frac{x^4}{36}\right) = 1 - \frac{x^2}{3} + \frac{x^4}{36} + \frac{x^4}{36} \]
-        <div class="res">\(\dfrac{\sin x}{\operatorname{sh}x} = 1 - \dfrac{x^2}{3} + \dfrac{x^4}{18} + o(x^4)\) (fonction paire : que des puissances paires).</div>
+<p class="etape">Étape 1 : développer à l'ordre 5, puis simplifier par \(x\).</p>
+\[ \frac{\sin x}{\operatorname{sh}x}=\frac{x-\frac{x^3}6+\frac{x^5}{120}+o(x^5)}{x+\frac{x^3}6+\frac{x^5}{120}+o(x^5)}=\frac{1-\frac{x^2}6+\frac{x^4}{120}+o(x^4)}{1+\frac{x^2}6+\frac{x^4}{120}+o(x^4)} \]
+<p class="etape">Étape 2 : inverse du dénominateur. On pose \(u=\dfrac{x^2}6+\dfrac{x^4}{120}+o(x^4)\to0\).</p>
+\[ \frac1{1+u}=1-u+u^2+o(u^2)\qquad u^2=\frac{x^4}{36}+o(x^4) \]
+\[ \frac1{1+u}=1-\frac{x^2}6+\Big(\frac1{36}-\frac1{120}\Big)x^4+o(x^4)=1-\frac{x^2}6+\frac{7x^4}{360}+o(x^4) \]
+<p class="etape">Étape 3 : produit, degré par degré.</p>
+<ul>
+<li>\(x^2\) : \(-\dfrac16-\dfrac16=-\dfrac13\) ;</li>
+<li>\(x^4\) : \(\dfrac7{360}+\dfrac1{36}+\dfrac1{120}=\dfrac{7+10+3}{360}=\dfrac1{18}\).</li>
+</ul>
+<div class="res">\(\dfrac{\sin x}{\operatorname{sh}x}=1-\dfrac{x^2}3+\dfrac{x^4}{18}+o(x^4)\) (fonction paire : que des puissances paires).</div>
 
         <p class="q">13) \(f(x)=(1+x)^{\frac1{1+x}}\) [ordre 3]</p>
         <p class="etape">Étape 1 : forme exponentielle</p>
@@ -735,13 +787,26 @@ window.MathJax = {
         <div class="res">\((1 + x)^{1/(1+x)} = 1 + x - x^2 + \dfrac12x^3 + o(x^3)\).</div>
 
         <p class="q">14) \(f(x)=\sqrt{1+x}\) [ordre 4]</p>
-        <div class="rappel"><span class="lab">Rappel · binôme généralisé</span>\[ (1 + x)^\alpha = 1 + \alpha x + \frac{\alpha(\alpha - 1)}{2!}x^2 + \frac{\alpha(\alpha - 1)(\alpha - 2)}{3!}x^3 + \cdots \]</div>
-        <p>Avec \(\alpha = \dfrac12\) : coefficients \(\dfrac12\), \(-\dfrac18\), \(\dfrac1{16}\), \(-\dfrac{5}{128}\).</p>
-        <div class="res">\(\sqrt{1 + x} = 1 + \dfrac x2 - \dfrac{x^2}{8} + \dfrac{x^3}{16} - \dfrac{5}{128}x^4 + o(x^4)\).</div>
+<div class="rappel"><span class="lab">Rappel · binôme généralisé</span>\[ (1+x)^\alpha=1+\alpha x+\frac{\alpha(\alpha-1)}{2!}x^2+\frac{\alpha(\alpha-1)(\alpha-2)}{3!}x^3+\cdots \]</div>
+<p>Ici \(\alpha=\dfrac12\). On calcule les coefficients un par un :</p>
+<ul>
+<li>\(x\) : \(\dfrac12\) ;</li>
+<li>\(x^2\) : \(\dfrac{\frac12\times(-\frac12)}{2}=-\dfrac18\) ;</li>
+<li>\(x^3\) : \(\dfrac{\frac12\times(-\frac12)\times(-\frac32)}{6}=\dfrac1{16}\) ;</li>
+<li>\(x^4\) : \(\dfrac{\frac12\times(-\frac12)\times(-\frac32)\times(-\frac52)}{24}=-\dfrac5{128}\).</li>
+</ul>
+<div class="res">\(\sqrt{1+x}=1+\dfrac x2-\dfrac{x^2}8+\dfrac{x^3}{16}-\dfrac5{128}x^4+o(x^4)\).</div>
 
         <p class="q">15) \(f(x)=\dfrac1{\sqrt{1-x}}\) [ordre 3]</p>
-        <p>Binôme avec \(\alpha = -\dfrac12\) : \((1 + u)^{-1/2} = 1 - \dfrac u2 + \dfrac38u^2 - \dfrac{5}{16}u^3\). On pose \(u = -x\) : les signes des puissances impaires s'inversent.</p>
-        <div class="res">\(\dfrac{1}{\sqrt{1 - x}} = 1 + \dfrac x2 + \dfrac38x^2 + \dfrac{5}{16}x^3 + o(x^3)\).</div>
+<p>\(\dfrac1{\sqrt{1-x}}=(1+u)^\alpha\) avec \(\alpha=-\dfrac12\) et \(u=-x\to0\). Les coefficients :</p>
+<ul>
+<li>\(u\) : \(-\dfrac12\) ;</li>
+<li>\(u^2\) : \(\dfrac{(-\frac12)(-\frac32)}2=\dfrac38\) ;</li>
+<li>\(u^3\) : \(\dfrac{(-\frac12)(-\frac32)(-\frac52)}6=-\dfrac5{16}\).</li>
+</ul>
+\[ (1+u)^{-1/2}=1-\frac u2+\frac38u^2-\frac5{16}u^3+o(u^3) \]
+<p>On remplace \(u=-x\), \(u^2=x^2\), \(u^3=-x^3\) :</p>
+<div class="res">\(\dfrac1{\sqrt{1-x}}=1+\dfrac x2+\dfrac38x^2+\dfrac5{16}x^3+o(x^3)\).</div>
 
         <p class="q">16) \(f(x)=(1+x)^{1/x}\) [ordre 3]</p>
         <p class="etape">Étape 1 : le logarithme</p>
@@ -816,22 +881,25 @@ window.MathJax = {
       <div class="exo-body">
         <figure><img src="td1-img/ex10.png" alt="Énoncé — Exercice 10, dix limites" loading="lazy"></figure>
 <p class="q">1) \(\displaystyle\lim_{x\to+\infty}\Big(x-x^2\ln\big(1+\tfrac1x\big)\Big)\)</p>
-        <div class="rappel"><span class="lab">Rappel · méthode pour une forme indéterminée</span>(i) se ramener en 0 (\(h = x - a\) ou \(u = 1/x\)) ; (ii) DL du numérateur et du dénominateur jusqu'au premier terme non nul ; (iii) équivalents puis division ; (iv) pour \(u^v\), passer par \(e^{v\ln u}\).</div>
-
-        
-        <p>On pose \(u = 1/x\) et \(\ln(1 + u) = u - \dfrac{u^2}{2} + \dfrac{u^3}{3} + o(u^3)\) :</p>
-        \[ x^2\ln\left(1 + \frac1x\right) = \frac{1}{u^2}\left(u - \frac{u^2}{2} + \frac{u^3}{3} + o(u^3)\right) = x - \frac12 + \frac{1}{3x} + o\Big(\frac1x\Big) \]
-        <p>L'expression vaut \(\dfrac12 - \dfrac{1}{3x} + o\left(\dfrac1x\right)\).</p>
-        <div class="res">Limite \(= \dfrac12\).</div>
+<div class="rappel"><span class="lab">Rappel · méthode pour une forme indéterminée</span>On se ramène en 0 (\(h=x-a\) ou \(u=1/x\)), puis on développe seulement jusqu'à l'ordre qui fait apparaître le premier terme non nul. Pour \(u^v\), on passe par \(e^{v\ln u}\).</div>
+<p>Quand \(x\to+\infty\), \(u=\dfrac1x\to0\). On utilise \(\ln(1+u)=u-\dfrac{u^2}2+o(u^2)\) :</p>
+\[ \ln\Big(1+\frac1x\Big)=\frac1x-\frac1{2x^2}+o\Big(\frac1{x^2}\Big) \]
+<p>On multiplie par \(x^2\) :</p>
+\[ x^2\ln\Big(1+\frac1x\Big)=x-\frac12+o(1) \]
+\[ x-x^2\ln\Big(1+\frac1x\Big)=\frac12+o(1) \]
+<div class="res">Limite \(=\dfrac12\).</div>
 
         <p class="q">2) \(\displaystyle\lim_{x\to0}\dfrac{e^{x^2}-\cos x}{x^2}\)</p>
         <p>\(e^{x^2} = 1 + x^2 + o(x^2)\) et \(\cos x = 1 - \dfrac{x^2}{2} + o(x^2)\) : numérateur \(= \dfrac32x^2 + o(x^2)\).</p>
         <div class="res">Limite \(= \dfrac32\).</div>
 
         <p class="q">3) \(\displaystyle\lim_{x\to+\infty}\sqrt{x^2+x+1}-x\)</p>
-        <p>\(\sqrt{x^2 + x + 1} = x\sqrt{1 + v}\) avec \(v = \dfrac1x + \dfrac{1}{x^2} \to 0\).</p>
-        \[ \sqrt{1 + v} = 1 + \frac v2 + O(v^2) \qquad x\sqrt{1 + v} = x + \frac12 + \frac{1}{2x} + O\Big(\frac1x\Big) = x + \frac12 + o(1) \]
-        <div class="res">Limite \(= \dfrac12\).</div>
+<p class="etape">Étape 1 : factoriser le terme dominant, puis poser \(X=\dfrac1x\to0\).</p>
+\[ \sqrt{x^2+x+1}-x=x\left(\sqrt{1+\frac1x+\frac1{x^2}}-1\right)=\frac1X\left(\sqrt{1+X+X^2}-1\right) \]
+<p class="etape">Étape 2 : DL à l'ordre 1 de la racine.</p>
+\[ \sqrt{1+X+X^2}=1+\frac X2+o(X) \]
+\[ \frac1X\left(\frac X2+o(X)\right)=\frac12+o(1) \]
+<div class="res">Limite \(=\dfrac12\).</div>
 
         <p class="q">4) \(\displaystyle\lim_{x\to0}x\,\dfrac{\ln(1+x)-\sin x}{\tan x-x}\)</p>
         <p class="etape">Étape 1 : numérateur</p>
@@ -841,8 +909,12 @@ window.MathJax = {
         <div class="res">\(x\times\dfrac{-x^2/2}{x^3/3} = -\dfrac32\) : limite \(= -\dfrac32\).</div>
 
         <p class="q">5) \(\displaystyle\lim_{x\to0}\dfrac{\cos x-\sqrt{1-x^2}}{x^4}\)</p>
-        <p>\(\cos x = 1 - \dfrac{x^2}{2} + \dfrac{x^4}{24}\) et \(\sqrt{1 - x^2} = 1 - \dfrac{x^2}{2} - \dfrac{x^4}{8}\) (à l'ordre 4). La différence vaut \(\left(\dfrac{1}{24} + \dfrac18\right)x^4 = \dfrac{x^4}{6}\).</p>
-        <div class="res">Limite \(= \dfrac16\).</div>
+<p>Le dénominateur est en \(x^4\) : on développe à l'ordre 4.</p>
+\[ \cos x=1-\frac{x^2}2+\frac{x^4}{24}+o(x^4) \]
+<p>Pour la racine, on pose \(u=-x^2\to0\), avec \((1+u)^{1/2}=1+\dfrac u2-\dfrac{u^2}8+o(u^2)\) :</p>
+\[ \sqrt{1-x^2}=1-\frac{x^2}2-\frac{x^4}8+o(x^4) \]
+\[ \cos x-\sqrt{1-x^2}=\Big(\frac1{24}+\frac18\Big)x^4+o(x^4)=\frac{x^4}6+o(x^4) \]
+<div class="res">Limite \(=\dfrac16\).</div>
 
         <p class="q">6) \(\displaystyle\lim_{x\to0}\dfrac{(1+3x)^{1/3}-1-\sin x}{1-\cos x}\)</p>
         <p>Binôme avec \(\alpha = \dfrac13\) : \(\dfrac{\frac13\left(-\frac23\right)}{2} = -\dfrac19\), donc :</p>
@@ -903,21 +975,28 @@ window.MathJax = {
         <p>\(1 + x + x^2 &gt; 0\) pour tout réel (discriminant \(-3 &lt; 0\)) : \(f\) est définie et \(C^\infty\) sur \(\mathbb R\).</p>
 
         
-        <p class="etape">Étape 1 : DL à l'ordre 3</p>
-        <p>On pose \(u = x + x^2\), avec \(u^2 = x^2 + 2x^3 + o(x^3)\) et \(u^3 = x^3 + o(x^3)\) :</p>
-        \[ f(x) = u - \frac{u^2}{2} + \frac{u^3}{3} = x + x^2 - \frac{x^2}{2} - x^3 + \frac{x^3}{3} + o(x^3) = x + \frac{x^2}{2} - \frac23x^3 + o(x^3) \]
+        <p class="etape">Étape 1 : DL à l'ordre 2 (il suffit pour la tangente et la position).</p>
+<p>On pose \(u=x+x^2\). Quand \(x\to0\), \(u\to0\), et \(u^2=x^2+o(x^2)\) :</p>
+\[ f(x)=\ln(1+u)=u-\frac{u^2}2+o(u^2)=x+x^2-\frac{x^2}2+o(x^2) \]
+\[ f(x)=x+\frac{x^2}2+o(x^2) \]
         <p class="etape">Étape 2 : tangente et position</p>
         <p>Tangente \(y = x\), et \(f(x) - x \sim \dfrac{x^2}{2} &gt; 0\).</p>
         <div class="res">En 0 : tangente \(y = x\), courbe <b>au-dessus</b>.</div>
 
         <p class="q">En \(x_0=1\) (Taylor-Young à l'ordre 2)</p>
-        <p class="etape">Étape 1 : dérivées</p>
-        \[ f'(x) = \frac{1 + 2x}{1 + x + x^2} \qquad f''(x) = \frac{2(1 + x + x^2) - (1 + 2x)^2}{(1 + x + x^2)^2} \]
-        <p>En 1 : \(f(1) = \ln 3\), \(f'(1) = \dfrac33 = 1\), \(f''(1) = \dfrac{6 - 9}{9} = -\dfrac13\).</p>
-        <p class="etape">Étape 2 : Taylor-Young</p>
-        \[ f(x) = \ln 3 + (x - 1) - \frac16(x - 1)^2 + o\big((x - 1)^2\big) \]
-        <div class="res">En 1 : tangente \(y = \ln 3 + x - 1\) ; \(f - y \sim -\dfrac16(x - 1)^2 &lt; 0\) : courbe <b>en dessous</b>.</div>
-      </div>
+<p class="etape">Étape 1 : se ramener en 0. On pose \(x=1+h\), avec \(h\to0\).</p>
+\[ 1+x+x^2=1+(1+h)+(1+2h+h^2)=3+3h+h^2=3\Big(1+h+\frac{h^2}3\Big) \]
+\[ f(x)=\ln3+\ln\Big(1+h+\frac{h^2}3\Big) \]
+<p class="etape">Étape 2 : DL avec \(v=h+\dfrac{h^2}3\to0\), et \(v^2=h^2+o(h^2)\).</p>
+\[ \ln(1+v)=v-\frac{v^2}2+o(v^2)=h+\frac{h^2}3-\frac{h^2}2+o(h^2)=h-\frac{h^2}6+o(h^2) \]
+\[ f(x)=\ln3+(x-1)-\frac{(x-1)^2}6+o\big((x-1)^2\big) \]
+<p class="etape">Étape 3 : tangente et position.</p>
+<p>Tangente : \(y=\ln3+(x-1)\). Position :</p>
+\[ f(x)-y\sim-\frac{(x-1)^2}6&lt;0 \]
+<div class="res">En 1 : tangente \(y=\ln3+x-1\), courbe <b>en dessous</b>.</div>
+<p>Autre méthode : Taylor-Young, avec \(f'(1)=1\) et \(f''(1)=-\dfrac13\). Même résultat.</p>
+
+        </div>
     </div>
 
     <!-- EX 13 -->
@@ -1003,34 +1082,41 @@ window.MathJax = {
         <figure><img src="td1-img/ex15.png" alt="Énoncé — Exercice 15" loading="lazy"></figure>
 
         <p class="q">1) \(x_n\) est bien définie</p>
-        <div class="rappel"><span class="lab">Rappel · théorème de la bijection</span>Une fonction continue et strictement monotone sur un intervalle \(I\) est une bijection de \(I\) sur l'intervalle image.</div>
-        <p>\(\varphi(x) = e^x + x\) est continue et strictement croissante sur \(\mathbb R\) (somme de deux fonctions strictement croissantes), de limites \(-\infty\) en \(-\infty\) et \(+\infty\) en \(+\infty\).</p>
-        <div class="res">\(\varphi\) est une bijection de \(\mathbb R\) sur \(\mathbb R\) : pour tout \(n\), l'équation \(\varphi(x) = n\) a une unique solution \(x_n = \varphi^{-1}(n)\).</div>
+<div class="rappel"><span class="lab">Rappel · théorème de la bijection</span>Une fonction continue et strictement monotone sur un intervalle \(I\) est une bijection de \(I\) sur l'intervalle image.</div>
+<p>On pose \(\varphi(x)=e^x+x\). L'équation s'écrit \(\varphi(x_n)=n\). \(\varphi\) est continue et dérivable sur \(\mathbb R\) :</p>
+\[ \varphi'(x)=e^x+1>0 \]
+<p>Donc \(\varphi\) est strictement croissante. De plus :</p>
+\[ \lim_{x\to-\infty}\varphi(x)=-\infty\qquad\lim_{x\to+\infty}\varphi(x)=+\infty \]
+<div class="res">\(\varphi\) est une bijection de \(\mathbb R\) sur \(\mathbb R\) : pour tout \(n\), l'équation \(\varphi(x)=n\) a une unique solution \(x_n\).</div>
 
         <p class="q">2) Monotonie et limite</p>
-        <p class="etape">Étape 1 : monotonie</p>
-        <p>\(\varphi(x_{n+1}) = n + 1 &gt; n = \varphi(x_n)\) et \(\varphi\) est strictement croissante : \(x_{n+1} &gt; x_n\).</p>
-        <p class="etape">Étape 2 : limite</p>
-        <p>Si \((x_n)\) était majorée par \(M\), on aurait \(n = \varphi(x_n) \le \varphi(M)\) pour tout \(n\) : absurde. Une suite croissante non majorée tend vers \(+\infty\).</p>
-        <div class="res">\((x_n)\) est strictement croissante et \(x_n \to +\infty\).</div>
+<p class="etape">Étape 1 : monotonie.</p>
+\[ \varphi(x_{n+1})=n+1>n=\varphi(x_n) \]
+<p>\(\varphi\) est strictement croissante, donc \(x_{n+1}>x_n\).</p>
+<p class="etape">Étape 2 : limite.</p>
+<p>\((x_n)\) est croissante : elle a soit une limite finie, soit la limite \(+\infty\). Supposons une limite finie \(\ell\). Par continuité, \(\varphi(x_n)\to\varphi(\ell)\), qui est un nombre fini. Mais \(\varphi(x_n)=n\to+\infty\) : contradiction.</p>
+<div class="res">\((x_n)\) est strictement croissante et \(x_n\to+\infty\).</div>
 
         <p class="q">3) \(x_n\sim\ln n\)</p>
-        <p class="etape">Étape 1 : factoriser</p>
-        \[ n = e^{x_n} + x_n = e^{x_n}\left(1 + x_ne^{-x_n}\right) \]
-        <p>\(x_ne^{-x_n} \to 0\) (croissances comparées, \(x_n \to +\infty\)), donc \(\dfrac{n}{e^{x_n}} \to 1\).</p>
-        <p class="etape">Étape 2 : logarithme du rapport</p>
-        <p>On passe au \(\ln\) du <b>rapport</b> (on ne passe jamais le \(\ln\) dans un équivalent) :</p>
-        \[ \ln n - x_n = \ln\frac{n}{e^{x_n}} \to 0 \qquad\Longrightarrow\qquad x_n = \ln n + o(1) \]
-        <p>Comme \(\ln n \to +\infty\) : \(\dfrac{x_n}{\ln n} = 1 + \dfrac{o(1)}{\ln n} \to 1\).</p>
-        <div class="res">\(x_n \sim \ln n\) (et même \(x_n = \ln n + o(1)\)).</div>
+<p class="etape">Étape 1 : isoler l'exponentielle et factoriser par \(n\).</p>
+\[ e^{x_n}=n-x_n=n\Big(1-\frac{x_n}n\Big) \]
+<p>On prend le logarithme :</p>
+\[ x_n=\ln n+\ln\Big(1-\frac{x_n}n\Big) \]
+<p class="etape">Étape 2 : montrer que \(\dfrac{x_n}n\to0\).</p>
+<p>À partir d'un certain rang \(x_n\ge0\), donc \(e^{x_n}=n-x_n\le n\), soit \(x_n\le\ln n\).</p>
+\[ 0\le\frac{x_n}n\le\frac{\ln n}n\to0 \]
+<p class="etape">Étape 3 : conclure. \(\ln\big(1-\frac{x_n}n\big)\to0\), donc \(x_n=\ln n+o(1)\).</p>
+\[ \frac{x_n}{\ln n}=1+\frac{o(1)}{\ln n}\to1 \]
+<div class="res">\(x_n\sim\ln n\).</div>
 
         <p class="q">4) Développement asymptotique à deux termes</p>
-        <p class="etape">Étape 1 : isoler \(x_n\)</p>
-        \[ e^{x_n} = n - x_n \qquad\Longrightarrow\qquad x_n = \ln(n - x_n) = \ln n + \ln\left(1 - \frac{x_n}{n}\right) \]
-        <p class="etape">Étape 2 : équivalent du terme correctif</p>
-        <p>Comme \(x_n \sim \ln n\), \(\dfrac{x_n}{n} \sim \dfrac{\ln n}{n} \to 0\). Avec \(\ln(1 + v) \sim v\) pour \(v = -\dfrac{x_n}{n}\) :</p>
-        \[ \ln\left(1 - \frac{x_n}{n}\right) \sim -\frac{x_n}{n} \sim -\frac{\ln n}{n} \]
-        <div class="res">\[ x_n = \ln n - \frac{\ln n}{n} + o\Big(\frac{\ln n}{n}\Big) \]</div>
+<p>On repart de la relation de la question 3 :</p>
+\[ x_n-\ln n=\ln\Big(1-\frac{x_n}n\Big) \]
+<p>Comme \(\dfrac{x_n}n\to0\), on utilise \(\ln(1-u)=-u+o(u)\) :</p>
+\[ x_n-\ln n=-\frac{x_n}n+o\Big(\frac{x_n}n\Big) \]
+<p>Or \(x_n\sim\ln n\), donc \(\dfrac{x_n}n=\dfrac{\ln n}n+o\Big(\dfrac{\ln n}n\Big)\).</p>
+<div class="res">\[ x_n=\ln n-\frac{\ln n}n+o\Big(\frac{\ln n}n\Big) \]</div>
+
         <div class="note"><span class="lab">Vérification numérique</span> Pour \(n = 1000\) : \(x_n \approx 6{,}900831\) ; la formule donne \(6{,}907755 - 0{,}006908 = 6{,}900848\), écart \(\approx 1{,}7\times10^{-5}\), très inférieur à \(\dfrac{\ln n}{n} \approx 7\times10^{-3}\).</div>
         <div class="warnbox"><span class="lab">Piège</span> On n'écrit jamais « \(\ln(n - x_n) \sim \ln n\), donc \(x_n = \ln n\) » : un équivalent ne donne pas le terme suivant. On isole \(x_n = \ln n + \ln(1 - x_n/n)\) et on ré-injecte l'équivalent connu dans le seul terme correctif.</div>
       </div>
