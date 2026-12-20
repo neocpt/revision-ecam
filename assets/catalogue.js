@@ -33,6 +33,7 @@ window.CATALOGUE = {
           { n: "Ch9", titre: "Solide en rotation (cours, TD9, TP9)", url: "aem2-physique/ch9-solide-rotation.html" },
           { n: "TD10-11", titre: "Champ magnétique, Laplace et induction (TD10 et TD11 corrigés)", url: "aem2-physique/td10-11-magnetisme-induction.html" },
           { n: "Ch10-11", titre: "Cours Ch10-11, TP10, TP11 et sortie CNPE (questions corrigées)", url: "aem2-physique/ch10-11-cours-tp.html" },
+          { n: "Partiel", titre: "Partiel du 5 janvier 2027 : 73 exercices corrigés", url: "aem2-physique/partiel-janvier-2027.html" },
           { n: "Fiche", titre: "Fiche ALI — montages à connaître", url: "aem2-electronique/fiche-ali.html" },
           { n: "Fiche", titre: "Fiche filtres RC et RLC", url: "aem2-electronique/fiche-filtres-rlc.html" }
         ] }
