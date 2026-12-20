@@ -146,3 +146,5 @@ Une entrée par document traité (date, source, pages créées ou modifiées, er
 - 2026-12-20 : Physique Ch8 : TD8 ex 2 (5), 3 (3), 4 (2, 3), 5 (1 à 3) et 6 (1) réécrits (moment cinétique calculé en vecteurs à l'infini, trinôme en u = r², conservation écrite en deux points), trajectoire de l'ex 2 et courbe Ep eff de l'ex 5 tracées. Ex 1 et fiche méthodes gardés.
 
 - 2026-12-20 : Physique Ch9 : TD9 ex 2 (deuxième méthode par la conservation de l'énergie ajoutée) et ex 4 (équation différentielle et durée T résolues étape par étape) réécrits. Ex 1, 3, 5, 6, 7 gardés, déjà conformes.
+
+- 2026-12-20 : Physique Ch10-11 : TD ex 4 (2 et 5 : force de Laplace en vecteurs, bilan projeté sur la base des rails), ex 7 (2 et 3 : flux total, Faraday, court-circuit) et ex 9 (2 à 4, calculs complexes détaillés) réécrits. Autres exercices gardés.

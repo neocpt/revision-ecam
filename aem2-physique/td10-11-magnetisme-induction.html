@@ -151,11 +151,17 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg
 <p>Hors d'un aimant, les lignes de champ <b>sortent du pôle Nord</b> et entrent au pôle Sud. Dans l'entrefer, \(\vec B\) est vertical vers le haut : il va de la branche du bas vers la branche du haut.</p>
 <div class="res">Branche du bas : pôle Nord. Branche du haut : pôle Sud.</div>
 <p class="q">2) Force de Laplace sur la tige</p>
+<p class="etape">Étape 1 : sens du courant dans la tige</p>
+<p>Axes du schéma : \(\vec e_x\) le long des rails vers la droite, \(\vec e_y\) vers le rail du fond, \(\vec e_z\) vertical vers le haut. Le courant arrive par le rail du fond et traverse la tige vers le rail de devant, donc dans le sens de \(-\vec e_y\).</p>
+<p class="etape">Étape 2 : produit vectoriel</p>
 <div class="rappel"><span class="lab">Rappel · force de Laplace sur une tige rectiligne</span>\[\vec F_L=i\,\vec\ell\wedge\vec B\]\(\vec\ell\) : vecteur de longueur \(\ell\) porté par la tige, dans le sens du courant.</div>
-<p>La tige est horizontale et perpendiculaire aux rails, \(\vec B\) est vertical : \(\vec\ell\perp\vec B\). La force est horizontale, perpendiculaire à la tige, donc <b>parallèle aux rails</b> (sur le schéma, vers la gauche).</p>
+\[\vec F_L=i\,\ell\,(-\vec e_y)\wedge B\,\vec e_z=-i\ell B\,(\vec e_y\wedge\vec e_z)=-i\ell B\,\vec e_x\]
+<p>La force est parallèle aux rails, vers la gauche : c'est bien la flèche « force » du schéma.</p>
+<p class="etape">Étape 3 : application numérique</p>
 \[F_L=i\,\ell\,B=i\times0{,}12\times0{,}150=0{,}018\,i\ \ (\text{N, avec } i \text{ en A})\]
-<div class="res">\(\vec F_L=i\vec\ell\wedge\vec B\), de norme \(i\ell B=0{,}018\,i\), le long des rails.</div>
-<p class="q">3) Mouvement de la tige</p>
+<div class="res">\(\vec F_L=-i\ell B\,\vec e_x\), de norme \(0{,}018\,i\), le long des rails vers le générateur.</div>
+
+        <p class="q">3) Mouvement de la tige</p>
 <p class="etape">Étape 1 : bilan des forces</p>
 <p>Poids et réaction des rails sont verticaux et se compensent (pas de frottement). Il reste \(\vec F_L\), horizontale.</p>
 <p class="etape">Étape 2 : PFD (en négligeant l'induction)</p>
@@ -178,12 +184,17 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg
 <text x="330" y="230">tige vue en bout (⊗ = i)</text>
 </svg><figcaption>Question 4 : profil du dispositif incliné, forces sur la tige.</figcaption></figure>
 <p class="q">5) Courant qui maintient la tige en équilibre</p>
-<p class="etape">Étape 1 : condition d'équilibre</p>
+<p class="etape">Étape 1 : bilan des forces dans la base des rails</p>
+<p>\(\vec e_u\) est parallèle aux rails, vers le haut de la pente. \(\vec e_n\) est perpendiculaire aux rails, vers le haut.</p>
+\[\vec P=-mg\sin\alpha\,\vec e_u-mg\cos\alpha\,\vec e_n\]
+\[\vec R=R\,\vec e_n\]
+\[\vec F_L=i\ell B\,\vec e_u\]
+<p class="etape">Étape 2 : condition d'équilibre</p>
 \[\vec P+\vec R+\vec F_L=\vec 0\]
-<p class="etape">Étape 2 : projection sur l'axe des rails (vers le haut de la pente)</p>
-<p>\(\vec R\) n'a pas de composante sur cet axe. Le poids a la composante \(-mg\sin\alpha\) :</p>
-\[i\ell B-mg\sin\alpha=0\qquad\Rightarrow\qquad i=\frac{mg\sin\alpha}{\ell B}\]
-<p class="etape">Étape 3 : application numérique</p>
+<ul><li>Sur \(\vec e_u\) : \(i\ell B-mg\sin\alpha=0\).</li><li>Sur \(\vec e_n\) : \(R-mg\cos\alpha=0\).</li></ul>
+<p>On cherche \(i\) : on garde la projection sur \(\vec e_u\).</p>
+\[i=\frac{mg\sin\alpha}{\ell B}\]
+        <p class="etape">Étape 3 : application numérique</p>
 \[i=\frac{8{,}0\cdot10^{-3}\times9{,}81\times0{,}5}{0{,}12\times0{,}150}\]
 <div class="res">\(i\approx2{,}2\ \text{A}\) (avec \(\vec B\) perpendiculaire aux rails)</div>
 <div class="warnbox">Dans le livre Finot (exercice 22.10), seuls les rails sont inclinés et \(\vec B\) reste <b>vertical</b>. Alors \(\vec F_L\) est horizontale, seule sa composante \(F_L\cos\alpha\) retient la tige : \(i\ell B\cos\alpha=mg\sin\alpha\), soit \(i=\dfrac{mg\tan\alpha}{\ell B}\approx2{,}5\) A (réponse du livre). Lire l'énoncé : « tout le dispositif » incliné veut dire aimant compris, d'où 2,2 A ici.</div>
@@ -328,18 +339,34 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg
 <div class="res">\[L_1=\frac{\mu_0N_1^2\pi r_1^2}{\ell},\quad L_2=\frac{\mu_0N_2^2\pi r_2^2}{\ell},\quad M=\frac{\mu_0N_1N_2\pi r_1^2}{\ell}\]</div>
 <div class="warnbox">Pour \(M\), la surface est celle du <b>petit</b> solénoïde (\(\pi r_1^2\)) : hors de lui, son champ est nul. On vérifie avec l'autre sens : \(\Phi_{2\to1}=N_1\mu_0\frac{N_2}{\ell}i_2\pi r_1^2\), même \(M\).</div>
 <p class="q">2) Courant i₂(t) dans la bobine en court-circuit</p>
-<p class="etape">Étape 1 : loi des mailles dans le circuit 2</p>
-<p>Bobine 2 sans résistance, fermée sur elle-même : la tension à ses bornes est nulle.</p>
-\[0=L_2\frac{di_2}{dt}+M\frac{di_1}{dt}\]
-<p class="etape">Étape 2 : intégrer</p>
-<p>En régime sinusoïdal établi (pas de composante continue) :</p>
-\[i_2(t)=-\frac{M}{L_2}\,i_1(t)=-\frac{N_1r_1^2}{N_2r_2^2}\,I_1\cos(\omega t)\]
+<p class="etape">Étape 1 : flux total à travers la bobine 2</p>
+<p>Il a deux origines : le champ de la bobine 2 elle-même et le champ de la bobine 1.</p>
+\[\Phi_2=L_2\,i_2+M\,i_1\]
+<p class="etape">Étape 2 : loi de Faraday</p>
+<div class="rappel"><span class="lab">Rappel · loi de Faraday</span>\[e=-\frac{d\Phi}{dt}\]</div>
+\[e_2=-\frac{d\Phi_2}{dt}\]
+<p class="etape">Étape 3 : bobine en court-circuit</p>
+<p>La bobine 2 est fermée sur elle-même et on néglige la résistance des fils (\(R_2=0\)) :</p>
+\[e_2=R_2\,i_2=0\quad\Rightarrow\quad\frac{d\Phi_2}{dt}=0\]
+<p>Le flux total \(\Phi_2\) est donc constant.</p>
+<p class="etape">Étape 4 : valeur de la constante</p>
+<p>En régime sinusoïdal établi, \(i_1\) et \(i_2\) sont sinusoïdaux, de valeur moyenne nulle. La constante est donc nulle :</p>
+\[L_2\,i_2+M\,i_1=0\quad\Rightarrow\quad i_2=-\frac M{L_2}\,i_1\]
+<p class="etape">Étape 5 : on remplace M et L₂</p>
+\[\frac M{L_2}=\frac{\mu_0N_1N_2\pi r_1^2}{\ell}\times\frac{\ell}{\mu_0N_2^2\pi r_2^2}=\frac{N_1r_1^2}{N_2r_2^2}\]
 <div class="res">\(i_2(t)=-\dfrac{N_1 r_1^2}{N_2 r_2^2}I_1\cos\omega t\), amplitude \(\dfrac{N_1r_1^2}{N_2r_2^2}\times1\ \text{A}\), en opposition de phase avec \(i_1\).</div>
-<p class="q">3) Champ à l'intérieur du solénoïde central</p>
-<p>Dans le petit cylindre, les deux champs s'ajoutent :</p>
-\[B=\mu_0\frac{N_1i_1+N_2i_2}{\ell}=\frac{\mu_0N_1}{\ell}\,i_1\left(1-\frac{r_1^2}{r_2^2}\right)\]
+<div class="warnbox"><span class="lab">Piège</span> Court-circuit : les fils se touchent, la <b>tension</b> est nulle. Circuit ouvert : c'est le <b>courant</b> qui est nul.</div>
+
+        <p class="q">3) Champ à l'intérieur du solénoïde central</p>
+<p class="etape">Étape 1 : somme des deux champs</p>
+<p>Le petit cylindre est à l'intérieur des deux solénoïdes : les deux champs s'ajoutent.</p>
+\[B=B_1+B_2=\mu_0\frac{N_1i_1+N_2i_2}{\ell}\]
+<p class="etape">Étape 2 : on remplace i₂</p>
+\[N_2\,i_2=-N_2\times\frac{N_1r_1^2}{N_2r_2^2}\,i_1=-N_1\frac{r_1^2}{r_2^2}\,i_1\]
+\[B=\frac{\mu_0N_1}{\ell}\,i_1\left(1-\frac{r_1^2}{r_2^2}\right)\]
 <div class="res">\(B=\dfrac{\mu_0N_1I_1}{\ell}\left(1-\dfrac{r_1^2}{r_2^2}\right)\cos\omega t\) : plus faible que sans la bobine extérieure.</div>
-<div class="note">Interprétation (Lenz) : la bobine en court-circuit garde un flux total nul (\(L_2i_2+Mi_1=0\)). Elle s'oppose à la variation du champ : c'est le principe du <b>blindage magnétique</b>.</div>
+
+        <div class="note">Interprétation (Lenz) : la bobine en court-circuit garde un flux total nul (\(L_2i_2+Mi_1=0\)). Elle s'oppose à la variation du champ : c'est le principe du <b>blindage magnétique</b>.</div>
 </div></div>
 
 <div class="exo-card" id="td-ex8"><div class="exo-head"><span>Exercice 8 : Mesure d'une inductance mutuelle (T1ère I2.3)</span><span class="diff">♦</span></div>
@@ -399,17 +426,35 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg
 <text x="90" y="290">inducteur</text><text x="380" y="290">induit (casserole)</text>
 </svg><figcaption>Schéma électrique équivalent : inducteur (R₁, L₁) alimenté par v₁, induit (R₂, L₂) fermé sur lui-même, couplés par M.</figcaption></figure>
 <p class="q">2) Équations électriques</p>
-<div class="rappel"><span class="lab">Rappel · bobines couplées (convention récepteur)</span>\[u_1=L_1\frac{di_1}{dt}+M\frac{di_2}{dt},\qquad u_2=L_2\frac{di_2}{dt}+M\frac{di_1}{dt}\]</div>
+<p class="etape">Étape 1 : flux à travers chaque bobine</p>
+\[\Phi_1=L_1i_1+Mi_2\qquad\Phi_2=L_2i_2+Mi_1\]
+<p class="etape">Étape 2 : tension aux bornes de chaque bobine</p>
+<div class="rappel"><span class="lab">Rappel · bobine en convention récepteur</span>\[u=-e=\frac{d\Phi}{dt}\]</div>
+\[u_1=L_1\frac{di_1}{dt}+M\frac{di_2}{dt}\qquad u_2=L_2\frac{di_2}{dt}+M\frac{di_1}{dt}\]
+<p class="etape">Étape 3 : loi des mailles</p>
+<p>L'inducteur est alimenté par \(v_1\) :</p>
 \[v_1=R_1i_1+L_1\frac{di_1}{dt}+M\frac{di_2}{dt}\]
+<p>La casserole est une spire fermée sur elle-même, sans générateur :</p>
 \[0=R_2i_2+L_2\frac{di_2}{dt}+M\frac{di_1}{dt}\]
-<p class="q">3) Fonction de transfert H = I₂/I₁</p>
-<p>En complexes, la deuxième équation donne :</p>
-\[0=(R_2+jL_2\omega)\underline I_2+jM\omega\,\underline I_1\]
+
+        <p class="q">3) Fonction de transfert H = I₂/I₁</p>
+<p class="etape">Étape 1 : passage en complexes</p>
+<p>Dériver revient à multiplier par \(j\omega\). L'équation de la casserole devient :</p>
+\[0=R_2\,\underline I_2+jL_2\omega\,\underline I_2+jM\omega\,\underline I_1\]
+<p class="etape">Étape 2 : on isole le rapport</p>
+\[(R_2+jL_2\omega)\,\underline I_2=-jM\omega\,\underline I_1\]
 <div class="res">\[\underline H=\frac{\underline I_2}{\underline I_1}=-\frac{jM\omega}{R_2+jL_2\omega}\]</div>
-<p class="q">4) Impédance d'entrée Z<sub>e</sub> = V₁/I₁</p>
-\[\underline V_1=(R_1+jL_1\omega)\underline I_1+jM\omega\,\underline I_2=(R_1+jL_1\omega+jM\omega\underline H)\underline I_1\]
+
+        <p class="q">4) Impédance d'entrée Z<sub>e</sub> = V₁/I₁</p>
+<p class="etape">Étape 1 : équation de l'inducteur en complexes</p>
+\[\underline V_1=(R_1+jL_1\omega)\,\underline I_1+jM\omega\,\underline I_2\]
+<p class="etape">Étape 2 : on remplace \(\underline I_2=\underline H\,\underline I_1\)</p>
+\[\underline Z_e=\frac{\underline V_1}{\underline I_1}=R_1+jL_1\omega+jM\omega\,\underline H\]
+<p class="etape">Étape 3 : on calcule le dernier terme</p>
+\[jM\omega\,\underline H=-\frac{(jM\omega)^2}{R_2+jL_2\omega}=\frac{(M\omega)^2}{R_2+jL_2\omega}\qquad\text{car } j^2=-1\]
 <div class="res">\[\underline Z_e=R_1+jL_1\omega+\frac{(M\omega)^2}{R_2+jL_2\omega}\]</div>
-<p class="q">5) Haute fréquence : simplifications et valeurs</p>
+
+        <p class="q">5) Haute fréquence : simplifications et valeurs</p>
 <p class="etape">Étape 1 : simplifier</p>
 <p>Si \(\omega\gg R_2/L_2\), alors \(R_2+jL_2\omega\approx jL_2\omega\). De même \(R_1\) est négligeable devant \(L_1\omega\).</p>
 \[\underline H\approx-\frac{jM\omega}{jL_2\omega}=-\frac{M}{L_2}\]
