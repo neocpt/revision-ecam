@@ -177,6 +177,17 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg
 <div class="rappel"><span class="lab">Rappel · TMC scalaire</span>\[J\ddot\alpha=\sum\mathcal M_{Oz}\]</div>
 \[kmb^2\,\ddot\alpha=-3mgb\sin\alpha\]<div class="res">\[\ddot\alpha+\frac{3g}{kb}\sin\alpha=0\]</div>
 <div class="warnbox">La masse totale est \(3m\), pas \(m\). En revanche \(J=kmb^2\) est donné avec \(m\).</div>
+<p class="etape">Étape 3 : deuxième méthode, par l'énergie</p>
+<p>La liaison pivot est parfaite : seul le poids travaille, et il est conservatif. Donc \(E_m\) est constante.</p>
+\[E_c=\tfrac12J\dot\alpha^2=\tfrac12kmb^2\dot\alpha^2\]
+<p>On compte les altitudes à partir de O, vers le haut : G est à l'altitude \(-b\cos\alpha\).</p>
+\[E_p=-3mgb\cos\alpha\]
+\[E_m=\tfrac12kmb^2\dot\alpha^2-3mgb\cos\alpha=\text{cte}\]
+<p>On dérive par rapport au temps :</p>
+\[\frac{dE_m}{dt}=kmb^2\,\dot\alpha\ddot\alpha+3mgb\,\dot\alpha\sin\alpha=0\]
+<p>On divise par \(kmb^2\dot\alpha\), non nul pendant le mouvement :</p>
+\[\ddot\alpha+\frac{3g}{kb}\sin\alpha=0\]
+<p>On retrouve bien la même équation.</p>
 <p class="q">2) k en fonction de T, g et b</p>
 <p class="etape">Étape 1 : linéariser</p>
 <p>Petites oscillations : \(\sin\alpha\simeq\alpha\).</p>\[\ddot\alpha+\omega_0^2\alpha=0\qquad\omega_0^2=\frac{3g}{kb}\]<p class="etape">Étape 2 : isoler k</p>
@@ -218,16 +229,34 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg
 <p class="q">2) Vitesse après le lancement</p>
 <p class="etape">Étape 1 : le couple des doigts</p>
 <p>Les deux forces sont opposées, de part et d'autre de la tige du haut. Le bras de levier du couple est son diamètre \(d\) (3,2 mm sur la figure) :</p>\[\mathcal M=F\,d\]<p class="etape">Étape 2 : TMC sans frottement</p>
-<p>Le poids et la réaction du sol ont un moment nul.</p>\[J\frac{d\omega}{dt}=Fd\]<p>On intègre entre \(0\) et \(\tau\), avec \(\omega(0)=0\) :</p><div class="res">\[\omega_0=\frac{F\,d\,\tau}{J}\]</div>
-<p class="q">3) Équation différentielle, solution et durée T</p>
+<p>Le poids et la réaction du sol passent par l'axe : leurs moments sont nuls.</p>
+\[J\frac{d\omega}{dt}=Fd\quad\Rightarrow\quad\frac{d\omega}{dt}=\frac{Fd}{J}\]
+<p class="etape">Étape 3 : intégration</p>
+<p>Le second membre est constant :</p>
+\[\omega(t)=\frac{Fd}{J}\,t+\text{cte}\]
+<p>La toupie part du repos, \(\omega(0)=0\), donc la constante est nulle. Les doigts agissent jusqu'à \(t=\tau\) :</p>
+<div class="res">\[\omega_0=\omega(\tau)=\frac{F\,d\,\tau}{J}\]</div>
+        <p class="q">3) Équation différentielle, solution et durée T</p>
 <p class="etape">Étape 1 : réaction normale</p>
 <p>G est immobile, donc le PFD vertical donne \(N=mg\).</p><p class="etape">Étape 2 : TMC</p>
-\[J\dot\omega=-h\omega-rmg\]<div class="res">\[\dot\omega+\frac hJ\omega=-\frac{rmg}{J}\]</div>
-<p class="etape">Étape 3 : résolution</p>
-<p>Solution particulière constante : \(-rmg/h\). Constante de temps : \(J/h\). Avec \(\omega(0)=\omega_0\) :</p><div class="res">\[\omega(t)=\left(\omega_0+\frac{rmg}{h}\right)e^{-ht/J}-\frac{rmg}{h}\]</div>
-<p class="etape">Étape 4 : chute quand ω(T) = ω<sub>f</sub> = 20 rad/s</p>
+<p>Les deux moments de frottement sont résistants, donc négatifs :</p>
+\[J\frac{d\omega}{dt}=-h\omega-rN=-h\omega-rmg\]
+<p>On divise par \(J\) et on range :</p>
+<div class="res">\[\frac{d\omega}{dt}+\frac hJ\,\omega=-\frac{rmg}{J}\]</div>
+<p class="etape">Étape 3 : solution homogène</p>
+\[\omega_h(t)=\lambda\,e^{-ht/J}\]
+<p class="etape">Étape 4 : solution particulière constante</p>
+\[\frac hJ\,\omega_p=-\frac{rmg}J\quad\Rightarrow\quad\omega_p=-\frac{rmg}{h}\]
+<p class="etape">Étape 5 : condition initiale</p>
+<p>La solution générale est \(\omega(t)=\lambda e^{-ht/J}-\dfrac{rmg}h\). À \(t=0\), \(\omega(0)=\omega_0\) :</p>
+\[\lambda-\frac{rmg}h=\omega_0\quad\Rightarrow\quad\lambda=\omega_0+\frac{rmg}h\]
+<div class="res">\[\omega(t)=\left(\omega_0+\frac{rmg}{h}\right)e^{-ht/J}-\frac{rmg}{h}\]</div>
+<p class="etape">Étape 6 : chute quand ω(T) = ω<sub>f</sub> = 20 rad/s</p>
+\[\omega_f+\frac{rmg}h=\left(\omega_0+\frac{rmg}h\right)e^{-hT/J}\]
+\[e^{hT/J}=\frac{\omega_0+rmg/h}{\omega_f+rmg/h}\]
+<p>On prend le logarithme, puis on multiplie par \(J/h\) :</p>
 <div class="res">\[T=\frac Jh\ln\!\left(\frac{\omega_0+rmg/h}{\omega_f+rmg/h}\right)\]</div>
-<p class="q">4) Les moments d'inertie</p>
+        <p class="q">4) Les moments d'inertie</p>
 <p class="etape">Étape 1 : ordre de grandeur</p>
 <p>Pour tout solide de révolution, \(J=\kappa mR^2\) avec \(\kappa\le1\), et ici \(R=D/2=13{,}95\) mm.</p>
 \[mR^2=0{,}02845\times(0{,}01395)^2=5{,}5\cdot10^{-6}\ \text{kg·m}^2\]<div class="res">\[J_{acier}=9{,}42\cdot10^{-7}\ \text{kg·m}^2\qquad(\kappa\simeq0{,}17)\]</div>
