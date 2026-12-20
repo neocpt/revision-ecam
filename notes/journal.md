@@ -136,3 +136,5 @@ Une entrée par document traité (date, source, pages créées ou modifiées, er
 - 2026-12-19 : Électronique Ch6 : TD6 ex 1 (2), 2 (2 à 4) réécrits, ex 4 (linéarisation de e et f) détaillé, ex 3 : absence de raie à 50 Hz expliquée (deux composantes égales en opposition). Ex 5 et 6 gardés, fiches ALI et RLC cohérentes.
 
 - 2026-12-19 : Physique Ch7 : TD7 ex 1, 2, 3 et 5 (2, 3) réécrits (bilan des moments signés, PFS, TMC vectoriel en base polaire, schémas tracés) ; ex 4 gardé. Erreurs corrigées : ex 3 « verticale descendante » au lieu d'ascendante, ex 1 moment de F compté positif dans la vérification.
+
+- 2026-12-20 : Physique : page `aem2-physique/partiel-janvier-2027.html` (73 exercices du programme du partiel, ch. 3, 4, 7 à 11, triés par priorité). 47 corrigés repris des pages existantes ; 22 exercices de livres (Vidal, Badel, Finot) réécrits avec nos schémas et corrigés par nous ; 4 exercices de Thibierge (énoncés CC BY-NC-SA). Page générée par `revision-notes/partiel-physique/generer.py` : ne pas la modifier à la main. Corrigé aussi : « < » non échappés dans des formules de ds1-annee-derniere.html (2025-2026), qui coupaient le texte.
