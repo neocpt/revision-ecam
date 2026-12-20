@@ -150,3 +150,5 @@ Une entrée par document traité (date, source, pages créées ou modifiées, er
 - 2026-12-20 : Physique Ch10-11 : TD ex 4 (2 et 5 : force de Laplace en vecteurs, bilan projeté sur la base des rails), ex 7 (2 et 3 : flux total, Faraday, court-circuit) et ex 9 (2 à 4, calculs complexes détaillés) réécrits. Autres exercices gardés.
 
 - 2026-12-20 : Fiches des partiels 2027 : 26 montages à ALI à savoir redessiner (régime linéaire, régime saturé, MVA, OQS) dans `aem2-physique/partiel-janvier-2027.html#montages-ali`, tous les DL usuels dans `aem2-mathematiques/partiel-janvier-2027.html#dl` (vérifiés par calcul). Boutons pour cacher et montrer les cartes.
+
+- 2026-12-20 : SI C03 : TD ex 1.1 à 1.3 (les six intégrales A à F, quart de disque détaillé et base de symétrie), ex 3 (position dérivée deux fois, calculs en colonnes, torseurs ramenés en G), ex 4 et ex 5 (graphe des liaisons et figures de changement de base tracés, produits matrice-colonne et produits vectoriels écrits) réécrits ; résultats des ex 4 et 5 revérifiés avec Python. Ex 1.4, 1.5, 2 et 6 gardés. Une balise </p> manquante du cours corrigée.
