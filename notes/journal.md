@@ -160,3 +160,5 @@ Une entrée par document traité (date, source, pages créées ou modifiées, er
 - 2026-12-20 : SI C06 : TD ex 3 q5 et q6 (girouette) réécrits : une somme de produits lue dans la table, puis factorisation, De Morgan pour d2 et e2. Ex 2 q2 : lecture du code-barres détaillée paquet par paquet. Les 7 expressions sont vérifiées avec Python sur les 8 directions. Autres exercices gardés (même méthode).
 
 - 2026-12-20 : SI C07 : même méthode que le cours, seulement trois calculs détaillés (discriminant de Vmax, accélération angulaire du moteur, équation Cu = f(n)). SI C05 : erreur corrigée, 8 bits donnent 256 valeurs (0 à 255), pas 255. SI C01 et C05 : aucune correction de TD à réécrire (pas de TD officiel).
+
+- 2026-12-20 : Fiche du partiel de SI régénérée (generer_ms.py) : seuls les corrigés repris des chapitres C02, C03, C04 et C06 changent. Fiches physique et maths relancées : aucun changement (déjà à jour).
