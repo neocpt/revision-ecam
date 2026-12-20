@@ -148,3 +148,5 @@ Une entrée par document traité (date, source, pages créées ou modifiées, er
 - 2026-12-20 : Physique Ch9 : TD9 ex 2 (deuxième méthode par la conservation de l'énergie ajoutée) et ex 4 (équation différentielle et durée T résolues étape par étape) réécrits. Ex 1, 3, 5, 6, 7 gardés, déjà conformes.
 
 - 2026-12-20 : Physique Ch10-11 : TD ex 4 (2 et 5 : force de Laplace en vecteurs, bilan projeté sur la base des rails), ex 7 (2 et 3 : flux total, Faraday, court-circuit) et ex 9 (2 à 4, calculs complexes détaillés) réécrits. Autres exercices gardés.
+
+- 2026-12-20 : Fiches des partiels 2027 : 26 montages à ALI à savoir redessiner (régime linéaire, régime saturé, MVA, OQS) dans `aem2-physique/partiel-janvier-2027.html#montages-ali`, tous les DL usuels dans `aem2-mathematiques/partiel-janvier-2027.html#dl` (vérifiés par calcul). Boutons pour cacher et montrer les cartes.

@@ -30,6 +30,11 @@
   document.querySelectorAll(".pf-corr").forEach(function (d) {
     d.addEventListener("toggle", function () { if (d.open) formules(d); });
   });
+  document.querySelectorAll(".pf-tout button").forEach(function (b) {
+    b.addEventListener("click", function () {
+      b.closest("section").querySelectorAll(".pf-mem").forEach(function (d) { d.open = b.dataset.o === "1"; });
+    });
+  });
   var boutons = document.querySelectorAll(".pf-barre button");
   boutons.forEach(function (b) {
     b.addEventListener("click", function () {
