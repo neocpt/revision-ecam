@@ -1,7 +1,7 @@
 /* Fiche partiel : formules calculées à l'ouverture du corrigé, cases « Fait », filtre par priorité. */
 (function () {
   "use strict";
-  var CLE = "revecam_partiel_phys2027", fait = {};
+  var CLE = document.body.dataset.cle || "revecam_partiel_phys2027", fait = {};
   try { fait = JSON.parse(localStorage.getItem(CLE) || "{}"); } catch (e) {}
   var exos = Array.prototype.slice.call(document.querySelectorAll(".pf"));
   function compte() {
