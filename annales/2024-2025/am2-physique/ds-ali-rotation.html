@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DS de physique 2024-2025 : ALI et rotation — Révision ECAM</title>
+<link rel="stylesheet" href="../../../assets/style.css?v=4">
+<script>
+window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg:{fontCache:'global'}};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" id="MathJax-script" async></script>
+</head>
+<body class="theme-am2">
+
+<div id="site-nav"></div>
+<nav class="subnav"><a href="#plan">Plan</a><a href="#ex1">Ex 1</a><a href="#ex2">Ex 2</a><a href="#ex3">Ex 3</a><a href="#ex4">Ex 4</a><a href="#ex5">Ex 5</a></nav>
+
+<main class="wrap">
+  <span class="chip">Annales · AM2 Physique · DS1 (octobre 2024) et DS2 (novembre 2024) · promo P2028</span>
+  <h1 class="title">DS de physique 2024-2025 : ALI et rotation</h1>
+  <p class="lead">Les exercices de ces deux DS qui sont à ton programme, corrigés. Nous n'avons pas de corrigé officiel : cette correction est rédigée par nous.</p>
+  <div class="note" id="plan"><b>Temps conseillé</b> (1 point = 6 minutes) : 45 minutes pour les ALI, 1 h 20 pour la rotation. <br>Non repris : le filtre, le filtrage d'un signal, l'oscillateur quasi-sinusoïdal et le convertisseur analogique-numérique, dont les chapitres sont hors programme. <br>Les énoncés du DS2 sont recopiés avec nos schémas.</div>
+  <div class="toc-mini"><b>Sommaire</b><ul><li><a href="#ex1">DS1, exercice 3 : ALI en régime linéaire (ch. 3)</a></li><li><a href="#ex2">DS1, exercice 4 : ALI saturé et astable (ch. 4)</a></li><li><a href="#ex3">DS2, exercice 2 : Portage d'une poutre (ch. 9)</a></li><li><a href="#ex4">DS2, exercice 3 : Pendule pesant (ch. 9)</a></li><li><a href="#ex5">DS2, exercice 4 : Le râteau et le jardinier (ch. 9)</a></li></ul></div>
+
+<section class="block" id="ex1"><h2>DS1, exercice 3 : ALI en régime linéaire (ch. 3) · 2,5 pts</h2><div class="exo-card"><div class="exo-head">ALI en régime linéaire (ch. 3)</div><div class="exo-body"><figure><img src="enonces/partiel-ds1-ex3.jpg" alt="Énoncé de l'exercice"></figure><p class="q">1) Pourquoi le régime est linéaire ?</p>
+<div class="res">La sortie est reliée à l'entrée « − » par \(R'\) : il y a une rétroaction négative. Le régime est linéaire, donc \(v_+=v_-\).</div>
+<p class="q">2) Courants d'entrée</p>
+<div class="res">\(i_+=i_-=0\) : l'ALI est idéal, ses résistances d'entrée sont infinies.</div>
+<p class="q">3) Potentiels v₊ et v₋</p>
+<p class="etape">Étape 1 : entrée « + »</p>
+<p>Aucun courant n'entre dans « + » : \(R\) et \(R'\) forment un pont diviseur.</p>
+\[ v_+=\frac{R'}{R+R'}\,e_2 \]
+<p class="etape">Étape 2 : entrée « − »</p>
+<div class="rappel"><span class="lab">Rappel · loi des nœuds en termes de potentiels</span>\[ \frac{e_1-v_-}R+\frac{s-v_-}{R'}=0 \]</div>
+<p>On multiplie par \(RR'\) :</p>
+\[ R'(e_1-v_-)+R(s-v_-)=0 \]
+<div class="res">\[ v_-=\frac{R'e_1+R\,s}{R+R'} \]</div>
+<p class="q">4) Relation entrée-sortie et nom</p>
+<p>\(v_+=v_-\), et les deux ont le même dénominateur :</p>
+\[ R'e_2=R'e_1+R\,s \]
+<div class="res">\[ s=\frac{R'}R\,(e_2-e_1) \] C'est un <b>amplificateur différentiel</b> (montage soustracteur).</div>
+<p class="q">5) Les trois limitations</p>
+<ul><li>Saturation en tension : \(|s|\) ne peut pas dépasser \(V_{sat}\).</li><li>Saturation en courant : \(|i_s|\) ne peut pas dépasser le courant maximal de sortie.</li><li>Vitesse de balayage (slew rate) : \(\left|\dfrac{ds}{dt}\right|\) est limité.</li></ul>
+<p class="q">6) Contrainte sur R′</p>
+<p class="etape">Étape 1 : pire cas</p>
+<p>Si les deux entrées sont en opposition de phase, leurs amplitudes s'ajoutent :</p>
+\[ |e_2-e_1|_{max}=10{,}5+10{,}5=21\ \text V \]
+<p class="etape">Étape 2 : pas de saturation</p>
+\[ \frac{R'}R\times21\le14 \]
+\[ R'\le\frac{14}{21}\,R=\frac23\times300 \]
+<div class="res">\(R'\le200\ \Omega\)</div></div></div></section><section class="block" id="ex2"><h2>DS1, exercice 4 : ALI saturé et astable (ch. 4) · 5 pts</h2><div class="exo-card"><div class="exo-head">ALI saturé et astable (ch. 4)</div><div class="exo-body"><figure><img src="enonces/partiel-ds1-ex4.jpg" alt="Énoncé de l'exercice"></figure><p class="q">1) Schéma du montage</p>
+<p>Comparateur <b>inverseur</b> : \(e\) arrive sur l'entrée « − ». La sortie revient sur l'entrée « + » par le pont \(R\), \(R\). Voie 1 sur \(e\), voie 2 sur \(s\).</p>
+<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 370" width="100%" style="max-width:600px;background:#fff;border-radius:8px" font-family="Segoe UI, sans-serif" role="img" aria-label="Comparateur à hystérésis inverseur"><defs><marker id="ar1299" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="context-stroke"/></marker></defs><rect x="300" y="90" width="90" height="90" fill="#fff" stroke="#111" stroke-width="2"/><text x="314" y="119" fill="#111" font-size="22" text-anchor="middle">−</text><text x="314" y="165" fill="#111" font-size="22" text-anchor="middle">+</text><text x="358" y="120" fill="#111" font-size="19" text-anchor="middle">▷∞</text><polyline points="390.0,135.0 520.0,135.0" fill="none" stroke="#111" stroke-width="2"/><circle cx="440.0" cy="135.0" r="5" fill="#111" stroke="#111" stroke-width="2"/><polyline points="440.0,135.0 440.0,250.0" fill="none" stroke="#111" stroke-width="2"/><polyline points="440.0,250.0 388.0,250.0" fill="none" stroke="#111" stroke-width="2"/><rect x="332" y="239" width="56" height="22" fill="#fff" stroke="#111" stroke-width="2"/><text x="360" y="231" fill="#111" font-size="20" text-anchor="middle">R</text><polyline points="332.0,250.0 250.0,250.0" fill="none" stroke="#111" stroke-width="2"/><circle cx="250.0" cy="250.0" r="5" fill="#111" stroke="#111" stroke-width="2"/><polyline points="250.0,250.0 250.0,158.0" fill="none" stroke="#111" stroke-width="2"/><polyline points="250.0,158.0 300.0,158.0" fill="none" stroke="#111" stroke-width="2"/><polyline points="250.0,250.0 250.0,272.0" fill="none" stroke="#111" stroke-width="2"/><rect x="239" y="272" width="22" height="56" fill="#fff" stroke="#111" stroke-width="2"/><text x="231" y="307" fill="#111" font-size="20" text-anchor="end">R</text><polyline points="250.0,328.0 250.0,345.0" fill="none" stroke="#111" stroke-width="2"/><polyline points="236.0,345.0 264.0,345.0" fill="none" stroke="#111" stroke-width="2"/><polyline points="238.0,345.0 233.0,353.0" fill="none" stroke="#111" stroke-width="1.5"/><polyline points="247.0,345.0 242.0,353.0" fill="none" stroke="#111" stroke-width="1.5"/><polyline points="256.0,345.0 251.0,353.0" fill="none" stroke="#111" stroke-width="1.5"/><polyline points="265.0,345.0 260.0,353.0" fill="none" stroke="#111" stroke-width="1.5"/><polyline points="520.0,335.0 520.0,150.0" fill="none" stroke="#1d4ed8" stroke-width="2" marker-end="url(#ar1299)"/><text x="529" y="248" fill="#1d4ed8" font-size="20" text-anchor="start">s</text><polyline points="506.0,345.0 534.0,345.0" fill="none" stroke="#111" stroke-width="2"/><polyline points="508.0,345.0 503.0,353.0" fill="none" stroke="#111" stroke-width="1.5"/><polyline points="517.0,345.0 512.0,353.0" fill="none" stroke="#111" stroke-width="1.5"/><polyline points="526.0,345.0 521.0,353.0" fill="none" stroke="#111" stroke-width="1.5"/><polyline points="535.0,345.0 530.0,353.0" fill="none" stroke="#111" stroke-width="1.5"/><polyline points="300.0,112.0 110.0,112.0" fill="none" stroke="#111" stroke-width="2"/><polyline points="110.0,112.0 110.0,211.0" fill="none" stroke="#111" stroke-width="2"/><circle cx="110.0" cy="230.0" r="19" fill="#fff" stroke="#111" stroke-width="2"/><polyline points="110.0,211.0 110.0,249.0" fill="none" stroke="#111" stroke-width="2"/><polyline points="78.0,250.0 78.0,210.0" fill="none" stroke="#1d4ed8" stroke-width="2" marker-end="url(#ar1299)"/><text x="70" y="236" fill="#1d4ed8" font-size="20" text-anchor="end">e</text><polyline points="110.0,249.0 110.0,345.0" fill="none" stroke="#111" stroke-width="2"/><polyline points="96.0,345.0 124.0,345.0" fill="none" stroke="#111" stroke-width="2"/><polyline points="98.0,345.0 93.0,353.0" fill="none" stroke="#111" stroke-width="1.5"/><polyline points="107.0,345.0 102.0,353.0" fill="none" stroke="#111" stroke-width="1.5"/><polyline points="116.0,345.0 111.0,353.0" fill="none" stroke="#111" stroke-width="1.5"/><polyline points="125.0,345.0 120.0,353.0" fill="none" stroke="#111" stroke-width="1.5"/><text x="175" y="96" fill="#0f766e" font-size="20" text-anchor="middle">voie 1</text><circle cx="175.0" cy="112.0" r="5" fill="#0f766e" stroke="#0f766e" stroke-width="2"/><text x="488" y="120" fill="#0f766e" font-size="20" text-anchor="middle">voie 2</text><circle cx="488.0" cy="135.0" r="5" fill="#0f766e" stroke="#0f766e" stroke-width="2"/></svg></figure>
+<p class="q">2) v₊ en fonction de s</p>
+\[ v_+=\frac R{R+R}\,s \]
+<div class="res">\(v_+=\dfrac s2\)</div>
+<p class="q">3) Basculements</p>
+\[ \varepsilon=v_+-v_-=\frac s2-e \]
+<ul><li>Si \(s=+14\) V : \(\varepsilon=7-e\). La sortie bascule vers le bas quand \(e\) dépasse \(+7\) V.</li><li>Si \(s=-14\) V : \(\varepsilon=-7-e\). La sortie bascule vers le haut quand \(e\) descend sous \(-7\) V.</li></ul>
+<div class="res">\(e_{b1}=+7\) V et \(e_{b2}=-7\) V</div>
+<p class="q">4) Diagramme s(e)</p>
+<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 380" width="100%" style="max-width:600px;background:#fff;border-radius:8px" font-family="Segoe UI, sans-serif" role="img" aria-label="Cycle d'hystérésis"><defs><marker id="ar1300" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="context-stroke"/></marker></defs><polyline points="25.0,195.5 575.0,195.5" fill="none" stroke="#111" stroke-width="2" marker-end="url(#ar1300)"/><polyline points="300.0,360.0 300.0,20.0" fill="none" stroke="#111" stroke-width="2" marker-end="url(#ar1300)"/><text x="575" y="185" fill="#111" font-size="22" text-anchor="end">e</text><text x="310" y="34" fill="#111" font-size="22" text-anchor="start">s</text><polyline points="43.3,85.8 139.6,85.8" fill="none" stroke="#c62828" stroke-width="3" marker-end="url(#ar1300)"/><polyline points="139.6,85.8 410.0,85.8 410.0,179.0" fill="none" stroke="#c62828" stroke-width="3"/><polyline points="410.0,85.8 410.0,233.9" fill="none" stroke="#c62828" stroke-width="3" marker-end="url(#ar1300)"/><polyline points="410.0,195.5 410.0,305.2 556.7,305.2" fill="none" stroke="#c62828" stroke-width="3"/><polyline points="556.7,305.2 483.3,305.2" fill="none" stroke="#1d4ed8" stroke-width="3" marker-end="url(#ar1300)"/><polyline points="410.0,305.2 190.0,305.2 190.0,157.1" fill="none" stroke="#1d4ed8" stroke-width="3" marker-end="url(#ar1300)"/><polyline points="190.0,195.5 190.0,85.8" fill="none" stroke="#1d4ed8" stroke-width="3"/><text x="418" y="221" fill="#111" font-size="20" text-anchor="start">+7 V</text><text x="182" y="221" fill="#111" font-size="20" text-anchor="end">−7 V</text><text x="293" y="76" fill="#111" font-size="20" text-anchor="end">+V<tspan dy="5" font-size="15">sat</tspan><tspan dy="-5">&#8203;</tspan></text><text x="307" y="333" fill="#111" font-size="20" text-anchor="start">−V<tspan dy="5" font-size="15">sat</tspan><tspan dy="-5">&#8203;</tspan></text></svg></figure>
+<p class="q">5) Chronogrammes</p>
+<p class="etape">Étape 1 : période et pente</p>
+<p>\(T=\dfrac1{500}=2\) ms. En une demi-période (1 ms), \(e\) passe de \(+10{,}5\) à \(-10{,}5\) V : la pente vaut \(-21\) V/ms.</p>
+<p class="etape">Étape 2 : départ</p>
+<p>\(e(0)=10{,}5>7\) : la sortie est basse, \(s=-14\) V.</p>
+<p class="etape">Étape 3 : premier basculement, quand \(e=-7\) V</p>
+\[ t_1=\frac{10{,}5+7}{21}\simeq0{,}83\ \text{ms} \]
+<p class="etape">Étape 4 : second basculement, quand \(e\) remonte à \(+7\) V</p>
+\[ t_2=1+\frac{7+10{,}5}{21}\simeq1{,}83\ \text{ms} \]
+<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 400" width="100%" style="max-width:700px;background:#fff;border-radius:8px" font-family="Segoe UI, sans-serif" role="img" aria-label="Chronogrammes de e et s"><defs><marker id="ar1301" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="context-stroke"/></marker></defs><polyline points="70.0,52.3 637.4,52.3" fill="none" stroke="#bbb" stroke-width="1" stroke-dasharray="7 5"/><text x="62" y="58" fill="#111" font-size="19" text-anchor="end">14</text><polyline points="70.0,127.6 637.4,127.6" fill="none" stroke="#bbb" stroke-width="1" stroke-dasharray="7 5"/><text x="62" y="134" fill="#111" font-size="19" text-anchor="end">7</text><polyline points="70.0,278.2 637.4,278.2" fill="none" stroke="#bbb" stroke-width="1" stroke-dasharray="7 5"/><text x="62" y="284" fill="#111" font-size="19" text-anchor="end">−7</text><polyline points="70.0,353.5 637.4,353.5" fill="none" stroke="#bbb" stroke-width="1" stroke-dasharray="7 5"/><text x="62" y="359" fill="#111" font-size="19" text-anchor="end">−14</text><polyline points="70.0,202.9 680.0,202.9" fill="none" stroke="#111" stroke-width="2" marker-end="url(#ar1301)"/><polyline points="70.0,375.0 70.0,20.0" fill="none" stroke="#111" stroke-width="2" marker-end="url(#ar1301)"/><text x="680" y="193" fill="#111" font-size="22" text-anchor="end">t (ms)</text><text x="80" y="34" fill="#111" font-size="22" text-anchor="start">tension (V)</text><polyline points="70.0,89.9 353.7,315.8 637.4,89.9" fill="none" stroke="#1d4ed8" stroke-width="3"/><polyline points="70.0,353.5 306.4,353.5 306.4,52.3 590.1,52.3 590.1,353.5 637.4,353.5" fill="none" stroke="#c62828" stroke-width="3"/><circle cx="306.4" cy="278.2" r="5" fill="#111" stroke="#111" stroke-width="2"/><circle cx="590.1" cy="127.6" r="5" fill="#111" stroke="#111" stroke-width="2"/><text x="298" y="193" fill="#111" font-size="19" text-anchor="end">0,83</text><text x="582" y="229" fill="#111" font-size="19" text-anchor="end">1,83</text><text x="362" y="229" fill="#111" font-size="19" text-anchor="middle">1</text><text x="127" y="106" fill="#1d4ed8" font-size="20" text-anchor="start">e(t)</text><text x="410" y="44" fill="#c62828" font-size="20" text-anchor="middle">s(t)</text></svg></figure>
+<p class="q">6) Type de bloc à ajouter</p>
+<div class="res">Un bloc <b>intégrateur</b> (ou un filtre passe-bas \(RC\), qui joue le même rôle).</div>
+<p class="q">7) Inverseur ou non ?</p>
+<div class="res"><b>Non inverseur</b>, car le comparateur est déjà inverseur.</div>
+<p class="q">8) Astable avec un filtre RC</p>
+<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 370" width="100%" style="max-width:600px;background:#fff;border-radius:8px" font-family="Segoe UI, sans-serif" role="img" aria-label="Multivibrateur astable"><defs><marker id="ar1302" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="context-stroke"/></marker></defs><rect x="300" y="90" width="90" height="90" fill="#fff" stroke="#111" stroke-width="2"/><text x="314" y="119" fill="#111" font-size="22" text-anchor="middle">−</text><text x="314" y="165" fill="#111" font-size="22" text-anchor="middle">+</text><text x="358" y="120" fill="#111" font-size="19" text-anchor="middle">▷∞</text><polyline points="390.0,135.0 520.0,135.0" fill="none" stroke="#111" stroke-width="2"/><circle cx="440.0" cy="135.0" r="5" fill="#111" stroke="#111" stroke-width="2"/><polyline points="440.0,135.0 440.0,250.0" fill="none" stroke="#111" stroke-width="2"/><polyline points="440.0,250.0 388.0,250.0" fill="none" stroke="#111" stroke-width="2"/><rect x="332" y="239" width="56" height="22" fill="#fff" stroke="#111" stroke-width="2"/><text x="360" y="231" fill="#111" font-size="20" text-anchor="middle">R</text><polyline points="332.0,250.0 250.0,250.0" fill="none" stroke="#111" stroke-width="2"/><circle cx="250.0" cy="250.0" r="5" fill="#111" stroke="#111" stroke-width="2"/><polyline points="250.0,250.0 250.0,158.0" fill="none" stroke="#111" stroke-width="2"/><polyline points="250.0,158.0 300.0,158.0" fill="none" stroke="#111" stroke-width="2"/><polyline points="250.0,250.0 250.0,272.0" fill="none" stroke="#111" stroke-width="2"/><rect x="239" y="272" width="22" height="56" fill="#fff" stroke="#111" stroke-width="2"/><text x="231" y="307" fill="#111" font-size="20" text-anchor="end">R</text><polyline points="250.0,328.0 250.0,345.0" fill="none" stroke="#111" stroke-width="2"/><polyline points="236.0,345.0 264.0,345.0" fill="none" stroke="#111" stroke-width="2"/><polyline points="238.0,345.0 233.0,353.0" fill="none" stroke="#111" stroke-width="1.5"/><polyline points="247.0,345.0 242.0,353.0" fill="none" stroke="#111" stroke-width="1.5"/><polyline points="256.0,345.0 251.0,353.0" fill="none" stroke="#111" stroke-width="1.5"/><polyline points="265.0,345.0 260.0,353.0" fill="none" stroke="#111" stroke-width="1.5"/><polyline points="520.0,335.0 520.0,150.0" fill="none" stroke="#1d4ed8" stroke-width="2" marker-end="url(#ar1302)"/><text x="529" y="248" fill="#1d4ed8" font-size="20" text-anchor="start">s</text><polyline points="506.0,345.0 534.0,345.0" fill="none" stroke="#111" stroke-width="2"/><polyline points="508.0,345.0 503.0,353.0" fill="none" stroke="#111" stroke-width="1.5"/><polyline points="517.0,345.0 512.0,353.0" fill="none" stroke="#111" stroke-width="1.5"/><polyline points="526.0,345.0 521.0,353.0" fill="none" stroke="#111" stroke-width="1.5"/><polyline points="535.0,345.0 530.0,353.0" fill="none" stroke="#111" stroke-width="1.5"/><polyline points="300.0,112.0 170.0,112.0" fill="none" stroke="#111" stroke-width="2"/><circle cx="230.0" cy="112.0" r="5" fill="#111" stroke="#111" stroke-width="2"/><polyline points="230.0,112.0 230.0,40.0" fill="none" stroke="#111" stroke-width="2"/><polyline points="230.0,40.0 342.0,40.0" fill="none" stroke="#111" stroke-width="2"/><rect x="342" y="29" width="56" height="22" fill="#fff" stroke="#111" stroke-width="2"/><text x="370" y="73" fill="#111" font-size="20" text-anchor="middle">R</text><polyline points="398.0,40.0 440.0,40.0" fill="none" stroke="#111" stroke-width="2"/><polyline points="440.0,40.0 440.0,135.0" fill="none" stroke="#111" stroke-width="2"/><polyline points="170.0,112.0 170.0,190.0" fill="none" stroke="#111" stroke-width="2"/><polyline points="152.0,190.0 188.0,190.0" fill="none" stroke="#111" stroke-width="3"/><polyline points="152.0,202.0 188.0,202.0" fill="none" stroke="#111" stroke-width="3"/><polyline points="170.0,202.0 170.0,345.0" fill="none" stroke="#111" stroke-width="2"/><polyline points="156.0,345.0 184.0,345.0" fill="none" stroke="#111" stroke-width="2"/><polyline points="158.0,345.0 153.0,353.0" fill="none" stroke="#111" stroke-width="1.5"/><polyline points="167.0,345.0 162.0,353.0" fill="none" stroke="#111" stroke-width="1.5"/><polyline points="176.0,345.0 171.0,353.0" fill="none" stroke="#111" stroke-width="1.5"/><polyline points="185.0,345.0 180.0,353.0" fill="none" stroke="#111" stroke-width="1.5"/><text x="140" y="202" fill="#111" font-size="20" text-anchor="end">C</text><polyline points="105.0,335.0 105.0,125.0" fill="none" stroke="#1d4ed8" stroke-width="2" marker-end="url(#ar1302)"/><text x="96" y="236" fill="#1d4ed8" font-size="20" text-anchor="end">v<tspan dy="5" font-size="15">−</tspan><tspan dy="-5">&#8203;</tspan></text><polyline points="170.0,112.0 105.0,112.0" fill="none" stroke="#111" stroke-width="2"/></svg></figure>
+<p class="etape">Pourquoi le régime ne peut pas rester linéaire</p>
+<p>En régime linéaire, \(v_-=v_+=\dfrac s2\), donc \(s=2v_-\). Le filtre \(RC\) donne :</p>
+\[ RC\,\frac{dv_-}{dt}+v_-=s=2v_- \]
+\[ \frac{dv_-}{dt}=\frac{v_-}{RC} \]
+<div class="res">La solution est en \(e^{+t/RC}\) : le moindre bruit grandit jusqu'à la saturation. Le régime linéaire est instable.</div>
+<p class="q">9) Période d'oscillation</p>
+<p class="etape">Étape 1 : charge du condensateur</p>
+<p>Pendant que \(s=+V_{sat}\), \(v_-\) part de \(-\dfrac{V_{sat}}2\) et tend vers \(+V_{sat}\) :</p>
+\[ v_-(t)=V_{sat}-\frac32V_{sat}\,e^{-t/RC} \]
+<p class="etape">Étape 2 : basculement quand \(v_-=+\dfrac{V_{sat}}2\)</p>
+\[ \frac12=1-\frac32\,e^{-T/(2RC)} \]
+\[ e^{-T/(2RC)}=\frac13 \]
+\[ \frac T2=RC\ln3 \]
+<div class="res">\[ T=2RC\ln3\simeq2{,}2\,RC \]</div></div></div></section><section class="block" id="ex3"><h2>DS2, exercice 2 : Portage d'une poutre (ch. 9) · 3 pts</h2><div class="exo-card"><div class="exo-head">Portage d'une poutre (ch. 9)</div><div class="exo-body"><p>Mario et Luigi portent ensemble une poutre homogène de longueur \(2\ell=4{,}0\) m et de masse \(m=30\) kg. Mario se trouve à une extrémité (point M) et Luigi est au point L, à \(d=1{,}4\) m du milieu de la poutre. Les deux forces sont verticales. La poutre, horizontale, a un mouvement de translation rectiligne uniforme. \(g=10\) m·s⁻².</p>
+<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 230" width="100%" style="max-width:640px;background:#fff;border-radius:8px" font-family="Segoe UI, sans-serif" role="img" aria-label="Poutre horizontale"><defs><marker id="ar1303" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="context-stroke"/></marker></defs><polyline points="60.0,90.0 580.0,90.0" fill="none" stroke="#b0bec5" stroke-width="14"/><circle cx="60.0" cy="90.0" r="5" fill="#111" stroke="#111" stroke-width="2"/><circle cx="320.0" cy="90.0" r="5" fill="#111" stroke="#111" stroke-width="2"/><circle cx="502.0" cy="90.0" r="5" fill="#111" stroke="#111" stroke-width="2"/><text x="50" y="124" fill="#111" font-size="20" text-anchor="middle">M</text><text x="320" y="124" fill="#111" font-size="20" text-anchor="middle">G</text><text x="502" y="124" fill="#111" font-size="20" text-anchor="middle">L</text><polyline points="60.0,50.0 580.0,50.0" fill="none" stroke="#888" stroke-width="1.5" marker-end="url(#ar1303)" marker-start="url(#ar1303)"/><text x="320" y="42" fill="#444" font-size="20" text-anchor="middle">2ℓ</text><polyline points="320.0,150.0 502.0,150.0" fill="none" stroke="#888" stroke-width="1.5" marker-end="url(#ar1303)" marker-start="url(#ar1303)"/><text x="411" y="174" fill="#444" font-size="20" text-anchor="middle">d</text><polyline points="60.0,150.0 320.0,150.0" fill="none" stroke="#888" stroke-width="1.5" marker-end="url(#ar1303)" marker-start="url(#ar1303)"/><text x="190" y="174" fill="#444" font-size="20" text-anchor="middle">ℓ</text></svg></figure>
+<p>Représenter les actions appliquées à la poutre. Appliquer le PFD et le TMC pour exprimer \(F_M\) et \(F_L\), puis calculer leurs valeurs.</p><p class="q">Forces et équations</p>
+<p class="etape">Étape 1 : bilan des forces</p>
+<p>Le poids \(\vec P\) en G (vers le bas), \(\vec F_M\) en M et \(\vec F_L\) en L (vers le haut).</p>
+<p class="etape">Étape 2 : PFD sur la verticale</p>
+<p>Translation rectiligne uniforme : \(\vec a=\vec0\).</p>
+\[ F_M+F_L-mg=0 \]
+<p class="etape">Étape 3 : TMC en G</p>
+<p>La poutre ne tourne pas : la somme des moments est nulle. Le poids passe par G, son moment est nul.</p>
+\[ F_L\,d-F_M\,\ell=0 \]
+<p class="etape">Étape 4 : résolution</p>
+<p>La seconde donne \(F_M=F_L\,\dfrac d\ell\). On remplace dans la première :</p>
+\[ F_L\left(1+\frac d\ell\right)=mg \]
+<div class="res">\[ F_L=\frac{\ell}{\ell+d}\,mg \] \[ F_M=\frac d{\ell+d}\,mg \]</div>
+<p class="etape">Étape 5 : application numérique</p>
+\[ F_L=\frac{2{,}0}{3{,}4}\times300 \]
+\[ F_M=\frac{1{,}4}{3{,}4}\times300 \]
+<div class="res">\(F_L\simeq176\) N et \(F_M\simeq124\) N. La somme vaut bien 300 N, et Luigi, plus proche du milieu, porte plus.</div>
+<div class="warnbox"><span class="lab">Piège</span> \(2\ell=4{,}0\) m, donc \(\ell=2{,}0\) m.</div></div></div></section><section class="block" id="ex4"><h2>DS2, exercice 3 : Pendule pesant (ch. 9) · 6 pts</h2><div class="exo-card"><div class="exo-head">Pendule pesant (ch. 9)</div><div class="exo-body"><p>Un pendule pesant oscille librement autour de l'axe horizontal (Oz), grâce à une liaison pivot parfaite. Il est constitué d'une tige homogène de masse \(m\) et de longueur \(L=12\) cm, à l'extrémité de laquelle on a soudé un disque homogène de masse \(2m\) et de rayon \(R=6\) cm. On note \(b\) la distance entre O et le centre de masse G. Le moment d'inertie s'écrit \(J_{Oz}=k\,m\,b^2\), avec \(k>0\). On écarte le pendule d'un angle \(\alpha_0\) et on le lâche sans vitesse initiale. \(m=100\) g, \(g=10\) m·s⁻².</p>
+<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" width="100%" style="max-width:640px;background:#fff;border-radius:8px" font-family="Segoe UI, sans-serif" role="img" aria-label="Pendule pesant"><defs><marker id="ar1304" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="context-stroke"/></marker></defs><polyline points="250.0,50.0 250.0,370.0" fill="none" stroke="#888" stroke-width="2" stroke-dasharray="7 5"/><polyline points="250.0,50.0 340.1,194.2" fill="none" stroke="#90a4ae" stroke-width="8"/><circle cx="385.1" cy="266.3" r="85" fill="#cfd8dc" stroke="#111" stroke-width="2"/><circle cx="250.0" cy="50.0" r="8" fill="#fff" stroke="#111" stroke-width="2"/><text x="234" y="52" fill="#111" font-size="20" text-anchor="end">O</text><polyline points="250.0,145.0 252.2,145.0 254.4,144.9 256.6,144.8 258.8,144.6 261.0,144.4 263.2,144.1 265.4,143.7 267.6,143.4 269.8,142.9 271.9,142.4 274.1,141.9 276.2,141.3 278.3,140.7 280.4,140.0 282.5,139.3 284.6,138.5 286.6,137.7 288.6,136.8 290.6,135.9 292.6,134.9 294.6,133.9 296.5,132.8 298.5,131.7 300.3,130.6" fill="none" stroke="#0f766e" stroke-width="2"/><text x="281" y="167" fill="#0f766e" font-size="20" text-anchor="middle">α</text><circle cx="355.1" cy="218.2" r="5" fill="#111" stroke="#111" stroke-width="2"/><text x="369" y="214" fill="#111" font-size="20" text-anchor="start">G</text><text x="311" y="116" fill="#111" font-size="19" text-anchor="start">tige : m, L</text><text x="480" y="272" fill="#111" font-size="19" text-anchor="start">disque : 2m, R</text></svg></figure>
+<p>Données : tige, axe passant par une extrémité, \(J=\frac13mL^2\). Disque plein, axe passant par son centre, \(J=\frac12mR^2\).</p>
+<p><b>1.</b> Retrouver le moment d'inertie du disque par le calcul d'intégrale. <b>2.</b> Montrer que \(b=\frac{5L}6+\frac{2R}3\) et calculer sa valeur. <b>3.</b> Appliquer le théorème du moment cinétique pour établir l'équation différentielle non linéaire vérifiée par \(\alpha\). <b>4.</b> La retrouver avec le théorème de l'énergie cinétique. <b>5.</b> La résoudre pour de petites oscillations : \(\alpha(t)\) en fonction de \(\alpha_0\), \(k\), \(b\) et \(g\). <b>6.</b> Calculer \(J_{Oz}\). <b>7.</b> En déduire la valeur de \(k\) et la discuter.</p><p class="q">1) Moment d'inertie du disque (1 pt)</p>
+<p class="etape">Étape 1 : découpage en anneaux</p>
+<p>Un anneau de rayon \(r\) et d'épaisseur \(dr\) a pour surface \(2\pi r\,dr\) et pour masse \(dm=\sigma\,2\pi r\,dr\). Tous ses points sont à la distance \(r\) de l'axe.</p>
+\[ J=\int r^2\,dm=\int_0^R\sigma\,2\pi r^3\,dr \]
+<p class="etape">Étape 2 : intégration</p>
+\[ J=2\pi\sigma\,\frac{R^4}4=\frac{\pi\sigma R^4}2 \]
+<p class="etape">Étape 3 : on fait apparaître la masse \(m=\sigma\pi R^2\)</p>
+<div class="res">\[ J=\frac12mR^2 \]</div>
+<p class="q">2) Position du centre de masse (0,75 pt)</p>
+<div class="rappel"><span class="lab">Rappel · centre de masse</span>\[ OG=\frac{m_1\,OG_1+m_2\,OG_2}{m_1+m_2} \]</div>
+<p>Milieu de la tige à \(\dfrac L2\), centre du disque à \(L+R\) :</p>
+\[ b=\frac{m\dfrac L2+2m(L+R)}{3m}=\frac{\dfrac{5L}2+2R}3 \]
+<div class="res">\[ b=\frac{5L}6+\frac{2R}3=10+4=14\ \text{cm} \]</div>
+<p class="q">3) Théorème du moment cinétique (1,5 pt)</p>
+<p class="etape">Étape 1 : forces</p>
+<p>Le poids total \(3m\vec g\) en G, et la réaction du pivot en O.</p>
+<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" width="100%" style="max-width:640px;background:#fff;border-radius:8px" font-family="Segoe UI, sans-serif" role="img" aria-label="Pendule pesant"><defs><marker id="ar1305" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="context-stroke"/></marker></defs><polyline points="250.0,50.0 250.0,370.0" fill="none" stroke="#888" stroke-width="2" stroke-dasharray="7 5"/><polyline points="250.0,50.0 340.1,194.2" fill="none" stroke="#90a4ae" stroke-width="8"/><circle cx="385.1" cy="266.3" r="85" fill="#cfd8dc" stroke="#111" stroke-width="2"/><circle cx="250.0" cy="50.0" r="8" fill="#fff" stroke="#111" stroke-width="2"/><text x="234" y="52" fill="#111" font-size="20" text-anchor="end">O</text><polyline points="250.0,145.0 252.2,145.0 254.4,144.9 256.6,144.8 258.8,144.6 261.0,144.4 263.2,144.1 265.4,143.7 267.6,143.4 269.8,142.9 271.9,142.4 274.1,141.9 276.2,141.3 278.3,140.7 280.4,140.0 282.5,139.3 284.6,138.5 286.6,137.7 288.6,136.8 290.6,135.9 292.6,134.9 294.6,133.9 296.5,132.8 298.5,131.7 300.3,130.6" fill="none" stroke="#0f766e" stroke-width="2"/><text x="281" y="167" fill="#0f766e" font-size="20" text-anchor="middle">α</text><circle cx="355.1" cy="218.2" r="5" fill="#111" stroke="#111" stroke-width="2"/><text x="369" y="214" fill="#111" font-size="20" text-anchor="start">G</text><polyline points="355.1,218.2 355.1,348.2" fill="none" stroke="#c62828" stroke-width="3.5" marker-end="url(#ar1305)"/><text x="345" y="344" fill="#c62828" font-size="20" text-anchor="end">P = 3mg</text><polyline points="250.0,50.0 220.0,5.0" fill="none" stroke="#0f766e" stroke-width="3.5" marker-end="url(#ar1305)"/><text x="214" y="28" fill="#0f766e" font-size="20" text-anchor="end">R</text><polyline points="250.0,218.2 355.1,218.2" fill="none" stroke="#1d4ed8" stroke-width="2" stroke-dasharray="7 5"/><text x="299" y="242" fill="#1d4ed8" font-size="19" text-anchor="middle">b sin α</text></svg></figure>
+<p class="etape">Étape 2 : moments par rapport à (Oz)</p>
+<p>La réaction passe par l'axe : moment nul. Le bras de levier du poids est \(b\sin\alpha\), et le poids ramène le pendule vers la verticale : signe « − ».</p>
+\[ \mathcal M_{Oz}(\vec P)=-3mg\,b\sin\alpha \]
+<p class="etape">Étape 3 : TMC</p>
+\[ J_{Oz}\,\ddot\alpha=-3mg\,b\sin\alpha \]
+<p>On remplace \(J_{Oz}=k\,m\,b^2\), puis on divise par \(k\,m\,b^2\) :</p>
+<div class="res">\[ \ddot\alpha+\frac{3g}{k\,b}\sin\alpha=0 \]</div>
+<p class="q">4) Avec l'énergie cinétique (1 pt)</p>
+<div class="rappel"><span class="lab">Rappel · théorème de la puissance cinétique</span>\[ \frac{dE_c}{dt}=\sum\mathcal P \]</div>
+\[ E_c=\frac12J_{Oz}\dot\alpha^2 \]
+\[ \mathcal P(\vec P)=\mathcal M_{Oz}(\vec P)\,\dot\alpha=-3mg\,b\sin\alpha\,\dot\alpha \]
+<p>La liaison est parfaite : la puissance de la réaction est nulle.</p>
+\[ J_{Oz}\,\dot\alpha\,\ddot\alpha=-3mg\,b\sin\alpha\,\dot\alpha \]
+<div class="res">On simplifie par \(\dot\alpha\) (non nul pendant le mouvement) : on retrouve la même équation.</div>
+<p class="q">5) Petites oscillations (0,75 pt)</p>
+<p>\(\sin\alpha\simeq\alpha\) : \(\ddot\alpha+\omega_0^2\alpha=0\), avec \(\omega_0=\sqrt{\dfrac{3g}{k\,b}}\).</p>
+\[ \alpha(t)=A\cos(\omega_0t)+B\sin(\omega_0t) \]
+<p>\(\alpha(0)=\alpha_0\) donne \(A=\alpha_0\). \(\dot\alpha(0)=0\) donne \(B=0\).</p>
+<div class="res">\[ \alpha(t)=\alpha_0\cos\left(\sqrt{\frac{3g}{k\,b}}\;t\right) \]</div>
+<p class="q">6) Moment d'inertie du pendule (0,5 pt)</p>
+<p class="etape">Étape 1 : la tige</p>
+\[ J_{tige}=\frac13mL^2 \]
+<p class="etape">Étape 2 : le disque, de masse \(2m\)</p>
+<p>L'axe ne passe pas par son centre : il faut Huygens.</p>
+<div class="rappel"><span class="lab">Rappel · théorème de Huygens</span>\[ J_\Delta=J_G+M\,d^2 \]</div>
+\[ J_{disque}=\frac12(2m)R^2+2m(L+R)^2 \]
+<p class="etape">Étape 3 : somme</p>
+\[ J_{Oz}=m\left[\frac{L^2}3+R^2+2(L+R)^2\right] \]
+\[ J_{Oz}=0{,}100\times(0{,}0048+0{,}0036+0{,}0648) \]
+<div class="res">\(J_{Oz}\simeq7{,}3\cdot10^{-3}\) kg·m²</div>
+<p class="q">7) Valeur de k (0,5 pt)</p>
+\[ k=\frac{J_{Oz}}{m\,b^2}=\frac{7{,}32\cdot10^{-3}}{0{,}100\times0{,}14^2} \]
+<div class="res">\(k\simeq3{,}7\). Si toute la masse \(3m\) était ponctuelle en G, on aurait \(J=3mb^2\), donc \(k=3\). Ici la masse est répartie autour de G : \(k>3\). On ne peut pas remplacer ce pendule par un pendule simple.</div></div></div></section><section class="block" id="ex5"><h2>DS2, exercice 4 : Le râteau et le jardinier (ch. 9) · 4 pts</h2><div class="exo-card"><div class="exo-head">Le râteau et le jardinier (ch. 9)</div><div class="exo-body"><p>Un râteau est constitué de deux parties rigidement liées et perpendiculaires : les dents, de longueur \(d=10\) cm et de masse négligeable, et le manche, de longueur \(L=1{,}5\) m et de masse uniformément répartie \(m=2{,}0\) kg. Le manche repose sur le sol (\(\omega_i=0\)), dents vers le haut. Un jardinier pose le pied sur le bout des dents, avec une force \(\vec F\) constante de 300 N, dirigée vers le bas. Le râteau tourne autour d'un axe fixe passant par la liaison entre les dents et le manche. L'angle \(\theta\) entre le manche et le sol varie de 0 à \(\frac\pi2\). \(g=10\) m·s⁻², frottements négligés.</p>
+<p><b>1.</b> Faire un schéma pour un angle \(\theta\) quelconque, avec toutes les forces. <b>2.</b> Exprimer les moments de ces forces par rapport à l'axe. <b>3.</b> Calculer leurs travaux entre les états initial et final, et vérifier que leur somme vaut +15 J. <b>4.</b> En déduire \(\omega_f\) et la vitesse \(v_f\) de l'extrémité du manche, avec \(J_\Delta=\frac13mL^2\). <b>5.</b> Le râteau s'arrête en \(\Delta t=0{,}020\) s sur le front du jardinier : calculer la puissance dissipée. <b>6.</b> En déduire la force subie (supposée constante) et la pression, pour une surface de contact de 2,0 cm².</p><p class="q">1) Schéma (0,75 pt)</p>
+<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420" width="100%" style="max-width:640px;background:#fff;border-radius:8px" font-family="Segoe UI, sans-serif" role="img" aria-label="Forces appliquées au râteau"><defs><marker id="ar1306" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="context-stroke"/></marker></defs><polyline points="60.0,310.0 600.0,310.0" fill="none" stroke="#888" stroke-width="2"/><polyline points="200.0,290.0 530.0,290.0" fill="none" stroke="#888" stroke-width="2" stroke-dasharray="7 5"/><polyline points="200.0,290.0 470.3,100.7" fill="none" stroke="#90a4ae" stroke-width="7"/><polyline points="200.0,290.0 141.5,206.4" fill="none" stroke="#555" stroke-width="5"/><circle cx="200.0" cy="290.0" r="8" fill="#fff" stroke="#111" stroke-width="2"/><text x="182" y="300" fill="#111" font-size="20" text-anchor="end">O</text><polyline points="285.0,290.0 285.0,287.8 284.9,285.7 284.8,283.5 284.6,281.4 284.3,279.2 284.0,277.1 283.7,274.9 283.2,272.8 282.8,270.7 282.3,268.6 281.7,266.5 281.1,264.4 280.4,262.4 279.7,260.3 278.9,258.3 278.0,256.3 277.2,254.4 276.2,252.4 275.3,250.5 274.2,248.6 273.1,246.7 272.0,244.9 270.8,243.0 269.6,241.2" fill="none" stroke="#0f766e" stroke-width="2"/><text x="299" y="266" fill="#0f766e" font-size="20" text-anchor="middle">θ</text><polyline points="141.5,206.4 141.5,296.4" fill="none" stroke="#1d4ed8" stroke-width="3.5" marker-end="url(#ar1306)"/><text x="129" y="266" fill="#1d4ed8" font-size="20" text-anchor="end">F</text><polyline points="335.2,195.4 335.2,300.4" fill="none" stroke="#c62828" stroke-width="3.5" marker-end="url(#ar1306)"/><text x="347" y="291" fill="#c62828" font-size="20" text-anchor="start">P</text><polyline points="200.0,290.0 212.0,185.0" fill="none" stroke="#0f766e" stroke-width="3.5" marker-end="url(#ar1306)"/><text x="222" y="198" fill="#0f766e" font-size="20" text-anchor="start">R</text><text x="155" y="202" fill="#111" font-size="19" text-anchor="middle">dents : d</text><text x="385" y="135" fill="#111" font-size="19" text-anchor="end">manche : m, L</text><text x="330" y="345" fill="#555" font-size="19" text-anchor="middle">sol</text></svg></figure>
+<p>Trois forces : \(\vec F\) au bout des dents, le poids \(\vec P\) au milieu du manche, et la réaction de l'axe en O.</p>
+<p class="q">2) Moments (0,75 pt)</p>
+<p>On compte positivement dans le sens où le manche se lève.</p>
+<ul><li>Réaction en O : moment nul.</li><li>\(\vec F\) : bras de levier \(d\sin\theta\), elle fait monter le manche : \(\mathcal M(\vec F)=+F\,d\sin\theta\).</li><li>Poids : bras de levier \(\dfrac L2\cos\theta\), il le fait descendre : \(\mathcal M(\vec P)=-mg\,\dfrac L2\cos\theta\).</li></ul>
+<p class="q">3) Travaux (0,75 pt)</p>
+<div class="rappel"><span class="lab">Rappel · travail d'un moment</span>\[ W=\int_{\theta_i}^{\theta_f}\mathcal M\,d\theta \]</div>
+\[ W(\vec F)=F\,d\,\big[-\cos\theta\big]_0^{\pi/2}=F\,d=300\times0{,}10=30\ \text J \]
+\[ W(\vec P)=-mg\,\frac L2\,\big[\sin\theta\big]_0^{\pi/2}=-2{,}0\times10\times0{,}75=-15\ \text J \]
+<div class="res">Somme : \(30-15=+15\) J</div>
+<p class="q">4) Vitesses finales (1 pt)</p>
+<p class="etape">Étape 1 : moment d'inertie</p>
+\[ J_\Delta=\frac13\times2{,}0\times1{,}5^2=1{,}5\ \text{kg·m}^2 \]
+<p class="etape">Étape 2 : théorème de l'énergie cinétique</p>
+\[ \frac12J_\Delta\,\omega_f^2-0=15 \]
+\[ \omega_f=\sqrt{\frac{2\times15}{1{,}5}}=\sqrt{20} \]
+<p class="etape">Étape 3 : vitesse du bout du manche</p>
+\[ v_f=L\,\omega_f=1{,}5\times4{,}47 \]
+<div class="res">\(\omega_f\simeq4{,}5\) rad/s et \(v_f\simeq6{,}7\) m/s</div>
+<p class="q">5) Puissance dissipée (0,25 pt)</p>
+<p>Toute l'énergie cinétique est perdue en 0,020 s :</p>
+<div class="res">\[ \mathcal P=\frac{15}{0{,}020}=750\ \text W \]</div>
+<p class="q">6) Force et pression (0,5 pt)</p>
+<p class="etape">Étape 1 : vitesse moyenne pendant l'arrêt</p>
+<p>La force est constante : la vitesse décroît régulièrement de \(v_f\) à 0, sa moyenne vaut \(\dfrac{v_f}2\).</p>
+\[ \mathcal P=F_{front}\times\frac{v_f}2 \]
+\[ F_{front}=\frac{2\times750}{6{,}7}\simeq224\ \text N \]
+<p class="etape">Étape 2 : pression, avec \(S=2{,}0\cdot10^{-4}\) m²</p>
+\[ p=\frac{F_{front}}S\simeq1{,}1\cdot10^6\ \text{Pa} \]
+<div class="res">Environ 220 N et 11 bar.</div></div></div></section>
+
+  
+</main>
+<script src="../../../assets/gate.js"></script>
+<script src="../../../assets/catalogue.js?v=2"></script>
+<script src="../../../assets/nav.js?v=2"></script>
+<script src="../../../assets/lecture.js?v=3"></script>
+</body>
+</html>

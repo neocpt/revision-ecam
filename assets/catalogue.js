@@ -46,7 +46,8 @@ window.CATALOGUE = {
         { annee: "2022-2023", niveau: "1", docs: 14, url: "annales/2022-2023/am1-physique/index.html" },
         { annee: "Sans date", niveau: "1", docs: 63, url: "annales/non-date/am1-physique/index.html" },
         { annee: "2026-2027", niveau: "2", docs: 11, url: "annales/2026-2027/am2-physique/index.html" },
-        { annee: "2025-2026", niveau: "2", docs: 3, url: "annales/2025-2026/am2-physique/index.html" }
+        { annee: "2025-2026", niveau: "2", docs: 3, url: "annales/2025-2026/am2-physique/index.html" },
+        { annee: "2024-2025", niveau: "2", docs: 3, url: "annales/2024-2025/am2-physique/index.html" }
       ]
     },
     {
@@ -95,7 +96,8 @@ window.CATALOGUE = {
         { annee: "2025-2026", niveau: "1", docs: 3, url: "annales/2025-2026/am1-maths/index.html" },
         { annee: "Sans date", niveau: "1", docs: 3, url: "annales/non-date/am1-maths/index.html" },
         { annee: "2026-2027", niveau: "2", docs: 6, url: "annales/2026-2027/am2-maths/index.html" },
-        { annee: "2025-2026", niveau: "2", docs: 4, url: "annales/2025-2026/am2-maths/index.html" }
+        { annee: "2025-2026", niveau: "2", docs: 4, url: "annales/2025-2026/am2-maths/index.html" },
+        { annee: "2024-2025", niveau: "2", docs: 2, url: "annales/2024-2025/am2-maths/index.html" }
       ]
     },
     {
@@ -138,7 +140,7 @@ window.CATALOGUE = {
         { annee: "Sans date", niveau: "1", docs: 6, url: "annales/non-date/am1-si/index.html" },
         { annee: "2026-2027", niveau: "2", docs: 1, url: "annales/2026-2027/am2-si/index.html" },
         { annee: "2025-2026", niveau: "2", docs: 1, url: "annales/2025-2026/am2-si/index.html" },
-        { annee: "2024-2025", niveau: "2", docs: 1, url: "annales/2024-2025/am2-si/index.html" },
+        { annee: "2024-2025", niveau: "2", docs: 6, url: "annales/2024-2025/am2-si/index.html" },
         { annee: "2023-2024", niveau: "2", docs: 2, url: "annales/2023-2024/am2-si/index.html" },
         { annee: "2022-2023", niveau: "2", docs: 4, url: "annales/2022-2023/am2-si/index.html" },
         { annee: "2021-2022", niveau: "2", docs: 1, url: "annales/2021-2022/am2-si/index.html" }
