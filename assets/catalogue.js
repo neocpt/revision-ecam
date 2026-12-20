@@ -89,7 +89,8 @@ window.CATALOGUE = {
           { n: "Ch7", titre: "Systèmes différentiels (CM 7, TD7)", url: "aem2-mathematiques/ch7-systemes-differentiels.html" },
           { n: "Fiche", titre: "Révision éval Ch7 : systèmes X'=AX+B en 3×3 (méthode + sujet blanc 45 min)", url: "aem2-mathematiques/ch7-fiche-revision.html" },
           { n: "Révision", titre: "Exercices de révision (DL, asymptotes, cycloïde, sous-espaces) + problème bonus puissances de matrices", url: "aem2-mathematiques/revision-exercices-bonus.html" },
-          { n: "Méth.", titre: "Fiches méthodes par exercice", url: "aem2-mathematiques/methodes-par-exercice.html" }
+          { n: "Méth.", titre: "Fiches méthodes par exercice", url: "aem2-mathematiques/methodes-par-exercice.html" },
+          { n: "Partiel", titre: "Partiel du 8 janvier 2027 : 76 exercices corrigés", url: "aem2-mathematiques/partiel-janvier-2027.html" }
         ] }
       ],
       annales: [
@@ -132,7 +133,8 @@ window.CATALOGUE = {
           { n: "Outils", titre: "Boîte à outils C03-C04 (dynamique et énergétique, de zéro)", url: "aem2-si/c03-c04-boite-a-outils.html" },
           { n: "Formules", titre: "Formulaire C03-C04 avec démonstrations", url: "aem2-si/c03-c04-formulaire.html" },
           { n: "DS", titre: "Prépa DS : dynamique, énergétique et QCM capteurs", url: "aem2-si/ds-dynamique-capteurs.html" },
-          { n: "DS corrigés", titre: "Corrigés annotés : Audi 4Motion, quille pendulaire, survitesse d'ascenseur", url: "aem2-si/ds-corriges-bigeard.html" }
+          { n: "DS corrigés", titre: "Corrigés annotés : Audi 4Motion, quille pendulaire, survitesse d'ascenseur", url: "aem2-si/ds-corriges-bigeard.html" },
+          { n: "Partiel", titre: "Partiel du 7 janvier 2027 : 74 exercices corrigés", url: "aem2-si/partiel-janvier-2027.html" }
         ] }
       ],
       annales: [
