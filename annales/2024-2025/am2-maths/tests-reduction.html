@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tests et DS de maths 2024-2025 : réduction et systèmes différentiels — Révision ECAM</title>
+<link rel="stylesheet" href="../../../assets/style.css?v=4">
+<script>
+window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg:{fontCache:'global'}};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" id="MathJax-script" async></script>
+</head>
+<body class="theme-am2">
+
+<div id="site-nav"></div>
+<nav class="subnav"><a href="#plan">Plan</a><a href="#ex1">Ex 1</a><a href="#ex2">Ex 2</a><a href="#ex3">Ex 3</a><a href="#ex4">Ex 4</a></nav>
+
+<main class="wrap">
+  <span class="chip">Annales · AM2 Maths · DS2 et tests 2 et 3 (novembre et décembre 2024) · promo P2028</span>
+  <h1 class="title">Tests et DS de maths 2024-2025 : réduction et systèmes différentiels</h1>
+  <p class="lead">Les exercices sur les chapitres 5, 6 et 7, les plus importants pour le partiel. Énoncés recopiés. Nous n'avons pas de corrigé officiel : cette correction est rédigée par nous.</p>
+  <div class="note" id="plan"><b>Temps conseillé :</b> 45 minutes pour les exercices 1 et 2 (c'était le test 3 en entier), 20 minutes pour l'exercice 3, 30 minutes pour l'exercice 4. <br>L'exercice 3 du même DS2 (noyau, image, base \(\mathcal B'\)) est déjà corrigé dans <a href="../../2026-2027/am2-maths/ds2-cette-annee.html">ton DS2</a>.</div>
+  <div class="toc-mini"><b>Sommaire</b><ul><li><a href="#ex1">Test 3, exercice 1 : système différentiel (ch. 7)</a></li><li><a href="#ex2">Test 3, exercice 2 : équation d'ordre 3 (ch. 7)</a></li><li><a href="#ex3">DS2, exercice 4 : diagonaliser (ch. 5 et 6)</a></li><li><a href="#ex4">Test 2, exercice 2 : changement de base et puissances (ch. 3 et 5)</a></li></ul></div>
+
+<section class="block" id="ex1"><h2>Test 3, exercice 1 : système différentiel (ch. 7) · 12 pts</h2><div class="exo-card"><div class="exo-head">Système différentiel (ch. 7)</div><div class="exo-body"><p>Résoudre dans \(\mathbb R\) le système différentiel : \(\begin{cases}x'=-2x-y-3z\\y'=-y-z\\z'=2x+y+3z\end{cases}\) avec \(x(0)=1\), \(y(0)=0\) et \(z(0)=-1\).</p><p class="q">Résolution</p>
+<p class="etape">Étape 1 : forme matricielle</p>
+\[ X'=AX \]
+\[ A=\begin{pmatrix}-2&-1&-3\\0&-1&-1\\2&1&3\end{pmatrix} \]
+<p class="etape">Étape 2 : polynôme caractéristique</p>
+\[ \chi_A(\lambda)=\begin{vmatrix}-2-\lambda&-1&-3\\0&-1-\lambda&-1\\2&1&3-\lambda\end{vmatrix} \]
+<p>On fait \(L_1\leftarrow L_1+L_3\) pour faire apparaître un zéro :</p>
+\[ =\begin{vmatrix}-\lambda&0&-\lambda\\0&-1-\lambda&-1\\2&1&3-\lambda\end{vmatrix} \]
+<p>On fait \(C_3\leftarrow C_3-C_1\) :</p>
+\[ =\begin{vmatrix}-\lambda&0&0\\0&-1-\lambda&-1\\2&1&1-\lambda\end{vmatrix} \]
+<p>On développe selon la première ligne :</p>
+\[ =-\lambda\big[(-1-\lambda)(1-\lambda)+1\big]=-\lambda\times\lambda^2=-\lambda^3 \]
+<div class="res">0 est la seule valeur propre, et elle est <b>triple</b>.</div>
+<p class="etape">Étape 3 : diagonalisable ?</p>
+<p>Si \(A\) était diagonalisable, elle serait semblable à la matrice nulle, donc nulle. Ce n'est pas le cas : \(A\) n'est pas diagonalisable.</p>
+<p class="etape">Étape 4 : puissances de \(A\)</p>
+\[ A^2=\begin{pmatrix}-2&0&-2\\-2&0&-2\\2&0&2\end{pmatrix} \]
+\[ A^3=0 \]
+<p>\(A\) est nilpotente. Dans la décomposition de Dunford, la partie diagonalisable est nulle et \(N=A\).</p>
+<p class="etape">Étape 5 : exponentielle</p>
+<div class="rappel"><span class="lab">Rappel · solution de X' = AX</span>\[ X(t)=e^{tA}X(0) \]</div>
+<p>\(A^3=0\) : la série s'arrête après trois termes.</p>
+\[ e^{tA}=I+tA+\frac{t^2}2A^2 \]
+<p class="etape">Étape 6 : on multiplie par \(X(0)=(1,0,-1)\)</p>
+\[ AX(0)=\begin{pmatrix}-2+3\\1\\2-3\end{pmatrix}=\begin{pmatrix}1\\1\\-1\end{pmatrix} \]
+\[ A^2X(0)=\begin{pmatrix}-2+2\\-2+2\\2-2\end{pmatrix}=\begin{pmatrix}0\\0\\0\end{pmatrix} \]
+\[ X(t)=X(0)+t\,AX(0) \]
+<div class="res">\[ x(t)=1+t \] \[ y(t)=t \] \[ z(t)=-1-t \]</div>
+<p class="etape">Étape 7 : vérification</p>
+<p>\(x'=1\), et \(-2x-y-3z=-2-2t-t+3+3t=1\). C'est juste.</p>
+<p>On peut aussi trigonaliser, mais avec une valeur propre triple égale à 0, l'exponentielle est bien plus courte.</p></div></div></section><section class="block" id="ex2"><h2>Test 3, exercice 2 : équation d'ordre 3 (ch. 7) · 8 pts</h2><div class="exo-card"><div class="exo-head">Équation d'ordre 3 (ch. 7)</div><div class="exo-body"><p>Le but est de déterminer l'ensemble des solutions de \((E)\) : \(x'''+x''+x'+x=0\).</p>
+<p><b>1.</b> Écrire \((E)\) sous la forme d'un système différentiel \(X'=AX\) en écrivant explicitement la matrice \(A\), puis déterminer par le calcul le polynôme caractéristique de cette matrice.</p>
+<p><b>2.</b> Déterminer l'ensemble des solutions de \((E)\).</p><p class="q">1) Système et polynôme caractéristique (4 pts)</p>
+<p class="etape">Étape 1 : choix des inconnues</p>
+<p>L'équation est d'ordre 3 : il faut <b>trois</b> inconnues.</p>
+\[ X=\begin{pmatrix}x\\x'\\x''\end{pmatrix} \]
+<p class="etape">Étape 2 : on dérive chaque ligne</p>
+<p>La dernière vient de \((E)\) : \(x'''=-x-x'-x''\).</p>
+<div class="res">\[ X'=AX \] \[ A=\begin{pmatrix}0&1&0\\0&0&1\\-1&-1&-1\end{pmatrix} \]</div>
+<p class="etape">Étape 3 : polynôme caractéristique</p>
+\[ \chi_A(\lambda)=\begin{vmatrix}-\lambda&1&0\\0&-\lambda&1\\-1&-1&-1-\lambda\end{vmatrix} \]
+<p>On développe selon la première colonne :</p>
+\[ =-\lambda\begin{vmatrix}-\lambda&1\\-1&-1-\lambda\end{vmatrix}-1\times\begin{vmatrix}1&0\\-\lambda&1\end{vmatrix} \]
+\[ =-\lambda(\lambda+\lambda^2+1)-1 \]
+<div class="res">\[ \chi_A(\lambda)=-(\lambda^3+\lambda^2+\lambda+1) \]</div>
+<p>On retrouve les coefficients de \((E)\) : c'est toujours le cas.</p>
+<div class="warnbox"><span class="lab">Piège</span> Prendre \(X=(x,x',x'',x''')\) donne une matrice 4×4 et un résultat faux. Pour une équation d'ordre \(n\), on s'arrête à la dérivée d'ordre \(n-1\).</div>
+<p class="q">2) Solutions (4 pts)</p>
+<p class="etape">Étape 1 : factorisation</p>
+\[ \lambda^3+\lambda^2+\lambda+1=\lambda^2(\lambda+1)+(\lambda+1)=(\lambda+1)(\lambda^2+1) \]
+<p>Trois racines simples dans \(\mathbb C\) : \(-1\), \(i\) et \(-i\).</p>
+<p class="etape">Étape 2 : solutions réelles</p>
+<ul><li>\(-1\) donne \(e^{-t}\).</li><li>\(\pm i\) (de la forme \(a\pm ib\) avec \(a=0\) et \(b=1\)) donne \(\cos t\) et \(\sin t\).</li></ul>
+<div class="res">\[ x(t)=c_1e^{-t}+c_2\cos t+c_3\sin t \] avec \(c_1,c_2,c_3\in\mathbb R\).</div></div></div></section><section class="block" id="ex3"><h2>DS2, exercice 4 : diagonaliser (ch. 5 et 6) · 2 pts</h2><div class="exo-card"><div class="exo-head">Diagonaliser (ch. 5 et 6)</div><div class="exo-body"><p>Diagonaliser la matrice \(A=\begin{pmatrix}2&-1&1\\1&0&-1\\2&-2&1\end{pmatrix}\).</p><p class="q">Diagonalisation</p>
+<p class="etape">Étape 1 : polynôme caractéristique</p>
+\[ \chi_A(\lambda)=\begin{vmatrix}2-\lambda&-1&1\\1&-\lambda&-1\\2&-2&1-\lambda\end{vmatrix} \]
+<p>On fait \(C_2\leftarrow C_2+C_3\) :</p>
+\[ =\begin{vmatrix}2-\lambda&0&1\\1&-1-\lambda&-1\\2&-1-\lambda&1-\lambda\end{vmatrix} \]
+<p>On fait \(L_3\leftarrow L_3-L_2\) :</p>
+\[ =\begin{vmatrix}2-\lambda&0&1\\1&-1-\lambda&-1\\1&0&2-\lambda\end{vmatrix} \]
+<p>On développe selon la 2ᵉ colonne :</p>
+\[ =-(1+\lambda)\big[(2-\lambda)^2-1\big] \]
+\[ =-(1+\lambda)(1-\lambda)(3-\lambda) \]
+<div class="res">Trois valeurs propres simples : \(-1\), \(1\) et \(3\). La matrice est donc diagonalisable. Contrôle : leur somme vaut 3, comme la trace.</div>
+<p class="etape">Étape 2 : vecteur propre pour \(-1\)</p>
+\[ \begin{cases}3x-y+z=0\\x+y-z=0\\2x-2y+2z=0\end{cases} \]
+<p>\(L_1+L_2\) donne \(4x=0\), donc \(x=0\) et \(y=z\) : \(u_1=(0,1,1)\).</p>
+<p class="etape">Étape 3 : vecteur propre pour \(1\)</p>
+\[ \begin{cases}x-y+z=0\\x-y-z=0\\2x-2y=0\end{cases} \]
+<p>\(L_1-L_2\) donne \(z=0\), et \(x=y\) : \(u_2=(1,1,0)\).</p>
+<p class="etape">Étape 4 : vecteur propre pour \(3\)</p>
+\[ \begin{cases}-x-y+z=0\\x-3y-z=0\\2x-2y-2z=0\end{cases} \]
+<p>\(L_1+L_2\) donne \(-4y=0\), donc \(y=0\) et \(x=z\) : \(u_3=(1,0,1)\).</p>
+<div class="res">\[ A=PDP^{-1} \] \[ D=\begin{pmatrix}-1&0&0\\0&1&0\\0&0&3\end{pmatrix} \] \[ P=\begin{pmatrix}0&1&1\\1&1&0\\1&0&1\end{pmatrix} \]</div>
+<div class="warnbox"><span class="lab">Piège</span> L'ordre des colonnes de \(P\) doit être le même que l'ordre des valeurs propres dans \(D\).</div></div></div></section><section class="block" id="ex4"><h2>Test 2, exercice 2 : changement de base et puissances (ch. 3 et 5) · 13 pts</h2><div class="exo-card"><div class="exo-head">Changement de base et puissances (ch. 3 et 5)</div><div class="exo-body"><p>Soit \(f\) l'endomorphisme de \(\mathbb R^3\) dont la matrice dans la base canonique est \(A=\begin{pmatrix}1&2&-2\\2&1&-2\\2&2&-3\end{pmatrix}\).</p>
+<p><b>3.</b> Donner une base \(u\) du sous-espace vectoriel \(E_1=\{x\in\mathbb R^3\mid f(x)=x\}\).</p>
+<p><b>4.</b> Soient \(v=(0,1,1)\) et \(w=(1,1,2)\). Déterminer \(f(v)\) et \(f(w)\).</p>
+<p><b>5.</b> Montrer que \(\mathcal B'=(u,v,w)\) est une base de \(\mathbb R^3\) et déterminer la matrice \(D\) de \(f\) dans la base \(\mathcal B'\).</p>
+<p><b>6.</b> Déterminer \(A^n\) et en déduire \(A^7\) et \(A^8\).</p><p class="q">3) Base de E₁</p>
+<p>\(f(x)=x\) s'écrit \((A-I)X=0\) :</p>
+\[ \begin{cases}2y-2z=0\\2x-2z=0\\2x+2y-4z=0\end{cases} \]
+<p>Donc \(y=z\) et \(x=z\). La 3ᵉ est vérifiée.</p>
+<div class="res">\(E_1=\text{Vect}(u)\) avec \(u=(1,1,1)\).</div>
+<p class="q">4) Images de v et w</p>
+\[ Av=\begin{pmatrix}2-2\\1-2\\2-3\end{pmatrix}=\begin{pmatrix}0\\-1\\-1\end{pmatrix} \]
+\[ Aw=\begin{pmatrix}1+2-4\\2+1-4\\2+2-6\end{pmatrix}=\begin{pmatrix}-1\\-1\\-2\end{pmatrix} \]
+<div class="res">\(f(v)=-v\) et \(f(w)=-w\) : ce sont deux vecteurs propres associés à \(-1\).</div>
+<p class="q">5) Base et matrice D</p>
+<p class="etape">Étape 1 : c'est une base</p>
+\[ \det P=\begin{vmatrix}1&0&1\\1&1&1\\1&1&2\end{vmatrix} \]
+<p>On fait \(L_3\leftarrow L_3-L_2\) :</p>
+\[ =\begin{vmatrix}1&0&1\\1&1&1\\0&0&1\end{vmatrix}=1\times\begin{vmatrix}1&0\\1&1\end{vmatrix}=1\neq0 \]
+<p class="etape">Étape 2 : matrice de \(f\)</p>
+<p>Les colonnes sont \(f(u)=u\), \(f(v)=-v\) et \(f(w)=-w\), écrits dans \(\mathcal B'\).</p>
+<div class="res">\[ D=\begin{pmatrix}1&0&0\\0&-1&0\\0&0&-1\end{pmatrix} \]</div>
+<p class="q">6) Puissances de A</p>
+<p>\(A=PDP^{-1}\), donc \(A^n=PD^nP^{-1}\).</p>
+<ul><li>Si \(n\) est pair : \(D^n=I\), donc \(A^n=PIP^{-1}=I\).</li><li>Si \(n\) est impair : \(D^n=D\), donc \(A^n=PDP^{-1}=A\).</li></ul>
+<div class="res">\(A^7=A\) et \(A^8=I\). Inutile de calculer \(P^{-1}\).</div></div></div></section>
+
+  
+</main>
+<script src="../../../assets/gate.js"></script>
+<script src="../../../assets/catalogue.js?v=2"></script>
+<script src="../../../assets/nav.js?v=2"></script>
+<script src="../../../assets/lecture.js?v=3"></script>
+</body>
+</html>
