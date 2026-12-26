@@ -13,7 +13,7 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg
 <body class="theme-am2">
 
 <div id="site-nav"></div>
-<nav class="subnav"><a href="#video">Vidéo</a><a href="#video-td">Vidéo TD</a><a href="ch5-oscillateurs.html">← Ch5</a><a href="#memo">📌 Fiche mémo</a><a href="#cours">Cours</a><a href="#app">Applications corrigées</a><a href="#exos">Exercices créés</a><a href="#td">Correction TD6</a><a href="#docs">Documents donnés</a></nav>
+<nav class="subnav"><a href="#methode">Méthodes</a><a href="ch5-oscillateurs.html">← Ch5</a><a href="#memo">📌 Fiche mémo</a><a href="#cours">Cours</a><a href="#app">Applications corrigées</a><a href="#exos">Exercices créés</a><a href="#td">Correction TD6</a><a href="#docs">Documents donnés</a></nav>
 
 <main class="wrap">
   <span class="chip">Électronique AM2 (2ᵉ année) · Chapitre 6</span>
@@ -26,7 +26,7 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg
   <div class="toc-mini">
     <b>Sommaire du chapitre</b>
     <ul>
-      <li><a href="#video">🎬 Vidéo méthode</a></li>
+      <li><a href="#methode">✏️ Méthodes pas à pas</a></li>
       <li><a href="#memo">📌 Fiche mémo</a></li>
       <li><a href="#cours">1. Résumé de cours — numérisation, échantillonnage, résolution du spectre</a></li>
       <li><a href="#app">2. Applications du cours corrigées (Q1 à Q10)</a></li>
@@ -36,10 +36,164 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg
     </ul>
   </div>
 
-  <section class="block" id="video">
-    <h2>🎬 Vidéo : Méthode - Électronique numérique</h2>
-    <div class="video-yt" style="aspect-ratio:16/9"><iframe src="https://www.youtube-nocookie.com/embed/-VZ0sArRma0?rel=0" title="Méthode - Électronique numérique" style="width:100%;height:100%;border:0" loading="lazy" allow="fullscreen; picture-in-picture; encrypted-media" allowfullscreen></iframe></div>
-    <p>La méthode à apprendre par cœur, en 8 min 32 (vidéo générée avec Gemini Notebook : en cas de doute, le cours fait foi).</p>
+  <section class="block" id="methode">
+    <h2>Les méthodes à refaire le jour du partiel</h2>
+    <table>
+      <tr><th>L'énoncé demande</th><th>Méthode</th></tr>
+      <tr><td>« Quelle fréquence d'échantillonnage ? »</td><td><a href="#m-a">A</a></td></tr>
+      <tr><td>« Tracer le spectre échantillonné », « repliement »</td><td><a href="#m-b">B</a></td></tr>
+      <tr><td>« Quantum », « code binaire », « valeur affichée »</td><td><a href="#m-c">C</a></td></tr>
+      <tr><td>« Taille du fichier »</td><td><a href="#m-d">D</a></td></tr>
+      <tr><td>« Résolution », « durée d'acquisition » (FFT)</td><td><a href="#m-e">E</a></td></tr>
+      <tr><td>Convertisseur à résistances pondérées</td><td><a href="#m-f">F</a></td></tr>
+    </table>
+    <div class="video-exo" id="video-methode-a">
+      <p><strong>🎬 Vidéo méthode</strong> (1 min 59) : un repliement, puis un code binaire. Prends une feuille et fais-le en même temps</p>
+      <video controls preload="none" playsinline width="100%" poster="../documents/aem2-electronique/ch6-electronique-numerique/cours-m1.jpg"><source src="../documents/aem2-electronique/ch6-electronique-numerique/cours-m1.mp4" type="video/mp4"></video>
+    </div>
+
+    <h3 id="m-a">A. Choisir la fréquence</h3>
+    <ol>
+      <li>Trouver la plus haute fréquence du signal, \(f_{max}\).</li>
+      <li>Il faut \(f_e\gt2f_{max}\).</li>
+    </ol>
+    <ul>
+      <li>Produit de deux cosinus : somme et différence des fréquences.</li>
+      <li>\(\cos^2\) : le double.</li>
+      <li>Créneau : compter aussi les harmoniques.</li>
+    </ul>
+
+    <h3 id="m-b">B. Spectre et repliement</h3>
+    <ol>
+      <li>Tracer les vraies raies.</li>
+      <li>Ajouter \(f_e-f\) et \(f_e+f\) pour chacune.</li>
+      <li>Garder la zone de 0 à \(\dfrac{f_e}2\).</li>
+      <li>Une raie en trop dans cette zone : repliement. Remède : un passe-bas <b>avant</b> d'échantillonner.</li>
+    </ol>
+    <p class="q">À toi : 300 Hz et 450 Hz, échantillonnés à 500 Hz. Que voit-on ?</p>
+    <details class="sol"><summary>Correction</summary><div class="sol-body"><figure>
+<svg viewBox="0 0 640 280" width="640" role="img" aria-label="Spectre échantillonné à 500 Hz : raies 200 et 50 Hz dans la zone utile" font-family="Segoe UI, Arial, sans-serif">
+<path d="M50.0 220.0 L180.0 220.0 L180.0 45.0 L50.0 45.0 L50.0 220.0" fill="#15803d" fill-opacity="0.12" stroke="#15803d" stroke-width="0" stroke-linejoin="round"/>
+<line x1="40.0" y1="220.0" x2="610.0" y2="220.0" stroke="#64748b" stroke-width="2.5"/>
+<polygon points="620.0,220.0 606.0,213.0 606.0,227.0" fill="#64748b"/>
+<text x="620.0" y="204.0" font-size="21" fill="#64748b" text-anchor="end">f (Hz)</text>
+<text x="115.0" y="34.0" font-size="21" fill="#15803d" text-anchor="middle">0 à 250 Hz</text>
+<line x1="206.0" y1="220.0" x2="206.0" y2="80.0" stroke="#2563eb" stroke-width="5"/>
+<text x="206.0" y="246.0" font-size="21" fill="#2563eb" text-anchor="middle">300</text>
+<line x1="284.0" y1="220.0" x2="284.0" y2="110.0" stroke="#c2410c" stroke-width="5"/>
+<text x="284.0" y="246.0" font-size="21" fill="#c2410c" text-anchor="middle">450</text>
+<line x1="154.0" y1="220.0" x2="154.0" y2="80.0" stroke="#2563eb" stroke-width="5" stroke-dasharray="7 6"/>
+<text x="154.0" y="246.0" font-size="21" fill="#2563eb" text-anchor="middle">200</text>
+<line x1="76.0" y1="220.0" x2="76.0" y2="110.0" stroke="#c2410c" stroke-width="5" stroke-dasharray="7 6"/>
+<text x="76.0" y="246.0" font-size="21" fill="#c2410c" text-anchor="middle">50</text>
+<line x1="466.0" y1="220.0" x2="466.0" y2="80.0" stroke="#2563eb" stroke-width="5" stroke-dasharray="7 6"/>
+<text x="466.0" y="246.0" font-size="21" fill="#2563eb" text-anchor="middle">800</text>
+<line x1="544.0" y1="220.0" x2="544.0" y2="110.0" stroke="#c2410c" stroke-width="5" stroke-dasharray="7 6"/>
+<text x="544.0" y="246.0" font-size="21" fill="#c2410c" text-anchor="middle">950</text>
+<line x1="310.0" y1="220.0" x2="310.0" y2="55.0" stroke="#0f172a" stroke-width="2" stroke-dasharray="7 6"/>
+<text x="316.0" y="48.0" font-size="21" fill="#0f172a" text-anchor="middle">500</text>
+</svg>
+<figcaption>Traits pleins : le vrai signal. Pointillés : les copies</figcaption>
+</figure><p>\(500-300=200\) et \(500-450=50\).</p><div class="res">On voit 50 Hz et 200 Hz, deux fréquences fausses</div></div></details>
+
+    <h3 id="m-c">C. Quantifier et coder</h3>
+    <ol>
+      <li>Pas : \(q=\dfrac{\text{pleine échelle}}{2^p-1}\).</li>
+      <li>Diviser la tension par \(q\), arrondir <b>au plus proche</b> : \(N\).</li>
+      <li>Écrire \(N\) en binaire avec les poids 1, 2, 4, 8…</li>
+      <li>Valeur affichée : \(N\,q\). Erreur maximale : \(\dfrac q2\).</li>
+    </ol>
+    <p class="q">À toi : 8 bits, 0 à 5 V, on mesure 3,3 V</p>
+    <details class="sol"><summary>Correction</summary><div class="sol-body">\[ q=\frac5{255}=19{,}6\ \text{mV} \]\[ \frac{3{,}3}{0{,}0196}=168{,}3 \]<p>\(N=168=128+32+8\).</p><div class="res">Code \(10101000\), affichage 3,29 V</div></div></details>
+
+    <h3 id="m-d">D. La taille</h3>
+    <p>Fréquence × durée en secondes × bits × nombre de voies. Diviser par 8 pour les octets.</p>
+    <p class="q">À toi : 3 minutes, stéréo, 16 bits, 44,1 kHz</p>
+    <details class="sol"><summary>Correction</summary><div class="sol-body">\[ \frac{44100\times180\times16\times2}8 \]<div class="res">Environ 32 Mo</div></div></details>
+
+    <h3 id="m-e">E. La FFT</h3>
+    <ul>
+      <li>Écart entre deux points du spectre : \(\Delta f=\dfrac1{\text{durée}}=\dfrac{f_e}N\).</li>
+      <li>Fréquence maximale affichée : \(\dfrac{f_e}2\).</li>
+      <li>Une raie nette : la durée contient un nombre entier de périodes.</li>
+    </ul>
+    <p>Séparer deux fréquences proches demande une mesure plus <b>longue</b>, pas une fréquence d'échantillonnage plus grande.</p>
+
+    <h3 id="m-f">F. Le convertisseur numérique-analogique</h3>
+    <ol>
+      <li>Retour sur « \(-\) » : linéaire, donc \(V_-=0\).</li>
+      <li>Courant de chaque branche fermée : \(E\) divisé par sa résistance.</li>
+      <li>Loi des nœuds : la somme passe dans \(R'\).</li>
+    </ol>
+    <div class="res">\(s=-\dfrac{R'}R\,E\,N\), avec \(N\) le nombre décimal du code</div>
+    <p class="q">À toi : \(R'=R\), \(E=0{,}5\) V, \(K_3\), \(K_1\) et \(K_0\) fermés</p>
+    <figure>
+<svg viewBox="0 0 660 360" width="660" role="img" aria-label="Convertisseur numérique-analogique à quatre résistances pondérées" font-family="Segoe UI, Arial, sans-serif">
+<path d="M60.0 320.0 L330.0 320.0" fill="none" fill-opacity="1" stroke="#0f172a" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="30.0" y="326.0" font-size="22" fill="#2563eb" text-anchor="middle" font-style="italic">E</text>
+<line x1="60.0" y1="320.0" x2="60.0" y2="292.0" stroke="#0f172a" stroke-width="2.5"/>
+<circle cx="60.0" cy="288.0" r="4" fill="#0f172a"/>
+<line x1="60.0" y1="288.0" x2="82.0" y2="256.0" stroke="#0f172a" stroke-width="3"/>
+<circle cx="60.0" cy="248.0" r="4" fill="#0f172a"/>
+<text x="88.0" y="278.0" font-size="22" fill="#15803d" text-anchor="start">K₀</text>
+<line x1="60.0" y1="248.0" x2="60.0" y2="230.0" stroke="#0f172a" stroke-width="2.5"/>
+<line x1="60.0" y1="230.0" x2="60.0" y2="209.0" stroke="#0f172a" stroke-width="2.5"/>
+<line x1="60.0" y1="149.0" x2="60.0" y2="128.0" stroke="#0f172a" stroke-width="2.5"/>
+<path d="M72.0 209.0 L72.0 149.0 L48.0 149.0 L48.0 209.0 L72.0 209.0" fill="none" fill-opacity="1" stroke="#0f172a" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="94.0" y="186.0" font-size="22" fill="#0f172a" text-anchor="middle" font-style="italic">R</text>
+<line x1="150.0" y1="320.0" x2="150.0" y2="292.0" stroke="#0f172a" stroke-width="2.5"/>
+<circle cx="150.0" cy="288.0" r="4" fill="#0f172a"/>
+<line x1="150.0" y1="288.0" x2="172.0" y2="256.0" stroke="#0f172a" stroke-width="3"/>
+<circle cx="150.0" cy="248.0" r="4" fill="#0f172a"/>
+<text x="178.0" y="278.0" font-size="22" fill="#15803d" text-anchor="start">K₁</text>
+<line x1="150.0" y1="248.0" x2="150.0" y2="230.0" stroke="#0f172a" stroke-width="2.5"/>
+<line x1="150.0" y1="230.0" x2="150.0" y2="209.0" stroke="#0f172a" stroke-width="2.5"/>
+<line x1="150.0" y1="149.0" x2="150.0" y2="128.0" stroke="#0f172a" stroke-width="2.5"/>
+<path d="M162.0 209.0 L162.0 149.0 L138.0 149.0 L138.0 209.0 L162.0 209.0" fill="none" fill-opacity="1" stroke="#0f172a" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="184.0" y="186.0" font-size="22" fill="#0f172a" text-anchor="middle" font-style="italic">R/2</text>
+<line x1="240.0" y1="320.0" x2="240.0" y2="292.0" stroke="#0f172a" stroke-width="2.5"/>
+<circle cx="240.0" cy="288.0" r="4" fill="#0f172a"/>
+<line x1="240.0" y1="288.0" x2="262.0" y2="256.0" stroke="#0f172a" stroke-width="3"/>
+<circle cx="240.0" cy="248.0" r="4" fill="#0f172a"/>
+<text x="268.0" y="278.0" font-size="22" fill="#15803d" text-anchor="start">K₂</text>
+<line x1="240.0" y1="248.0" x2="240.0" y2="230.0" stroke="#0f172a" stroke-width="2.5"/>
+<line x1="240.0" y1="230.0" x2="240.0" y2="209.0" stroke="#0f172a" stroke-width="2.5"/>
+<line x1="240.0" y1="149.0" x2="240.0" y2="128.0" stroke="#0f172a" stroke-width="2.5"/>
+<path d="M252.0 209.0 L252.0 149.0 L228.0 149.0 L228.0 209.0 L252.0 209.0" fill="none" fill-opacity="1" stroke="#0f172a" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="274.0" y="186.0" font-size="22" fill="#0f172a" text-anchor="middle" font-style="italic">R/4</text>
+<line x1="330.0" y1="320.0" x2="330.0" y2="292.0" stroke="#0f172a" stroke-width="2.5"/>
+<circle cx="330.0" cy="288.0" r="4" fill="#0f172a"/>
+<line x1="330.0" y1="288.0" x2="352.0" y2="256.0" stroke="#0f172a" stroke-width="3"/>
+<circle cx="330.0" cy="248.0" r="4" fill="#0f172a"/>
+<text x="358.0" y="278.0" font-size="22" fill="#15803d" text-anchor="start">K₃</text>
+<line x1="330.0" y1="248.0" x2="330.0" y2="230.0" stroke="#0f172a" stroke-width="2.5"/>
+<line x1="330.0" y1="230.0" x2="330.0" y2="209.0" stroke="#0f172a" stroke-width="2.5"/>
+<line x1="330.0" y1="149.0" x2="330.0" y2="128.0" stroke="#0f172a" stroke-width="2.5"/>
+<path d="M342.0 209.0 L342.0 149.0 L318.0 149.0 L318.0 209.0 L342.0 209.0" fill="none" fill-opacity="1" stroke="#0f172a" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="364.0" y="186.0" font-size="22" fill="#0f172a" text-anchor="middle" font-style="italic">R/8</text>
+<path d="M60.0 128.0 L440.0 128.0" fill="none" fill-opacity="1" stroke="#0f172a" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M440.0 204.0 L540.0 204.0 L540.0 104.0 L440.0 104.0 L440.0 204.0" fill="none" fill-opacity="1" stroke="#2563eb" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="454.0" y="188.0" font-size="24" fill="#0f172a" text-anchor="middle">+</text>
+<text x="454.0" y="136.0" font-size="24" fill="#0f172a" text-anchor="middle">−</text>
+<text x="510.0" y="132.0" font-size="19" fill="#64748b" text-anchor="middle">▷ ∞</text>
+<path d="M440.0 180.0 L415.0 180.0 L415.0 220.0" fill="none" fill-opacity="1" stroke="#0f172a" stroke-width="2.5" stroke-linejoin="round"/>
+<line x1="397.0" y1="220.0" x2="433.0" y2="220.0" stroke="#0f172a" stroke-width="2.5"/>
+<line x1="404.0" y1="227.0" x2="426.0" y2="227.0" stroke="#0f172a" stroke-width="2.5"/>
+<line x1="410.0" y1="234.0" x2="420.0" y2="234.0" stroke="#0f172a" stroke-width="2.5"/>
+<path d="M400.0 128.0 L400.0 50.0" fill="none" fill-opacity="1" stroke="#0f172a" stroke-width="2.5" stroke-linejoin="round"/>
+<line x1="400.0" y1="50.0" x2="455.0" y2="50.0" stroke="#0f172a" stroke-width="2.5"/>
+<line x1="515.0" y1="50.0" x2="570.0" y2="50.0" stroke="#0f172a" stroke-width="2.5"/>
+<path d="M455.0 62.0 L515.0 62.0 L515.0 38.0 L455.0 38.0 L455.0 62.0" fill="none" fill-opacity="1" stroke="#0f172a" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="485.0" y="29.0" font-size="22" fill="#0f172a" text-anchor="middle" font-style="italic">R'</text>
+<path d="M570.0 50.0 L570.0 154.0" fill="none" fill-opacity="1" stroke="#0f172a" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M540.0 154.0 L620.0 154.0" fill="none" fill-opacity="1" stroke="#0f172a" stroke-width="2.5" stroke-linejoin="round"/>
+<circle cx="400.0" cy="128.0" r="4" fill="#0f172a"/>
+<circle cx="570.0" cy="154.0" r="4" fill="#0f172a"/>
+<text x="622.0" y="138.0" font-size="22" fill="#15803d" text-anchor="middle" font-style="italic">s</text>
+</svg>
+<figcaption>Un interrupteur fermé vaut 1, ouvert il vaut 0</figcaption>
+</figure>
+    <details class="sol"><summary>Correction</summary><div class="sol-body"><p>Code \(1011\) : \(N=8+2+1=11\).</p><div class="res">\(s=-5{,}5\) V</div></div></details>
   </section>
 
   <section class="memo-sheet" id="memo">
@@ -646,12 +800,6 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg
         <div class="res">On peut les séparer. Avec \(\tau = 0{,}5\) s (\(\Delta f = 2\) Hz), elles seraient côte à côte, à la limite de la résolution. Plus l'écart entre deux raies est petit, plus la durée d'acquisition doit être longue.</div>
       </div>
     </div>
-  </section>
-
-  <section class="block" id="video-td">
-    <h2>🎬 Correction du TD en vidéo : TD6 Électronique numérique</h2>
-    <div class="video-yt" style="aspect-ratio:16/9"><iframe src="https://www.youtube-nocookie.com/embed/OSL-KJ0EFac?rel=0" title="TD6 Électronique numérique" style="width:100%;height:100%;border:0" loading="lazy" allow="fullscreen; picture-in-picture; encrypted-media" allowfullscreen></iframe></div>
-    <p>Les exercices du TD corrigés, en 5 min 49 (vidéo générée avec Gemini Notebook : en cas de doute, la correction écrite fait foi).</p>
   </section>
 
   <section class="block" id="td">

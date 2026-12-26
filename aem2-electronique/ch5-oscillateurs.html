@@ -13,7 +13,7 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg
 <body class="theme-am2">
 
 <div id="site-nav"></div>
-<nav class="subnav"><a href="#video">Vidéo</a><a href="#video-td">Vidéo TD</a><a href="ch4-ali-regime-sature.html">← Ch4</a><a href="#memo">📌 Fiche mémo</a><a href="#cours">Cours</a><a href="#td">Correction TD5</a><a href="#tp">Correction TP5a</a><a href="#tp5b">Correction TP5b</a><a href="#exos">Exercices créés</a><a href="#docs">Documents donnés</a><a href="ch6-electronique-numerique.html">Ch6 →</a></nav>
+<nav class="subnav"><a href="#methode">Méthodes</a><a href="ch4-ali-regime-sature.html">← Ch4</a><a href="#memo">📌 Fiche mémo</a><a href="#cours">Cours</a><a href="#td">Correction TD5</a><a href="#tp">Correction TP5a</a><a href="#tp5b">Correction TP5b</a><a href="#exos">Exercices créés</a><a href="#docs">Documents donnés</a><a href="ch6-electronique-numerique.html">Ch6 →</a></nav>
 
 <main class="wrap">
   <span class="chip">Électronique AM2 (2ᵉ année) · Chapitre 5</span>
@@ -28,7 +28,7 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg
   <div class="toc-mini">
     <b>Sommaire du chapitre</b>
     <ul>
-      <li><a href="#video">🎬 Vidéo méthode</a></li>
+      <li><a href="#methode">✏️ Méthodes pas à pas</a></li>
       <li><a href="#memo">📌 Fiche mémo</a></li>
       <li><a href="#cours">1. Résumé de cours — multivibrateurs, rapport cyclique, Barkhausen, OQS et oscillateur de Wien</a></li>
       <li><a href="#td">2. Correction intégrale du TD5 (Ex1 à Ex4)</a></li>
@@ -39,10 +39,169 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg
     </ul>
   </div>
 
-  <section class="block" id="video">
-    <h2>🎬 Vidéo : Méthode - Oscillateurs auto-entretenus</h2>
-    <div class="video-yt" style="aspect-ratio:16/9"><iframe src="https://www.youtube-nocookie.com/embed/hrl9prOxqy8?rel=0" title="Méthode - Oscillateurs auto-entretenus" style="width:100%;height:100%;border:0" loading="lazy" allow="fullscreen; picture-in-picture; encrypted-media" allowfullscreen></iframe></div>
-    <p>La méthode à apprendre par cœur, en 8 min 35 (vidéo générée avec Gemini Notebook : en cas de doute, le cours fait foi).</p>
+  <section class="block" id="methode">
+    <h2>Les méthodes à refaire le jour du partiel</h2>
+    <table>
+      <tr><th>L'énoncé demande</th><th>Méthode</th></tr>
+      <tr><td>« Exprimer la période » (créneau et triangle)</td><td><a href="#m-a">A</a></td></tr>
+      <tr><td>Un circuit RC à la place de l'intégrateur</td><td><a href="#m-b">B</a></td></tr>
+      <tr><td>« Rapport cyclique », dents de scie</td><td><a href="#m-c">C</a></td></tr>
+      <tr><td>« Condition d'oscillation », « Barkhausen »</td><td><a href="#m-d">D</a></td></tr>
+      <tr><td>« Équation différentielle », « démarrage des oscillations »</td><td><a href="#m-e">E</a></td></tr>
+    </table>
+    <div class="video-exo" id="video-methode-a">
+      <p><strong>🎬 Vidéo méthode</strong> (1 min 51) : l'oscillateur créneau et triangle, des blocs à la période. Prends une feuille et fais-le en même temps</p>
+      <video controls preload="none" playsinline width="100%" poster="../documents/aem2-electronique/ch5-oscillateurs/cours-m1.jpg"><source src="../documents/aem2-electronique/ch5-oscillateurs/cours-m1.mp4" type="video/mp4"></video>
+    </div>
+
+    <h3 id="m-a">A. Comparateur et intégrateur</h3>
+    <ol>
+      <li>Nommer les blocs. Retour sur « + » : comparateur. Condensateur en retour sur « \(-\) » : intégrateur.</li>
+      <li>Seuils : écrire \(V_+=V_-\) à l'instant du basculement seulement.</li>
+      <li>Pente : \(\dfrac{dv_2}{dt}=-\dfrac{v_1}{RC}\).</li>
+      <li>Tracer entre les deux seuils.</li>
+      <li>Durée = distance entre les seuils divisée par la pente. Additionner descente et montée.</li>
+    </ol>
+    <p class="q">À toi : \(R_1=1\) kΩ, \(R_2=2\) kΩ, \(R=10\) kΩ, \(C=10\) nF, \(V_{sat}=12\) V. Amplitude et fréquence ?</p>
+    <figure>
+<svg viewBox="0 0 700 330" width="700" role="img" aria-label="Comparateur non inverseur suivi d'un intégrateur inverseur, en boucle" font-family="Segoe UI, Arial, sans-serif">
+<path d="M650.0 176.0 L650.0 290.0 L50.0 290.0 L50.0 124.0" fill="none" fill-opacity="1" stroke="#15803d" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M190.0 200.0 L290.0 200.0 L290.0 100.0 L190.0 100.0 L190.0 200.0" fill="none" fill-opacity="1" stroke="#2563eb" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="204.0" y="132.0" font-size="24" fill="#0f172a" text-anchor="middle">+</text>
+<text x="204.0" y="184.0" font-size="24" fill="#0f172a" text-anchor="middle">−</text>
+<text x="260.0" y="128.0" font-size="19" fill="#64748b" text-anchor="middle">▷ ∞</text>
+<line x1="50.0" y1="124.0" x2="70.0" y2="124.0" stroke="#0f172a" stroke-width="2.5"/>
+<line x1="130.0" y1="124.0" x2="150.0" y2="124.0" stroke="#0f172a" stroke-width="2.5"/>
+<path d="M70.0 136.0 L130.0 136.0 L130.0 112.0 L70.0 112.0 L70.0 136.0" fill="none" fill-opacity="1" stroke="#0f172a" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="100.0" y="103.0" font-size="22" fill="#0f172a" text-anchor="middle" font-style="italic">R<tspan dy="6" font-size="16">1</tspan><tspan dy="-6">&#8203;</tspan></text>
+<path d="M150.0 124.0 L190.0 124.0" fill="none" fill-opacity="1" stroke="#0f172a" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M150.0 124.0 L150.0 45.0" fill="none" fill-opacity="1" stroke="#0f172a" stroke-width="2.5" stroke-linejoin="round"/>
+<line x1="150.0" y1="45.0" x2="210.0" y2="45.0" stroke="#0f172a" stroke-width="2.5"/>
+<line x1="270.0" y1="45.0" x2="330.0" y2="45.0" stroke="#0f172a" stroke-width="2.5"/>
+<path d="M210.0 57.0 L270.0 57.0 L270.0 33.0 L210.0 33.0 L210.0 57.0" fill="none" fill-opacity="1" stroke="#0f172a" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="240.0" y="24.0" font-size="22" fill="#0f172a" text-anchor="middle" font-style="italic">R<tspan dy="6" font-size="16">2</tspan><tspan dy="-6">&#8203;</tspan></text>
+<path d="M330.0 45.0 L330.0 150.0" fill="none" fill-opacity="1" stroke="#0f172a" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M290.0 150.0 L330.0 150.0" fill="none" fill-opacity="1" stroke="#0f172a" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M190.0 176.0 L165.0 176.0 L165.0 220.0" fill="none" fill-opacity="1" stroke="#0f172a" stroke-width="2.5" stroke-linejoin="round"/>
+<line x1="147.0" y1="220.0" x2="183.0" y2="220.0" stroke="#0f172a" stroke-width="2.5"/>
+<line x1="154.0" y1="227.0" x2="176.0" y2="227.0" stroke="#0f172a" stroke-width="2.5"/>
+<line x1="160.0" y1="234.0" x2="170.0" y2="234.0" stroke="#0f172a" stroke-width="2.5"/>
+<path d="M480.0 226.0 L580.0 226.0 L580.0 126.0 L480.0 126.0 L480.0 226.0" fill="none" fill-opacity="1" stroke="#2563eb" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="494.0" y="210.0" font-size="24" fill="#0f172a" text-anchor="middle">+</text>
+<text x="494.0" y="158.0" font-size="24" fill="#0f172a" text-anchor="middle">−</text>
+<text x="550.0" y="154.0" font-size="19" fill="#64748b" text-anchor="middle">▷ ∞</text>
+<line x1="330.0" y1="150.0" x2="360.0" y2="150.0" stroke="#0f172a" stroke-width="2.5"/>
+<line x1="420.0" y1="150.0" x2="450.0" y2="150.0" stroke="#0f172a" stroke-width="2.5"/>
+<path d="M360.0 162.0 L420.0 162.0 L420.0 138.0 L360.0 138.0 L360.0 162.0" fill="none" fill-opacity="1" stroke="#0f172a" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="390.0" y="129.0" font-size="22" fill="#0f172a" text-anchor="middle" font-style="italic">R</text>
+<path d="M450.0 150.0 L480.0 150.0" fill="none" fill-opacity="1" stroke="#0f172a" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M450.0 150.0 L450.0 80.0" fill="none" fill-opacity="1" stroke="#0f172a" stroke-width="2.5" stroke-linejoin="round"/>
+<line x1="450.0" y1="80.0" x2="524.0" y2="80.0" stroke="#c2410c" stroke-width="2.5"/>
+<line x1="536.0" y1="80.0" x2="610.0" y2="80.0" stroke="#c2410c" stroke-width="2.5"/>
+<line x1="524.0" y1="100.0" x2="524.0" y2="60.0" stroke="#c2410c" stroke-width="4"/>
+<line x1="536.0" y1="100.0" x2="536.0" y2="60.0" stroke="#c2410c" stroke-width="4"/>
+<text x="530.0" y="59.0" font-size="22" fill="#c2410c" text-anchor="middle" font-style="italic">C</text>
+<path d="M610.0 80.0 L610.0 176.0" fill="none" fill-opacity="1" stroke="#0f172a" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M580.0 176.0 L650.0 176.0" fill="none" fill-opacity="1" stroke="#0f172a" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M480.0 202.0 L455.0 202.0 L455.0 240.0" fill="none" fill-opacity="1" stroke="#0f172a" stroke-width="2.5" stroke-linejoin="round"/>
+<line x1="437.0" y1="240.0" x2="473.0" y2="240.0" stroke="#0f172a" stroke-width="2.5"/>
+<line x1="444.0" y1="247.0" x2="466.0" y2="247.0" stroke="#0f172a" stroke-width="2.5"/>
+<line x1="450.0" y1="254.0" x2="460.0" y2="254.0" stroke="#0f172a" stroke-width="2.5"/>
+<circle cx="150.0" cy="124.0" r="4" fill="#0f172a"/>
+<circle cx="330.0" cy="150.0" r="4" fill="#0f172a"/>
+<circle cx="450.0" cy="150.0" r="4" fill="#0f172a"/>
+<circle cx="610.0" cy="176.0" r="4" fill="#0f172a"/>
+<text x="348.0" y="180.0" font-size="22" fill="#2563eb" text-anchor="middle">v₁</text>
+<text x="672.0" y="170.0" font-size="22" fill="#15803d" text-anchor="middle">v₂</text>
+</svg>
+<figcaption>Comparateur, puis intégrateur : la sortie \(v_2\) revient à l'entrée</figcaption>
+</figure>
+    <details class="sol"><summary>Correction</summary><div class="sol-body"><p>Seuils : \(\pm\dfrac12\times12\).</p><div class="res">Triangle de \(\pm6\) V</div>
+    <p>\(RC=0{,}1\) ms, donc la pente vaut \(\dfrac{12}{0{,}1}=120\) V/ms. Une descente : \(\dfrac{12}{120}=0{,}1\) ms.</p><div class="res">\(T=0{,}2\) ms, \(f=5\) kHz</div></div></details>
+
+    <h3 id="m-b">B. Comparateur et circuit RC</h3>
+    <ol>
+      <li>Seuils : \(\pm\alpha V_{sat}\), avec \(\alpha=\dfrac{R_1}{R_1+R_2}\).</li>
+      <li>Charge : \(u(t)=\text{but}+(\text{départ}-\text{but})\,e^{-t/RC}\). Le but est \(\pm V_{sat}\), le départ est un seuil.</li>
+      <li>Écrire que \(u\) atteint l'autre seuil, prendre le logarithme : c'est \(\dfrac T2\).</li>
+    </ol>
+    <div class="res">\(T=2RC\,\ln\dfrac{1+\alpha}{1-\alpha}\)</div>
+    <p>L'exercice complet est au <a href="ch4-ali-regime-sature.html#m-d">chapitre 4, méthode D</a>.</p>
+
+    <h3 id="m-c">C. Deux pentes différentes</h3>
+    <ol>
+      <li>Repérer la résistance utilisée à la montée et celle de la descente : une diode par sens.</li>
+      <li>Calculer une pente par résistance : \(\dfrac{V_{sat}}{RC}\).</li>
+      <li>\(\alpha=\dfrac{\text{durée haute}}{T}\).</li>
+    </ol>
+    <p class="q">À toi : \(V_{sat}=15\) V et \(C=1\) µF. Quelle résistance pour la descente ? Pour la montée ?</p>
+    <figure>
+<svg viewBox="0 0 640 270" width="640" role="img" aria-label="Triangle entre -3 V et +3 V, descente en 4 ms, montée en 1 ms" font-family="Segoe UI, Arial, sans-serif">
+<line x1="60.0" y1="130.0" x2="600.0" y2="130.0" stroke="#64748b" stroke-width="2.5"/>
+<polygon points="610.0,130.0 596.0,123.0 596.0,137.0" fill="#64748b"/>
+<line x1="80.0" y1="245.0" x2="80.0" y2="25.0" stroke="#64748b" stroke-width="2.5"/>
+<polygon points="80.0,15.0 73.0,29.0 87.0,29.0" fill="#64748b"/>
+<text x="612.0" y="158.0" font-size="22" fill="#64748b" text-anchor="middle" font-style="italic">t</text>
+<text x="100.0" y="30.0" font-size="22" fill="#15803d" text-anchor="start">v₂</text>
+<line x1="80.0" y1="49.0" x2="590.0" y2="49.0" stroke="#64748b" stroke-width="1.5" stroke-dasharray="7 6"/>
+<text x="70.0" y="56.0" font-size="22" fill="#0f172a" text-anchor="end">3 V</text>
+<line x1="80.0" y1="211.0" x2="590.0" y2="211.0" stroke="#64748b" stroke-width="1.5" stroke-dasharray="7 6"/>
+<text x="70.0" y="218.0" font-size="22" fill="#0f172a" text-anchor="end">−3 V</text>
+<path d="M80.0 49.0 L280.0 211.0 L330.0 49.0 L530.0 211.0 L580.0 49.0" fill="none" fill-opacity="1" stroke="#15803d" stroke-width="4" stroke-linejoin="round"/>
+<line x1="180.0" y1="236.0" x2="94.0" y2="236.0" stroke="#2563eb" stroke-width="2.5"/>
+<polygon points="84.0,236.0 98.0,243.0 98.0,229.0" fill="#2563eb"/>
+<line x1="180.0" y1="236.0" x2="266.0" y2="236.0" stroke="#2563eb" stroke-width="2.5"/>
+<polygon points="276.0,236.0 262.0,229.0 262.0,243.0" fill="#2563eb"/>
+<text x="180.0" y="262.0" font-size="22" fill="#2563eb" text-anchor="middle">4 ms</text>
+<text x="309.0" y="262.0" font-size="22" fill="#c2410c" text-anchor="middle">1 ms</text>
+<line x1="280.0" y1="242.0" x2="280.0" y2="211.0" stroke="#64748b" stroke-width="1.5" stroke-dasharray="7 6"/>
+<line x1="330.0" y1="242.0" x2="330.0" y2="49.0" stroke="#64748b" stroke-width="1.5" stroke-dasharray="7 6"/>
+</svg>
+<figcaption>Oscillogramme de \(v_2\)</figcaption>
+</figure>
+    <details class="sol"><summary>Correction</summary><div class="sol-body"><p>Descente : 6 V en 4 ms, soit 1500 V/s.</p>\[ R=\frac{15}{1500\times10^{-6}} \]<div class="res">\(R_{descente}=10\) kΩ</div><p>Montée : 6 V en 1 ms, soit 6000 V/s, quatre fois plus vite.</p><div class="res">\(R_{montée}=2{,}5\) kΩ</div></div></details>
+
+    <h3 id="m-d">D. La condition d'oscillation</h3>
+    <figure>
+<svg viewBox="0 0 560 220" width="560" role="img" aria-label="Boucle : amplificateur A puis filtre H, la sortie du filtre revient à l'entrée" font-family="Segoe UI, Arial, sans-serif">
+<path d="M205.0 87.0 L355.0 87.0 L355.0 23.0 L205.0 23.0 L205.0 87.0" fill="#2563eb" fill-opacity="0.1" stroke="#2563eb" stroke-width="3" stroke-linejoin="round"/>
+<text x="280.0" y="63.0" font-size="23" fill="#2563eb" text-anchor="middle">ampli A</text>
+<path d="M205.0 197.0 L355.0 197.0 L355.0 133.0 L205.0 133.0 L205.0 197.0" fill="#c2410c" fill-opacity="0.1" stroke="#c2410c" stroke-width="3" stroke-linejoin="round"/>
+<text x="280.0" y="173.0" font-size="23" fill="#c2410c" text-anchor="middle">filtre H</text>
+<path d="M205.0 165.0 L90.0 165.0 L90.0 55.0" fill="none" fill-opacity="1" stroke="#0f172a" stroke-width="2.5" stroke-linejoin="round"/>
+<line x1="90.0" y1="55.0" x2="193.0" y2="55.0" stroke="#0f172a" stroke-width="3"/>
+<polygon points="203.0,55.0 189.0,48.0 189.0,62.0" fill="#0f172a"/>
+<path d="M355.0 55.0 L470.0 55.0 L470.0 165.0" fill="none" fill-opacity="1" stroke="#0f172a" stroke-width="2.5" stroke-linejoin="round"/>
+<line x1="470.0" y1="165.0" x2="367.0" y2="165.0" stroke="#0f172a" stroke-width="3"/>
+<polygon points="357.0,165.0 371.0,172.0 371.0,158.0" fill="#0f172a"/>
+<text x="120.0" y="42.0" font-size="23" fill="#15803d" text-anchor="middle" font-style="italic">u</text>
+<text x="440.0" y="42.0" font-size="23" fill="#15803d" text-anchor="middle" font-style="italic">s</text>
+</svg>
+<figcaption>On ouvre la boucle en pensée : \(s=A\,u\) et \(u=H\,s\)</figcaption>
+</figure>
+    <ol>
+      <li>Séparer l'amplificateur \(\underline A\) et le filtre \(\underline H\). Calculer chacun.</li>
+      <li>Écrire \(\underline A\,\underline H=1\).</li>
+      <li>Partie imaginaire nulle : la fréquence.</li>
+      <li>Partie réelle égale à 1 : le gain.</li>
+      <li>En pratique, un gain un peu plus grand pour démarrer.</li>
+    </ol>
+    <p class="q">À toi : \(\underline A=1+\dfrac{R_2}{R_1}\) et \(\underline H=\dfrac1{3+j\left(x-\frac1x\right)}\), \(R_1=1\) kΩ, \(R=10\) kΩ, \(C=10\) nF</p>
+    <details class="sol"><summary>Correction</summary><div class="sol-body">\[ 1+\frac{R_2}{R_1}=3+j\left(x-\frac1x\right) \]<p>Imaginaire : \(x=1\), donc \(f=\dfrac1{2\pi RC}\).</p><div class="res">\(f\approx1{,}6\) kHz</div><p>Réel : \(1+\dfrac{R_2}{R_1}=3\).</p><div class="res">\(R_2=2\) kΩ, un peu plus pour démarrer</div></div></details>
+
+    <h3 id="m-e">E. Par l'équation différentielle</h3>
+    <ol>
+      <li>Mettre sous la forme \(s''+D_1\,s'+\omega_0^2\,s=0\).</li>
+      <li>Regarder le signe de \(D_1\).</li>
+    </ol>
+    <table>
+      <tr><th>\(D_1\)</th><th>Ce qui se passe</th></tr>
+      <tr><td>positif</td><td>les oscillations s'éteignent</td></tr>
+      <tr><td>nul</td><td>sinusoïde pure</td></tr>
+      <tr><td>négatif</td><td>elles grandissent, jusqu'à la saturation</td></tr>
+    </table>
+    <p class="q">À toi : \(L=10\) mH, \(C=100\) nF, résistance totale 150 Ω, et un montage qui se comporte comme une résistance \(-R_n\), en série. Pour quel \(R_n\) ça démarre ? À quelle fréquence ?</p>
+    <details class="sol"><summary>Correction</summary><div class="sol-body">\[ L\frac{d^2i}{dt^2}+(150-R_n)\frac{di}{dt}+\frac iC=0 \]<p>\(D_1=\dfrac{150-R_n}L\) doit être négatif.</p><div class="res">\(R_n\gt150\) Ω, et \(f_0=\dfrac1{2\pi\sqrt{LC}}\approx5{,}0\) kHz</div></div></details>
   </section>
 
   <section class="memo-sheet" id="memo">
@@ -175,12 +334,6 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg
     <div class="thm"><span class="lab">Oscillateur de Wien</span> Pont de Wien (\(R\) série \(C\), puis \(R\parallel C\)) : \(H_0=Q=\tfrac13\), \(\omega_0=\tfrac1{RC}\) ; amplificateur non inverseur \(A_0=1+\tfrac{R_2}{R_1}\).
     Conditions : \(\ R_2\gtrsim2R_1\), \(\ T=2\pi RC\). Ex. \(R=1\ \text{k}\Omega\), \(C=47\) nF, \(R_1=500\ \Omega\) : \(R_{2min}=1\ \text{k}\Omega\), \(T_0\approx295\ \mu\text{s}\), \(f_0\approx3{,}39\) kHz.</div>
     <div class="note"><span class="lab">Variante</span> Un circuit RLC série peut jouer le rôle d'oscillateur si une <b>résistance négative</b> (NIC, \(-R_1R_3/R_2\)) compense ses pertes : \(D_1=\dfrac{R+r-R_1R_3/R_2}{L}\), seuil \(R_{3min}=\dfrac{R_2}{R_1}(R+r)\), \(\omega_0=1/\sqrt{LC}\) (TP5b §3 et TD5 Ex3).</div>
-  </section>
-
-  <section class="block" id="video-td">
-    <h2>🎬 Correction du TD en vidéo : TD5 Oscillateurs</h2>
-    <div class="video-yt" style="aspect-ratio:16/9"><iframe src="https://www.youtube-nocookie.com/embed/eq1G_VmJKJU?rel=0" title="TD5 Oscillateurs" style="width:100%;height:100%;border:0" loading="lazy" allow="fullscreen; picture-in-picture; encrypted-media" allowfullscreen></iframe></div>
-    <p>Les exercices du TD corrigés, en 6 min 39 (vidéo générée avec Gemini Notebook : en cas de doute, la correction écrite fait foi).</p>
   </section>
 
   <section class="block" id="td">
