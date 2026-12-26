@@ -13,7 +13,7 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg
 <body class="theme-am2">
 
 <div id="site-nav"></div>
-<nav class="subnav"><a href="#video">Vidéo</a><a href="#video-td">Vidéo TD</a><a href="../aem2-electronique/ch6-electronique-numerique.html">← Ch6</a><a href="#memo">📌 Fiche mémo</a><a href="#cours">Cours</a><a href="#app">Applications du cours</a><a href="#td">Correction TD7</a><a href="#docs">Documents</a></nav>
+<nav class="subnav"><a href="../aem2-electronique/ch6-electronique-numerique.html">← Ch6</a><a href="#memo">📌 Fiche mémo</a><a href="#methode">Méthodes</a><a href="#cours">Cours</a><a href="#app">Applications du cours</a><a href="#td">Correction TD7</a><a href="#docs">Documents</a></nav>
 
 <main class="wrap">
   <span class="chip">Physique AM2 (2ᵉ année) · Systèmes tournants · Chapitre 7</span>
@@ -23,19 +23,407 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg
   <div class="toc-mini">
     <b>Sommaire du chapitre</b>
     <ul>
-      <li><a href="#video">🎬 Vidéo méthode</a></li>
       <li><a href="#memo">📌 Fiche mémo</a></li>
-      <li><a href="#cours">1. Résumé de cours</a></li>
+      <li><a href="#methode">✏️ Méthodes pas à pas (moment, TMC, équilibre)</a></li>
+      <li><a href="#cours">1. Le cours, expliqué avec un seul pendule (6 vidéos)</a></li>
       <li><a href="#app">2. Applications du cours (Q1 à Q8)</a></li>
       <li><a href="#td">3. Correction du TD7 (Ex 1 à 5)</a></li>
       <li><a href="#docs">📂 Documents donnés</a></li>
     </ul>
   </div>
 
-  <section class="block" id="video">
-    <h2>🎬 Vidéo : Méthode - Moment cinétique</h2>
-    <div class="video-yt" style="aspect-ratio:16/9"><iframe src="https://www.youtube-nocookie.com/embed/o1_MuyObRco?rel=0" title="Méthode - Moment cinétique" style="width:100%;height:100%;border:0" loading="lazy" allow="fullscreen; picture-in-picture; encrypted-media" allowfullscreen></iframe></div>
-    <p>La méthode à apprendre par cœur, en 6 min 59 (vidéo générée avec Gemini Notebook : en cas de doute, le cours fait foi).</p>
+  <!-- ============================ COURS ============================ -->
+  <section class="block" id="methode">
+    <h2>Les méthodes à refaire le jour du partiel</h2>
+    <table class="tbl">
+      <tr><th>L'énoncé demande</th><th>Méthode</th></tr>
+      <tr><td>« Calculer le moment de la force »</td><td><a href="#m-moment">A</a></td></tr>
+      <tr><td>« Établir l'équation du mouvement », « équation différentielle vérifiée par \(\theta\) »</td><td><a href="#m-tmc">B</a></td></tr>
+      <tr><td>« Résoudre », « donner \(\theta(t)\) et la période »</td><td><a href="#m-resoudre">C</a></td></tr>
+      <tr><td>« À l'équilibre, déterminer les forces »</td><td><a href="#m-equilibre">D</a></td></tr>
+    </table>
+
+    <h3 id="m-moment">A. Calculer le moment d'une force sur un axe</h3>
+    <ol style="line-height:2">
+      <li>Dessiner la force et <b>prolonger sa droite</b>.</li>
+      <li>Si la droite passe par l'axe : moment nul, c'est fini.</li>
+      <li>Sinon, mesurer \(d\), la plus courte distance entre l'axe et cette droite.</li>
+      <li>Valeur : \(d\times F\).</li>
+      <li>Signe : la force fait-elle tourner dans le sens de \(\theta\) ? Oui : \(+\). Non : \(-\).</li>
+    </ol>
+    <p>Pour le poids d'un pendule de longueur \(L\) : \(d=L\sin\theta\), et il ramène vers le bas, donc \(\mathcal M_\Delta=-mgL\sin\theta\). La <a href="#video-cours-1">vidéo 1</a> le montre angle par angle.</p>
+
+    <h3 id="m-tmc">B. Établir l'équation du mouvement avec le TMC</h3>
+    <ol style="line-height:2.2">
+      <li>Écrire : système, référentiel galiléen, axe \(\Delta\), sens positif de \(\theta\).</li>
+      <li>Lister les forces et calculer chaque moment (méthode A).</li>
+      <li>Écrire \(L_\Delta=J_\Delta\,\dot\theta\). Pour un point : \(J_\Delta=mr^2\).</li>
+      <li>TMC : \(J_\Delta\,\ddot\theta=\sum\mathcal M_\Delta\).</li>
+      <li>Tout passer à gauche et diviser par \(J_\Delta\).</li>
+      <li>Petits angles : \(\sin\theta\approx\theta\). On obtient \(\ddot\theta+\omega_0^2\,\theta=0\), et on lit \(\omega_0\).</li>
+    </ol>
+    <p>Pour le pendule :</p>
+    \[ mL^2\,\ddot\theta=-mgL\sin\theta \]
+    \[ \ddot\theta+\frac gL\sin\theta=0 \]
+    \[ \ddot\theta+\frac gL\,\theta=0 \quad\text{donc}\quad \omega_0=\sqrt{\frac gL} \]
+    <p>Le calcul complet est au 1.5 et dans la <a href="#video-cours-5">vidéo 5</a>.</p>
+    <div class="warnbox"><span class="lab">Vérifie toujours le signe</span>Si tu trouves \(\ddot\theta-\omega_0^2\,\theta=0\) près d'une position d'équilibre stable, tu as oublié le signe « \(-\) » d'un moment de rappel.</div>
+
+    <h3 id="m-resoudre">C. Résoudre \(\ddot\theta+\omega_0^2\,\theta=0\)</h3>
+    <ol style="line-height:2.2">
+      <li>Écrire la forme générale : \(\theta(t)=A\cos(\omega_0t)+B\sin(\omega_0t)\).</li>
+      <li>Angle au départ : \(\theta(0)=A\).</li>
+      <li>Vitesse au départ : \(\dot\theta(0)=B\,\omega_0\).</li>
+      <li>Période : \(T_0=\dfrac{2\pi}{\omega_0}\).</li>
+    </ol>
+    <table class="tbl">
+      <tr><th>Départ</th><th>Solution</th></tr>
+      <tr><td>lâché à \(\theta_0\) sans vitesse</td><td>\(\theta(t)=\theta_0\cos(\omega_0t)\)</td></tr>
+      <tr><td>lancé depuis \(\theta=0\) à la vitesse angulaire \(\dot\theta_0\)</td><td>\(\theta(t)=\dfrac{\dot\theta_0}{\omega_0}\sin(\omega_0t)\)</td></tr>
+    </table>
+
+    <h3 id="m-equilibre">D. Trouver les forces à l'équilibre</h3>
+    <ol style="line-height:2">
+      <li>Dessiner toutes les forces, sans oublier le poids au centre \(G\).</li>
+      <li>PFD : la somme des forces est nulle.</li>
+      <li>TMC : la somme des moments est nulle. <b>Choisis l'axe sur une force inconnue ou en \(G\)</b> : son moment disparaît.</li>
+      <li>Résoudre les deux équations.</li>
+    </ol>
+    <p class="q">À toi (DS2 de 2025) : la poutre portée à deux</p>
+    <figure>
+<svg viewBox="0 0 560 250" width="560" role="img" aria-label="Poutre portée en M à gauche et en L à droite du milieu G, poids au milieu" font-family="Segoe UI, Arial, sans-serif">
+<line x1="40.0" y1="120.0" x2="440.0" y2="120.0" stroke="#2563eb" stroke-width="12"/>
+<line x1="40.0" y1="120.0" x2="40.0" y2="68.0" stroke="#15803d" stroke-width="4"/>
+<polygon points="40.0,58.0 33.0,72.0 47.0,72.0" fill="#15803d"/>
+<text x="54.0" y="66.0" font-size="21" fill="#15803d" text-anchor="start" font-style="italic">F<tspan dy="6" font-size="16">M</tspan><tspan dy="-6">&#8203;</tspan></text>
+<text x="26.0" y="150.0" font-size="21" fill="#0f172a" text-anchor="middle" font-style="italic">M</text>
+<line x1="380.0" y1="120.0" x2="380.0" y2="42.0" stroke="#15803d" stroke-width="4"/>
+<polygon points="380.0,32.0 373.0,46.0 387.0,46.0" fill="#15803d"/>
+<text x="394.0" y="40.0" font-size="21" fill="#15803d" text-anchor="start" font-style="italic">F<tspan dy="6" font-size="16">L</tspan><tspan dy="-6">&#8203;</tspan></text>
+<text x="366.0" y="150.0" font-size="21" fill="#0f172a" text-anchor="middle" font-style="italic">L</text>
+<line x1="240.0" y1="120.0" x2="240.0" y2="200.0" stroke="#dc2626" stroke-width="4"/>
+<polygon points="240.0,210.0 247.0,196.0 233.0,196.0" fill="#dc2626"/>
+<text x="254.0" y="206.0" font-size="21" fill="#dc2626" text-anchor="start" font-style="italic">P</text>
+<text x="224.0" y="106.0" font-size="21" fill="#0f172a" text-anchor="middle" font-style="italic">G</text>
+<line x1="40.0" y1="180.0" x2="236.0" y2="180.0" stroke="#c2410c" stroke-width="3"/>
+<text x="138.0" y="208.0" font-size="21" fill="#c2410c" text-anchor="middle">ℓ = 2 m</text>
+<line x1="244.0" y1="180.0" x2="380.0" y2="180.0" stroke="#7c3aed" stroke-width="3"/>
+<text x="318.0" y="208.0" font-size="21" fill="#7c3aed" text-anchor="middle">d = 1,4 m</text>
+</svg>
+<figcaption>Les trois forces sur la poutre</figcaption>
+</figure>
+    <p>Une poutre homogène de longueur \(2\ell=4\) m et de masse 30 kg est portée en \(M\) (au bout) et en \(L\), à \(d=1{,}4\) m du milieu. Elle reste horizontale. Trouve \(F_M\) et \(F_L\) avec \(g=10\) m/s².</p>
+    <details class="sol"><summary>Indice</summary><div class="sol-body"><p>Prends les moments en \(G\) : le poids disparaît.</p></div></details>
+    <details class="sol"><summary>Correction</summary><div class="sol-body">
+      <p>PFD : \(F_M+F_L=mg=300\) N.</p>
+      <p>Moments en \(G\) : \(F_L\,d-F_M\,\ell=0\), donc \(F_M=0{,}7\,F_L\).</p>
+      <p>On remplace : \(1{,}7\,F_L=300\).</p>
+      <div class="res">\(F_L\approx176\) N et \(F_M\approx124\) N.</div>
+      <p>Le porteur le plus près du milieu porte le plus.</p>
+    </div></details>
+    <p class="q">À toi : un pendule de 1 m, lâché à 8° sans vitesse</p>
+    <p>Établis l'équation du mouvement, puis donne \(\theta(t)\) et la période.</p>
+    <details class="sol"><summary>Correction</summary><div class="sol-body">
+      <p>B : \(mL^2\,\ddot\theta=-mgL\sin\theta\), donc \(\ddot\theta+\dfrac gL\,\theta=0\) aux petits angles.</p>
+      <p>\(\omega_0=\sqrt{\dfrac{9{,}81}1}=3{,}13\) rad/s.</p>
+      <p>C : lâché sans vitesse, donc \(\theta(t)=8^\circ\cos(3{,}13\,t)\).</p>
+      <div class="res">\(T_0=\dfrac{2\pi}{3{,}13}=2{,}01\) s</div>
+    </div></details>
+  </section>
+
+  <section class="block" id="cours">
+    <h2>1. Le cours, expliqué avec un seul pendule</h2>
+    <p>Tout le chapitre répond à une question : <b>qu'est-ce qui fait tourner un objet, et comment prévoir sa rotation ?</b> On garde le même exemple du début à la fin :</p>
+    <div class="note"><span class="lab">L'exemple</span>Une bille de masse \(m=50\) g est fixée au bout d'une tige très légère de longueur \(L=40\) cm. L'autre bout est accroché à un axe \(\Delta\), au point \(O\). L'angle \(\theta\) est compté depuis la verticale, positif vers la droite.</div>
+    <p>Il n'y a que trois choses à connaître :</p>
+    <ul>
+      <li>le <b>moment d'une force</b> : ce qui fait tourner ;</li>
+      <li>le <b>moment cinétique</b> : la quantité de rotation ;</li>
+      <li>le <b>théorème</b> qui relie les deux.</li>
+    </ul>
+
+    <details class="sol"><summary>Où est chaque question du polycopié ?</summary><div class="sol-body"><table class="tbl">
+<tr><th>Polycopié</th><th>Ici</th><th>Vidéo</th></tr>
+<tr><td>1.1 Moment cinétique vectoriel, Q1</td><td>1.3</td><td>3 et 4</td></tr>
+<tr><td>1.2 Moment cinétique sur un axe, Q2 et Q3</td><td>1.3</td><td>2 et 3</td></tr>
+<tr><td>1.3 Moment d'inertie</td><td>1.3</td><td>3</td></tr>
+<tr><td>2.1 Moment d'une force</td><td>1.1</td><td>1</td></tr>
+<tr><td>2.2 Moment sur un axe, Q4 et Q5</td><td>1.2</td><td>2</td></tr>
+<tr><td>3.1 TMC en un point, Q6</td><td>1.4 et 1.6</td><td>5 et 6</td></tr>
+<tr><td>3.2 TMC sur un axe, Q7</td><td>1.4 et 1.5</td><td>5</td></tr>
+<tr><td>3.3 Équilibre, Q8</td><td>1.7</td><td>6</td></tr>
+</table></div></details>
+
+    <h3>1.1 Le moment d'une force : ce qui fait tourner</h3>
+    <div class="video-exo" id="video-cours-1">
+      <p><strong>🎬 Vidéo 1 sur 6</strong> (1 min 33) : ce qui fait tourner</p>
+      <video controls preload="none" playsinline width="100%" poster="../documents/aem2-physique/ch7-moment-cinetique/cours-b1.jpg"><source src="../documents/aem2-physique/ch7-moment-cinetique/cours-b1.mp4" type="video/mp4"></video>
+    </div>
+    <div class="rappel"><span class="lab">À noter après la vidéo 1</span><ul><li>moment = bras de levier × force, \(|\mathcal M_O|=d\,F\)</li><li>\(d\) : distance entre \(O\) et la <b>droite</b> de la force</li><li>une force dont la droite passe par \(O\) ne fait rien tourner</li></ul></div>
+    <p>Pour ouvrir une porte, on pousse loin des gonds, et perpendiculairement à la porte. Deux choses comptent : la force, et la distance entre l'axe et la <b>droite</b> de la force. Cette distance s'appelle le <b>bras de levier</b> \(d\).</p>
+    <div class="rappel"><span class="lab">Moment d'une force</span>\[ \vec{\mathcal M}_O(\vec F)=\overrightarrow{OM}\wedge\vec F \qquad\qquad |\mathcal M_O(\vec F)|=d\,F \]Il s'exprime en N·m.</div>
+    <p>On l'applique aux deux forces du pendule.</p>
+    <figure>
+<svg viewBox="0 0 500 380" width="500" role="img" aria-label="Pendule écarté de 35 degrés : le bras de levier d est la distance horizontale entre O et la droite du poids" font-family="Segoe UI, Arial, sans-serif">
+<line x1="80.0" y1="28.0" x2="180.0" y2="28.0" stroke="#64748b" stroke-width="4"/>
+<line x1="130.0" y1="28.0" x2="130.0" y2="50.0" stroke="#64748b" stroke-width="2.5"/>
+<line x1="130.0" y1="50.0" x2="130.0" y2="320.0" stroke="#64748b" stroke-width="2" stroke-dasharray="7 6"/>
+<line x1="296.2" y1="30.0" x2="296.2" y2="350.0" stroke="#dc2626" stroke-width="2" stroke-dasharray="7 6"/>
+<line x1="130.0" y1="50.0" x2="296.2" y2="262.8" stroke="#0f172a" stroke-width="4"/>
+<line x1="130.0" y1="50.0" x2="296.2" y2="50.0" stroke="#c2410c" stroke-width="6"/>
+<path d="M130.0 130.0 L131.3 130.0 L132.7 130.0 L134.0 129.9 L135.3 129.8 L136.6 129.7 L137.9 129.6 L139.3 129.5 L140.6 129.3 L141.9 129.1 L143.2 128.9 L144.5 128.7 L145.8 128.4 L147.1 128.1 L148.4 127.9 L149.7 127.5 L151.0 127.2 L152.3 126.8 L153.5 126.5 L154.8 126.1 L156.0 125.6 L157.3 125.2 L158.5 124.7 L159.8 124.3 L161.0 123.7 L162.2 123.2 L163.4 122.7 L164.6 122.1 L165.8 121.5 L167.0 120.9 L168.2 120.3 L169.3 119.7 L170.5 119.0 L171.6 118.3 L172.7 117.6 L173.9 116.9 L175.0 116.2 L176.1 115.4 L177.1 114.6 L178.2 113.8 L179.3 113.0" fill="none" fill-opacity="1" stroke="#2563eb" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="163.0" y="158.0" font-size="22" fill="#2563eb" text-anchor="middle" font-style="italic">θ</text>
+<line x1="296.2" y1="262.8" x2="296.2" y2="337.8" stroke="#dc2626" stroke-width="4"/>
+<polygon points="296.2,347.8 303.2,333.8 289.2,333.8" fill="#dc2626"/>
+<line x1="296.2" y1="262.8" x2="256.2" y2="211.5" stroke="#15803d" stroke-width="4"/>
+<polygon points="250.1,203.7 253.2,219.0 264.2,210.4" fill="#15803d"/>
+<circle cx="296.2" cy="262.8" r="13" fill="#a16207"/>
+<circle cx="130.0" cy="50.0" r="6" fill="#0f172a"/>
+<text x="112.0" y="62.0" font-size="22" fill="#0f172a" text-anchor="middle" font-style="italic">O</text>
+<text x="215.0" y="38.0" font-size="22" fill="#c2410c" text-anchor="middle" font-style="italic">d</text>
+<text x="318.2" y="335.0" font-size="22" fill="#dc2626" text-anchor="middle" font-style="italic">P</text>
+<text x="218.0" y="230.0" font-size="22" fill="#15803d" text-anchor="middle" font-style="italic">T</text>
+<text x="314.2" y="80.0" font-size="20" fill="#dc2626" text-anchor="start">droite du poids</text>
+</svg>
+<figcaption>Le bras de levier \(d\) (orange) : la distance entre \(O\) et la droite du poids</figcaption>
+</figure>
+    <p class="etape">La tension de la tige</p>
+    <p>Sa droite passe par \(O\) : \(d=0\). Son moment est nul, elle ne fait rien tourner.</p>
+    <p class="etape">Le poids</p>
+    <p>On prolonge la droite du poids. La plus courte distance entre \(O\) et cette droite est :</p>
+    \[ d=L\sin\theta \]
+    <p>Le poids ramène la bille vers le bas. Quand \(\theta\gt 0\), il fait donc tourner dans le sens négatif :</p>
+    \[ \mathcal M_\Delta(\vec P)=-mg\,L\sin\theta \]
+    <figure>
+<svg viewBox="0 0 560 290" width="560" role="img" aria-label="Moment du poids en fonction de l'angle : une sinusoïde nulle en bas, maximale à 90 degrés" font-family="Segoe UI, Arial, sans-serif">
+<line x1="30.0" y1="145.0" x2="520.0" y2="145.0" stroke="#64748b" stroke-width="2.5"/>
+<polygon points="530.0,145.0 516.0,138.0 516.0,152.0" fill="#64748b"/>
+<line x1="270.0" y1="275.0" x2="270.0" y2="25.0" stroke="#64748b" stroke-width="2.5"/>
+<polygon points="270.0,15.0 263.0,29.0 277.0,29.0" fill="#64748b"/>
+<path d="M58.5 45.0 L63.2 45.1 L67.9 45.2 L72.6 45.5 L77.3 46.0 L82.0 46.5 L86.7 47.2 L91.4 48.0 L96.1 48.9 L100.8 49.9 L105.5 51.0 L110.2 52.3 L114.9 53.6 L119.6 55.1 L124.3 56.7 L129.0 58.4 L133.7 60.2 L138.4 62.1 L143.1 64.1 L147.8 66.2 L152.5 68.4 L157.2 70.7 L161.9 73.1 L166.6 75.5 L171.3 78.1 L176.0 80.7 L180.7 83.4 L185.4 86.2 L190.1 89.1 L194.8 92.0 L199.5 95.0 L204.2 98.1 L208.9 101.2 L213.6 104.3 L218.3 107.5 L223.0 110.8 L227.7 114.1 L232.4 117.4 L237.1 120.8 L241.8 124.2 L246.5 127.6 L251.2 131.1 L255.9 134.5 L260.6 138.0 L265.3 141.5 L270.0 145.0 L274.7 148.5 L279.4 152.0 L284.1 155.5 L288.8 158.9 L293.5 162.4 L298.2 165.8 L302.9 169.2 L307.6 172.6 L312.3 175.9 L317.0 179.2 L321.7 182.5 L326.4 185.7 L331.1 188.8 L335.8 191.9 L340.5 195.0 L345.2 198.0 L349.9 200.9 L354.6 203.8 L359.3 206.6 L364.0 209.3 L368.7 211.9 L373.4 214.5 L378.1 216.9 L382.8 219.3 L387.5 221.6 L392.2 223.8 L396.9 225.9 L401.6 227.9 L406.3 229.8 L411.0 231.6 L415.7 233.3 L420.4 234.9 L425.1 236.4 L429.8 237.7 L434.5 239.0 L439.2 240.1 L443.9 241.1 L448.6 242.0 L453.3 242.8 L458.0 243.5 L462.7 244.0 L467.4 244.5 L472.1 244.8 L476.8 244.9 L481.5 245.0" fill="none" fill-opacity="1" stroke="#dc2626" stroke-width="3.5" stroke-linejoin="round"/>
+<text x="540.0" y="135.0" font-size="22" fill="#2563eb" text-anchor="middle" font-style="italic">θ</text>
+<text x="284.0" y="32.0" font-size="22" fill="#dc2626" text-anchor="start">moment</text>
+<line x1="58.5" y1="151.0" x2="58.5" y2="139.0" stroke="#0f172a" stroke-width="2"/>
+<text x="58.5" y="175.0" font-size="20" fill="#0f172a" text-anchor="middle">−90°</text>
+<line x1="481.5" y1="151.0" x2="481.5" y2="139.0" stroke="#0f172a" stroke-width="2"/>
+<text x="481.5" y="132.0" font-size="20" fill="#0f172a" text-anchor="middle">90°</text>
+<line x1="340.5" y1="145.0" x2="340.5" y2="195.0" stroke="#0f172a" stroke-width="2" stroke-dasharray="7 6"/>
+<circle cx="340.5" cy="195.0" r="7" fill="#0f172a"/>
+<text x="340.5" y="135.0" font-size="20" fill="#0f172a" text-anchor="middle">30°</text>
+<text x="326.5" y="221.0" font-size="20" fill="#0f172a" text-anchor="end">−0,098 N·m</text>
+<text x="30.0" y="250.0" font-size="20" fill="#64748b" text-anchor="start">à gauche : positif</text>
+<text x="545.0" y="65.0" font-size="20" fill="#64748b" text-anchor="end">à droite : négatif</text>
+</svg>
+<figcaption>Le moment du poids pour chaque angle : nul en bas, le plus fort à l'horizontale</figcaption>
+</figure>
+    <p>À \(\theta=30^\circ\) :</p>
+    \[ d=0{,}40\times\sin30^\circ=0{,}20\ \text{m} \]
+    \[ \mathcal M_\Delta(\vec P)=-0{,}050\times9{,}81\times0{,}20=-0{,}098\ \text{N·m} \]
+    <div class="warnbox"><span class="lab">Piège</span>Le bras de levier n'est pas la longueur de la tige. C'est la distance à la <b>droite de la force</b>. Il vaut \(L\) seulement quand la force est perpendiculaire à la tige.</div>
+
+    <h3>1.2 Le moment sur un axe : l'exemple de la porte</h3>
+    <div class="video-exo" id="video-cours-2">
+      <p><strong>🎬 Vidéo 2 sur 6</strong> (1 min 24) : la porte, et le moment sur un axe</p>
+      <video controls preload="none" playsinline width="100%" poster="../documents/aem2-physique/ch7-moment-cinetique/cours-b5.jpg"><source src="../documents/aem2-physique/ch7-moment-cinetique/cours-b5.mp4" type="video/mp4"></video>
+    </div>
+    <div class="rappel"><span class="lab">À noter après la vidéo 2</span><ul><li>\(\mathcal M_\Delta=\vec{\mathcal M}_O\cdot\vec u_\Delta\), le même pour tout point de l'axe</li><li>force qui coupe l'axe ou parallèle à l'axe : moment nul</li></ul></div>
+    <p>Pour ouvrir une porte en forçant le moins possible (Q5), il faut pousser <b>loin des gonds</b> et <b>perpendiculairement</b> à la porte. Trois directions ne servent à rien :</p>
+    <ul>
+      <li>pousser vers les gonds ou tirer à l'opposé : la droite de la force coupe l'axe ;</li>
+      <li>tirer vers le haut ou vers le bas : la force est parallèle à l'axe.</li>
+    </ul>
+    <p><b>Le calcul.</b> Si l'axe \(\Delta\) a pour vecteur unitaire \(\vec u_\Delta\), on garde seulement la partie du moment qui est le long de l'axe :</p>
+    \[ \mathcal M_\Delta(\vec F)=\vec{\mathcal M}_O(\vec F)\cdot\vec u_\Delta \]
+    <p>C'est cette partie qui fait tourner la porte. Le reste force seulement sur les gonds.</p>
+    <p class="etape">Changer de point sur l'axe (Q4)</p>
+    <p>On prend un autre point \(O'\) du même axe. On écrit \(\overrightarrow{O'M}=\overrightarrow{O'O}+\overrightarrow{OM}\) :</p>
+    \[ \vec{\mathcal M}_{O'}(\vec F)=\overrightarrow{O'O}\wedge\vec F+\vec{\mathcal M}_O(\vec F) \]
+    <p>Le terme en plus est perpendiculaire à \(\overrightarrow{O'O}\), donc à l'axe. Quand on projette sur l'axe, il disparaît :</p>
+    <div class="res">\(\mathcal M_\Delta(\vec F)\) est le même pour tous les points de l'axe.</div>
+
+    <h3>1.3 Le moment cinétique : la quantité de rotation</h3>
+    <div class="video-exo" id="video-cours-3">
+      <p><strong>🎬 Vidéo 3 sur 6</strong> (1 min 32) : mesurer la rotation</p>
+      <video controls preload="none" playsinline width="100%" poster="../documents/aem2-physique/ch7-moment-cinetique/cours-b2.jpg"><source src="../documents/aem2-physique/ch7-moment-cinetique/cours-b2.mp4" type="video/mp4"></video>
+    </div>
+    <div class="rappel"><span class="lab">À noter après la vidéo 3</span><ul><li>\(L_\Delta=J_\Delta\,\dot\theta\), avec \(J_\Delta=m\,r^2\) pour un point</li><li>deux fois plus loin de l'axe : \(J_\Delta\) quatre fois plus grand</li><li>le signe de \(L_\Delta\) donne le sens</li></ul></div>
+    <p>Un point \(M\) a une vitesse \(\vec v\). Le morceau de vitesse qui l'éloigne de \(O\) ne le fait pas tourner. Seul compte le morceau <b>perpendiculaire</b> à \(\overrightarrow{OM}\).</p>
+    <figure>
+<svg viewBox="0 0 470 330" width="470" role="img" aria-label="Vitesse de M décomposée : seul le morceau perpendiculaire à OM compte" font-family="Segoe UI, Arial, sans-serif">
+<line x1="40.0" y1="270.0" x2="266.6" y2="164.3" stroke="#c2410c" stroke-width="4"/>
+<line x1="266.6" y1="164.3" x2="384.4" y2="109.4" stroke="#64748b" stroke-width="2" stroke-dasharray="7 6"/>
+<line x1="266.6" y1="164.3" x2="321.0" y2="139.0" stroke="#64748b" stroke-width="4"/>
+<polygon points="330.0,134.8 314.4,134.3 320.3,147.0" fill="#64748b"/>
+<line x1="266.6" y1="164.3" x2="220.1" y2="64.7" stroke="#7c3aed" stroke-width="4"/>
+<polygon points="215.9,55.6 215.4,71.2 228.1,65.3" fill="#7c3aed"/>
+<line x1="266.6" y1="164.3" x2="278.4" y2="36.0" stroke="#a78bfa" stroke-width="3"/>
+<polygon points="279.3,26.0 271.1,39.3 285.0,40.6" fill="#a78bfa"/>
+<line x1="330.0" y1="134.8" x2="279.3" y2="26.0" stroke="#64748b" stroke-width="1.5" stroke-dasharray="7 6"/>
+<line x1="215.9" y1="55.6" x2="279.3" y2="26.0" stroke="#64748b" stroke-width="1.5" stroke-dasharray="7 6"/>
+<circle cx="266.6" cy="164.3" r="9" fill="#0f172a"/>
+<circle cx="40.0" cy="270.0" r="6" fill="#0f172a"/>
+<text x="26.0" y="296.0" font-size="22" fill="#0f172a" text-anchor="middle" font-style="italic">O</text>
+<text x="278.6" y="194.3" font-size="22" fill="#0f172a" text-anchor="middle" font-style="italic">M</text>
+<text x="150.0" y="248.0" font-size="22" fill="#c2410c" text-anchor="middle" font-style="italic">r</text>
+<text x="205.0" y="62.0" font-size="22" fill="#7c3aed" text-anchor="end">compte</text>
+<text x="350.0" y="165.0" font-size="18" fill="#64748b" text-anchor="start">ne compte pas</text>
+<text x="289.3" y="20.0" font-size="22" fill="#7c3aed" text-anchor="start" font-style="italic">v</text>
+</svg>
+<figcaption>Seul le morceau de vitesse perpendiculaire à \(\overrightarrow{OM}\) fait tourner</figcaption>
+</figure>
+    <div class="rappel"><span class="lab">Moment cinétique</span>\[ \vec L_O(M)=\overrightarrow{OM}\wedge m\vec v \qquad\qquad L_O=m\,r\,v_\perp \]Il s'exprime en kg·m²·s⁻¹. Sa valeur est aussi \(OM\times mv\times\sin\alpha\), avec \(\alpha\) l'angle entre \(\overrightarrow{OM}\) et \(\vec v\).</div>
+    <div class="video-exo" id="video-cours-4">
+      <p><strong>🎬 Vidéo 4 sur 6</strong> (1 min 25) : le produit vectoriel</p>
+      <video controls preload="none" playsinline width="100%" poster="../documents/aem2-physique/ch7-moment-cinetique/cours-b4.jpg"><source src="../documents/aem2-physique/ch7-moment-cinetique/cours-b4.mp4" type="video/mp4"></video>
+    </div>
+    <div class="rappel"><span class="lab">À noter après la vidéo 4</span><ul><li>\(\vec L_O=\overrightarrow{OM}\wedge m\vec v\), perpendiculaire au plan du mouvement</li><li>sens : main droite</li><li>\(\vec L_O=m\,r^2\,\dot\theta\,\vec e_z\)</li></ul></div>
+    <p><b>Direction et sens.</b> \(\vec L_O\) est perpendiculaire au plan du mouvement. Avec la main droite : les doigts suivent la rotation, le pouce montre \(\vec L_O\).</p>
+    <p class="etape">Le calcul en coordonnées cylindriques (Q1)</p>
+    <p>La formule générale, à connaître :</p>
+    \[ \vec u\wedge\vec v=\begin{pmatrix}u_yv_z-u_zv_y\\u_zv_x-u_xv_z\\u_xv_y-u_yv_x\end{pmatrix} \]
+    <p>Ici, on a plus simple : \(\overrightarrow{OM}=r\,\vec e_r\) et \(\vec v=\dot r\,\vec e_r+r\,\dot\theta\,\vec e_\theta\).</p>
+    \[ \vec L_O=m\,r\,\dot r\,\underbrace{\vec e_r\wedge\vec e_r}_{\vec 0}+m\,r^2\,\dot\theta\,\underbrace{\vec e_r\wedge\vec e_\theta}_{\vec e_z} \]
+    <div class="res">\(\vec L_O=m\,r^2\,\dot\theta\;\vec e_z\)</div>
+    <p><b>Autour d'un axe fixe</b>, on projette, comme pour le moment d'une force : \(L_\Delta=\vec L_O\cdot\vec u_\Delta\). Là encore, le résultat ne dépend pas du point choisi sur l'axe (Q2), pour la même raison qu'au 1.2.</p>
+    <p><b>Quand le point tourne sur un cercle</b>, \(v=r\,\dot\theta\). On obtient :</p>
+    \[ L_\Delta=m\,r\times r\,\dot\theta=m\,r^2\,\dot\theta \]
+    <p>On donne un nom à \(m\,r^2\) : le <b>moment d'inertie</b> \(J_\Delta\).</p>
+    <div class="res">\(L_\Delta=J_\Delta\,\dot\theta\) avec \(J_\Delta=m\,r^2\) pour un point.</div>
+    <p>\(J_\Delta\) dit si l'objet est difficile à mettre en rotation. La même masse placée deux fois plus loin de l'axe a un \(J_\Delta\) quatre fois plus grand : avec le même moment, elle démarre quatre fois moins vite.</p>
+    <p>Pour notre pendule :</p>
+    \[ J_\Delta=mL^2=0{,}050\times0{,}40^2=8{,}0\cdot10^{-3}\ \text{kg·m}^2 \]
+    <p><b>Le signe</b> donne le sens (Q3) : \(L_\Delta\gt 0\) si le point tourne dans le sens de \(\theta\), \(L_\Delta\lt 0\) dans l'autre sens.</p>
+
+    <h3>1.4 Le théorème du moment cinétique (TMC)</h3>
+    <div class="video-exo" id="video-cours-5">
+      <p><strong>🎬 Vidéo 5 sur 6</strong> (1 min 47) : le théorème et la méthode</p>
+      <video controls preload="none" playsinline width="100%" poster="../documents/aem2-physique/ch7-moment-cinetique/cours-b3.jpg"><source src="../documents/aem2-physique/ch7-moment-cinetique/cours-b3.mp4" type="video/mp4"></video>
+    </div>
+    <div class="rappel"><span class="lab">À noter après la vidéo 5</span><ul><li>\(\dfrac{dL_\Delta}{dt}=\sum\mathcal M_\Delta(\vec F)\)</li><li>pendule, petits angles : \(\ddot\theta+\dfrac gL\,\theta=0\)</li><li>\(T_0=2\pi\sqrt{\dfrac Lg}\)</li></ul></div>
+    <div class="rappel"><span class="lab">TMC</span>\[ \frac{d\vec L_O}{dt}=\sum\vec{\mathcal M}_O(\vec F) \qquad\text{ou, sur l'axe,}\qquad \frac{dL_\Delta}{dt}=\sum\mathcal M_\Delta(\vec F) \]Le référentiel est galiléen et \(O\) est fixe.</div>
+    <p>En clair : <b>un moment fait changer \(L_\Delta\)</b>. On le voit sur les deux courbes du pendule, lâché à \(30^\circ\) vers la droite.</p>
+    <figure>
+<svg viewBox="0 0 600 330" width="600" role="img" aria-label="Moment du poids et moment cinétique au cours du temps : quand le moment est négatif L descend, quand il est nul L est à son minimum" font-family="Segoe UI, Arial, sans-serif">
+<line x1="70.0" y1="85.0" x2="565.0" y2="85.0" stroke="#64748b" stroke-width="2.5"/>
+<polygon points="575.0,85.0 561.0,78.0 561.0,92.0" fill="#64748b"/>
+<path d="M70.0 140.0 L73.6 139.9 L77.3 139.8 L80.9 139.5 L84.6 139.1 L88.2 138.5 L91.8 137.9 L95.5 137.1 L99.1 136.3 L102.8 135.3 L106.4 134.2 L110.0 132.9 L113.7 131.6 L117.3 130.2 L121.0 128.6 L124.6 126.9 L128.2 125.2 L131.9 123.3 L135.5 121.3 L139.2 119.2 L142.8 117.0 L146.5 114.8 L150.1 112.4 L153.7 110.0 L157.4 107.5 L161.0 105.0 L164.7 102.3 L168.3 99.7 L171.9 96.9 L175.6 94.2 L179.2 91.4 L182.9 88.6 L186.5 85.8 L190.1 82.9 L193.8 80.1 L197.4 77.3 L201.1 74.6 L204.7 71.8 L208.3 69.1 L212.0 66.5 L215.6 63.9 L219.3 61.3 L222.9 58.9 L226.5 56.5 L230.2 54.2 L233.8 51.9 L237.5 49.8 L241.1 47.8 L244.7 45.8 L248.4 44.0 L252.0 42.3 L255.7 40.7 L259.3 39.2 L263.0 37.8 L266.6 36.5 L270.2 35.3 L273.9 34.3 L277.5 33.3 L281.2 32.5 L284.8 31.8 L288.4 31.2 L292.1 30.7 L295.7 30.4 L299.4 30.1 L303.0 30.0 L306.6 30.0 L310.3 30.1 L313.9 30.4 L317.6 30.7 L321.2 31.2 L324.8 31.7 L328.5 32.4 L332.1 33.2 L335.8 34.2 L339.4 35.2 L343.0 36.4 L346.7 37.7 L350.3 39.0 L354.0 40.5 L357.6 42.1 L361.2 43.9 L364.9 45.7 L368.5 47.6 L372.2 49.6 L375.8 51.8 L379.5 54.0 L383.1 56.3 L386.7 58.7 L390.4 61.1 L394.0 63.7 L397.7 66.2 L401.3 68.9 L404.9 71.6 L408.6 74.3 L412.2 77.1 L415.9 79.9 L419.5 82.7 L423.1 85.5 L426.8 88.3 L430.4 91.2 L434.1 93.9 L437.7 96.7 L441.3 99.4 L445.0 102.1 L448.6 104.7 L452.3 107.3 L455.9 109.8 L459.5 112.2 L463.2 114.6 L466.8 116.9 L470.5 119.0 L474.1 121.1 L477.7 123.1 L481.4 125.0 L485.0 126.8 L488.7 128.5 L492.3 130.0 L495.9 131.5 L499.6 132.8 L503.2 134.1 L506.9 135.2 L510.5 136.2 L514.2 137.1 L517.8 137.8 L521.4 138.5 L525.1 139.0 L528.7 139.4 L532.4 139.7 L536.0 139.9 L539.6 140.0" fill="none" fill-opacity="1" stroke="#dc2626" stroke-width="4" stroke-linejoin="round"/>
+<text x="62.0" y="41.0" font-size="22" fill="#dc2626" text-anchor="start">moment</text>
+<line x1="70.0" y1="245.0" x2="565.0" y2="245.0" stroke="#64748b" stroke-width="2.5"/>
+<polygon points="575.0,245.0 561.0,238.0 561.0,252.0" fill="#64748b"/>
+<path d="M70.0 245.0 L73.6 247.6 L77.3 250.3 L80.9 252.9 L84.6 255.5 L88.2 258.0 L91.8 260.6 L95.5 263.1 L99.1 265.6 L102.8 268.0 L106.4 270.4 L110.0 272.7 L113.7 275.0 L117.3 277.2 L121.0 279.3 L124.6 281.3 L128.2 283.3 L131.9 285.2 L135.5 287.0 L139.2 288.6 L142.8 290.2 L146.5 291.7 L150.1 293.1 L153.7 294.3 L157.4 295.5 L161.0 296.5 L164.7 297.4 L168.3 298.1 L171.9 298.8 L175.6 299.3 L179.2 299.7 L182.9 299.9 L186.5 300.0 L190.1 300.0 L193.8 299.8 L197.4 299.5 L201.1 299.1 L204.7 298.5 L208.3 297.8 L212.0 297.0 L215.6 296.0 L219.3 295.0 L222.9 293.8 L226.5 292.5 L230.2 291.0 L233.8 289.5 L237.5 287.9 L241.1 286.1 L244.7 284.3 L248.4 282.4 L252.0 280.4 L255.7 278.3 L259.3 276.2 L263.0 273.9 L266.6 271.6 L270.2 269.3 L273.9 266.9 L277.5 264.4 L281.2 262.0 L284.8 259.4 L288.4 256.9 L292.1 254.3 L295.7 251.7 L299.4 249.1 L303.0 246.4 L306.6 243.8 L310.3 241.2 L313.9 238.5 L317.6 235.9 L321.2 233.4 L324.8 230.8 L328.5 228.3 L332.1 225.8 L335.8 223.3 L339.4 220.9 L343.0 218.5 L346.7 216.3 L350.3 214.0 L354.0 211.9 L357.6 209.8 L361.2 207.8 L364.9 205.8 L368.5 204.0 L372.2 202.3 L375.8 200.6 L379.5 199.1 L383.1 197.7 L386.7 196.3 L390.4 195.1 L394.0 194.1 L397.7 193.1 L401.3 192.3 L404.9 191.6 L408.6 191.0 L412.2 190.5 L415.9 190.2 L419.5 190.0 L423.1 190.0 L426.8 190.1 L430.4 190.3 L434.1 190.7 L437.7 191.2 L441.3 191.8 L445.0 192.6 L448.6 193.4 L452.3 194.4 L455.9 195.6 L459.5 196.8 L463.2 198.2 L466.8 199.6 L470.5 201.2 L474.1 202.9 L477.7 204.7 L481.4 206.5 L485.0 208.5 L488.7 210.5 L492.3 212.7 L495.9 214.9 L499.6 217.1 L503.2 219.4 L506.9 221.8 L510.5 224.2 L514.2 226.7 L517.8 229.2 L521.4 231.7 L525.1 234.3 L528.7 236.9 L532.4 239.5 L536.0 242.2 L539.6 244.8" fill="none" fill-opacity="1" stroke="#a16207" stroke-width="4" stroke-linejoin="round"/>
+<text x="62.0" y="201.0" font-size="22" fill="#a16207" text-anchor="middle" font-style="italic">L<tspan dy="6" font-size="16">Δ</tspan><tspan dy="-6">&#8203;</tspan></text>
+<line x1="187.5" y1="310.0" x2="187.5" y2="20.0" stroke="#0f172a" stroke-width="2" stroke-dasharray="7 6"/>
+<circle cx="187.5" cy="85.0" r="6" fill="#0f172a"/>
+<circle cx="187.5" cy="300.0" r="6" fill="#0f172a"/>
+<text x="197.5" y="30.0" font-size="20" fill="#0f172a" text-anchor="start">passage en bas</text>
+<text x="585.0" y="112.0" font-size="22" fill="#0f172a" text-anchor="middle" font-style="italic">t</text>
+<text x="585.0" y="272.0" font-size="22" fill="#0f172a" text-anchor="middle" font-style="italic">t</text>
+</svg>
+<figcaption>Une oscillation complète, valeurs calculées : le moment (rouge) commande la pente de \(L_\Delta\) (jaune)</figcaption>
+</figure>
+    <ul>
+      <li>Tant que le moment est négatif, \(L_\Delta\) descend.</li>
+      <li>Quand la bille passe en bas, le moment est nul : \(L_\Delta\) est au creux de sa courbe. La bille va le plus vite, vers la gauche.</li>
+      <li>Ensuite le moment est positif, et \(L_\Delta\) remonte.</li>
+    </ul>
+
+    <h3>1.5 La méthode, sur le pendule (Q7)</h3>
+    <p class="etape">Étape 1 : la liste des forces et leurs moments</p>
+    \[ \mathcal M_\Delta(\vec T)=0 \qquad\qquad \mathcal M_\Delta(\vec P)=-mgL\sin\theta \]
+    <p class="etape">Étape 2 : le moment cinétique</p>
+    \[ L_\Delta=mL^2\,\dot\theta \]
+    <p class="etape">Étape 3 : écrire le TMC</p>
+    \[ mL^2\,\ddot\theta=-mgL\sin\theta \]
+    <p>On divise par \(mL^2\). La masse disparaît :</p>
+    <div class="res">\(\ddot\theta+\dfrac gL\sin\theta=0\)</div>
+    <p class="etape">Étape 4 : les petits angles</p>
+    <p>Si \(\theta\) est petit (en radians), \(\sin\theta\approx\theta\) :</p>
+    \[ \ddot\theta+\omega_0^2\,\theta=0 \qquad\text{avec}\qquad \omega_0=\sqrt{\frac gL} \]
+    <p>C'est un oscillateur harmonique. Sa période est :</p>
+    \[ T_0=\frac{2\pi}{\omega_0}=2\pi\sqrt{\frac Lg}=1{,}27\ \text{s} \]
+    <p><b>Petit, c'est combien ?</b> On compare avec le vrai mouvement, calculé sans l'approximation :</p>
+    <figure>
+<svg viewBox="0 0 640 330" width="640" role="img" aria-label="Oscillations du même pendule lâché à 10, 60 et 150 degrés, ramenées à la même hauteur : la période augmente avec l'angle" font-family="Segoe UI, Arial, sans-serif">
+<line x1="60.0" y1="180.0" x2="605.0" y2="180.0" stroke="#64748b" stroke-width="2.5"/>
+<polygon points="615.0,180.0 601.0,173.0 601.0,187.0" fill="#64748b"/>
+<line x1="60.0" y1="315.0" x2="60.0" y2="55.0" stroke="#64748b" stroke-width="2.5"/>
+<polygon points="60.0,45.0 53.0,59.0 67.0,59.0" fill="#64748b"/>
+<text x="622.0" y="208.0" font-size="22" fill="#0f172a" text-anchor="middle" font-style="italic">t</text>
+<path d="M60.0 70.0 L61.6 70.1 L63.3 70.5 L65.0 71.2 L66.6 72.1 L68.2 73.3 L69.9 74.8 L71.5 76.5 L73.2 78.5 L74.8 80.7 L76.5 83.2 L78.2 85.8 L79.8 88.8 L81.5 91.9 L83.1 95.3 L84.8 98.9 L86.4 102.6 L88.0 106.6 L89.7 110.7 L91.3 115.0 L93.0 119.5 L94.7 124.1 L96.3 128.9 L98.0 133.7 L99.6 138.7 L101.2 143.8 L102.9 149.0 L104.6 154.2 L106.2 159.6 L107.9 164.9 L109.5 170.3 L111.2 175.8 L112.8 181.2 L114.5 186.6 L116.1 192.1 L117.8 197.4 L119.4 202.8 L121.0 208.1 L122.7 213.3 L124.4 218.5 L126.0 223.5 L127.7 228.4 L129.3 233.3 L130.9 238.0 L132.6 242.5 L134.2 246.9 L135.9 251.1 L137.6 255.2 L139.2 259.1 L140.9 262.8 L142.5 266.2 L144.2 269.5 L145.8 272.5 L147.4 275.4 L149.1 278.0 L150.8 280.3 L152.4 282.4 L154.1 284.3 L155.7 285.9 L157.4 287.2 L159.0 288.3 L160.6 289.1 L162.3 289.7 L163.9 290.0 L165.6 290.0 L167.2 289.7 L168.9 289.2 L170.6 288.4 L172.2 287.4 L173.9 286.0 L175.5 284.5 L177.2 282.7 L178.8 280.6 L180.4 278.2 L182.1 275.7 L183.8 272.9 L185.4 269.9 L187.1 266.6 L188.7 263.2 L190.3 259.5 L192.0 255.7 L193.7 251.6 L195.3 247.4 L197.0 243.0 L198.6 238.5 L200.3 233.8 L201.9 229.0 L203.6 224.1 L205.2 219.0 L206.8 213.9 L208.5 208.7 L210.2 203.4 L211.8 198.1 L213.5 192.7 L215.1 187.3 L216.8 181.8 L218.4 176.4 L220.1 171.0 L221.7 165.6 L223.4 160.2 L225.0 154.9 L226.7 149.6 L228.3 144.4 L230.0 139.3 L231.6 134.3 L233.2 129.4 L234.9 124.6 L236.6 120.0 L238.2 115.5 L239.9 111.2 L241.5 107.1 L243.2 103.1 L244.8 99.3 L246.5 95.7 L248.1 92.3 L249.8 89.1 L251.4 86.2 L253.1 83.5 L254.7 81.0 L256.4 78.7 L258.0 76.7 L259.6 75.0 L261.3 73.5 L262.9 72.3 L264.6 71.3 L266.2 70.6 L267.9 70.2 L269.6 70.0 L271.2 70.1 L272.9 70.5 L274.5 71.1 L276.1 72.0 L277.8 73.2 L279.5 74.6 L281.1 76.3 L282.8 78.2 L284.4 80.4 L286.1 82.9 L287.7 85.5 L289.4 88.4 L291.0 91.5 L292.7 94.9 L294.3 98.4 L296.0 102.2 L297.6 106.1 L299.2 110.2 L300.9 114.5 L302.5 119.0 L304.2 123.6 L305.9 128.3 L307.5 133.2 L309.1 138.1 L310.8 143.2 L312.5 148.4 L314.1 153.6 L315.8 158.9 L317.4 164.3 L319.1 169.7 L320.7 175.1 L322.4 180.6 L324.0 186.0 L325.7 191.4 L327.3 196.8 L329.0 202.2 L330.6 207.5 L332.2 212.7 L333.9 217.9 L335.6 222.9 L337.2 227.9 L338.9 232.7 L340.5 237.4 L342.2 242.0 L343.8 246.4 L345.4 250.6 L347.1 254.7 L348.8 258.6 L350.4 262.3 L352.1 265.8 L353.7 269.1 L355.4 272.2 L357.0 275.1 L358.7 277.7 L360.3 280.1 L361.9 282.2 L363.6 284.1 L365.2 285.7 L366.9 287.1 L368.6 288.2 L370.2 289.0 L371.9 289.6 L373.5 289.9 L375.2 290.0 L376.8 289.8 L378.5 289.3 L380.1 288.5 L381.8 287.5 L383.4 286.2 L385.1 284.7 L386.7 282.9 L388.4 280.8 L390.0 278.5 L391.7 276.0 L393.3 273.2 L395.0 270.2 L396.6 267.0 L398.3 263.6 L399.9 259.9 L401.6 256.1 L403.2 252.1 L404.9 247.9 L406.5 243.5 L408.2 239.0 L409.8 234.4 L411.4 229.6 L413.1 224.7 L414.8 219.6 L416.4 214.5 L418.1 209.3 L419.7 204.0 L421.3 198.7 L423.0 193.3 L424.6 187.9 L426.3 182.5 L427.9 177.0 L429.6 171.6 L431.2 166.2 L432.9 160.8 L434.6 155.5 L436.2 150.2 L437.9 145.0 L439.5 139.9 L441.2 134.9 L442.8 130.0 L444.4 125.2 L446.1 120.6 L447.8 116.0 L449.4 111.7 L451.1 107.5 L452.7 103.5 L454.4 99.7 L456.0 96.1 L457.7 92.7 L459.3 89.5 L461.0 86.5 L462.6 83.8 L464.3 81.2 L465.9 79.0 L467.6 76.9 L469.2 75.2 L470.9 73.7 L472.5 72.4 L474.2 71.4 L475.8 70.7 L477.5 70.2 L479.1 70.0 L480.8 70.1 L482.4 70.4 L484.1 71.0 L485.7 71.9 L487.4 73.0 L489.0 74.4 L490.7 76.1 L492.3 78.0 L494.0 80.2 L495.6 82.6 L497.2 85.2 L498.9 88.1 L500.6 91.2 L502.2 94.5 L503.8 98.0 L505.5 101.7 L507.1 105.6 L508.8 109.7 L510.4 114.0 L512.1 118.4 L513.8 123.0 L515.4 127.7 L517.0 132.6 L518.7 137.5 L520.4 142.6 L522.0 147.8 L523.7 153.0 L525.3 158.3 L527.0 163.7 L528.6 169.1 L530.2 174.5 L531.9 179.9 L533.5 185.4 L535.2 190.8 L536.9 196.2 L538.5 201.6 L540.2 206.9 L541.8 212.1 L543.5 217.3 L545.1 222.3 L546.8 227.3 L548.4 232.1 L550.0 236.9 L551.7 241.5 L553.4 245.9 L555.0 250.2 L556.7 254.3 L558.3 258.2 L560.0 261.9 L561.6 265.4 L563.2 268.8 L564.9 271.9 L566.6 274.7 L568.2 277.4 L569.9 279.8 L571.5 282.0 L573.2 283.9 L574.8 285.5 L576.5 286.9 L578.1 288.1 L579.8 289.0 L581.4 289.6 L583.1 289.9 L584.7 290.0 L586.4 289.8 L588.0 289.3" fill="none" fill-opacity="1" stroke="#15803d" stroke-width="3.5" stroke-linejoin="round"/>
+<path d="M60.0 70.0 L61.6 70.1 L63.3 70.4 L65.0 71.0 L66.6 71.8 L68.2 72.8 L69.9 74.0 L71.5 75.4 L73.2 77.1 L74.8 79.0 L76.5 81.0 L78.2 83.3 L79.8 85.8 L81.5 88.5 L83.1 91.4 L84.8 94.5 L86.4 97.8 L88.0 101.2 L89.7 104.8 L91.3 108.6 L93.0 112.6 L94.7 116.7 L96.3 121.0 L98.0 125.3 L99.6 129.9 L101.2 134.5 L102.9 139.3 L104.6 144.1 L106.2 149.0 L107.9 154.1 L109.5 159.1 L111.2 164.2 L112.8 169.4 L114.5 174.6 L116.1 179.8 L117.8 185.0 L119.4 190.2 L121.0 195.3 L122.7 200.5 L124.4 205.5 L126.0 210.6 L127.7 215.5 L129.3 220.4 L130.9 225.1 L132.6 229.8 L134.2 234.3 L135.9 238.7 L137.6 243.0 L139.2 247.1 L140.9 251.1 L142.5 254.9 L144.2 258.5 L145.8 262.0 L147.4 265.3 L149.1 268.4 L150.8 271.3 L152.4 274.0 L154.1 276.5 L155.7 278.8 L157.4 280.9 L159.0 282.8 L160.6 284.4 L162.3 285.9 L163.9 287.1 L165.6 288.1 L167.2 288.9 L168.9 289.5 L170.6 289.9 L172.2 290.0 L173.9 289.9 L175.5 289.6 L177.2 289.0 L178.8 288.3 L180.4 287.3 L182.1 286.1 L183.8 284.7 L185.4 283.0 L187.1 281.2 L188.7 279.1 L190.3 276.9 L192.0 274.4 L193.7 271.7 L195.3 268.8 L197.0 265.8 L198.6 262.5 L200.3 259.1 L201.9 255.5 L203.6 251.7 L205.2 247.7 L206.8 243.6 L208.5 239.4 L210.2 235.0 L211.8 230.5 L213.5 225.9 L215.1 221.1 L216.8 216.3 L218.4 211.4 L220.1 206.3 L221.7 201.3 L223.4 196.2 L225.0 191.0 L226.7 185.8 L228.3 180.6 L230.0 175.4 L231.6 170.2 L233.2 165.1 L234.9 159.9 L236.6 154.9 L238.2 149.8 L239.9 144.9 L241.5 140.0 L243.2 135.3 L244.8 130.6 L246.5 126.1 L248.1 121.6 L249.8 117.4 L251.4 113.2 L253.1 109.2 L254.7 105.4 L256.4 101.8 L258.0 98.3 L259.6 95.0 L261.3 91.9 L262.9 89.0 L264.6 86.2 L266.2 83.7 L267.9 81.4 L269.6 79.3 L271.2 77.4 L272.9 75.7 L274.5 74.2 L276.1 73.0 L277.8 71.9 L279.5 71.1 L281.1 70.5 L282.8 70.2 L284.4 70.0 L286.1 70.1 L287.7 70.4 L289.4 70.9 L291.0 71.6 L292.7 72.6 L294.3 73.8 L296.0 75.2 L297.6 76.8 L299.2 78.6 L300.9 80.7 L302.5 82.9 L304.2 85.4 L305.9 88.1 L307.5 90.9 L309.1 94.0 L310.8 97.2 L312.5 100.6 L314.1 104.2 L315.8 108.0 L317.4 111.9 L319.1 116.0 L320.7 120.3 L322.4 124.6 L324.0 129.1 L325.7 133.8 L327.3 138.5 L329.0 143.3 L330.6 148.3 L332.2 153.2 L333.9 158.3 L335.6 163.4 L337.2 168.6 L338.9 173.8 L340.5 179.0 L342.2 184.2 L343.8 189.4 L345.4 194.5 L347.1 199.7 L348.8 204.7 L350.4 209.8 L352.1 214.7 L353.7 219.6 L355.4 224.4 L357.0 229.0 L358.7 233.6 L360.3 238.0 L361.9 242.3 L363.6 246.4 L365.2 250.4 L366.9 254.3 L368.6 257.9 L370.2 261.4 L371.9 264.8 L373.5 267.9 L375.2 270.8 L376.8 273.6 L378.5 276.1 L380.1 278.4 L381.8 280.6 L383.4 282.5 L385.1 284.2 L386.7 285.7 L388.4 286.9 L390.0 288.0 L391.7 288.8 L393.3 289.4 L395.0 289.8 L396.6 290.0 L398.3 289.9 L399.9 289.7 L401.6 289.2 L403.2 288.4 L404.9 287.5 L406.5 286.3 L408.2 284.9 L409.8 283.3 L411.4 281.5 L413.1 279.5 L414.8 277.2 L416.4 274.8 L418.1 272.2 L419.7 269.3 L421.3 266.3 L423.0 263.0 L424.6 259.6 L426.3 256.1 L427.9 252.3 L429.6 248.4 L431.2 244.3 L432.9 240.1 L434.6 235.7 L436.2 231.2 L437.9 226.6 L439.5 221.9 L441.2 217.1 L442.8 212.1 L444.4 207.2 L446.1 202.1 L447.8 197.0 L449.4 191.8 L451.1 186.7 L452.7 181.5 L454.4 176.3 L456.0 171.1 L457.7 165.9 L459.3 160.8 L461.0 155.7 L462.6 150.6 L464.3 145.7 L465.9 140.8 L467.6 136.0 L469.2 131.3 L470.9 126.8 L472.5 122.3 L474.2 118.0 L475.8 113.9 L477.5 109.9 L479.1 106.0 L480.8 102.3 L482.4 98.8 L484.1 95.5 L485.7 92.4 L487.4 89.4 L489.0 86.7 L490.7 84.1 L492.3 81.7 L494.0 79.6 L495.6 77.7 L497.2 75.9 L498.9 74.4 L500.6 73.1 L502.2 72.1 L503.8 71.2 L505.5 70.6 L507.1 70.2 L508.8 70.0 L510.4 70.1 L512.1 70.3 L513.8 70.8 L515.4 71.5 L517.0 72.4 L518.7 73.6 L520.4 75.0 L522.0 76.5 L523.7 78.3 L525.3 80.4 L527.0 82.6 L528.6 85.0 L530.2 87.6 L531.9 90.5 L533.5 93.5 L535.2 96.7 L536.9 100.1 L538.5 103.7 L540.2 107.4 L541.8 111.3 L543.5 115.4 L545.1 119.6 L546.8 123.9 L548.4 128.4 L550.0 133.0 L551.7 137.7 L553.4 142.6 L555.0 147.5 L556.7 152.4 L558.3 157.5 L560.0 162.6 L561.6 167.8 L563.2 172.9 L564.9 178.1 L566.6 183.3 L568.2 188.5 L569.9 193.7 L571.5 198.8 L573.2 203.9 L574.8 209.0 L576.5 213.9 L578.1 218.8 L579.8 223.6 L581.4 228.3 L583.1 232.9 L584.7 237.3 L586.4 241.6 L588.0 245.8" fill="none" fill-opacity="1" stroke="#c2410c" stroke-width="3.5" stroke-linejoin="round"/>
+<path d="M60.0 70.0 L61.6 70.0 L63.3 70.1 L65.0 70.2 L66.6 70.4 L68.2 70.6 L69.9 70.9 L71.5 71.3 L73.2 71.7 L74.8 72.1 L76.5 72.6 L78.2 73.2 L79.8 73.8 L81.5 74.5 L83.1 75.2 L84.8 76.0 L86.4 76.9 L88.0 77.8 L89.7 78.8 L91.3 79.9 L93.0 81.0 L94.7 82.2 L96.3 83.5 L98.0 84.9 L99.6 86.3 L101.2 87.9 L102.9 89.5 L104.6 91.2 L106.2 92.9 L107.9 94.8 L109.5 96.8 L111.2 98.8 L112.8 101.0 L114.5 103.3 L116.1 105.6 L117.8 108.1 L119.4 110.6 L121.0 113.3 L122.7 116.0 L124.4 118.9 L126.0 121.9 L127.7 124.9 L129.3 128.1 L130.9 131.4 L132.6 134.7 L134.2 138.2 L135.9 141.7 L137.6 145.4 L139.2 149.0 L140.9 152.8 L142.5 156.6 L144.2 160.5 L145.8 164.4 L147.4 168.4 L149.1 172.4 L150.8 176.4 L152.4 180.4 L154.1 184.4 L155.7 188.4 L157.4 192.4 L159.0 196.4 L160.6 200.3 L162.3 204.2 L163.9 208.0 L165.6 211.7 L167.2 215.4 L168.9 219.0 L170.6 222.5 L172.2 226.0 L173.9 229.3 L175.5 232.6 L177.2 235.7 L178.8 238.8 L180.4 241.7 L182.1 244.5 L183.8 247.3 L185.4 249.9 L187.1 252.5 L188.7 254.9 L190.3 257.2 L192.0 259.5 L193.7 261.6 L195.3 263.6 L197.0 265.6 L198.6 267.4 L200.3 269.2 L201.9 270.9 L203.6 272.5 L205.2 274.0 L206.8 275.4 L208.5 276.7 L210.2 278.0 L211.8 279.2 L213.5 280.3 L215.1 281.4 L216.8 282.4 L218.4 283.3 L220.1 284.1 L221.7 284.9 L223.4 285.7 L225.0 286.3 L226.7 286.9 L228.3 287.5 L230.0 288.0 L231.6 288.4 L233.2 288.8 L234.9 289.1 L236.6 289.4 L238.2 289.6 L239.9 289.8 L241.5 289.9 L243.2 290.0 L244.8 290.0 L246.5 290.0 L248.1 289.9 L249.8 289.7 L251.4 289.5 L253.1 289.3 L254.7 289.0 L256.4 288.6 L258.0 288.2 L259.6 287.8 L261.3 287.3 L262.9 286.7 L264.6 286.1 L266.2 285.4 L267.9 284.6 L269.6 283.8 L271.2 282.9 L272.9 282.0 L274.5 281.0 L276.1 279.9 L277.8 278.7 L279.5 277.5 L281.1 276.2 L282.8 274.8 L284.4 273.3 L286.1 271.8 L287.7 270.2 L289.4 268.5 L291.0 266.7 L292.7 264.8 L294.3 262.8 L296.0 260.7 L297.6 258.5 L299.2 256.3 L300.9 253.9 L302.5 251.4 L304.2 248.8 L305.9 246.1 L307.5 243.4 L309.1 240.5 L310.8 237.5 L312.5 234.4 L314.1 231.2 L315.8 227.9 L317.4 224.5 L319.1 221.1 L320.7 217.5 L322.4 213.9 L324.0 210.2 L325.7 206.4 L327.3 202.6 L329.0 198.7 L330.6 194.7 L332.2 190.8 L333.9 186.8 L335.6 182.8 L337.2 178.7 L338.9 174.7 L340.5 170.7 L342.2 166.7 L343.8 162.8 L345.4 158.9 L347.1 155.0 L348.8 151.2 L350.4 147.5 L352.1 143.8 L353.7 140.2 L355.4 136.7 L357.0 133.3 L358.7 130.0 L360.3 126.8 L361.9 123.6 L363.6 120.6 L365.2 117.7 L366.9 114.9 L368.6 112.2 L370.2 109.5 L371.9 107.0 L373.5 104.6 L375.2 102.3 L376.8 100.1 L378.5 98.0 L380.1 95.9 L381.8 94.0 L383.4 92.2 L385.1 90.4 L386.7 88.8 L388.4 87.2 L390.0 85.7 L391.7 84.3 L393.3 83.0 L395.0 81.7 L396.6 80.5 L398.3 79.4 L399.9 78.4 L401.6 77.4 L403.2 76.5 L404.9 75.7 L406.5 74.9 L408.2 74.2 L409.8 73.5 L411.4 72.9 L413.1 72.4 L414.8 71.9 L416.4 71.5 L418.1 71.1 L419.7 70.8 L421.3 70.5 L423.0 70.3 L424.6 70.2 L426.3 70.1 L427.9 70.0 L429.6 70.0 L431.2 70.1 L432.9 70.2 L434.6 70.3 L436.2 70.5 L437.9 70.8 L439.5 71.1 L441.2 71.4 L442.8 71.8 L444.4 72.3 L446.1 72.9 L447.8 73.4 L449.4 74.1 L451.1 74.8 L452.7 75.6 L454.4 76.4 L456.0 77.3 L457.7 78.2 L459.3 79.3 L461.0 80.4 L462.6 81.5 L464.3 82.8 L465.9 84.1 L467.6 85.5 L469.2 87.0 L470.9 88.5 L472.5 90.2 L474.2 91.9 L475.8 93.7 L477.5 95.6 L479.1 97.6 L480.8 99.7 L482.4 101.9 L484.1 104.2 L485.7 106.6 L487.4 109.1 L489.0 111.7 L490.7 114.4 L492.3 117.2 L494.0 120.1 L495.6 123.2 L497.2 126.3 L498.9 129.5 L500.6 132.8 L502.2 136.2 L503.8 139.7 L505.5 143.2 L507.1 146.9 L508.8 150.6 L510.4 154.4 L512.1 158.3 L513.8 162.2 L515.4 166.1 L517.0 170.1 L518.7 174.1 L520.4 178.1 L522.0 182.1 L523.7 186.1 L525.3 190.1 L527.0 194.1 L528.6 198.0 L530.2 201.9 L531.9 205.8 L533.5 209.6 L535.2 213.3 L536.9 216.9 L538.5 220.5 L540.2 224.0 L541.8 227.4 L543.5 230.7 L545.1 233.9 L546.8 237.0 L548.4 240.0 L550.0 242.9 L551.7 245.7 L553.4 248.4 L555.0 251.0 L556.7 253.5 L558.3 255.9 L560.0 258.2 L561.6 260.4 L563.2 262.5 L564.9 264.5 L566.6 266.4 L568.2 268.2 L569.9 269.9 L571.5 271.6 L573.2 273.1 L574.8 274.6 L576.5 276.0 L578.1 277.3 L579.8 278.5 L581.4 279.7 L583.1 280.8 L584.7 281.8 L586.4 282.8 L588.0 283.7" fill="none" fill-opacity="1" stroke="#dc2626" stroke-width="3.5" stroke-linejoin="round"/>
+<line x1="225.0" y1="186.0" x2="225.0" y2="174.0" stroke="#0f172a" stroke-width="2"/>
+<text x="229.0" y="170.0" font-size="19" fill="#0f172a" text-anchor="start">1 s</text>
+<line x1="390.0" y1="186.0" x2="390.0" y2="174.0" stroke="#0f172a" stroke-width="2"/>
+<text x="394.0" y="170.0" font-size="19" fill="#0f172a" text-anchor="start">2 s</text>
+<line x1="555.0" y1="186.0" x2="555.0" y2="174.0" stroke="#0f172a" stroke-width="2"/>
+<text x="559.0" y="170.0" font-size="19" fill="#0f172a" text-anchor="start">3 s</text>
+<text x="90.0" y="32.0" font-size="22" fill="#15803d" text-anchor="start">10° : 1,27 s</text>
+<text x="270.0" y="32.0" font-size="22" fill="#c2410c" text-anchor="start">60° : 1,36 s</text>
+<text x="450.0" y="32.0" font-size="22" fill="#dc2626" text-anchor="start">150° : 2,24 s</text>
+</svg>
+<figcaption>Le même pendule lâché à 10°, 60° et 150°. Chaque courbe est divisée par son angle de départ.</figcaption>
+</figure>
+    <table class="tbl">
+      <tr><th>Angle de départ</th><th>Période réelle</th><th>Que donne la formule ?</th></tr>
+      <tr><td>\(10^\circ\)</td><td>1,27 s</td><td>juste</td></tr>
+      <tr><td>\(60^\circ\)</td><td>1,36 s</td><td>7 % d'écart</td></tr>
+      <tr><td>\(150^\circ\)</td><td>2,24 s</td><td>fausse, et ce n'est plus une sinusoïde</td></tr>
+    </table>
+
+    <h3>1.6 D'où vient le théorème (Q6)</h3>
+    <div class="video-exo" id="video-cours-6">
+      <p><strong>🎬 Vidéo 6 sur 6</strong> (1 min 35) : d'où vient le théorème, et l'équilibre</p>
+      <video controls preload="none" playsinline width="100%" poster="../documents/aem2-physique/ch7-moment-cinetique/cours-b6.jpg"><source src="../documents/aem2-physique/ch7-moment-cinetique/cours-b6.mp4" type="video/mp4"></video>
+    </div>
+    <div class="rappel"><span class="lab">À noter après la vidéo 6</span><ul><li>le TMC est le PFD écrit pour les rotations</li><li>référentiel galiléen, \(O\) fixe</li><li>équilibre : \(\sum\mathcal M_\Delta=0\)</li></ul></div>
+    <p>C'est le PFD, réécrit pour les rotations. On dérive \(\vec L_O=\overrightarrow{OM}\wedge m\vec v\). C'est un produit, donc deux morceaux :</p>
+    \[ \frac{d\vec L_O}{dt}=\underbrace{\vec v\wedge m\vec v}_{\vec 0}+\overrightarrow{OM}\wedge m\vec a \]
+    <p>Le premier est nul, car les deux vecteurs sont parallèles. Dans le second, le PFD dit que \(m\vec a=\sum\vec F\) :</p>
+    \[ \frac{d\vec L_O}{dt}=\sum\overrightarrow{OM}\wedge\vec F=\sum\vec{\mathcal M}_O(\vec F) \]
+
+    <h3>1.7 L'équilibre</h3>
+    <p>Si la somme des moments est nulle, \(L_\Delta\) ne change pas. Un objet immobile reste donc immobile :</p>
+    \[ \sum\mathcal M_\Delta(\vec F)=0 \]
+    <p>Le pendule est à l'équilibre quand \(\sin\theta=0\) : tout en bas, ou tout en haut. En haut, le moindre écart le fait tomber.</p>
+    <p class="etape">La barre du polycopié (Q8)</p>
+    <p>La figure est à l'échelle, donc on mesure à la règle, en millimètres. \(F_1\) fait tourner dans un sens, \(F_2\) et \(F_3\) dans l'autre.</p>
+    <figure>
+<svg viewBox="0 0 600 290" width="600" role="img" aria-label="Barre ABC pivotant en O : trois forces vers le bas, bras de levier 19,5, 12 et 37 millimètres" font-family="Segoe UI, Arial, sans-serif">
+<line x1="33.6" y1="100.0" x2="544.8" y2="100.0" stroke="#2563eb" stroke-width="11"/>
+<line x1="33.6" y1="100.0" x2="33.6" y2="255.6" stroke="#dc2626" stroke-width="4"/>
+<polygon points="33.6,265.6 40.6,251.6 26.6,251.6" fill="#dc2626"/>
+<text x="59.6" y="261.6" font-size="22" fill="#dc2626" text-anchor="middle" font-style="italic">F<tspan dy="6" font-size="16">1</tspan><tspan dy="-6">&#8203;</tspan></text>
+<line x1="319.8" y1="100.0" x2="319.8" y2="199.8" stroke="#dc2626" stroke-width="4"/>
+<polygon points="319.8,209.8 326.8,195.8 312.8,195.8" fill="#dc2626"/>
+<text x="345.8" y="205.8" font-size="22" fill="#dc2626" text-anchor="middle" font-style="italic">F<tspan dy="6" font-size="16">2</tspan><tspan dy="-6">&#8203;</tspan></text>
+<line x1="544.8" y1="100.0" x2="544.8" y2="135.0" stroke="#dc2626" stroke-width="4"/>
+<polygon points="544.8,145.0 551.8,131.0 537.8,131.0" fill="#dc2626"/>
+<text x="516.8" y="141.0" font-size="22" fill="#dc2626" text-anchor="middle" font-style="italic">F<tspan dy="6" font-size="16">3</tspan><tspan dy="-6">&#8203;</tspan></text>
+<text x="33.6" y="84.0" font-size="22" fill="#0f172a" text-anchor="middle" font-style="italic">A</text>
+<text x="319.8" y="84.0" font-size="22" fill="#0f172a" text-anchor="middle" font-style="italic">B</text>
+<text x="544.8" y="84.0" font-size="22" fill="#0f172a" text-anchor="middle" font-style="italic">C</text>
+<circle cx="210.0" cy="100.0" r="11" fill="#a21caf"/>
+<text x="210.0" y="84.0" font-size="22" fill="#0f172a" text-anchor="middle" font-style="italic">O</text>
+<line x1="33.6" y1="46.0" x2="210.0" y2="46.0" stroke="#c2410c" stroke-width="3.5"/>
+<text x="121.8" y="38.0" font-size="20" fill="#c2410c" text-anchor="middle">19,5</text>
+<line x1="210.0" y1="46.0" x2="319.8" y2="46.0" stroke="#15803d" stroke-width="3.5"/>
+<text x="264.9" y="38.0" font-size="20" fill="#15803d" text-anchor="middle">12</text>
+<text x="444.0" y="38.0" font-size="20" fill="#15803d" text-anchor="middle">OC = 37</text>
+</svg>
+<figcaption>La barre de la question 8, aux dimensions mesurées sur le polycopié (en mm)</figcaption>
+</figure>
+    \[ \text{côté }A:\ 19{,}5\times18{,}5\approx361 \qquad \text{côté }C:\ 12\times12+37\times5\approx329 \]
+    <div class="res">La somme n'est pas nulle : la barre ne reste pas immobile, elle bascule lentement vers \(A\).</div>
+    <div class="warnbox"><span class="lab">À vérifier</span>L'écart est petit (environ 8 %) et il n'y a pas de corrigé du prof pour cette question. Refais la mesure sur ton polycopié. La méthode, elle, est sûre : on compare les deux sommes.</div>
+
+    <h3>1.8 Vérifie que tu as compris</h3>
+    <p>Réponds avant d'ouvrir.</p>
+    <details class="sol"><summary>1. La tension de la tige est grande. Pourquoi ne fait-elle pas tourner le pendule ?</summary><div class="sol-body"><p>Sa droite passe par \(O\). Son bras de levier est nul, donc son moment aussi, quelle que soit sa valeur.</p></div></details>
+    <details class="sol"><summary>2. Pour quel angle le moment du poids est-il le plus fort ?</summary><div class="sol-body"><p>À \(90^\circ\), tige horizontale : \(d=L\). Le moment vaut alors \(-mgL=-0{,}196\) N·m.</p></div></details>
+    <details class="sol"><summary>3. On double la masse de la bille. Que devient la période ?</summary><div class="sol-body"><p>Elle ne change pas. Le moment du poids double, mais \(J_\Delta\) double aussi : la masse se simplifie.</p></div></details>
+    <details class="sol"><summary>4. On multiplie la longueur par 4. Que devient la période ?</summary><div class="sol-body"><p>\(T_0=2\pi\sqrt{L/g}\) est multipliée par \(\sqrt4=2\) : environ 2,54 s.</p></div></details>
+    <details class="sol"><summary>5. En bas, le moment est nul. Pourquoi le pendule ne s'arrête-t-il pas ?</summary><div class="sol-body"><p>Un moment nul veut dire que \(L_\Delta\) ne <b>change</b> pas à cet instant. Il n'est pas nul : la bille a de la vitesse, donc elle continue.</p></div></details>
   </section>
 
   <section class="memo-sheet" id="memo">
@@ -53,38 +441,6 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg
       <div class="memo-item method"><b>Couple</b>deux forces opposées de droites d'action distinctes : moment \(=Fd\), indépendant du point ; ne se réduit à aucune force</div>
       <div class="memo-item method"><b>Pendule simple</b>\(\ddot\theta+\dfrac gL\sin\theta=0\) ; petits angles \(\omega_0=\sqrt{g/L}\), \(T_0=2\pi\sqrt{L/g}\)</div>
     </div>
-  </section>
-
-  <!-- ============================ COURS ============================ -->
-  <section class="block" id="cours">
-    <h2>1. Résumé de cours</h2>
-
-    <h3>1.1 Moment cinétique d'un point par rapport à un point fixe</h3>
-    <div class="rappel"><span class="lab">Définition</span>\[ \vec L_O(M)=\overrightarrow{OM}\wedge m\vec v(M)=\overrightarrow{OM}\wedge\vec p(M) \]</div>
-    <ul>
-      <li>Sa valeur \(L_O=OM\cdot mv\cdot\sin\alpha\) s'exprime en kg·m²·s⁻¹.</li>
-      <li>Sa direction est celle de l'axe instantané de rotation de \(M\) autour de \(O\) (règle de la main droite). Il est perpendiculaire au plan du mouvement passant par \(O\).</li>
-      <li>Changement de point fixe : \(\vec L_{O'}(M)=\overrightarrow{O'O}\wedge\vec p(M)+\vec L_O(M)\).</li>
-    </ul>
-
-    <h3>1.2 Moment cinétique scalaire par rapport à un axe orienté</h3>
-    <div class="rappel"><span class="lab">Définition</span>\[ L_\Delta(M)=\vec L_O(M)\cdot\vec u_\Delta \]</div>
-    <p>C'est la projection du moment cinétique vectoriel sur l'axe \(\Delta\). Si \(\vec L_O\) est colinéaire à l'axe, \(L_\Delta\) est simplement sa norme.</p>
-
-    <h3>1.3 Rotation autour d'un axe fixe</h3>
-    <p>Pour \(\vec u_\Delta=\vec e_z\) fixe :</p>
-    \[ L_\Delta(M)=J_\Delta(M)\,\omega \qquad J_\Delta(M)=m\,r^2 \qquad \omega=\dot\theta \]
-    <p>\(J_\Delta\) mesure l'inertie à la mise en rotation : plus la masse est loin de l'axe, plus elle est difficile à faire tourner.</p>
-
-    <h3>1.4 Moment d'une force</h3>
-    \[ \vec{\mathcal M}_O(\vec F)=\overrightarrow{OM}\wedge\vec F \qquad \mathcal M_O(\vec F)=d\,F \]
-    <p>\(d=OH\) est le <b>bras de levier</b> : distance la plus courte entre \(O\) et la droite d'action de \(\vec F\). Unité : N·m.</p>
-    <div class="rappel"><span class="lab">Moment sur un axe</span>\[ \mathcal M_\Delta(\vec F)=\vec{\mathcal M}_O(\vec F)\cdot\vec u_\Delta \]</div>
-    <p>La composante de \(\vec{\mathcal M}_O\) perpendiculaire à l'axe ne fait pas tourner le système : elle est équilibrée par la réaction de l'axe.</p>
-
-    <h3>1.5 Théorème du moment cinétique</h3>
-    <div class="rappel"><span class="lab">TMC</span>\[ \frac{d\vec L_O(M)}{dt}=\sum_i\vec{\mathcal M}_O(\vec F_i)\qquad\qquad \frac{dL_\Delta(M)}{dt}=\sum_i\mathcal M_\Delta(\vec F_i) \]</div>
-    <p>Le TMC est le PFD écrit en rotation : on prend \(\overrightarrow{OM}\wedge\) du PFD (voir Q6). À l'équilibre, \(\sum\mathcal M_\Delta(\vec F_i)=0\), soit \(L_\Delta\) constant.</p>
   </section>
 
   <!-- ============================ APPLICATIONS DU COURS ============================ -->
@@ -216,18 +572,16 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg
         \[ \sum_i\mathcal M_\Delta(\vec F_i)=0 \]
         <p class="etape">Étape 2 : lecture de la figure</p>
         <p>La figure est tracée « à l'échelle » mais ne donne aucune valeur numérique. La réponse se lit donc en mesurant sur la figure les bras de levier \(OA\), \(OB\), \(OC\) et les longueurs des flèches \(F_1\), \(F_2\), \(F_3\).</p>
-        <div class="warnbox"><span class="lab">Non traité ici</span> Je n'ai pas fait la lecture à l'échelle : la figure ne donne pas de valeurs chiffrées, et je ne veux pas inventer un résultat. Si la somme des moments est non nulle, la barre tourne dans le sens du moment dominant ; si elle est nulle, elle reste immobile.</div>
+        <p class="etape">Étape 3 : mesures à la règle (en mm)</p>
+        <p>\(OA\approx19{,}5\), \(OB\approx12\), \(OC\approx37\) et \(F_1\approx18{,}5\), \(F_2\approx12\), \(F_3\approx5\).</p>
+        \[ 19{,}5\times18{,}5\approx361 \qquad 12\times12+37\times5\approx329 \]
+        <p>\(\sum\mathcal M_\Delta\neq0\) : la barre ne reste pas immobile, elle bascule lentement vers \(A\).</p>
+        <div class="warnbox"><span class="lab">À vérifier</span> L'écart est petit (environ 8 %) et il n'y a pas de corrigé du prof : refais la mesure sur ton polycopié.</div>
       </div>
     </div>
   </section>
 
   <!-- ============================ TD7 ============================ -->
-  <section class="block" id="video-td">
-    <h2>🎬 Correction du TD en vidéo : TD7 Moment cinétique</h2>
-    <div class="video-yt" style="aspect-ratio:16/9"><iframe src="https://www.youtube-nocookie.com/embed/XgDstzYRQsU?rel=0" title="TD7 Moment cinétique" style="width:100%;height:100%;border:0" loading="lazy" allow="fullscreen; picture-in-picture; encrypted-media" allowfullscreen></iframe></div>
-    <p>Les exercices du TD corrigés, en 6 min 54 (vidéo générée avec Gemini Notebook : en cas de doute, la correction écrite fait foi).</p>
-  </section>
-
   <section class="block" id="td">
     <h2>3. Correction du TD7 (Ex 1 à 5)</h2>
     <p class="lead">Le TD7 fourni n'a pas de corrigé officiel : les corrections sont rédigées par nous et signalées comme telles. Les résultats numériques ont été recalculés (Python). Les hypothèses prises sont écrites dans chaque exercice.</p>
