@@ -15,7 +15,7 @@ window.MathJax = {
 </head>
 <body class="theme-am2">
 <div id="site-nav"></div>
-<nav class="subnav"><a href="#video">Vidéo</a><a href="#videos-bases">Bases en vidéo</a><a href="#video-td">Vidéo TD</a><a href="#memo">Fiche mémo</a><a href="#cours">Cours</a><a href="#app">Exemples du CM corrigés</a><a href="#td">Correction TD7</a><a href="#docs">Documents donnés</a></nav>
+<nav class="subnav"><a href="#methode">Méthodes</a><a href="#videos-bases">Bases en vidéo</a><a href="#memo">Fiche mémo</a><a href="#cours">Cours</a><a href="#app">Exemples du CM corrigés</a><a href="#td">Correction TD7</a><a href="#docs">Documents donnés</a></nav>
 
 <main class="wrap">
   <span class="chip">Maths AM2 (2ᵉ année) · Chapitre 7</span>
@@ -28,7 +28,7 @@ window.MathJax = {
   <div class="toc-mini">
     <b>Sommaire du chapitre</b>
     <ul style="margin:.4rem 0 0">
-      <li><a href="#video">🎬 Vidéo méthode</a></li>
+      <li><a href="#methode">✏️ Méthodes pas à pas</a></li>
       <li><a href="#memo">📌 Fiche mémo</a></li>
       <li><a href="#cours">1. Résumé de cours</a></li>
       <li><a href="#app">2. Exemples du cours corrigés (3, 4, 6, 9, 12, 13, 15, 16)</a></li>
@@ -38,10 +38,78 @@ window.MathJax = {
     </ul>
   </div>
 
-  <section class="block" id="video">
-    <h2>🎬 Vidéo : résoudre un système différentiel</h2>
-    <div class="video-yt" style="aspect-ratio:16/9"><iframe src="https://www.youtube-nocookie.com/embed/5DMtLcPFSGA?rel=0" title="résoudre un système différentiel" style="width:100%;height:100%;border:0" loading="lazy" allow="fullscreen; picture-in-picture; encrypted-media" allowfullscreen></iframe></div>
-    <p>La méthode à apprendre par cœur, en 6 min 21 (vidéo générée avec Gemini Notebook : en cas de doute, le cours fait foi).</p>
+  <section class="block" id="methode">
+    <h2>Les méthodes à refaire le jour du partiel</h2>
+    <table>
+      <tr><th>L'énoncé demande</th><th>Méthode</th></tr>
+      <tr><td>« Écrire sous la forme \(X'=AX\) »</td><td><a href="#m-a">A</a></td></tr>
+      <tr><td>\(A\) diagonalisable</td><td><a href="#m-b">B</a></td></tr>
+      <tr><td>\(A\) non diagonalisable, « par trigonalisation »</td><td><a href="#m-c">C</a></td></tr>
+      <tr><td>« Par Dunford », « exponentielle »</td><td><a href="#m-d">D</a></td></tr>
+      <tr><td>Un second membre : \(X'=AX+B\)</td><td><a href="#m-e">E</a></td></tr>
+      <tr><td>Une équation d'ordre 2 ou 3</td><td><a href="#m-f">F</a></td></tr>
+      <tr><td>Des conditions initiales</td><td><a href="#m-g">G</a></td></tr>
+    </table>
+    <p>Mets pause avant chaque étape et fais-la toi-même.</p>
+      <div class="video-exo" data-video="meth-ma-partiel25-2b">
+        <p><strong>🎬 Vidéo méthode</strong> (2 min 18) : Partiel 2025, ex. 2 (partie 2) : le système</p>
+        <div class="video-yt" style="aspect-ratio:16/9"><iframe src="https://www.youtube-nocookie.com/embed/0ldS_4568rE?rel=0&amp;start=362&amp;end=500" title="Partiel 2025, ex. 2 (partie 2) : le système" style="width:100%;height:100%;border:0" loading="lazy" allow="fullscreen; picture-in-picture; encrypted-media" allowfullscreen></iframe></div>
+      </div><!-- fin meth-ma-partiel25-2b -->
+
+
+    <h3 id="m-a">A. Mettre en forme</h3>
+    <p>Ranger dans l'ordre \(x,y,z\), mettre un 0 quand une inconnue manque, lire \(A\) ligne par ligne. Puis réduire \(A\) : <a href="ch5-valeurs-propres.html#methode">ch. 5</a> et <a href="ch6-reduction-endomorphismes.html#methode">ch. 6</a>.</p>
+
+    <h3 id="m-b">B. A diagonalisable : réponse directe</h3>
+    \[ X(t)=c_1e^{\lambda_1t}\,u_1+c_2e^{\lambda_2t}\,u_2+c_3e^{\lambda_3t}\,u_3 \]
+    <p>Pas besoin de \(P^{-1}\). Il reste à trouver les constantes (G).</p>
+    <p class="q">À toi : \(x'=4x-2y\), \(y'=x+y\), \(x(0)=1\), \(y(0)=-1\)</p>
+    <details class="sol"><summary>Correction</summary><div class="sol-body">\[ (4-\lambda)(1-\lambda)+2=(\lambda-2)(\lambda-3) \]<p>\(\lambda=2\) : \((1,1)\). \(\lambda=3\) : \((2,1)\).</p>
+    <p>En \(t=0\) : \(c_1+2c_2=1\) et \(c_1+c_2=-1\), donc \(c_2=2\) et \(c_1=-3\).</p>
+    <div class="res">\(x=-3e^{2t}+4e^{3t}\), \(\quad y=-3e^{2t}+2e^{3t}\)</div></div></details>
+
+    <h3 id="m-c">C. Par trigonalisation</h3>
+    <ol>
+      <li>\(A=PTP^{-1}\). Poser \(Y=P^{-1}X\) : alors \(Y'=TY\).</li>
+      <li>Écrire les équations et commencer par <b>la dernière</b> : elle est seule.</li>
+      <li>Remonter : \(b'=\lambda b\) donne \(b=\beta e^{\lambda t}\), puis \(a'=\lambda a+\beta e^{\lambda t}\) donne \(a=(\alpha+\beta t)\,e^{\lambda t}\).</li>
+      <li>Revenir : \(X=PY\).</li>
+    </ol>
+    <p class="q">À toi : \(x'=3x+y\), \(y'=-x+y\), \(x(0)=1\), \(y(0)=0\)</p>
+    <details class="sol"><summary>Indice</summary><div class="sol-body"><p>Chapitre 6, exercice C : \(P=\begin{pmatrix}1&1\\-1&0\end{pmatrix}\) et \(T=\begin{pmatrix}2&1\\0&2\end{pmatrix}\).</p></div></details><details class="sol"><summary>Correction</summary><div class="sol-body"><p>\(b=\beta e^{2t}\) et \(a=(\alpha+\beta t)e^{2t}\). Puis \(x=a+b\) et \(y=-a\).</p><p>En \(t=0\) : \(\alpha=0\) et \(\beta=1\).</p>
+    <div class="res">\(x=(1+t)\,e^{2t}\), \(\quad y=-t\,e^{2t}\)</div><p>Contrôle : \(x'=(3+2t)e^{2t}\), et \(3x+y=(3+2t)e^{2t}\).</p></div></details>
+
+    <h3 id="m-d">D. Par l'exponentielle</h3>
+    <ol>
+      <li>\(T=D+N\), vérifier \(DN=ND\) et \(N^2=0\).</li>
+      <li>\(e^{tT}=e^{tD}\,(I+tN)\). Si \(N^2\neq0\) : ajouter \(\dfrac{t^2}2N^2\).</li>
+      <li>\(X(t)=P\,e^{tT}\,P^{-1}X(0)\). Commencer par \(P^{-1}X(0)\), un seul vecteur.</li>
+    </ol>
+    <p>Une seule valeur propre \(\lambda\) : pas besoin de \(P\). \(N=A-\lambda I\), et \(e^{tA}=e^{\lambda t}(I+tN+\ldots)\).</p>
+
+    <h3 id="m-e">E. Avec un second membre</h3>
+    <ol>
+      <li>\(Y=P^{-1}X\) donne \(Y'=TY+P^{-1}B\) : ne pas oublier \(P^{-1}\) devant \(B\).</li>
+      <li>Une équation \(y'=ay+b(t)\) à la fois, en partant du bas.</li>
+      <li>Solution générale : \(Ce^{at}\) + une solution particulière.</li>
+      <li>Particulière : même forme que \(b(t)\) (constante, polynôme, \(ke^{ct}\)). Si \(b(t)\) contient \(e^{at}\), multiplier par \(t\). Sinon, variation de la constante.</li>
+    </ol>
+    <p class="q">À toi : \(y'=y+t\), \(y(0)=2\)</p>
+    <details class="sol"><summary>Correction</summary><div class="sol-body"><p>Particulière \(mt+p\) : \(m=mt+p+t\), donc \(m=-1\) et \(p=-1\).</p><p>\(y=Ce^t-t-1\), et \(y(0)=2\) donne \(C=3\).</p><div class="res">\(y=3e^t-t-1\)</div></div></details>
+
+    <h3 id="m-f">F. Une équation d'ordre n</h3>
+    <ol>
+      <li>Ordre 3 : \(X=(x,x',x'')\). On s'arrête à la dérivée d'ordre \(n-1\).</li>
+      <li>Matrice : des 1 au-dessus de la diagonale, l'équation dans la dernière ligne.</li>
+      <li>Racines de \(\chi\) : simple \(\lambda\) → \(e^{\lambda t}\). Double → \(e^{\lambda t}\) et \(te^{\lambda t}\). \(a\pm ib\) → \(e^{at}\cos bt\) et \(e^{at}\sin bt\).</li>
+    </ol>
+
+    <h3 id="m-g">G. Les constantes</h3>
+    <ol>
+      <li>Remplacer \(t\) par 0 : les exponentielles valent 1, les termes en \(t\) disparaissent.</li>
+      <li>Résoudre le petit système.</li>
+      <li>Contrôler \(X(0)\), puis une des équations de départ.</li>
+    </ol>
   </section>
 
   <section class="block" id="videos-bases">
@@ -284,12 +352,6 @@ window.MathJax = {
         <div class="res">\(x(t)=\alpha e^{3t}+e^{-t/2}\left(\beta\cos\dfrac{\sqrt3\,t}{2}+\gamma\sin\dfrac{\sqrt3\,t}{2}\right)\), \((\alpha,\beta,\gamma)\in\mathbb R^3\).</div>
       </div>
     </div>
-  </section>
-
-  <section class="block" id="video-td">
-    <h2>🎬 Correction du TD en vidéo : TD7 Systèmes différentiels</h2>
-    <div class="video-yt" style="aspect-ratio:16/9"><iframe src="https://www.youtube-nocookie.com/embed/ypx5lsFH7tA?rel=0" title="TD7 Systèmes différentiels" style="width:100%;height:100%;border:0" loading="lazy" allow="fullscreen; picture-in-picture; encrypted-media" allowfullscreen></iframe></div>
-    <p>Les exercices du TD corrigés, en 6 min 35 (vidéo générée avec Gemini Notebook : en cas de doute, la correction écrite fait foi).</p>
   </section>
 
   <section class="block" id="td">

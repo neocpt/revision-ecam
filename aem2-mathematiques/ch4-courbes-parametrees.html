@@ -28,7 +28,7 @@ window.MathJax = {
 </head>
 <body class="theme-am2">
 <div id="site-nav"></div>
-<nav class="subnav"><a href="#video">Vidéo</a><a href="#videos-bases">Bases en vidéo</a><a href="#video-td">Vidéo TD</a><a href="#memo">Fiche mémo</a><a href="#cours">Cours</a><a href="#td">Correction TD4</a><a href="#docs">Documents donnés</a></nav>
+<nav class="subnav"><a href="#methode">Méthodes</a><a href="#videos-bases">Bases en vidéo</a><a href="#memo">Fiche mémo</a><a href="#cours">Cours</a><a href="#td">Correction TD4</a><a href="#docs">Documents donnés</a></nav>
 
 <main class="wrap">
   <span class="chip">Maths AM2 (2ᵉ année) · Chapitre 4</span>
@@ -41,7 +41,7 @@ window.MathJax = {
   <div class="toc-mini">
     <b>Sommaire du chapitre</b>
     <ul style="margin:.4rem 0 0">
-      <li><a href="#video">🎬 Vidéo méthode</a></li>
+      <li><a href="#methode">✏️ Méthodes pas à pas</a></li>
       <li><a href="#memo">📌 Fiche mémo</a></li>
       <li><a href="#cours">1. Résumé de cours détaillé et exemples corrigés</a></li>
       <li><a href="#td">2. Correction TD4 (exercices 1 → 8)</a></li>
@@ -50,10 +50,102 @@ window.MathJax = {
   </div>
 
   <!-- ===================== FICHE MEMO ===================== -->
-  <section class="block" id="video">
-    <h2>🎬 Vidéo : étudier une courbe paramétrée</h2>
-    <div class="video-yt" style="aspect-ratio:16/9"><iframe src="https://www.youtube-nocookie.com/embed/Jn2uUduB6No?rel=0" title="étudier une courbe paramétrée" style="width:100%;height:100%;border:0" loading="lazy" allow="fullscreen; picture-in-picture; encrypted-media" allowfullscreen></iframe></div>
-    <p>La méthode à apprendre par cœur, en 9 min 23 (vidéo générée avec Gemini Notebook : en cas de doute, le cours fait foi).</p>
+  <section class="block" id="methode">
+    <h2>Les méthodes à refaire le jour du partiel</h2>
+    <table>
+      <tr><th>L'énoncé demande</th><th>Méthode</th></tr>
+      <tr><td>« Domaine », « réduire l'intervalle d'étude »</td><td><a href="#m-a">A</a></td></tr>
+      <tr><td>« Tableau de variations »</td><td><a href="#m-b">B</a></td></tr>
+      <tr><td>« Tangente au point », « point singulier »</td><td><a href="#m-c">C</a></td></tr>
+      <tr><td>« Branches infinies »</td><td><a href="#m-d">D</a></td></tr>
+      <tr><td>« Point double »</td><td><a href="#m-e">E</a></td></tr>
+      <tr><td>« Tracer »</td><td><a href="#m-f">F</a></td></tr>
+    </table>
+    <p>Mets pause avant chaque étape et fais-la toi-même.</p>
+      <div class="video-exo" data-video="meth-ma-ch4-partiel13">
+        <p><strong>🎬 Vidéo méthode</strong> (1 min 50) : Partiel 2025, ex. 3 : courbe à trois branches</p>
+        <div class="video-yt" style="aspect-ratio:16/9"><iframe src="https://www.youtube-nocookie.com/embed/sWWHgls_kgw?rel=0&amp;start=608&amp;end=718" title="Partiel 2025, ex. 3 : courbe à trois branches" style="width:100%;height:100%;border:0" loading="lazy" allow="fullscreen; picture-in-picture; encrypted-media" allowfullscreen></iframe></div>
+      </div><!-- fin meth-ma-ch4-partiel13 -->
+      <div class="video-exo" data-video="meth-ma-ch4-double">
+        <p><strong>🎬 Vidéo méthode</strong> (1 min 29) : Partiel 2025, ex. 3 : trouver un point double</p>
+        <div class="video-yt" style="aspect-ratio:16/9"><iframe src="https://www.youtube-nocookie.com/embed/sWWHgls_kgw?rel=0&amp;start=109&amp;end=198" title="Partiel 2025, ex. 3 : trouver un point double" style="width:100%;height:100%;border:0" loading="lazy" allow="fullscreen; picture-in-picture; encrypted-media" allowfullscreen></iframe></div>
+      </div><!-- fin meth-ma-ch4-double -->
+
+
+    <p>Version complète avec exemples : <a href="ch4-fiche-methode-courbes.html">la fiche méthode des courbes</a>. Ici, la liste à refaire de mémoire.</p>
+    <h3 id="m-a">A. Domaine et réduction</h3>
+    <ol>
+      <li>Valeurs interdites de \(x(t)\) <b>et</b> de \(y(t)\).</li>
+      <li>Une période \(T\) commune ? Étudier sur un intervalle de longueur \(T\).</li>
+      <li>Calculer \(x(-t)\) et \(y(-t)\), puis lire :</li>
+    </ol>
+    <table>
+      <tr><th>\(x(-t)\)</th><th>\(y(-t)\)</th><th>Symétrie</th></tr>
+      <tr><td>\(x(t)\)</td><td>\(-y(t)\)</td><td>axe des \(x\)</td></tr>
+      <tr><td>\(-x(t)\)</td><td>\(y(t)\)</td><td>axe des \(y\)</td></tr>
+      <tr><td>\(-x(t)\)</td><td>\(-y(t)\)</td><td>centre \(O\)</td></tr>
+      <tr><td>\(x(t)\)</td><td>\(y(t)\)</td><td>même courbe parcourue deux fois</td></tr>
+    </table>
+
+    <h3 id="m-b">B. Le tableau</h3>
+    <ol>
+      <li>Calculer \(x'\) et \(y'\), les <b>factoriser</b>.</li>
+      <li>Une seule ligne pour \(t\), avec tous les zéros de \(x'\) et de \(y'\), et les valeurs interdites.</li>
+      <li>Lignes : \(x'\), \(x\), \(y\), \(y'\). Remplir les valeurs et les limites.</li>
+    </ol>
+
+    <h3 id="m-c">C. Les tangentes</h3>
+    <ul>
+      <li>\(x'\neq0\) ou \(y'\neq0\) : vecteur directeur \((x',y')\), pente \(\dfrac{y'}{x'}\). \(y'=0\) seul : horizontale. \(x'=0\) seul : verticale.</li>
+      <li>Les deux nuls : point singulier. Dériver encore, ou faire un DL.</li>
+    </ul>
+    <p>\(p\) : ordre de la première dérivée \(\vec M^{(p)}\) non nulle (elle donne la tangente). \(q\) : ordre de la première qui ne lui est pas colinéaire.</p>
+    <table>
+      <tr><th>\(p\)</th><th>\(q\)</th><th>Allure</th></tr>
+      <tr><td>impair</td><td>pair</td><td>point ordinaire</td></tr>
+      <tr><td>impair</td><td>impair</td><td>inflexion</td></tr>
+      <tr><td>pair</td><td>impair</td><td>rebroussement, 1<sup>re</sup> espèce</td></tr>
+      <tr><td>pair</td><td>pair</td><td>rebroussement, 2<sup>e</sup> espèce</td></tr>
+    </table>
+    <p class="q">À toi : \(x=t^2\), \(y=t^3\), en \(t=0\)</p>
+    <details class="sol"><summary>Correction</summary><div class="sol-body"><p>\(\vec M'(0)=(0,0)\) : singulier. \(\vec M''(0)=(2,0)\) : \(p=2\), tangente horizontale. \(\vec M'''(0)=(0,6)\), pas colinéaire : \(q=3\).</p><div class="res">Pair, impair : rebroussement de première espèce</div><figure>
+<svg viewBox="0 0 420 270" width="420" role="img" aria-label="Courbe x = t carré, y = t cube : rebroussement à l'origine" font-family="Segoe UI, Arial, sans-serif">
+<line x1="30.0" y1="135.0" x2="380.0" y2="135.0" stroke="#64748b" stroke-width="2.5"/>
+<polygon points="390.0,135.0 376.0,128.0 376.0,142.0" fill="#64748b"/>
+<line x1="60.0" y1="255.0" x2="60.0" y2="25.0" stroke="#64748b" stroke-width="2.5"/>
+<polygon points="60.0,15.0 53.0,29.0 67.0,29.0" fill="#64748b"/>
+<path d="M264.2 242.8 L258.0 238.0 L252.0 233.3 L246.0 228.8 L240.2 224.4 L234.4 220.1 L228.8 216.0 L223.2 212.0 L217.7 208.2 L212.3 204.4 L207.0 200.9 L201.8 197.4 L196.7 194.0 L191.7 190.8 L186.8 187.7 L181.9 184.7 L177.2 181.9 L172.5 179.1 L168.0 176.5 L163.5 173.9 L159.2 171.5 L154.9 169.2 L150.8 166.9 L146.7 164.8 L142.7 162.8 L138.8 160.8 L135.0 159.0 L131.3 157.2 L127.7 155.6 L124.2 154.0 L120.8 152.5 L117.4 151.1 L114.2 149.7 L111.0 148.5 L108.0 147.3 L105.0 146.2 L102.2 145.1 L99.4 144.1 L96.8 143.2 L94.2 142.4 L91.7 141.6 L89.3 140.9 L87.0 140.2 L84.8 139.6 L82.7 139.0 L80.7 138.5 L78.8 138.0 L76.9 137.6 L75.2 137.2 L73.5 136.8 L72.0 136.5 L70.5 136.3 L69.2 136.0 L67.9 135.8 L66.8 135.6 L65.7 135.5 L64.7 135.4 L63.8 135.3 L63.0 135.2 L62.3 135.1 L61.7 135.1 L61.2 135.0 L60.8 135.0 L60.4 135.0 L60.2 135.0 L60.0 135.0 L60.0 135.0 L60.0 135.0 L60.2 135.0 L60.4 135.0 L60.8 135.0 L61.2 135.0 L61.7 134.9 L62.3 134.9 L63.0 134.8 L63.8 134.7 L64.7 134.6 L65.7 134.5 L66.8 134.4 L67.9 134.2 L69.2 134.0 L70.5 133.7 L72.0 133.5 L73.5 133.2 L75.2 132.8 L76.9 132.4 L78.8 132.0 L80.7 131.5 L82.7 131.0 L84.8 130.4 L87.0 129.8 L89.3 129.1 L91.7 128.4 L94.2 127.6 L96.8 126.8 L99.4 125.9 L102.2 124.9 L105.0 123.8 L108.0 122.7 L111.0 121.5 L114.2 120.3 L117.4 118.9 L120.8 117.5 L124.2 116.0 L127.7 114.4 L131.3 112.8 L135.0 111.0 L138.8 109.2 L142.7 107.2 L146.7 105.2 L150.8 103.1 L154.9 100.8 L159.2 98.5 L163.5 96.1 L168.0 93.5 L172.5 90.9 L177.2 88.1 L181.9 85.3 L186.8 82.3 L191.7 79.2 L196.7 76.0 L201.8 72.6 L207.0 69.1 L212.3 65.6 L217.7 61.8 L223.2 58.0 L228.8 54.0 L234.4 49.9 L240.2 45.6 L246.0 41.2 L252.0 36.7 L258.0 32.0 L264.2 27.2" fill="none" fill-opacity="1" stroke="#2563eb" stroke-width="4" stroke-linejoin="round"/>
+<circle cx="60.0" cy="135.0" r="6" fill="#dc2626"/>
+<text x="396.0" y="158.0" font-size="22" fill="#64748b" text-anchor="middle" font-style="italic">x</text>
+<text x="40.0" y="30.0" font-size="22" fill="#64748b" text-anchor="middle" font-style="italic">y</text>
+<text x="268.0" y="78.0" font-size="22" fill="#2563eb" text-anchor="start">t &gt; 0</text>
+<text x="268.0" y="204.0" font-size="22" fill="#2563eb" text-anchor="start">t &lt; 0</text>
+</svg>
+<figcaption>Rebroussement de première espèce : une branche de chaque côté de la tangente</figcaption>
+</figure></div></details>
+
+    <h3 id="m-d">D. Les branches infinies</h3>
+    <ol>
+      <li>\(x\to a\) et \(y\to\pm\infty\) : asymptote verticale \(x=a\).</li>
+      <li>\(y\to b\) et \(x\to\pm\infty\) : asymptote horizontale \(y=b\).</li>
+      <li>Les deux infinis : calculer la limite de \(\dfrac yx\).
+        <ul><li>0 ou \(\infty\) : branche parabolique, direction \(Ox\) ou \(Oy\).</li><li>\(m\) fini, non nul : calculer la limite de \(y-mx\). Si elle vaut \(p\) : asymptote \(y=mx+p\).</li></ul></li>
+      <li>Position : signe de \(y-mx-p\).</li>
+    </ol>
+    <p class="q">À toi : \(x=t+\dfrac1t\), \(y=t+\dfrac1{t^2}\), quand \(t\to+\infty\), puis quand \(t\to0^+\)</p>
+    <details class="sol"><summary>Correction</summary><div class="sol-body"><p>\(t\to+\infty\) : \(\dfrac yx\to1\), et \(y-x=\dfrac1{t^2}-\dfrac1t\to0\), négatif.</p><div class="res">Asymptote \(y=x\), courbe en dessous</div>
+    <p>\(t\to0^+\) : les deux tendent vers \(+\infty\), et \(\dfrac yx\sim\dfrac{1/t^2}{1/t}=\dfrac1t\to+\infty\).</p><div class="res">Branche parabolique de direction \(Oy\)</div></div></details>
+
+    <h3 id="m-e">E. Le point double</h3>
+    <ol>
+      <li>Chercher \(t\neq s\) avec \(x(t)=x(s)\) et \(y(t)=y(s)\).</li>
+      <li>Soustraire et factoriser par \((t-s)\), puis simplifier.</li>
+      <li>Poser \(S=t+s\) et \(P=ts\), trouver \(S\) et \(P\).</li>
+      <li>\(t\) et \(s\) sont les racines de \(X^2-SX+P=0\). Il faut \(S^2-4P\gt 0\).</li>
+    </ol>
+
+    <h3 id="m-f">F. Le tracé</h3>
+    <p>Asymptotes, puis points du tableau, puis tangentes (petites flèches), puis la courbe dans le sens de \(t\), puis les symétries.</p>
   </section>
 
   <section class="block" id="videos-bases">
@@ -409,12 +501,6 @@ window.MathJax = {
   </section>
 
   <!-- ===================== TD4 ===================== -->
-  <section class="block" id="video-td">
-    <h2>🎬 Correction du TD en vidéo : TD4 Courbes paramétrées</h2>
-    <div class="video-yt" style="aspect-ratio:16/9"><iframe src="https://www.youtube-nocookie.com/embed/boeTGsTv7Zs?rel=0" title="TD4 Courbes paramétrées" style="width:100%;height:100%;border:0" loading="lazy" allow="fullscreen; picture-in-picture; encrypted-media" allowfullscreen></iframe></div>
-    <p>Les exercices du TD corrigés, en 7 min 27 (vidéo générée avec Gemini Notebook : en cas de doute, la correction écrite fait foi).</p>
-  </section>
-
   <section class="block" id="td">
     <h2>2. Correction TD4 — Courbes paramétrées (exercices 1 → 8)</h2>
     <div class="note">

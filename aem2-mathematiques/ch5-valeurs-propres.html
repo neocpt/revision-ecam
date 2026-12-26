@@ -15,7 +15,7 @@ window.MathJax = {
 </head>
 <body class="theme-am2">
 <div id="site-nav"></div>
-<nav class="subnav"><a href="#video">Vidéo</a><a href="#videos-bases">Bases en vidéo</a><a href="#video-td">Vidéo TD</a><a href="#memo">Fiche mémo</a><a href="#cours">Cours</a><a href="#td">Correction TD5</a><a href="#docs">Documents donnés</a></nav>
+<nav class="subnav"><a href="#methode">Méthodes</a><a href="#videos-bases">Bases en vidéo</a><a href="#memo">Fiche mémo</a><a href="#cours">Cours</a><a href="#td">Correction TD5</a><a href="#docs">Documents donnés</a></nav>
 
 <main class="wrap">
   <span class="chip">Maths AM2 (2ᵉ année) · Chapitre 5</span>
@@ -25,7 +25,7 @@ window.MathJax = {
   <div class="toc-mini">
     <b>Sommaire du chapitre</b>
     <ul style="margin:.4rem 0 0">
-      <li><a href="#video">🎬 Vidéo méthode</a></li>
+      <li><a href="#methode">✏️ Méthodes pas à pas</a></li>
       <li><a href="#memo">📌 Fiche mémo</a></li>
       <li><a href="#cours">1. Résumé de cours détaillé (CM 5)</a></li>
       <li><a href="#td">2. Correction TD 5 — exercices 1 à 6</a></li>
@@ -33,10 +33,64 @@ window.MathJax = {
     </ul>
   </div>
 
-  <section class="block" id="video">
-    <h2>🎬 Vidéo : diagonaliser une matrice</h2>
-    <div class="video-yt" style="aspect-ratio:16/9"><iframe src="https://www.youtube-nocookie.com/embed/14AuEptmzdA?rel=0" title="diagonaliser une matrice" style="width:100%;height:100%;border:0" loading="lazy" allow="fullscreen; picture-in-picture; encrypted-media" allowfullscreen></iframe></div>
-    <p>La méthode à apprendre par cœur, en 3 min 50 (vidéo générée avec Gemini Notebook : en cas de doute, le cours fait foi).</p>
+  <section class="block" id="methode">
+    <h2>Les méthodes à refaire le jour du partiel</h2>
+    <table>
+      <tr><th>L'énoncé demande</th><th>Méthode</th></tr>
+      <tr><td>« Polynôme caractéristique », « valeurs propres »</td><td><a href="#m-a">A</a></td></tr>
+      <tr><td>« Vecteurs propres », « sous-espaces propres »</td><td><a href="#m-b">B</a></td></tr>
+      <tr><td>« \(A\) est-elle diagonalisable ? »</td><td><a href="#m-c">C</a></td></tr>
+      <tr><td>« Diagonaliser \(A\) »</td><td><a href="#m-d">D</a></td></tr>
+      <tr><td>« Calculer \(A^n\) »</td><td><a href="#m-e">E</a></td></tr>
+    </table>
+    <p>Mets pause avant chaque étape et fais-la toi-même.</p>
+      <div class="video-exo" data-video="meth-ma-ch5-test3">
+        <p><strong>🎬 Vidéo méthode</strong> (1 min 47) : Test 2024-2025 : diagonaliser</p>
+        <div class="video-yt" style="aspect-ratio:16/9"><iframe src="https://www.youtube-nocookie.com/embed/ge_K7yHMBds?rel=0&amp;start=481&amp;end=588" title="Test 2024-2025 : diagonaliser" style="width:100%;height:100%;border:0" loading="lazy" allow="fullscreen; picture-in-picture; encrypted-media" allowfullscreen></iframe></div>
+      </div><!-- fin meth-ma-ch5-test3 -->
+
+
+    <h3 id="m-a">A. Les valeurs propres</h3>
+    <ol>
+      <li>Écrire \(\det(A-\lambda I)\) : on retire \(\lambda\) sur la diagonale.</li>
+      <li>Chercher une opération qui crée un zéro <b>et</b> un facteur commun. Essayer la somme des colonnes, ou la différence de deux.</li>
+      <li>Sortir le facteur commun.</li>
+      <li>Une deuxième opération pour un deuxième zéro, puis développer.</li>
+      <li>Garder la forme factorisée : les racines se lisent.</li>
+      <li>Contrôle : la somme des valeurs propres vaut la trace.</li>
+    </ol>
+
+    <h3 id="m-b">B. Les vecteurs propres</h3>
+    <ol>
+      <li>Pour chaque \(\lambda\) : écrire le système \((A-\lambda I)X=0\).</li>
+      <li>Le résoudre. Il reste toujours au moins une lettre libre. Sinon, \(\lambda\) est faux.</li>
+      <li>Répondre \(E_\lambda=\text{Vect}(\ldots)\).</li>
+      <li>Contrôle : \(Au=\lambda u\), en 10 secondes.</li>
+    </ol>
+
+    <h3 id="m-c">C. Diagonalisable ?</h3>
+    <ul>
+      <li>\(n\) valeurs propres différentes : oui, tout de suite.</li>
+      <li>Une valeur double : il faut \(\dim E_\lambda=2\). Une seule direction : non.</li>
+      <li>Matrice symétrique réelle : oui.</li>
+      <li>Une seule valeur propre \(\lambda\) : seulement si \(A=\lambda I\).</li>
+    </ul>
+
+    <h3 id="m-d">D. Écrire P et D</h3>
+    <ol>
+      <li>\(P\) : les vecteurs propres en colonnes.</li>
+      <li>\(D\) : les valeurs propres, <b>dans le même ordre</b>.</li>
+      <li>Phrase : \(A=PDP^{-1}\).</li>
+    </ol>
+    <p class="q">À toi : diagonalise \(A=\begin{pmatrix}3&1&1\\1&3&1\\1&1&3\end{pmatrix}\)</p>
+    <details class="sol"><summary>Indice</summary><div class="sol-body"><p>Remplace la première colonne par la somme des trois : \(5-\lambda\) partout.</p></div></details><details class="sol"><summary>Correction</summary><div class="sol-body">\[ (5-\lambda)\begin{vmatrix}1&1&1\\1&3-\lambda&1\\1&1&3-\lambda\end{vmatrix} \]
+    <p>\(L_2-L_1\) et \(L_3-L_1\) :</p>\[ (5-\lambda)\begin{vmatrix}1&1&1\\0&2-\lambda&0\\0&0&2-\lambda\end{vmatrix}=(5-\lambda)(2-\lambda)^2 \]
+    <p>Contrôle : \(5+2+2=9\), la trace.</p>
+    <p>\(\lambda=5\) : \(x=y=z\), donc \((1,1,1)\). \(\lambda=2\) : une seule équation \(x+y+z=0\), donc deux vecteurs : \((1,-1,0)\) et \((1,0,-1)\).</p>
+    <div class="res">\(D=\begin{pmatrix}5&0&0\\0&2&0\\0&0&2\end{pmatrix}\), \(\quad P=\begin{pmatrix}1&1&1\\1&-1&0\\1&0&-1\end{pmatrix}\)</div></div></details>
+
+    <h3 id="m-e">E. Les puissances</h3>
+    <p>\(A^n=PD^nP^{-1}\). Calculer \(P^{-1}\) en résolvant \(X=PY\), puis \(PD^n\), puis le produit par \(P^{-1}\). Contrôle avec \(n=1\).</p>
   </section>
 
   <section class="block" id="videos-bases">
@@ -104,12 +158,6 @@ window.MathJax = {
         <div class="res">\(P^{-1}AP=D\). Vérification : \(AX_2=(0,-4,-4)=-4X_2\) ; \(AX_3=(0,0,2)=2X_3\) ; \(AX_1=(1,1,0)=X_1\).</div>
       </div>
     </div>
-  </section>
-
-  <section class="block" id="video-td">
-    <h2>🎬 Correction du TD en vidéo : TD5 Valeurs propres</h2>
-    <div class="video-yt" style="aspect-ratio:16/9"><iframe src="https://www.youtube-nocookie.com/embed/oxyXA9_aatk?rel=0" title="TD5 Valeurs propres" style="width:100%;height:100%;border:0" loading="lazy" allow="fullscreen; picture-in-picture; encrypted-media" allowfullscreen></iframe></div>
-    <p>Les exercices du TD corrigés, en 4 min 48 (vidéo générée avec Gemini Notebook : en cas de doute, la correction écrite fait foi).</p>
   </section>
 
   <section class="block" id="td">

@@ -15,7 +15,7 @@ window.MathJax = {
 </head>
 <body class="theme-am2">
 <div id="site-nav"></div>
-<nav class="subnav"><a href="#video">Vidéo</a><a href="#video-td">Vidéo TD</a><a href="#methodes">Fiches méthodes</a><a href="#cours">Cours</a><a href="#exos">Exercices créés</a><a href="#td">Correction TD</a><a href="#docs">Documents donnés</a></nav>
+<nav class="subnav"><a href="#methode">Méthodes</a><a href="#methodes">Fiches méthodes</a><a href="#cours">Cours</a><a href="#exos">Exercices créés</a><a href="#td">Correction TD</a><a href="#docs">Documents donnés</a></nav>
 
 <main class="wrap">
   <span class="chip">Maths AM2 (2ᵉ année) · Chapitre 2</span>
@@ -28,7 +28,7 @@ window.MathJax = {
   <div class="toc-mini">
     <b>Sommaire du chapitre</b>
     <ul style="margin:.4rem 0 0">
-      <li><a href="#video">🎬 Vidéo méthode</a></li>
+      <li><a href="#methode">✏️ Méthodes pas à pas</a></li>
       <li><a href="#methodes">🛠️ Fiches méthodes</a></li>
       <li><a href="#cours">1. Résumé de cours détaillé</a></li>
       <li><a href="#exos">2. Exercices d'entraînement (créés) avec corrections</a></li>
@@ -36,6 +36,106 @@ window.MathJax = {
       <li><a href="#docs">📂 Documents donnés</a></li>
     </ul>
   </div>
+
+  <section class="block" id="methode">
+    <h2>Les méthodes à refaire le jour du partiel</h2>
+    <table>
+      <tr><th>L'énoncé demande</th><th>Méthode</th></tr>
+      <tr><td>« Montrer que c'est un sous-espace », « en donner une base »</td><td><a href="#m-a">A</a></td></tr>
+      <tr><td>« Est-ce une base ? », « coordonnées »</td><td><a href="#m-b">B</a></td></tr>
+      <tr><td>« \(f\) est-elle linéaire ? »</td><td><a href="#m-c">C</a></td></tr>
+      <tr><td>« Déterminer le noyau »</td><td><a href="#m-d">D</a></td></tr>
+      <tr><td>« Déterminer l'image », « le rang »</td><td><a href="#m-e">E</a></td></tr>
+      <tr><td>« Injective, surjective, bijective ? »</td><td><a href="#m-f">F</a></td></tr>
+      <tr><td>« Supplémentaires », « projection », « symétrie »</td><td><a href="#m-g">G</a></td></tr>
+    </table>
+    <div class="video-exo" id="video-methode-a">
+      <p><strong>🎬 Vidéo méthode</strong> (2 min 01) : noyau, image et conclusion sur un exemple complet. Prends une feuille et fais-le en même temps</p>
+      <video controls preload="none" playsinline width="100%" poster="../documents/aem2-mathematiques/ch2-applications-lineaires/cours-m1.jpg"><source src="../documents/aem2-mathematiques/ch2-applications-lineaires/cours-m1.mp4" type="video/mp4"></video>
+    </div>
+
+    <h3 id="m-a">A. Écrire en Vect</h3>
+    <ol>
+      <li>Écrire un élément général : \((x,y,z)\), ou \(a+bX+cX^2\).</li>
+      <li>Utiliser la condition pour exprimer une lettre avec les autres.</li>
+      <li>Remplacer et regrouper par lettre : chaque lettre libre donne un vecteur.</li>
+      <li>Conclure : « c'est un Vect, donc un sous-espace ». Si les vecteurs sont libres : c'est une base.</li>
+    </ol>
+    <p>Exemple : \(x+y+z=0\) donne \((x,y,-x-y)=x(1,0,-1)+y(0,1,-1)\).</p>
+
+    <h3 id="m-b">B. Base et coordonnées</h3>
+    <ol>
+      <li>Autant de vecteurs que la dimension ? Sinon, ce n'est pas une base.</li>
+      <li>Vecteurs en colonnes, déterminant non nul : base. Faire apparaître des zéros, puis développer.</li>
+      <li>Coordonnées de \(w\) : résoudre \(w=a\,u+b\,v+c\,w'\).</li>
+    </ol>
+
+    <h3 id="m-c">C. Linéaire ou pas</h3>
+    <ul>
+      <li>Oui : écrire \(f(\lambda X+Y)=\lambda f(X)+f(Y)\).</li>
+      <li>Non (carré, produit, constante, valeur absolue) : <b>un seul</b> contre-exemple avec des nombres suffit.</li>
+      <li>Test rapide : si \(f(0)\neq0\), c'est non.</li>
+    </ul>
+
+    <h3 id="m-d">D. Le noyau</h3>
+    <ol>
+      <li>Écrire \(f(X)=0\) : un système.</li>
+      <li>Le résoudre en gardant une ou deux lettres libres.</li>
+      <li>Vérifier dans l'équation non utilisée.</li>
+      <li>Répondre en Vect.</li>
+    </ol>
+
+    <h3 id="m-e">E. L'image</h3>
+    <ol>
+      <li>\(\dim\text{Im}f=\dim\text{départ}-\dim\ker f\).</li>
+      <li>L'image est engendrée par les colonnes de la matrice : en garder autant que la dimension trouvée, non proportionnelles.</li>
+      <li>Un plan de \(\mathbb R^3\) ? Équation par produit vectoriel, puis tester la troisième colonne.</li>
+    </ol>
+    <p class="q">À toi : noyau et image de \(f(x,y,z)=(x+y,\ y+z,\ x-z)\)</p>
+    <details class="sol"><summary>Correction</summary><div class="sol-body"><p>\(x=-y\) et \(z=-y\). Troisième équation : \(-y+y=0\), vraie.</p><div class="res">\(\ker f=\text{Vect}(1,-1,1)\)</div>
+    <p>Dimension de l'image : \(3-1=2\). Colonnes : \((1,0,1)\), \((1,1,0)\), \((0,1,-1)\).</p>
+    \[ (1,0,1)\wedge(1,1,0)=(-1,1,1) \]<div class="res">\(\text{Im}f=\text{Vect}\big((1,0,1),(1,1,0)\big)\) : le plan \(-X+Y+Z=0\)</div>
+    <p>Contrôle avec la troisième colonne : \(0+1-1=0\).</p></div></details>
+
+    <h3 id="m-f">F. Injective, surjective, bijective</h3>
+    <table>
+      <tr><th>Mot</th><th>À vérifier</th></tr>
+      <tr><td>injective</td><td>\(\ker f=\{0\}\)</td></tr>
+      <tr><td>surjective</td><td>\(\dim\text{Im}f=\dim\) de l'arrivée</td></tr>
+      <tr><td>bijective</td><td>les deux</td></tr>
+    </table>
+    <p>Départ et arrivée de même dimension : une seule des deux suffit. Dimensions différentes : jamais bijective.</p>
+
+    <h3 id="m-g">G. Supplémentaires et projection</h3>
+    <figure>
+<svg viewBox="0 0 520 270" width="520" role="img" aria-label="Un vecteur décomposé en une partie dans F et une partie dans G" font-family="Segoe UI, Arial, sans-serif">
+<path d="M40.0 220.0 L340.0 220.0 L480.0 150.0 L180.0 150.0 L40.0 220.0" fill="#2563eb" fill-opacity="0.12" stroke="#2563eb" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="440.0" y="200.0" font-size="25" fill="#2563eb" text-anchor="middle">F</text>
+<line x1="180.0" y1="212.0" x2="255.0" y2="17.0" stroke="#c2410c" stroke-width="2" stroke-dasharray="7 6"/>
+<text x="233.0" y="24.0" font-size="25" fill="#c2410c" text-anchor="middle">G</text>
+<line x1="330.0" y1="178.0" x2="380.0" y2="48.0" stroke="#64748b" stroke-width="2" stroke-dasharray="7 6"/>
+<line x1="240.0" y1="56.0" x2="380.0" y2="48.0" stroke="#64748b" stroke-width="2" stroke-dasharray="7 6"/>
+<line x1="190.0" y1="186.0" x2="236.4" y2="65.3" stroke="#c2410c" stroke-width="4"/>
+<polygon points="240.0,56.0 228.4,66.6 241.5,71.6" fill="#c2410c"/>
+<line x1="190.0" y1="186.0" x2="320.0" y2="178.6" stroke="#15803d" stroke-width="4"/>
+<polygon points="330.0,178.0 315.6,171.8 316.4,185.8" fill="#15803d"/>
+<line x1="190.0" y1="186.0" x2="371.9" y2="53.9" stroke="#0f172a" stroke-width="4"/>
+<polygon points="380.0,48.0 364.6,50.6 372.8,61.9" fill="#0f172a"/>
+<text x="402.0" y="52.0" font-size="25" fill="#0f172a" text-anchor="middle">X</text>
+<text x="338.0" y="208.0" font-size="22" fill="#15803d" text-anchor="middle">p(X)</text>
+<text x="210.0" y="70.0" font-size="22" fill="#c2410c" text-anchor="middle">g</text>
+</svg>
+<figcaption>\(X=p(X)+g\), avec \(p(X)\) dans \(F\) et \(g\) dans \(G\)</figcaption>
+</figure>
+    <ol>
+      <li>Supplémentaires : \(\dim F+\dim G=n\) <b>et</b> \(F\cap G=\{0\}\).</li>
+      <li>Écrire \(X=f+g\), avec \(g=t\,\vec u\) si \(G=\text{Vect}(\vec u)\).</li>
+      <li>Dire que \(X-t\,\vec u\) est dans \(F\) : on trouve \(t\).</li>
+      <li>Projection : \(p(X)=X-t\,\vec u\). Symétrie : \(s(X)=2p(X)-X\).</li>
+    </ol>
+    <p class="q">À toi : projeté de \((3,0,0)\) sur le plan \(x+y+z=0\), parallèlement à \(\text{Vect}(1,1,1)\)</p>
+    <details class="sol"><summary>Correction</summary><div class="sol-body"><p>\((3-t,\,-t,\,-t)\) est dans le plan : \(3-3t=0\), donc \(t=1\).</p><div class="res">\(p(3,0,0)=(2,-1,-1)\)</div></div></details>
+  </section>
 
   <section class="memo-sheet" id="methodes">
     <div class="memo-head">🛠️ Fiche méthodes 1/2 — Espaces vectoriels : sous-espaces, familles, bases, dimension</div>
@@ -76,12 +176,6 @@ window.MathJax = {
 
 
   <!-- ============================================================= -->
-  <section class="block" id="video">
-    <h2>🎬 Vidéo : Méthode - Applications linéaires</h2>
-    <div class="video-yt" style="aspect-ratio:16/9"><iframe src="https://www.youtube-nocookie.com/embed/MFrwB7mf06A?rel=0" title="Méthode - Applications linéaires" style="width:100%;height:100%;border:0" loading="lazy" allow="fullscreen; picture-in-picture; encrypted-media" allowfullscreen></iframe></div>
-    <p>La méthode à apprendre par cœur, en 7 min 56 (vidéo générée avec Gemini Notebook : en cas de doute, le cours fait foi).</p>
-  </section>
-
   <section class="block" id="cours">
     <h2>1. Résumé de cours détaillé</h2>
 
@@ -262,12 +356,6 @@ window.MathJax = {
         <div class="res">\(p(x, y) = a(1, 1) = \dfrac{x + y}{2}\,(1, 1) = \left(\dfrac{x + y}{2},\ \dfrac{x + y}{2}\right)\).</div>
       </div>
     </div>
-  </section>
-
-  <section class="block" id="video-td">
-    <h2>🎬 Correction du TD en vidéo : TD2 Applications linéaires</h2>
-    <div class="video-yt" style="aspect-ratio:16/9"><iframe src="https://www.youtube-nocookie.com/embed/BgGXZApxVa0?rel=0" title="TD2 Applications linéaires" style="width:100%;height:100%;border:0" loading="lazy" allow="fullscreen; picture-in-picture; encrypted-media" allowfullscreen></iframe></div>
-    <p>Les exercices du TD corrigés, en 8 min 16 (vidéo générée avec Gemini Notebook : en cas de doute, la correction écrite fait foi).</p>
   </section>
 
   <section class="block" id="td">

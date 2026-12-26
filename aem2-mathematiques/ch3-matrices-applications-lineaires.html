@@ -15,7 +15,7 @@ window.MathJax = {
 </head>
 <body class="theme-am2">
 <div id="site-nav"></div>
-<nav class="subnav"><a href="#video">Vidéo</a><a href="#video-td">Vidéo TD</a><a href="#methodes">Fiches méthodes</a><a href="#cours">Cours</a><a href="#exos">Exercices créés</a><a href="#td">Correction TD3</a><a href="#docs">Documents donnés</a></nav>
+<nav class="subnav"><a href="#methode">Méthodes</a><a href="#methodes">Fiches méthodes</a><a href="#cours">Cours</a><a href="#exos">Exercices créés</a><a href="#td">Correction TD3</a><a href="#docs">Documents donnés</a></nav>
 
 <main class="wrap">
   <span class="chip">Maths AM2 (2ᵉ année) · Chapitre 3</span>
@@ -27,7 +27,7 @@ window.MathJax = {
   <div class="toc-mini">
     <b>Sommaire du chapitre</b>
     <ul style="margin:.4rem 0 0">
-      <li><a href="#video">🎬 Vidéo méthode</a></li>
+      <li><a href="#methode">✏️ Méthodes pas à pas</a></li>
       <li><a href="#methodes">🛠️ Fiches méthodes</a></li>
       <li><a href="#cours">1. Résumé de cours détaillé (rang, applications linéaires, matrices, changement de base)</a></li>
       <li><a href="#exos">2. Exercices d'entraînement (créés) avec corrections</a></li>
@@ -35,6 +35,79 @@ window.MathJax = {
       <li><a href="#docs">📂 Documents donnés</a></li>
     </ul>
   </div>
+
+  <section class="block" id="methode">
+    <h2>Les méthodes à refaire le jour du partiel</h2>
+    <table>
+      <tr><th>L'énoncé demande</th><th>Méthode</th></tr>
+      <tr><td>« Déterminer le rang »</td><td><a href="#m-a">A</a></td></tr>
+      <tr><td>« Donner la matrice de \(f\) »</td><td><a href="#m-b">B</a></td></tr>
+      <tr><td>« Montrer que \((u,v,w)\) est une base », « matrice de passage »</td><td><a href="#m-c">C</a></td></tr>
+      <tr><td>« Matrice de \(f\) dans la nouvelle base »</td><td><a href="#m-d">D</a></td></tr>
+      <tr><td>« Coordonnées dans la nouvelle base »</td><td><a href="#m-e">E</a></td></tr>
+      <tr><td>« Calculer \(A^n\) »</td><td><a href="#m-f">F</a></td></tr>
+      <tr><td>« Reconnaître \(f\) » : projection, symétrie</td><td><a href="#m-g">G</a></td></tr>
+    </table>
+    <div class="video-exo" id="video-methode-a">
+      <p><strong>🎬 Vidéo méthode</strong> (2 min 01) : l'exercice du test 2, de la matrice à la nouvelle base. Prends une feuille et fais-le en même temps</p>
+      <video controls preload="none" playsinline width="100%" poster="../documents/aem2-mathematiques/ch3-matrices-applications-lineaires/cours-m1.jpg"><source src="../documents/aem2-mathematiques/ch3-matrices-applications-lineaires/cours-m1.mp4" type="video/mp4"></video>
+    </div>
+
+    <h3 id="m-a">A. Le rang</h3>
+    <ol>
+      <li>Vecteurs en colonnes (ou en lignes : même rang).</li>
+      <li>Gauss : utiliser la première ligne pour mettre des zéros dessous, puis la deuxième.</li>
+      <li>Compter les lignes non nulles.</li>
+    </ol>
+    <p>Rang = nombre de vecteurs : famille libre. Matrice carrée de rang \(n\) : inversible.</p>
+
+    <h3 id="m-b">B. La matrice d'une application</h3>
+    <ol>
+      <li>Prendre le premier vecteur de la base de départ. Calculer son image.</li>
+      <li>L'écrire dans la base d'arrivée : ses coordonnées forment la <b>première colonne</b>.</li>
+      <li>Recommencer pour les autres.</li>
+    </ol>
+    <p>Bases habituelles : \(e_1,e_2,e_3\) dans \(\mathbb R^3\) ; \(1,X,X^2\) pour les polynômes de degré 2.</p>
+    <p class="q">À toi : matrice de \(f(P)=P+P'\) sur les polynômes de degré au plus 2. Bijective ?</p>
+    <details class="sol"><summary>Correction</summary><div class="sol-body"><p>\(f(1)=1\), \(f(X)=1+X\), \(f(X^2)=2X+X^2\).</p>\[ M=\begin{pmatrix}1&1&0\\0&1&2\\0&0&1\end{pmatrix} \]<div class="res">Triangulaire, \(\det M=1\neq0\) : bijective</div></div></details>
+
+    <h3 id="m-c">C. Nouvelle base et matrice de passage</h3>
+    <ol>
+      <li>\(P\) : les nouveaux vecteurs en colonnes, écrits dans l'ancienne base.</li>
+      <li>\(\det P\) : une opération pour créer des zéros, puis développer selon cette ligne ou cette colonne.</li>
+      <li>\(\det P\neq0\) : base.</li>
+      <li>\(P^{-1}\) : résoudre \(X=PY\) et lire \(Y\) en fonction de \(X\). Contrôler \(PP^{-1}=I\) sur une ligne.</li>
+    </ol>
+
+    <h3 id="m-d">D. La matrice dans la nouvelle base</h3>
+    <ol>
+      <li>Calculer \(f(u)=Au\), \(f(v)=Av\), \(f(w)=Aw\).</li>
+      <li>Écrire chaque résultat avec \(u,v,w\). Souvent on reconnaît un multiple.</li>
+      <li>Ranger les coefficients en colonnes. C'est \(P^{-1}AP\), sans avoir fait le produit.</li>
+    </ol>
+    <p>Contrôle : la trace et le déterminant ne changent pas.</p>
+
+    <h3 id="m-e">E. Les coordonnées</h3>
+    <p>\(X_{ancien}=P\,X_{nouveau}\). Pour trouver le nouveau, résoudre ce système.</p>
+    <p class="q">À toi : coordonnées de \((2,1,3)\) dans la base de la vidéo, \(u=(1,1,1)\), \(v=(0,1,1)\), \(w=(1,1,2)\)</p>
+    <details class="sol"><summary>Correction</summary><div class="sol-body">\[ \begin{cases}a+c=2\\a+b+c=1\\a+b+2c=3\end{cases} \]<p>\(L_3-L_2\) : \(c=2\). Puis \(a=0\) et \(b=-1\).</p><div class="res">\((0,-1,2)\), c'est-à-dire \(-v+2w\)</div></div></details>
+
+    <h3 id="m-f">F. Les puissances</h3>
+    <ol>
+      <li>\(A=PDP^{-1}\), donc \(A^n=PD^nP^{-1}\).</li>
+      <li>\(D\) diagonale : chaque nombre à la puissance \(n\).</li>
+      <li>Produits dans l'ordre : \(PD^n\) d'abord, puis \(\times P^{-1}\).</li>
+      <li>Contrôle : \(n=0\) doit donner \(I\), et \(n=1\) doit redonner \(A\).</li>
+    </ol>
+
+    <h3 id="m-g">G. Reconnaître</h3>
+    <table>
+      <tr><th>On calcule \(A^2\)</th><th>C'est</th><th>Éléments</th></tr>
+      <tr><td>\(A^2=A\)</td><td>une projection</td><td>sur \(\ker(A-I)\), parallèlement à \(\ker A\)</td></tr>
+      <tr><td>\(A^2=I\)</td><td>une symétrie</td><td>par rapport à \(\ker(A-I)\), parallèlement à \(\ker(A+I)\)</td></tr>
+      <tr><td>\(A^2=0\)</td><td>nilpotente</td><td>\(\text{Im}\subset\ker\)</td></tr>
+    </table>
+  </section>
 
   <section class="memo-sheet" id="methodes">
     <div class="memo-head">🛠️ Fiche méthodes 1/2 — Rang, théorème du rang, matrice d'une application linéaire</div>
@@ -76,12 +149,6 @@ window.MathJax = {
 
 
   <!-- ============================================================= -->
-  <section class="block" id="video">
-    <h2>🎬 Vidéo : Méthode - Matrices et applications linéaires</h2>
-    <div class="video-yt" style="aspect-ratio:16/9"><iframe src="https://www.youtube-nocookie.com/embed/1tuHoCqdKr0?rel=0" title="Méthode - Matrices et applications linéaires" style="width:100%;height:100%;border:0" loading="lazy" allow="fullscreen; picture-in-picture; encrypted-media" allowfullscreen></iframe></div>
-    <p>La méthode à apprendre par cœur, en 8 min 46 (vidéo générée avec Gemini Notebook : en cas de doute, le cours fait foi).</p>
-  </section>
-
   <section class="block" id="cours">
     <h2>1. Résumé de cours détaillé</h2>
     <p>Cours de L. Graissot (ECAM AM2, 2026-2027), chapitre 3, pages 29 → 45 du polycopié. Dans tout le chapitre,
@@ -679,12 +746,6 @@ window.MathJax = {
   </section>
 
   <!-- ============================================================= -->
-  <section class="block" id="video-td">
-    <h2>🎬 Correction du TD en vidéo : TD3 Matrices et applications linéaires</h2>
-    <div class="video-yt" style="aspect-ratio:16/9"><iframe src="https://www.youtube-nocookie.com/embed/8_c35NRybsM?rel=0" title="TD3 Matrices et applications linéaires" style="width:100%;height:100%;border:0" loading="lazy" allow="fullscreen; picture-in-picture; encrypted-media" allowfullscreen></iframe></div>
-    <p>Les exercices du TD corrigés, en 9 min 56 (vidéo générée avec Gemini Notebook : en cas de doute, la correction écrite fait foi).</p>
-  </section>
-
   <section class="block" id="td">
     <h2>2. Correction TD3 — Matrices et applications linéaires (exercices 1 → 13)</h2>
     <div class="note">

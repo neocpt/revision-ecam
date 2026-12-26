@@ -15,7 +15,7 @@ window.MathJax = {
 </head>
 <body class="theme-am2">
 <div id="site-nav"></div>
-<nav class="subnav"><a href="#video">Vidéo</a><a href="#videos-bases">Bases en vidéo</a><a href="#video-td">Vidéo TD</a><a href="#methodes">Fiches méthodes</a><a href="#cours">Cours</a><a href="#exos">Exercices créés</a><a href="#td">Correction TD</a><a href="#complements">Compléments</a><a href="#docs">Documents donnés</a></nav>
+<nav class="subnav"><a href="#methode">Méthodes</a><a href="#videos-bases">Bases en vidéo</a><a href="#methodes">Fiches méthodes</a><a href="#cours">Cours</a><a href="#exos">Exercices créés</a><a href="#td">Correction TD</a><a href="#complements">Compléments</a><a href="#docs">Documents donnés</a></nav>
 
 <main class="wrap">
   <span class="chip">Maths AM2 (2ᵉ année) · Chapitre 1</span>
@@ -26,7 +26,7 @@ window.MathJax = {
   <div class="toc-mini">
     <b>Sommaire du chapitre</b>
     <ul style="margin:.4rem 0 0">
-      <li><a href="#video">🎬 Vidéo méthode</a></li>
+      <li><a href="#methode">✏️ Méthodes pas à pas</a></li>
       <li><a href="#methodes">🛠️ Fiches méthodes</a></li>
       <li><a href="#cours">1. Résumé de cours détaillé</a></li>
       <li><a href="#exos">2. Exercices d'entraînement (créés) avec corrections</a></li>
@@ -35,6 +35,92 @@ window.MathJax = {
       <li><a href="#docs">📂 Documents donnés</a></li>
     </ul>
   </div>
+
+  <section class="block" id="methode">
+    <h2>Les méthodes à refaire le jour du partiel</h2>
+    <table>
+      <tr><th>L'énoncé demande</th><th>Méthode</th></tr>
+      <tr><td>« Calculer la limite »</td><td><a href="#m-a">A</a></td></tr>
+      <tr><td>« Donner le DL en 0 »</td><td><a href="#m-b">B</a></td></tr>
+      <tr><td>Le point n'est pas 0</td><td><a href="#m-c">C</a></td></tr>
+      <tr><td>« Prolongement, dérivabilité, tangente, position »</td><td><a href="#m-d">D</a></td></tr>
+      <tr><td>« Asymptote oblique et position »</td><td><a href="#m-e">E</a></td></tr>
+    </table>
+    <p>Mets pause avant chaque étape et fais-la toi-même.</p>
+      <div class="video-exo" data-video="meth-ma-partiel25-1a">
+        <p><strong>🎬 Vidéo méthode</strong> (1 min 42) : Partiel 2025, ex. 1 : limite et asymptote</p>
+        <div class="video-yt" style="aspect-ratio:16/9"><iframe src="https://www.youtube-nocookie.com/embed/0ldS_4568rE?rel=0&amp;start=0&amp;end=102" title="Partiel 2025, ex. 1 : limite et asymptote" style="width:100%;height:100%;border:0" loading="lazy" allow="fullscreen; picture-in-picture; encrypted-media" allowfullscreen></iframe></div>
+      </div><!-- fin meth-ma-partiel25-1a -->
+      <div class="video-exo" data-video="meth-ma-partiel25-1b">
+        <p><strong>🎬 Vidéo méthode</strong> (1 min 42) : Partiel 2025, ex. 1 : étude locale en 0</p>
+        <div class="video-yt" style="aspect-ratio:16/9"><iframe src="https://www.youtube-nocookie.com/embed/0ldS_4568rE?rel=0&amp;start=103&amp;end=205" title="Partiel 2025, ex. 1 : étude locale en 0" style="width:100%;height:100%;border:0" loading="lazy" allow="fullscreen; picture-in-picture; encrypted-media" allowfullscreen></iframe></div>
+      </div><!-- fin meth-ma-partiel25-1b -->
+
+
+    <h3 id="m-a">A. Une limite qui résiste</h3>
+    <ol>
+      <li>Forme indéterminée ? Se ramener en 0 : poser \(u=x-a\) ou \(u=\dfrac1x\).</li>
+      <li>Que des produits et des quotients : équivalents.</li>
+      <li>Une somme ou une différence : DL. On n'additionne <b>jamais</b> des équivalents.</li>
+      <li>Ordre du DL : celui du dénominateur. Tout s'annule ? Monter d'un ordre.</li>
+    </ol>
+    <p class="q">À toi : \(\displaystyle\lim_{x\to0}\frac{e^x-1-x}{x^2}\)</p>
+    <details class="sol"><summary>Correction</summary><div class="sol-body"><p>Dénominateur en \(x^2\) : DL de \(e^x\) à l'ordre 2.</p>\[ \frac{1+x+\frac{x^2}2-1-x+o(x^2)}{x^2}=\frac12+o(1) \]<div class="res">Limite \(\dfrac12\)</div></div></details>
+
+    <h3 id="m-b">B. Construire un DL en 0</h3>
+    <table>
+      <tr><th>Expression</th><th>Méthode</th></tr>
+      <tr><td>somme</td><td>même ordre partout, on additionne</td></tr>
+      <tr><td>produit</td><td>on développe, on jette tout ce qui dépasse l'ordre</td></tr>
+      <tr><td>\(f(g(x))\) avec \(g(x)\to0\)</td><td>poser \(u=g(x)\), calculer \(u,u^2,\ldots\), remplacer</td></tr>
+      <tr><td>quotient</td><td>mettre le dénominateur sous la forme \(a\,(1+u)\), puis \(\frac1{1+u}=1-u+u^2+\ldots\)</td></tr>
+    </table>
+    <p>Dans une composée, vérifie que \(u\to0\). Exemple : \(e^{\cos x}=e\cdot e^{\cos x-1}\), et là \(u=\cos x-1\to0\).</p>
+
+    <h3 id="m-c">C. DL ailleurs qu'en 0</h3>
+    <ol>
+      <li>Poser \(x=a+h\), avec \(h\to0\).</li>
+      <li>Transformer pour retrouver un DL usuel en \(h\). Exemple : \(\ln(2+h)=\ln2+\ln\left(1+\frac h2\right)\).</li>
+      <li>Revenir à \(x\) à la fin : \(h=x-a\), sans développer.</li>
+    </ol>
+
+    <h3 id="m-d">D. L'étude locale</h3>
+    <p>Un DL à l'ordre 2 (ou 3 si le terme d'ordre 2 est nul) : \(f(x)=a_0+a_1x+a_2x^2+o(x^2)\). On lit tout :</p>
+    <table>
+      <tr><th>Terme</th><th>Réponse</th></tr>
+      <tr><td>\(a_0\)</td><td>on prolonge avec \(f(0)=a_0\)</td></tr>
+      <tr><td>\(a_1\)</td><td>dérivable, \(f'(0)=a_1\), tangente \(y=a_0+a_1x\)</td></tr>
+      <tr><td>premier terme suivant</td><td>son signe donne la position : positif, au-dessus</td></tr>
+    </table>
+    <p>Exposant pair : même côté partout. Exposant impair : la courbe traverse sa tangente.</p>
+    <p class="q">À toi : \(f(x)=\dfrac{\ln(1+x)}x\) en 0</p>
+    <details class="sol"><summary>Correction</summary><div class="sol-body"><p>On divise par \(x\) : il faut \(\ln(1+x)\) à l'ordre 3.</p>\[ f(x)=1-\frac x2+\frac{x^2}3+o(x^2) \]
+    <div class="res">\(f(0)=1\), \(f'(0)=-\dfrac12\), tangente \(y=1-\dfrac x2\), courbe au-dessus</div></div></details>
+
+    <h3 id="m-e">E. L'asymptote oblique</h3>
+    <ol>
+      <li>Poser \(u=\dfrac1x\), qui tend vers 0.</li>
+      <li>Écrire \(f(x)=x\times(\ldots)\) et faire un DL en \(u\), à l'ordre 2.</li>
+      <li>On obtient \(f(x)=ax+b+\dfrac cx+o\left(\dfrac1x\right)\) : asymptote \(y=ax+b\).</li>
+      <li>Position : signe de \(\dfrac cx\). Attention, en \(-\infty\) le signe change.</li>
+    </ol>
+    <p class="q">À toi : \(f(x)=\sqrt{x^2+x+1}\) en \(+\infty\)</p>
+    <details class="sol"><summary>Indice</summary><div class="sol-body"><p>\(f(x)=x\sqrt{1+v}\) avec \(v=\dfrac1x+\dfrac1{x^2}\), et \(\sqrt{1+v}=1+\dfrac v2-\dfrac{v^2}8+o(v^2)\).</p></div></details><details class="sol"><summary>Correction</summary><div class="sol-body">\[ f(x)=x\left(1+\frac1{2x}+\frac1{2x^2}-\frac1{8x^2}+o\!\left(\frac1{x^2}\right)\right) \]
+    \[ f(x)=x+\frac12+\frac3{8x}+o\!\left(\frac1x\right) \]<div class="res">Asymptote \(y=x+\dfrac12\), courbe au-dessus</div><figure>
+<svg viewBox="0 0 560 300" width="560" role="img" aria-label="Courbe de racine de x carré plus x plus 1 et son asymptote y = x + 1/2" font-family="Segoe UI, Arial, sans-serif">
+<line x1="30.0" y1="260.0" x2="530.0" y2="260.0" stroke="#64748b" stroke-width="2.5"/>
+<polygon points="540.0,260.0 526.0,253.0 526.0,267.0" fill="#64748b"/>
+<line x1="50.0" y1="280.0" x2="50.0" y2="20.0" stroke="#64748b" stroke-width="2.5"/>
+<polygon points="50.0,10.0 43.0,24.0 57.0,24.0" fill="#64748b"/>
+<line x1="50.0" y1="234.0" x2="512.0" y2="15.6" stroke="#c2410c" stroke-width="3" stroke-dasharray="7 6"/>
+<path d="M50.0 208.0 L55.5 206.7 L61.0 205.2 L66.5 203.7 L72.0 202.1 L77.5 200.4 L83.0 198.7 L88.5 196.9 L94.0 195.1 L99.5 193.2 L105.0 191.2 L110.5 189.2 L116.0 187.2 L121.5 185.1 L127.0 183.0 L132.5 180.9 L138.0 178.8 L143.5 176.6 L149.0 174.4 L154.5 172.2 L160.0 169.9 L165.5 167.7 L171.0 165.4 L176.5 163.1 L182.0 160.8 L187.5 158.5 L193.0 156.1 L198.5 153.8 L204.0 151.4 L209.5 149.0 L215.0 146.7 L220.5 144.3 L226.0 141.9 L231.5 139.5 L237.0 137.1 L242.5 134.6 L248.0 132.2 L253.5 129.8 L259.0 127.3 L264.5 124.9 L270.0 122.4 L275.5 120.0 L281.0 117.5 L286.5 115.0 L292.0 112.6 L297.5 110.1 L303.0 107.6 L308.5 105.1 L314.0 102.6 L319.5 100.1 L325.0 97.6 L330.5 95.1 L336.0 92.6 L341.5 90.1 L347.0 87.6 L352.5 85.1 L358.0 82.6 L363.5 80.1 L369.0 77.6 L374.5 75.0 L380.0 72.5 L385.5 70.0 L391.0 67.5 L396.5 64.9 L402.0 62.4 L407.5 59.9 L413.0 57.3 L418.5 54.8 L424.0 52.3 L429.5 49.7 L435.0 47.2 L440.5 44.6 L446.0 42.1 L451.5 39.6 L457.0 37.0 L462.5 34.5 L468.0 31.9 L473.5 29.4 L479.0 26.8 L484.5 24.3 L490.0 21.7 L495.5 19.2 L501.0 16.6 L506.5 14.0 L512.0 11.5" fill="none" fill-opacity="1" stroke="#2563eb" stroke-width="4" stroke-linejoin="round"/>
+<text x="435.0" y="98.8" font-size="21" fill="#c2410c" text-anchor="start">y = x + 1/2</text>
+<text x="171.0" y="124.8" font-size="21" fill="#2563eb" text-anchor="middle">courbe</text>
+<text x="548.0" y="280.0" font-size="21" fill="#64748b" text-anchor="middle" font-style="italic">x</text>
+</svg>
+<figcaption>La courbe arrive au-dessus de son asymptote</figcaption>
+</figure></div></details>
+  </section>
 
   <section class="memo-sheet" id="methodes">
     <div class="memo-head">🛠️ Fiche méthodes 1/2 — Comparaison de suites et de fonctions (\(o\), \(\sim\))</div>
@@ -78,12 +164,6 @@ window.MathJax = {
   <!-- ============================================================= -->
   <!-- ======================= COURS =============================== -->
   <!-- ============================================================= -->
-  <section class="block" id="video">
-    <h2>🎬 Vidéo : réussir les DL et les équivalents</h2>
-    <div class="video-yt" style="aspect-ratio:16/9"><iframe src="https://www.youtube-nocookie.com/embed/0BLJpc6VeMI?rel=0" title="réussir les DL et les équivalents" style="width:100%;height:100%;border:0" loading="lazy" allow="fullscreen; picture-in-picture; encrypted-media" allowfullscreen></iframe></div>
-    <p>La méthode à apprendre par cœur, en 9 min 18 (vidéo générée avec Gemini Notebook : en cas de doute, le cours fait foi).</p>
-  </section>
-
   <section class="block" id="videos-bases">
     <h2>🎬 Développements limités : l&#x27;idée</h2>
     <p class="lead">L'idée du chapitre en une vidéo animée (1 min 34), à regarder avant le cours.</p>
@@ -335,12 +415,6 @@ window.MathJax = {
   <!-- ============================================================= -->
   <!-- ======================= TD ==================================== -->
   <!-- ============================================================= -->
-  <section class="block" id="video-td">
-    <h2>🎬 Correction du TD en vidéo : TD1 Analyse asymptotique</h2>
-    <div class="video-yt" style="aspect-ratio:16/9"><iframe src="https://www.youtube-nocookie.com/embed/pcRs2xNCYcI?rel=0" title="TD1 Analyse asymptotique" style="width:100%;height:100%;border:0" loading="lazy" allow="fullscreen; picture-in-picture; encrypted-media" allowfullscreen></iframe></div>
-    <p>Les exercices du TD corrigés, en 9 min 03 (vidéo générée avec Gemini Notebook : en cas de doute, la correction écrite fait foi).</p>
-  </section>
-
   <section class="block" id="td">
     <h2>3. Correction du TD n°1 — Analyse asymptotique</h2>
     <p>TD officiel (L. Graissot, ECAM AM2, 2026-2027). Les exercices 1 à 15 sont corrigés intégralement

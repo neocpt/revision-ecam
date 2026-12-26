@@ -15,7 +15,7 @@ window.MathJax = {
 </head>
 <body class="theme-am2">
 <div id="site-nav"></div>
-<nav class="subnav"><a href="#video">Vidéo</a><a href="#video-td">Vidéo TD</a><a href="#memo">Fiche mémo</a><a href="#cours">Cours</a><a href="#ex1">Correction TD6</a><a href="#docs">Documents donnés</a></nav>
+<nav class="subnav"><a href="#methode">Méthodes</a><a href="#memo">Fiche mémo</a><a href="#cours">Cours</a><a href="#ex1">Correction TD6</a><a href="#docs">Documents donnés</a></nav>
 
 <main class="wrap">
   <span class="chip">Maths AM2 (2ᵉ année) · Chapitre 6</span>
@@ -25,7 +25,7 @@ window.MathJax = {
   <div class="toc-mini">
     <b>Sommaire du chapitre</b>
     <ul style="margin:.4rem 0 0">
-      <li><a href="#video">🎬 Vidéo méthode</a></li>
+      <li><a href="#methode">✏️ Méthodes pas à pas</a></li>
       <li><a href="#memo">📌 Fiche mémo</a></li>
       <li><a href="#cours">1. Résumé de cours détaillé (CM 6)</a></li>
       <li><a href="#ex1">Exercice 1 — Diagonaliser \(A\), \(B\), \(C\), \(M\)</a></li>
@@ -38,10 +38,72 @@ window.MathJax = {
     </ul>
   </div>
 
-  <section class="block" id="video">
-    <h2>🎬 Vidéo : réduire un endomorphisme</h2>
-    <div class="video-yt" style="aspect-ratio:16/9"><iframe src="https://www.youtube-nocookie.com/embed/-Xk_YbmM6wc?rel=0" title="réduire un endomorphisme" style="width:100%;height:100%;border:0" loading="lazy" allow="fullscreen; picture-in-picture; encrypted-media" allowfullscreen></iframe></div>
-    <p>La méthode à apprendre par cœur, en 8 min 21 (vidéo générée avec Gemini Notebook : en cas de doute, le cours fait foi).</p>
+  <section class="block" id="methode">
+    <h2>Les méthodes à refaire le jour du partiel</h2>
+    <table>
+      <tr><th>L'énoncé demande</th><th>Méthode</th></tr>
+      <tr><td>« Déterminer les sous-espaces propres de \(f\) »</td><td><a href="#m-a">A</a></td></tr>
+      <tr><td>« \(f\) est-il diagonalisable ? »</td><td><a href="#m-b">B</a></td></tr>
+      <tr><td>« Trouver une base où la matrice est triangulaire »</td><td><a href="#m-c">C</a></td></tr>
+      <tr><td>« \(T=D+N\) », « calculer \(T^n\) »</td><td><a href="#m-d">D</a></td></tr>
+      <tr><td>« Selon la valeur de \(a\) »</td><td><a href="#m-e">E</a></td></tr>
+      <tr><td>Une suite récurrente</td><td><a href="#m-f">F</a></td></tr>
+    </table>
+    <p>Mets pause avant chaque étape et fais-la toi-même.</p>
+      <div class="video-exo" data-video="meth-ma-partiel25-2a">
+        <p><strong>🎬 Vidéo méthode</strong> (2 min 35) : Partiel 2025, ex. 2 (partie 1) : trigonaliser</p>
+        <div class="video-yt" style="aspect-ratio:16/9"><iframe src="https://www.youtube-nocookie.com/embed/0ldS_4568rE?rel=0&amp;start=206&amp;end=361" title="Partiel 2025, ex. 2 (partie 1) : trigonaliser" style="width:100%;height:100%;border:0" loading="lazy" allow="fullscreen; picture-in-picture; encrypted-media" allowfullscreen></iframe></div>
+      </div><!-- fin meth-ma-partiel25-2a -->
+
+
+    <h3 id="m-a">A. De l'endomorphisme à la matrice</h3>
+    <p>Écrire la matrice de \(f\) dans une base simple (images en colonnes), puis tout faire avec la matrice : <a href="ch5-valeurs-propres.html#methode">valeurs propres et vecteurs propres, chapitre 5</a>. À la fin, traduire : la colonne \((a,b,c)\) redevient le vecteur, ou le polynôme \(a+bX+cX^2\).</p>
+
+    <h3 id="m-b">B. Diagonalisable : la décision</h3>
+    <ol>
+      <li>\(\chi\) se factorise-t-il en facteurs du premier degré dans \(\mathbb R\) ? Sinon : non diagonalisable dans \(\mathbb R\).</li>
+      <li>Toutes les racines simples ? Oui, diagonalisable.</li>
+      <li>Une racine multiple : comparer la dimension de \(E_\lambda\) à la multiplicité.</li>
+      <li>Rapide : \(\dim E_\lambda=n-\text{rg}(A-\lambda I)\).</li>
+    </ol>
+
+    <h3 id="m-c">C. Trigonaliser</h3>
+    <ol>
+      <li>Garder tous les vecteurs propres trouvés : \(u\), \(v\).</li>
+      <li>Il manque un vecteur \(w\) : chercher \((A-\lambda I)w=v\), où \(\lambda\) est la valeur double et \(v\) son vecteur propre.</li>
+      <li>Alors \(f(w)=v+\lambda w\).</li>
+      <li>\(P\) : \(u,v,w\) en colonnes. \(T\) : colonne par colonne, avec un 1 au-dessus du dernier \(\lambda\).</li>
+      <li>L'énoncé propose \(w\) ? Vérifier \((A-\lambda I)^2w=0\), puis calculer \(Aw-\lambda w\).</li>
+    </ol>
+    <p class="q">À toi : trigonalise \(A=\begin{pmatrix}3&1\\-1&1\end{pmatrix}\)</p>
+    <details class="sol"><summary>Correction</summary><div class="sol-body">\[ (3-\lambda)(1-\lambda)+1=(\lambda-2)^2 \]<p>\((A-2I)X=0\) donne \(x+y=0\) : \(v=(1,-1)\), une seule direction, pas diagonalisable.</p>
+    <p>\((A-2I)w=v\) : \(x+y=1\). On prend \(w=(1,0)\).</p><div class="res">\(P=\begin{pmatrix}1&1\\-1&0\end{pmatrix}\), \(\quad T=\begin{pmatrix}2&1\\0&2\end{pmatrix}\)</div></div></details>
+
+    <h3 id="m-d">D. Les puissances de T</h3>
+    <ol>
+      <li>\(D\) : la diagonale. \(N\) : le reste.</li>
+      <li>Écrire les deux vérifications : \(DN=ND\) et \(N^2=0\).</li>
+      <li>Binôme : \(T^n=D^n+n\,D^{n-1}N\).</li>
+      <li>Si \(N^2\neq0\) mais \(N^3=0\) : ajouter \(\dfrac{n(n-1)}2D^{n-2}N^2\).</li>
+      <li>\(A^n=PT^nP^{-1}\).</li>
+    </ol>
+    <p class="q">À toi : \(T^n\) pour la matrice du C</p>
+    <details class="sol"><summary>Correction</summary><div class="sol-body"><p>\(D=2I\) commute avec tout, et \(N=\begin{pmatrix}0&1\\0&0\end{pmatrix}\) vérifie \(N^2=0\).</p><div class="res">\(T^n=\begin{pmatrix}2^n&n\,2^{n-1}\\0&2^n\end{pmatrix}\)</div></div></details>
+
+    <h3 id="m-e">E. Avec un paramètre</h3>
+    <ol>
+      <li>Calculer les valeurs propres en fonction de \(a\).</li>
+      <li>Chercher les \(a\) pour lesquels deux valeurs propres sont égales.</li>
+      <li>En dehors de ces \(a\) : racines simples, diagonalisable.</li>
+      <li>Pour chacun de ces \(a\) : remplacer par le nombre et refaire le B.</li>
+    </ol>
+
+    <h3 id="m-f">F. Une suite récurrente</h3>
+    <ol>
+      <li>\(u_{n+2}=au_{n+1}+bu_n\) : poser \(X_n=(u_{n+1},u_n)\), donc \(X_{n+1}=AX_n\) avec \(A=\begin{pmatrix}a&b\\1&0\end{pmatrix}\).</li>
+      <li>\(X_n=A^nX_0\).</li>
+      <li>Diagonaliser, calculer \(A^n\), lire \(u_n\) sur la deuxième ligne. Contrôler avec \(u_0\) et \(u_1\).</li>
+    </ol>
   </section>
 
   <section class="memo-sheet" id="memo">
@@ -93,12 +155,6 @@ window.MathJax = {
         <div class="res">Théorème 2 vérifié : \(A\) est diagonalisable sur \(\mathbb R\), avec \(P=\begin{pmatrix}1&0&0\\1&1&0\\0&1&1\end{pmatrix}\) et \(D=\mathrm{diag}(1,1,2)\).</div>
       </div>
     </div>
-  </section>
-
-  <section class="block" id="video-td">
-    <h2>🎬 Correction du TD en vidéo : TD6 Réduction des endomorphismes</h2>
-    <div class="video-yt" style="aspect-ratio:16/9"><iframe src="https://www.youtube-nocookie.com/embed/AYugyiAhbpc?rel=0" title="TD6 Réduction des endomorphismes" style="width:100%;height:100%;border:0" loading="lazy" allow="fullscreen; picture-in-picture; encrypted-media" allowfullscreen></iframe></div>
-    <p>Les exercices du TD corrigés, en 6 min 03 (vidéo générée avec Gemini Notebook : en cas de doute, la correction écrite fait foi).</p>
   </section>
 
   <section class="block" id="outils">
