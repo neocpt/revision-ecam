@@ -13,20 +13,234 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg
 <body class="theme-am2">
 
 <div id="site-nav"></div>
-<nav class="subnav"><a href="#video">Vidéo</a><a href="#video-td">Vidéo TD</a><a href="ch8-forces-centrales.html">← Ch8</a><a href="#memo">📌 Fiche mémo</a><a href="#cours">Cours</a><a href="#app">Questions du cours</a><a href="#td">TD9</a><a href="#tp">TP9</a><a href="#docs">Documents</a></nav>
+<nav class="subnav"><a href="ch8-forces-centrales.html">← Ch8</a><a href="#memo">📌 Fiche mémo</a><a href="#methode">Méthodes</a><a href="#cours">Cours</a><a href="#app">Questions du cours</a><a href="#td">TD9</a><a href="#tp">TP9</a><a href="#docs">Documents</a></nav>
 
 <main class="wrap">
   <span class="chip">Physique AM2 (2ᵉ année) · Systèmes tournants · Chapitre 9</span>
   <h1 class="title">Ch9 — Solide en rotation autour d'un axe fixe</h1>
   <p class="lead">Un solide en rotation autour d'un axe fixe n'a qu'un seul paramètre, l'angle \(\theta\). Son mouvement s'obtient par le <b>théorème du moment cinétique</b> ou le <b>théorème de l'énergie cinétique</b>, à condition de connaître son <b>moment d'inertie</b> (TP9). D. Courtois, AM2 · Semestre 3.</p>
   <div class="toc-mini"><b>Sommaire du chapitre</b><ul>
-      <li><a href="#video">🎬 Vidéo méthode</a></li>
-    <li><a href="#memo">📌 Fiche mémo</a></li><li><a href="#cours">1. Résumé de cours</a></li><li><a href="#app">2. Questions du cours (Q1 à Q6)</a></li><li><a href="#td">3. Correction du TD9 (Ex 1 à 7)</a></li><li><a href="#tp">4. Correction du TP9 (Q1 à Q9)</a></li><li><a href="#docs">📂 Documents donnés</a></li></ul></div>
+    <li><a href="#memo">📌 Fiche mémo</a></li><li><a href="#methode">✏️ Méthodes pas à pas (moment d'inertie, pendule, énergie)</a></li>
+      <li><a href="#cours">1. Le cours, expliqué avec une règle (4 vidéos)</a></li><li><a href="#app">2. Questions du cours (Q1 à Q6)</a></li><li><a href="#td">3. Correction du TD9 (Ex 1 à 7)</a></li><li><a href="#tp">4. Correction du TP9 (Q1 à Q9)</a></li><li><a href="#docs">📂 Documents donnés</a></li></ul></div>
 
-  <section class="block" id="video">
-    <h2>🎬 Vidéo : Méthode - Solide en rotation</h2>
-    <div class="video-yt" style="aspect-ratio:16/9"><iframe src="https://www.youtube-nocookie.com/embed/QLfv0nxCvsQ?rel=0" title="Méthode - Solide en rotation" style="width:100%;height:100%;border:0" loading="lazy" allow="fullscreen; picture-in-picture; encrypted-media" allowfullscreen></iframe></div>
-    <p>La méthode à apprendre par cœur, en 6 min 49 (vidéo générée avec Gemini Notebook : en cas de doute, le cours fait foi).</p>
+  <section class="block" id="methode">
+    <h2>Les méthodes à refaire le jour du partiel</h2>
+    <table class="tbl">
+      <tr><th>L'énoncé demande</th><th>Méthode</th></tr>
+      <tr><td>« Calculer le moment d'inertie du solide »</td><td><a href="#m-inertie">A</a></td></tr>
+      <tr><td>« Établir l'équation différentielle par le TMC », « période des petites oscillations »</td><td><a href="#m-pendule">B</a></td></tr>
+      <tr><td>« Retrouver l'équation par l'énergie »</td><td><a href="#m-energie">C</a></td></tr>
+      <tr><td>Un fil de torsion ou un ressort</td><td><a href="#m-torsion">D</a></td></tr>
+      <tr><td>« Quelle vitesse à l'arrivée ? », « combien de tours ? »</td><td><a href="#m-tec">E</a></td></tr>
+      <tr><td>Un frottement \(-\lambda\,\dot\theta\)</td><td><a href="#m-frottement">F</a></td></tr>
+    </table>
+
+    <h3 id="m-inertie">A. Calculer un moment d'inertie</h3>
+    <ol style="line-height:2.4">
+      <li>Couper le solide en pièces simples (tige, disque, point).</li>
+      <li>Pour chaque pièce, regarder si l'axe passe par <b>son</b> centre.</li>
+      <li>Oui : formule du tableau. Non : Huygens, \(J_\Delta=J_G+m\,d^2\), avec \(d\) = distance entre l'axe et le centre de la pièce.</li>
+      <li>Additionner.</li>
+    </ol>
+    <table class="tbl">
+      <tr><th>Pièce</th><th>\(J\)</th></tr>
+      <tr><td>point à la distance \(r\)</td><td>\(m\,r^2\)</td></tr>
+      <tr><td>tige, axe au milieu</td><td>\(\dfrac{mL^2}{12}\)</td></tr>
+      <tr><td>tige, axe au bout</td><td>\(\dfrac{mL^2}3\)</td></tr>
+      <tr><td>disque ou cylindre plein, axe au centre</td><td>\(\dfrac{mR^2}2\)</td></tr>
+      <tr><td>cerceau, axe au centre</td><td>\(mR^2\)</td></tr>
+    </table>
+    <p class="q">À toi : une règle de 1 m et 300 g, l'axe est à 20 cm du milieu. Combien vaut \(J_\Delta\) ?</p>
+    <details class="sol"><summary>Correction</summary><div class="sol-body">
+      <p>L'axe ne passe pas par le milieu : Huygens, avec \(d=0{,}20\) m.</p>
+      \[ J_\Delta=\frac{0{,}3\times1^2}{12}+0{,}3\times0{,}2^2=0{,}025+0{,}012 \]
+      <div class="res">\(J_\Delta=0{,}037\) kg·m²</div>
+    </div></details>
+
+    <h3 id="m-pendule">B. Équation du mouvement d'un pendule pesant</h3>
+    <div class="video-exo" id="video-methode-b">
+      <p><strong>🎬 Vidéo méthode</strong> (2 min 21) : le pendule pesant du DS de 2025, étape par étape. Prends une feuille et fais-le en même temps</p>
+      <video controls preload="none" playsinline width="100%" poster="../documents/aem2-physique/ch9-solide-rotation/cours-m1.jpg"><source src="../documents/aem2-physique/ch9-solide-rotation/cours-m1.mp4" type="video/mp4"></video>
+    </div>
+    <p>Exemple du DS2 de 2025 : tige (\(m=0{,}1\) kg, \(L=12\) cm) et disque soudé au bout (\(M=0{,}2\) kg, \(R=6\) cm).</p>
+    <figure>
+<svg viewBox="0 0 470 400" width="470" role="img" aria-label="Pendule pesant écarté d'un angle thêta : le poids au centre de masse G et son bras de levier b sinus thêta" font-family="Segoe UI, Arial, sans-serif">
+<line x1="70.0" y1="48.0" x2="190.0" y2="48.0" stroke="#0f172a" stroke-width="3"/>
+<line x1="130.0" y1="60.0" x2="130.0" y2="360.0" stroke="#94a3b8" stroke-width="2" stroke-dasharray="7 6"/>
+<line x1="130.0" y1="60.0" x2="241.8" y2="225.8" stroke="#2563eb" stroke-width="10"/>
+<circle cx="292.2" cy="300.4" r="92" fill="none" stroke="#2563eb" stroke-width="2.5"/>
+<line x1="258.6" y1="48.0" x2="258.6" y2="340.0" stroke="#dc2626" stroke-width="2" stroke-dasharray="7 6"/>
+<line x1="130.0" y1="60.0" x2="258.6" y2="60.0" stroke="#c2410c" stroke-width="6"/>
+<line x1="258.6" y1="250.7" x2="258.6" y2="310.7" stroke="#dc2626" stroke-width="4"/>
+<polygon points="258.6,320.7 265.6,306.7 251.6,306.7" fill="#dc2626"/>
+<circle cx="258.6" cy="250.7" r="7" fill="#c2410c"/>
+<circle cx="130.0" cy="60.0" r="7" fill="#0f172a"/>
+<path d="M130.0 150.0 L131.3 150.0 L132.7 150.0 L134.0 149.9 L135.3 149.8 L136.7 149.8 L138.0 149.6 L139.3 149.5 L140.7 149.4 L142.0 149.2 L143.3 149.0 L144.6 148.8 L145.9 148.6 L147.2 148.3 L148.6 148.1 L149.9 147.8 L151.2 147.5 L152.5 147.2 L153.7 146.8 L155.0 146.4 L156.3 146.1 L157.6 145.7 L158.9 145.2 L160.1 144.8 L161.4 144.4 L162.6 143.9 L163.9 143.4 L165.1 142.9 L166.3 142.3 L167.5 141.8 L168.7 141.2 L169.9 140.6 L171.1 140.0 L172.3 139.4 L173.5 138.8 L174.7 138.1 L175.8 137.5 L177.0 136.8 L178.1 136.1 L179.2 135.4 L180.3 134.6" fill="none" fill-opacity="1" stroke="#15803d" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="104.0" y="82.0" font-size="22" fill="#0f172a" text-anchor="middle" font-style="italic">O</text>
+<text x="278.6" y="248.7" font-size="22" fill="#c2410c" text-anchor="middle" font-style="italic">G</text>
+<text x="276.6" y="318.7" font-size="22" fill="#dc2626" text-anchor="middle" font-style="italic">P</text>
+<text x="158.0" y="174.0" font-size="22" fill="#15803d" text-anchor="middle" font-style="italic">θ</text>
+<text x="272.6" y="66.0" font-size="22" fill="#c2410c" text-anchor="start">b sin θ</text>
+</svg>
+<figcaption>Étape ③ : la droite du poids, et son bras de levier (orange)</figcaption>
+</figure>
+    <p class="etape">① Placer le centre de masse</p>
+    \[ b=OG=\frac{m\,\dfrac L2+M(L+R)}{m+M}=\frac{0{,}1\times6+0{,}2\times18}{0{,}3}=14\ \text{cm} \]
+    <p class="etape">② Calculer \(J_\Delta\) (méthode A)</p>
+    \[ J_{tige}=\frac{mL^2}3=0{,}48\cdot10^{-3} \]
+    \[ J_{disque}=\frac{MR^2}2+M(L+R)^2=6{,}84\cdot10^{-3} \]
+    \[ J_\Delta=7{,}3\cdot10^{-3}\ \text{kg·m}^2 \]
+    <p class="etape">③ Les moments, avec leur signe</p>
+    <ul>
+      <li>Pivot parfait : moment nul.</li>
+      <li>Poids <b>total</b>, en \(G\) : bras de levier \(b\sin\theta\). Il ramène vers le bas : signe \(-\).</li>
+    </ul>
+    \[ \mathcal M_\Delta(\vec P)=-(m+M)\,g\,b\sin\theta \]
+    <p class="etape">④ Le théorème du moment cinétique</p>
+    \[ J_\Delta\,\ddot\theta=-(m+M)\,g\,b\sin\theta \]
+    <div class="res">\(\ddot\theta+\dfrac{(m+M)\,g\,b}{J_\Delta}\sin\theta=0\)</div>
+    <p class="etape">⑤ Petits angles : \(\sin\theta\approx\theta\)</p>
+    \[ \omega_0=\sqrt{\frac{(m+M)\,g\,b}{J_\Delta}}=7{,}5\ \text{rad/s} \]
+    <div class="res">\(T_0=\dfrac{2\pi}{\omega_0}=0{,}84\) s</div>
+    <p>Pour \(\theta(t)\) avec les conditions de départ, c'est la <a href="ch7-moment-cinetique.html#m-resoudre">méthode C du chapitre 7</a>.</p>
+    <div class="warnbox"><span class="lab">Deux pièges</span>Le poids prend la masse <b>totale</b>. Et \(b\) est la distance de l'axe à \(G\), pas la longueur de la tige.</div>
+    <p class="q">À toi : une règle de 60 cm et 200 g, suspendue par un bout. Trouve sa période.</p>
+    <details class="sol"><summary>Indice</summary><div class="sol-body"><p>\(G\) est au milieu : \(b=30\) cm. L'axe est au bout de la tige.</p></div></details>
+    <details class="sol"><summary>Correction</summary><div class="sol-body">
+      <p>\(J_\Delta=\dfrac{0{,}2\times0{,}6^2}3=0{,}024\) kg·m²</p>
+      <p>\(\omega_0=\sqrt{\dfrac{0{,}2\times9{,}81\times0{,}30}{0{,}024}}=4{,}95\) rad/s</p>
+      <div class="res">\(T_0=1{,}27\) s</div>
+    </div></details>
+
+    <h3 id="m-energie">C. La même équation par l'énergie</h3>
+    <ol style="line-height:2.4">
+      <li>\(E_c=\tfrac12J_\Delta\,\dot\theta^2\), donc \(\dfrac{dE_c}{dt}=J_\Delta\,\dot\theta\,\ddot\theta\).</li>
+      <li>Puissance de chaque action : \(\mathcal P=\mathcal M_\Delta\,\dot\theta\). Pivot parfait : 0.</li>
+      <li>Théorème : \(\dfrac{dE_c}{dt}=\sum\mathcal P\).</li>
+      <li>Diviser par \(\dot\theta\) (« non nul pendant le mouvement »).</li>
+    </ol>
+
+    <h3 id="m-torsion">D. Fil de torsion, ressort</h3>
+    <p><b>Fil de torsion.</b> Le poids et la tension passent par l'axe : moment nul. Il reste le couple du fil, \(-C\theta\).</p>
+    \[ J_\Delta\,\ddot\theta=-C\,\theta \qquad\Longrightarrow\qquad T_0=2\pi\sqrt{\frac{J_\Delta}C} \]
+    <p>Pas besoin de petits angles ici.</p>
+    <p><b>Ressort.</b></p>
+    <ol style="line-height:2">
+      <li>À l'équilibre : somme des moments nulle. On en tire \(\Delta\ell_{eq}\).</li>
+      <li>On écarte de \(\theta\). Le ressort s'allonge de \(\Delta\ell_{eq}+(\text{bras})\times\sin\theta\).</li>
+      <li>On écrit les moments : les termes constants s'annulent grâce à l'équilibre.</li>
+      <li>Petits angles : \(\sin\theta\approx\theta\) et \(\cos\theta\approx1\).</li>
+    </ol>
+    <p>Exemples complets : <a href="#td3">exercice 3 du TD</a> et la balançoire de 2025 sur la <a href="partiel-janvier-2027.html">page du partiel</a>.</p>
+
+    <h3 id="m-tec">E. Trouver une vitesse ou un nombre de tours</h3>
+    <p>Dès que l'énoncé parle de vitesse et d'angle, <b>sans le temps</b>, prends l'énergie cinétique entre le départ et l'arrivée.</p>
+    <ol style="line-height:2.4">
+      <li>Écrire chaque moment en fonction de \(\theta\).</li>
+      <li>Travail : \(W=\displaystyle\int_{\theta_i}^{\theta_f}\mathcal M_\Delta\,d\theta\). Si le moment est constant : \(W=\mathcal M_\Delta\times\) angle, avec 1 tour \(=2\pi\).</li>
+      <li>\(\tfrac12J_\Delta\,\omega_f^2-\tfrac12J_\Delta\,\omega_i^2=\sum W\).</li>
+      <li>Vitesse d'un point : \(v=r\,\omega\).</li>
+    </ol>
+    <p class="q">À toi (DS2 de 2025) : le râteau</p>
+    <figure>
+<svg viewBox="0 0 560 330" width="560" role="img" aria-label="Râteau levé d'un angle thêta : pied au bout des dents, poids au milieu du manche" font-family="Segoe UI, Arial, sans-serif">
+<line x1="20.0" y1="270.0" x2="540.0" y2="270.0" stroke="#94a3b8" stroke-width="2.5"/>
+<line x1="150.0" y1="270.0" x2="477.7" y2="40.6" stroke="#2563eb" stroke-width="8"/>
+<line x1="150.0" y1="270.0" x2="86.9" y2="179.9" stroke="#2563eb" stroke-width="6"/>
+<line x1="86.9" y1="89.9" x2="86.9" y2="165.9" stroke="#15803d" stroke-width="4"/>
+<polygon points="86.9,175.9 93.9,161.9 79.9,161.9" fill="#15803d"/>
+<line x1="313.8" y1="155.3" x2="313.8" y2="235.3" stroke="#dc2626" stroke-width="4"/>
+<polygon points="313.8,245.3 320.8,231.3 306.8,231.3" fill="#dc2626"/>
+<circle cx="313.8" cy="155.3" r="6" fill="#0f172a"/>
+<circle cx="150.0" cy="270.0" r="7" fill="#0f172a"/>
+<path d="M270.0 270.0 L270.0 268.2 L269.9 266.3 L269.9 264.5 L269.8 262.7 L269.7 260.8 L269.5 259.0 L269.3 257.2 L269.1 255.4 L268.9 253.6 L268.6 251.7 L268.3 249.9 L268.0 248.1 L267.6 246.3 L267.3 244.5 L266.9 242.8 L266.4 241.0 L266.0 239.2 L265.5 237.4 L265.0 235.7 L264.4 233.9 L263.9 232.2 L263.3 230.4 L262.7 228.7 L262.0 227.0 L261.4 225.3 L260.7 223.6 L259.9 221.9 L259.2 220.2 L258.4 218.6 L257.6 216.9 L256.8 215.3 L256.0 213.7 L255.1 212.1 L254.2 210.5 L253.3 208.9 L252.3 207.3 L251.3 205.7 L250.4 204.2 L249.3 202.7 L248.3 201.2" fill="none" fill-opacity="1" stroke="#c2410c" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="150.0" y="304.0" font-size="22" fill="#0f172a" text-anchor="middle" font-style="italic">O</text>
+<text x="68.9" y="119.9" font-size="22" fill="#15803d" text-anchor="end" font-style="italic">F</text>
+<text x="329.8" y="225.3" font-size="22" fill="#dc2626" text-anchor="start" font-style="italic">P</text>
+<text x="292.0" y="240.0" font-size="22" fill="#c2410c" text-anchor="middle" font-style="italic">θ</text>
+<text x="88.9" y="230.0" font-size="22" fill="#0f172a" text-anchor="end" font-style="italic">d</text>
+<text x="390.3" y="66.7" font-size="22" fill="#0f172a" text-anchor="middle" font-style="italic">L</text>
+</svg>
+<figcaption>Le râteau à l'angle \(\theta\) : \(\vec F\) le lève, le poids le retient</figcaption>
+</figure>
+    <p>Un pied appuie verticalement sur le bout des dents (\(F=300\) N, \(d=10\) cm). Le manche (\(L=1{,}5\) m, \(m=2\) kg) part de l'horizontale, à l'arrêt. Quelle est la vitesse du bout du manche à la verticale ? (\(g=10\) m/s²)</p>
+    <details class="sol"><summary>Indice</summary><div class="sol-body"><p>Bras de levier de \(\vec F\) : \(d\sin\theta\). Bras de levier du poids : \(\dfrac L2\cos\theta\).</p></div></details>
+    <details class="sol"><summary>Correction</summary><div class="sol-body">
+      <p>① Moments : \(+F\,d\sin\theta\) et \(-mg\,\dfrac L2\cos\theta\).</p>
+      <p>② Travaux de 0 à \(\dfrac\pi2\) :</p>
+      \[ W(\vec F)=F\,d=30\ \text J \qquad W(\vec P)=-mg\,\frac L2=-15\ \text J \]
+      <p>③ \(J_\Delta=\dfrac{mL^2}3=1{,}5\) kg·m², donc :</p>
+      \[ \tfrac12\times1{,}5\times\omega_f^2=15 \qquad\Longrightarrow\qquad \omega_f=4{,}5\ \text{rad/s} \]
+      <div class="res">\(v=L\,\omega_f=6{,}7\) m/s</div>
+    </div></details>
+
+    <h3 id="m-frottement">F. Avec un frottement \(-\lambda\,\dot\theta\)</h3>
+    <p>Un volant lancé à \(\omega_0\), seul le frottement agit :</p>
+    <ol style="line-height:2.4">
+      <li>TMC : \(J_\Delta\,\dot\omega=-\lambda\,\omega\).</li>
+      <li>Premier ordre : \(\dot\omega+\dfrac1\tau\,\omega=0\) avec \(\tau=\dfrac{J_\Delta}\lambda\).</li>
+      <li>Solution : \(\omega(t)=\omega_0\,e^{-t/\tau}\).</li>
+    </ol>
+    <p>S'il y a en plus un couple constant, on ajoute la solution constante : voir la <a href="#td4">toupie du TD</a>.</p>
+  </section>
+
+  <section class="block" id="cours">
+    <h2>1. Le cours, expliqué avec une règle</h2>
+    <details class="sol"><summary>Où est chaque question du polycopié ?</summary><div class="sol-body"><table class="tbl">
+<tr><th>Polycopié</th><th>Ici</th><th>Vidéo</th></tr>
+<tr><td>Solides, Q1</td><td>1.1</td><td>1</td></tr>
+<tr><td>Translation, rotation, Q3</td><td>1.1</td><td>1</td></tr>
+<tr><td>Vitesse et accélération, Q2</td><td>1.2</td><td>2</td></tr>
+<tr><td>Moment d'inertie, Huygens</td><td>1.3 et méthode A</td><td>3</td></tr>
+<tr><td>Couples, frottement, torsion</td><td>1.4</td><td>4</td></tr>
+<tr><td>Pendule pesant, Q4 et Q5</td><td>méthodes B et C</td><td>méthode</td></tr>
+<tr><td>Pendule de torsion, Q6</td><td>méthode D</td><td>4</td></tr>
+<tr><td>Analogies</td><td>1.5</td><td></td></tr>
+</table></div></details>
+    <h3>1.1 Solide, translation, rotation</h3>
+    <div class="video-exo" id="video-cours-1">
+      <p><strong>🎬 Vidéo 1 sur 4</strong> (1 min 29) : solide, translation, rotation</p>
+      <video controls preload="none" playsinline width="100%" poster="../documents/aem2-physique/ch9-solide-rotation/cours-b1.jpg"><source src="../documents/aem2-physique/ch9-solide-rotation/cours-b1.mp4" type="video/mp4"></video>
+    </div>
+    <div class="rappel"><span class="lab">À noter après la vidéo 1</span><ul><li>solide : les distances entre ses points ne changent pas</li><li>translation : le solide garde la même direction, même si son trajet est un cercle</li><li>rotation : chaque point fait un cercle centré sur l'axe</li></ul></div>
+    <ul>
+      <li><b>Translation</b> : tous les points ont la même vitesse. On applique le PFD à \(G\).</li>
+      <li><b>Rotation autour d'un axe fixe</b> : un seul paramètre, l'angle \(\theta(t)\). On applique le TMC.</li>
+    </ul>
+    <h3>1.2 La vitesse des points du solide</h3>
+    <div class="video-exo" id="video-cours-2">
+      <p><strong>🎬 Vidéo 2 sur 4</strong> (1 min 15) : la vitesse d'un point</p>
+      <video controls preload="none" playsinline width="100%" poster="../documents/aem2-physique/ch9-solide-rotation/cours-b2.jpg"><source src="../documents/aem2-physique/ch9-solide-rotation/cours-b2.mp4" type="video/mp4"></video>
+    </div>
+    <div class="rappel"><span class="lab">À noter après la vidéo 2</span><ul><li>\(\omega=\dot\theta\) est la même pour tous les points</li><li>\(v=r\,\omega\) : plus loin de l'axe, plus vite</li><li>\(\vec a=-r\,\dot\theta^2\,\vec e_r+r\,\ddot\theta\,\vec e_\theta\)</li></ul></div>
+    <h3>1.3 Moment d'inertie et Huygens</h3>
+    <div class="video-exo" id="video-cours-3">
+      <p><strong>🎬 Vidéo 3 sur 4</strong> (1 min 25) : le moment d'inertie</p>
+      <video controls preload="none" playsinline width="100%" poster="../documents/aem2-physique/ch9-solide-rotation/cours-b3.jpg"><source src="../documents/aem2-physique/ch9-solide-rotation/cours-b3.mp4" type="video/mp4"></video>
+    </div>
+    <div class="rappel"><span class="lab">À noter après la vidéo 3</span><ul><li>\(J_\Delta\) dit si le solide est difficile à faire tourner</li><li>\(J_{\Delta'}=J_{\Delta_G}+m\,d^2\), et le premier axe passe par \(G\)</li><li>la même règle : \(J\) quatre fois plus grand au bout qu'au milieu</li></ul></div>
+    <p>Pour un solide continu, \(J_\Delta=\displaystyle\int r^2\,dm\). Les calculs d'intégrales sont dans la <a href="#tp8">question 8 du TP9</a>.</p>
+    <h3>1.4 Couples et liaison pivot</h3>
+    <div class="video-exo" id="video-cours-4">
+      <p><strong>🎬 Vidéo 4 sur 4</strong> (1 min 18) : les couples</p>
+      <video controls preload="none" playsinline width="100%" poster="../documents/aem2-physique/ch9-solide-rotation/cours-b4.jpg"><source src="../documents/aem2-physique/ch9-solide-rotation/cours-b4.mp4" type="video/mp4"></video>
+    </div>
+    <div class="rappel"><span class="lab">À noter après la vidéo 4</span><ul><li>couple : somme des forces nulle, mais \(\mathcal M_\Delta=F\,d\)</li><li>frottement : \(-\lambda\,\dot\theta\) ; fil de torsion : \(-C\,\theta\)</li><li>pivot parfait : moment nul</li></ul></div>
+    <h3>1.5 Les lois : la même chose qu'en translation</h3>
+    <div class="overflow"><table class="tbl">
+      <tr><th></th><th>Translation</th><th>Rotation</th></tr>
+      <tr><td>Position, vitesse</td><td>\(z,\ \dot z\)</td><td>\(\theta,\ \dot\theta\)</td></tr>
+      <tr><td>Inertie</td><td>\(m\) (kg)</td><td>\(J_\Delta\) (kg·m²)</td></tr>
+      <tr><td>Quantité de mouvement, moment cinétique</td><td>\(p_z=m\,\dot z\)</td><td>\(L_\Delta=J_\Delta\,\dot\theta\)</td></tr>
+      <tr><td>Loi</td><td>\(m\,\ddot z=\sum F_z\)</td><td>\(J_\Delta\,\ddot\theta=\sum\mathcal M_\Delta\)</td></tr>
+      <tr><td>Énergie cinétique</td><td>\(\tfrac12m\,\dot z^2\)</td><td>\(\tfrac12J_\Delta\,\dot\theta^2\)</td></tr>
+      <tr><td>Puissance</td><td>\(F_z\,\dot z\)</td><td>\(\mathcal M_\Delta\,\dot\theta\)</td></tr>
+      <tr><td>Travail</td><td>\(\displaystyle\int F_z\,dz\)</td><td>\(\displaystyle\int\mathcal M_\Delta\,d\theta\)</td></tr>
+    </table></div>
+    <h3>1.6 Pendule pesant et pendule de torsion</h3>
+    <p>Ce sont les méthodes <a href="#m-pendule">B</a>, <a href="#m-energie">C</a> et <a href="#m-torsion">D</a>. Énergies conservées, si le pivot est parfait :</p>
+    \[ \text{pesant : }\ E_m=\tfrac12J_\Delta\,\dot\theta^2+mg\,b\,(1-\cos\theta) \]
+    \[ \text{torsion : }\ E_m=\tfrac12J_\Delta\,\dot\theta^2+\tfrac12C\,\theta^2 \]
   </section>
 
   <section class="memo-sheet" id="memo">
@@ -47,32 +261,6 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg
       <div class="memo-item method"><b>TMC ou TEC ?</b>équation du mouvement : TMC ; relation vitesse et angle ou nombre de tours : TEC intégral</div>
       <div class="memo-item method"><b>Intégrale</b>coordonnées adaptées, élément \(dm\), distance à l'axe, bornes, puis faire apparaître \(m\)</div>
     </div>
-  </section>
-
-  <section class="block" id="cours">
-    <h2>1. Résumé de cours</h2>
-    <h3>1.1 Solide et mouvements</h3>
-    <p>Un <b>solide indéformable</b> est un ensemble de points dont les distances mutuelles restent constantes.</p>
-    <ul><li><b>Translation</b> : le vecteur \(\overrightarrow{M_1M_2}\) reste constant. On l'étudie avec le PFD appliqué à G.</li>
-    <li><b>Rotation autour d'un axe fixe</b> : les points de l'axe sont immobiles, les autres décrivent des cercles. Tous ont la même vitesse angulaire \(\omega=\dot\theta\), mais pas la même vitesse \(v=r|\omega|\).</li>
-    <li>Mouvement général : composition des deux, \(\vec v_M=\vec v_G+\overrightarrow{MG}\wedge\vec\omega\).</li></ul>
-    <h3>1.2 Actions sur un solide en rotation</h3>
-    <ul><li><b>Pivot parfait</b> (sans frottement) : moment nul sur l'axe, puissance nulle.</li>
-    <li><b>Pivot avec frottement</b> : couple résistant, par exemple \(-\lambda\dot\theta\).</li>
-    <li><b>Couple de forces</b> : somme nulle, droites d'action distantes de \(d\), moment \(Fd\) (axe perpendiculaire au plan du couple), quelle que soit la position de l'axe.</li>
-    <li><b>Torsion d'un fil</b> : \(-C\theta\).</li></ul>
-    <h3>1.3 Moment d'inertie et Huygens</h3>
-    <div class="rappel"><span class="lab">Théorème de Huygens</span>\[J_{\Delta'}=J_{\Delta G}+md^2\]</div>
-    <p>\(\Delta G\) passe par G, \(\Delta'\) lui est parallèle à la distance \(d\). Les valeurs usuelles sont dans le tableau du TP9 (question 8 plus bas).</p>
-    <h3>1.4 Analogie translation / rotation</h3>
-    <div class="overflow"><table><tr><th></th><th>Translation (axe z)</th><th>Rotation (axe Δ)</th></tr>
-    <tr><td>Position, vitesse</td><td>\(z,\ \dot z\)</td><td>\(\theta,\ \dot\theta\)</td></tr>
-    <tr><td>Inertie</td><td>\(m\) (kg)</td><td>\(J_\Delta\) (kg·m²)</td></tr>
-    <tr><td>Quantité conjuguée</td><td>\(p_z=m\dot z\)</td><td>\(L_\Delta=J_\Delta\dot\theta\)</td></tr>
-    <tr><td>Loi</td><td>\(m\ddot z=\sum F_z\)</td><td>\(J_\Delta\ddot\theta=\sum\mathcal M_\Delta\)</td></tr>
-    <tr><td>\(E_c\)</td><td>\(\frac12m\dot z^2\)</td><td>\(\frac12J_\Delta\dot\theta^2\)</td></tr>
-    <tr><td>Puissance</td><td>\(F_z\dot z\)</td><td>\(\mathcal M_\Delta\dot\theta\)</td></tr>
-    <tr><td>TEC intégral</td><td>\(\Delta E_c=\int F_z\,dz\)</td><td>\(\Delta E_c=\int\mathcal M_\Delta\,d\theta\)</td></tr></table></div>
   </section>
 
   <section class="block" id="app">
@@ -139,12 +327,6 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg
 
 </div></div>
 
-  </section>
-
-  <section class="block" id="video-td">
-    <h2>🎬 Correction du TD en vidéo : TD9 Solide en rotation</h2>
-    <div class="video-yt" style="aspect-ratio:16/9"><iframe src="https://www.youtube-nocookie.com/embed/4Yviry2ABhs?rel=0" title="TD9 Solide en rotation" style="width:100%;height:100%;border:0" loading="lazy" allow="fullscreen; picture-in-picture; encrypted-media" allowfullscreen></iframe></div>
-    <p>Les exercices du TD corrigés, en 6 min 56 (vidéo générée avec Gemini Notebook : en cas de doute, la correction écrite fait foi).</p>
   </section>
 
   <section class="block" id="td">
