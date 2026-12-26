@@ -13,17 +13,105 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']],tags
 <body class="theme-am2">
 
 <div id="site-nav"></div>
-<nav class="subnav"><a href="#video">Vidéo</a><a href="#videos-bases">Bases en vidéo</a><a href="#cours">Cours</a><a href="#td">Correction TD</a><a href="#docs">Documents donnés</a></nav>
+<nav class="subnav"><a href="#methodes">Méthodes</a><a href="#videos-bases">Bases en vidéo</a><a href="#cours">Cours</a><a href="#td">Correction TD</a><a href="#docs">Documents donnés</a></nav>
 
 <main class="wrap">
   <span class="chip">SI AM2 (2ᵉ année) · Chapitre C03 — Dynamique du solide</span>
   <h1 class="title">Chapitre C03 — Dynamique du solide</h1>
   <h2 id="cours" class="part">Partie 1 — Cours</h2>
   <!-- ======================= MEMO ==================================== -->
-  <section class="block" id="video">
-    <h2>🎬 Vidéo : Dynamique du solide</h2>
-    <div class="video-yt" style="aspect-ratio:16/9"><iframe src="https://www.youtube-nocookie.com/embed/LXnhmL5Aa6U?rel=0" title="Dynamique du solide" style="width:100%;height:100%;border:0" loading="lazy" allow="fullscreen; picture-in-picture; encrypted-media" allowfullscreen></iframe></div>
-    <p>La méthode à apprendre par cœur, en 7 min 28 (vidéo générée avec Gemini Notebook : en cas de doute, le cours fait foi).</p>
+  <section class="block" id="methodes">
+    <h2>Les méthodes à refaire le jour du partiel</h2>
+    <table>
+      <tr><th>L'énoncé demande</th><th>Méthode</th></tr>
+      <tr><td>« Calculer l'accélération de \(G\) »</td><td><a href="#m-a">A</a></td></tr>
+      <tr><td>« Moment d'inertie », « matrice d'inertie »</td><td><a href="#m-b">B</a></td></tr>
+      <tr><td>« Isoler », « bilan des actions »</td><td><a href="#m-c">C</a></td></tr>
+      <tr><td>« Déterminer l'effort », « le couple »</td><td><a href="#m-d">D</a></td></tr>
+      <tr><td>« Moment dynamique »</td><td><a href="#m-e">E</a></td></tr>
+      <tr><td>« Équation du mouvement »</td><td><a href="#m-f">F</a></td></tr>
+      <tr><td>« Équilibrer »</td><td><a href="#m-g">G</a></td></tr>
+    </table>
+    <div class="video-exo" id="video-methode-a">
+      <p><strong>🎬 Vidéo méthode</strong> (1 min 55) : l'effort dans la barrière de parking du partiel 2025. Prends une feuille et fais-le en même temps</p>
+      <video controls preload="none" playsinline width="100%" poster="../documents/aem2-si/ch3-dynamique-solide/cours-m1.jpg"><source src="../documents/aem2-si/ch3-dynamique-solide/cours-m1.mp4" type="video/mp4"></video>
+    </div>
+
+    <h3 id="m-a">A. Vitesse et accélération de \(G\)</h3>
+    <ol>
+      <li>Écrire \(\overrightarrow{OG}\) dans la base la plus simple, avec \(O\) fixe.</li>
+      <li>Dériver une fois. Chaque vecteur qui tourne se dérive : \(\dot{\vec x}_1=\dot\theta\,\vec y_1\) et \(\dot{\vec y}_1=-\dot\theta\,\vec x_1\).</li>
+      <li>Dériver une deuxième fois : c'est un produit, donc plusieurs termes.</li>
+    </ol>
+    <p>Cercle de rayon \(r\) : \(\vec\Gamma_G=r\ddot\theta\,\vec y_1-r\dot\theta^2\,\vec x_1\). Solide en translation : prendre le point le plus facile.</p>
+
+    <h3 id="m-b">B. Moment d'inertie</h3>
+    <ol>
+      <li>Repérer les symétries : elles annulent les produits d'inertie.</li>
+      <li>Prendre le moment au centre \(G\) : barre \(\dfrac{mL^2}{12}\), cylindre plein \(\dfrac{mR^2}2\).</li>
+      <li>Changer d'axe avec Huygens : \(I_{\Delta}=I_{G}+m\,d^2\). Toujours en partant de \(G\).</li>
+      <li>Solide troué : inertie du plein moins inertie du trou, au même point.</li>
+    </ol>
+
+    <h3 id="m-c">C. Isoler</h3>
+    <ol>
+      <li>Dessiner le solide seul.</li>
+      <li>Poids en \(G\), puis une action par contact : liaisons, moteur, ressort, frottement.</li>
+      <li>Pour chaque liaison parfaite : ce qui est libre donne un zéro dans le torseur.</li>
+      <li>L'énoncé donne l'action de 2 sur 3 et tu veux celle de 3 sur 2 : change le signe.</li>
+    </ol>
+
+    <h3 id="m-d">D. Choisir la bonne équation</h3>
+    <table>
+      <tr><th>On cherche</th><th>On écrit</th></tr>
+      <tr><td>un couple moteur, \(\ddot\theta\)</td><td>moment dynamique sur l'axe de la pivot</td></tr>
+      <tr><td>un effort dans une liaison</td><td>résultante dynamique, suivant cet effort</td></tr>
+      <tr><td>un effort, avec des inconnues ailleurs</td><td>moment au point où passent les autres inconnues</td></tr>
+      <tr><td>un moment dans une liaison</td><td>moment dynamique, sur un axe autre que l'axe libre</td></tr>
+    </table>
+    <p>Écris la phrase avant le calcul : « J'isole … et j'applique le théorème … en …, suivant … ». Elle rapporte des points.</p>
+
+    <h3 id="m-e">E. Le moment dynamique</h3>
+    <table>
+      <tr><th>Mouvement</th><th>Formule</th></tr>
+      <tr><td>translation</td><td>\(\vec\delta_B=\overrightarrow{BG}\wedge m\vec\Gamma_G\)</td></tr>
+      <tr><td>rotation autour d'un axe fixe \((O,\vec z)\)</td><td>\(\delta_{O,z}=J_{Oz}\,\ddot\theta\)</td></tr>
+      <tr><td>cas général, point \(G\) ou point fixe</td><td>\(\vec\delta=\dfrac{d\vec\sigma}{dt}\), avec \(\vec\sigma=[I]\,\vec\Omega\)</td></tr>
+      <tr><td>autre point \(B\)</td><td>\(\vec\delta_B=\vec\delta_G+\overrightarrow{BG}\wedge m\vec\Gamma_G\)</td></tr>
+    </table>
+
+    <h3 id="m-f">F. Équation du mouvement, puis effort</h3>
+    <p class="q">À toi : trouve \(\ddot\theta\), puis l'action du bâti le long de la barre</p>
+    <figure>
+<svg viewBox="0 0 420 270" width="420" role="img" aria-label="Barre homogène en pivot en O, inclinée d'un angle thêta par rapport à la verticale" font-family="Segoe UI, Arial, sans-serif">
+<line x1="150.0" y1="35.0" x2="150.0" y2="240.0" stroke="#64748b" stroke-width="2" stroke-dasharray="7 6"/>
+<line x1="150.0" y1="35.0" x2="270.5" y2="207.0" stroke="#2563eb" stroke-width="9"/>
+<circle cx="150.0" cy="35.0" r="8" fill="#0f172a"/>
+<text x="126.0" y="34.0" font-size="22" fill="#0f172a" text-anchor="middle">O</text>
+<circle cx="210.2" cy="121.0" r="6" fill="#0f172a"/>
+<text x="234.2" y="117.0" font-size="22" fill="#0f172a" text-anchor="middle">G</text>
+<line x1="210.2" y1="121.0" x2="210.2" y2="191.0" stroke="#7c3aed" stroke-width="4"/>
+<polygon points="210.2,201.0 217.2,187.0 203.2,187.0" fill="#7c3aed"/>
+<text x="236.2" y="197.0" font-size="22" fill="#7c3aed" text-anchor="middle">mg</text>
+<path d="M150.0 115.0 L151.2 115.0 L152.4 115.0 L153.7 114.9 L154.9 114.9 L156.1 114.8 L157.3 114.7 L158.5 114.5 L159.7 114.4 L161.0 114.2 L162.2 114.1 L163.4 113.9 L164.6 113.7 L165.8 113.4 L167.0 113.2 L168.2 112.9 L169.4 112.6 L170.5 112.3 L171.7 112.0 L172.9 111.7 L174.1 111.3 L175.2 110.9 L176.4 110.5 L177.5 110.1 L178.7 109.7 L179.8 109.2 L180.9 108.8 L182.1 108.3 L183.2 107.8 L184.3 107.3 L185.4 106.7 L186.5 106.2 L187.6 105.6 L188.6 105.1 L189.7 104.5 L190.8 103.8 L191.8 103.2 L192.8 102.6 L193.9 101.9 L194.9 101.2 L195.9 100.5" fill="none" fill-opacity="1" stroke="#c2410c" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="178.0" y="144.0" font-size="22" fill="#c2410c" text-anchor="middle" font-style="italic">θ</text>
+<text x="292.5" y="211.0" font-size="22" fill="#0f172a" text-anchor="middle">A</text>
+</svg>
+<figcaption>Barre homogène, longueur \(L\), masse \(m\), pivot parfaite en \(O\)</figcaption>
+</figure>
+    <details class="sol"><summary>Indice</summary><div class="sol-body"><p>Moment sur l'axe de la pivot : \(J_O=\dfrac{mL^2}{12}+m\left(\dfrac L2\right)^2=\dfrac{mL^2}3\).</p></div></details><details class="sol"><summary>Correction</summary><div class="sol-body"><p>J'isole la barre, moment dynamique en \(O\) suivant l'axe de la pivot : elle ne donne aucun moment.</p>
+    \[ \frac{mL^2}3\,\ddot\theta=-mg\,\frac L2\sin\theta \]
+    <div class="res">\(\ddot\theta=-\dfrac{3g}{2L}\sin\theta\)</div>
+    <p>Pour l'effort \(N\) le long de la barre, dirigé de \(G\) vers \(O\) : résultante dynamique suivant cette direction. \(G\) tourne sur un cercle de rayon \(\dfrac L2\) :</p>
+    \[ N-mg\cos\theta=m\,\frac L2\,\dot\theta^2 \]
+    <div class="res">\(N=mg\cos\theta+m\dfrac L2\dot\theta^2\)</div></div></details>
+
+    <h3 id="m-g">G. Équilibrer un solide en rotation</h3>
+    <ol>
+      <li>Équilibrage statique : mettre \(G\) sur l'axe. Deux équations : \(\sum m_i\,x_i=0\) et \(\sum m_i\,y_i=0\).</li>
+      <li>Équilibrage dynamique : annuler en plus les deux produits d'inertie qui contiennent l'axe. \(\sum m_i\,x_iz_i=0\) et \(\sum m_i\,y_iz_i=0\).</li>
+      <li>4 équations : il faut deux masses, dans deux plans différents.</li>
+    </ol>
   </section>
 
   <section class="block" id="videos-bases">
@@ -411,10 +499,6 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']],tags
         <p><strong>🎬 Vidéo animée</strong> (1 min 52) : L&#x27;inertie d&#x27;une barre</p>
         <div class="video-yt" style="aspect-ratio:16/9"><iframe src="https://www.youtube-nocookie.com/embed/AnrClRfphNc?rel=0&amp;start=678&amp;end=790" title="L&#x27;inertie d&#x27;une barre" style="width:100%;height:100%;border:0" loading="lazy" allow="fullscreen; picture-in-picture; encrypted-media" allowfullscreen></iframe></div>
       </div><!-- fin anim-si-c03-ex11 -->
-      <div class="video-exo" data-video="si-c03-ex1-1">
-        <p><strong>🎬 Correction en vidéo</strong> (5 min 59, générée avec Gemini Notebook : en cas de doute, la correction écrite fait foi)</p>
-        <div class="video-yt" style="aspect-ratio:16/9"><iframe src="https://www.youtube-nocookie.com/embed/MRB40LYQ6b4?rel=0" title="C03 Exercice 1.1 - Matrice d'inertie d'une barre" style="width:100%;height:100%;border:0" loading="lazy" allow="fullscreen; picture-in-picture; encrypted-media" allowfullscreen></iframe></div>
-      </div><!-- fin si-c03-ex1-1 -->
         <figure><img class="enonce-img" src="img/c03-ex1-1-barre.png" alt="Énoncé exercice 1.1 barre" style="max-width:100%;height:auto"><figcaption>Exercice 1.1 — Barre de longueur L, de rayon négligeable</figcaption></figure>
 
         <p class="q">1) Opérateur d'inertie en \(G\)</p>
@@ -448,10 +532,6 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']],tags
         <p><strong>🎬 Vidéo animée</strong> (1 min 42) : L&#x27;inertie d&#x27;une plaque</p>
         <div class="video-yt" style="aspect-ratio:16/9"><iframe src="https://www.youtube-nocookie.com/embed/AnrClRfphNc?rel=0&amp;start=791&amp;end=893" title="L&#x27;inertie d&#x27;une plaque" style="width:100%;height:100%;border:0" loading="lazy" allow="fullscreen; picture-in-picture; encrypted-media" allowfullscreen></iframe></div>
       </div><!-- fin anim-si-c03-ex12 -->
-      <div class="video-exo" data-video="si-c03-ex1-2">
-        <p><strong>🎬 Correction en vidéo</strong> (4 min 18, générée avec Gemini Notebook : en cas de doute, la correction écrite fait foi)</p>
-        <div class="video-yt" style="aspect-ratio:16/9"><iframe src="https://www.youtube-nocookie.com/embed/lnUPvRKw_y0?rel=0" title="C03 Exercice 1.2 - Matrice d'inertie d'un rectangle mince" style="width:100%;height:100%;border:0" loading="lazy" allow="fullscreen; picture-in-picture; encrypted-media" allowfullscreen></iframe></div>
-      </div><!-- fin si-c03-ex1-2 -->
         <figure><img class="enonce-img" src="img/c03-ex1-2-rectangle.png" alt="Énoncé exercice 1.2 rectangle" style="max-width:100%;height:auto"><figcaption>Exercice 1.2 — Rectangle mince de côtés 2a et 2b</figcaption></figure>
 
         <p class="q">3) Opérateur d'inertie en \(G\)</p>
@@ -480,10 +560,6 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']],tags
         <p><strong>🎬 Vidéo animée</strong> (2 min 04) : Le quart de disque</p>
         <div class="video-yt" style="aspect-ratio:16/9"><iframe src="https://www.youtube-nocookie.com/embed/AnrClRfphNc?rel=0&amp;start=894&amp;end=1018" title="Le quart de disque" style="width:100%;height:100%;border:0" loading="lazy" allow="fullscreen; picture-in-picture; encrypted-media" allowfullscreen></iframe></div>
       </div><!-- fin anim-si-c03-ex13 -->
-      <div class="video-exo" data-video="si-c03-ex1-3">
-        <p><strong>🎬 Correction en vidéo</strong> (5 min 35, générée avec Gemini Notebook : en cas de doute, la correction écrite fait foi)</p>
-        <div class="video-yt" style="aspect-ratio:16/9"><iframe src="https://www.youtube-nocookie.com/embed/G65Awdn54Ac?rel=0" title="C03 Exercice 1.3 - Matrice d'inertie d'un quart de disque" style="width:100%;height:100%;border:0" loading="lazy" allow="fullscreen; picture-in-picture; encrypted-media" allowfullscreen></iframe></div>
-      </div><!-- fin si-c03-ex1-3 -->
         <figure><img class="enonce-img" src="img/c03-ex1-3-quart-disque.png" alt="Énoncé exercice 1.3 quart de disque" style="max-width:100%;height:auto"><figcaption>Exercice 1.3 — Quart de disque de rayon R, de centre O</figcaption></figure>
 
         <p class="q">4) Position du centre de gravité</p>
@@ -548,10 +624,6 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']],tags
         <p><strong>🎬 Vidéo animée</strong> (1 min 46) : L&#x27;inertie d&#x27;un cylindre</p>
         <div class="video-yt" style="aspect-ratio:16/9"><iframe src="https://www.youtube-nocookie.com/embed/AnrClRfphNc?rel=0&amp;start=1019&amp;end=1125" title="L&#x27;inertie d&#x27;un cylindre" style="width:100%;height:100%;border:0" loading="lazy" allow="fullscreen; picture-in-picture; encrypted-media" allowfullscreen></iframe></div>
       </div><!-- fin anim-si-c03-ex14 -->
-      <div class="video-exo" data-video="si-c03-ex1-4">
-        <p><strong>🎬 Correction en vidéo</strong> (6 min 11, générée avec Gemini Notebook : en cas de doute, la correction écrite fait foi)</p>
-        <div class="video-yt" style="aspect-ratio:16/9"><iframe src="https://www.youtube-nocookie.com/embed/RC6J9M9v0f4?rel=0" title="C03 Exercice 1.4 - Matrice d'inertie d'un cylindre plein" style="width:100%;height:100%;border:0" loading="lazy" allow="fullscreen; picture-in-picture; encrypted-media" allowfullscreen></iframe></div>
-      </div><!-- fin si-c03-ex1-4 -->
         <figure><img class="enonce-img" src="img/c03-ex1-4-cylindre-plein.png" alt="Énoncé exercice 1.4 cylindre plein" style="max-width:100%;height:auto"><figcaption>Exercice 1.4 — Cylindre plein homogène de rayon R, de hauteur h</figcaption></figure>
 
         <p class="q">7) Opérateur d'inertie en \(G\)</p>
@@ -585,10 +657,6 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']],tags
         <p><strong>🎬 Vidéo animée</strong> (1 min 40) : Le cylindre percé</p>
         <div class="video-yt" style="aspect-ratio:16/9"><iframe src="https://www.youtube-nocookie.com/embed/AnrClRfphNc?rel=0&amp;start=1126&amp;end=1226" title="Le cylindre percé" style="width:100%;height:100%;border:0" loading="lazy" allow="fullscreen; picture-in-picture; encrypted-media" allowfullscreen></iframe></div>
       </div><!-- fin anim-si-c03-ex15 -->
-      <div class="video-exo" data-video="si-c03-ex1-5">
-        <p><strong>🎬 Correction en vidéo</strong> (5 min 00, générée avec Gemini Notebook : en cas de doute, la correction écrite fait foi)</p>
-        <div class="video-yt" style="aspect-ratio:16/9"><iframe src="https://www.youtube-nocookie.com/embed/YXg88kzdxwo?rel=0" title="C03 Exercice 1.5 - Cylindre percé" style="width:100%;height:100%;border:0" loading="lazy" allow="fullscreen; picture-in-picture; encrypted-media" allowfullscreen></iframe></div>
-      </div><!-- fin si-c03-ex1-5 -->
         <figure><img class="enonce-img" src="img/c03-ex1-5-cylindre-perce.png" alt="Énoncé exercice 1.5 cylindre percé" style="max-width:100%;height:auto"><figcaption>Exercice 1.5 — Cylindre percé. Cas 1 : h = 40 mm, R = 30 mm, r = 10 mm. Cas 2 : GG' = a x, h = 40 mm, R = 30 mm, r = 5 mm, a = 20 mm (acier, ρ = 7800 kg/m³ d'après les masses du corrigé).</figcaption></figure>
 
         <p class="q">10) Matrice d'inertie en \(G\), cas 1 puis cas 2</p>
@@ -633,10 +701,6 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']],tags
         <p><strong>🎬 Vidéo animée</strong> (2 min 13) : Le lecteur de DVD : quel moteur ?</p>
         <div class="video-yt" style="aspect-ratio:16/9"><iframe src="https://www.youtube-nocookie.com/embed/AnrClRfphNc?rel=0&amp;start=0&amp;end=133" title="Le lecteur de DVD : quel moteur ?" style="width:100%;height:100%;border:0" loading="lazy" allow="fullscreen; picture-in-picture; encrypted-media" allowfullscreen></iframe></div>
       </div><!-- fin anim-si-c03-ex2 -->
-      <div class="video-exo" data-video="si-c03-ex2">
-        <p><strong>🎬 Correction en vidéo</strong> (6 min 30, générée avec Gemini Notebook : en cas de doute, la correction écrite fait foi)</p>
-        <div class="video-yt" style="aspect-ratio:16/9"><iframe src="https://www.youtube-nocookie.com/embed/jF4NDoU5nYo?rel=0" title="C03 Exercice 2 - Lecteur de DVD" style="width:100%;height:100%;border:0" loading="lazy" allow="fullscreen; picture-in-picture; encrypted-media" allowfullscreen></iframe></div>
-      </div><!-- fin si-c03-ex2 -->
         <figure><img class="enonce-img" src="img/c03-ex2-a.png" alt="Énoncé lecteur DVD, présentation" style="max-width:100%;height:auto"></figure>
         <figure><img class="enonce-img" src="img/c03-ex2-b.png" alt="Énoncé lecteur DVD, modélisation" style="max-width:100%;height:auto"></figure>
         <figure><img class="enonce-img" src="img/c03-ex2-c.png" alt="Énoncé lecteur DVD, données, cahier des charges, catalogue moteur" style="max-width:100%;height:auto"></figure>
@@ -732,10 +796,6 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']],tags
         <p><strong>🎬 Vidéo animée</strong> (2 min 30) : L&#x27;arbre de navire : l&#x27;effet gyroscopique</p>
         <div class="video-yt" style="aspect-ratio:16/9"><iframe src="https://www.youtube-nocookie.com/embed/AnrClRfphNc?rel=0&amp;start=134&amp;end=284" title="L&#x27;arbre de navire : l&#x27;effet gyroscopique" style="width:100%;height:100%;border:0" loading="lazy" allow="fullscreen; picture-in-picture; encrypted-media" allowfullscreen></iframe></div>
       </div><!-- fin anim-si-c03-ex3 -->
-      <div class="video-exo" data-video="si-c03-ex3">
-        <p><strong>🎬 Correction en vidéo</strong> (7 min 09, générée avec Gemini Notebook : en cas de doute, la correction écrite fait foi)</p>
-        <div class="video-yt" style="aspect-ratio:16/9"><iframe src="https://www.youtube-nocookie.com/embed/8iALd85taJA?rel=0" title="C03 Exercice 3 - Arbre de navire" style="width:100%;height:100%;border:0" loading="lazy" allow="fullscreen; picture-in-picture; encrypted-media" allowfullscreen></iframe></div>
-      </div><!-- fin si-c03-ex3 -->
         <figure><img class="enonce-img" src="img/c03-ex3-a.png" alt="Énoncé arbre de navire, présentation et paramétrage" style="max-width:100%;height:auto"></figure>
         <figure><img class="enonce-img" src="img/c03-ex3-b.png" alt="Énoncé arbre de navire, question" style="max-width:100%;height:auto"><figcaption>Exercice 3 — Arbre de navire : phénomènes gyroscopiques (rotor 2 sur paliers A et B)</figcaption></figure>
 
@@ -811,10 +871,6 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']],tags
         <p><strong>🎬 Vidéo animée</strong> (2 min 12) : L&#x27;éolienne : moment cinétique et dynamique</p>
         <div class="video-yt" style="aspect-ratio:16/9"><iframe src="https://www.youtube-nocookie.com/embed/AnrClRfphNc?rel=0&amp;start=285&amp;end=417" title="L&#x27;éolienne : moment cinétique et dynamique" style="width:100%;height:100%;border:0" loading="lazy" allow="fullscreen; picture-in-picture; encrypted-media" allowfullscreen></iframe></div>
       </div><!-- fin anim-si-c03-ex4 -->
-      <div class="video-exo" data-video="si-c03-ex4">
-        <p><strong>🎬 Correction en vidéo</strong> (7 min 41, générée avec Gemini Notebook : en cas de doute, la correction écrite fait foi)</p>
-        <div class="video-yt" style="aspect-ratio:16/9"><iframe src="https://www.youtube-nocookie.com/embed/gnmUELK-ez0?rel=0" title="C03 Exercice 4 - Éolienne" style="width:100%;height:100%;border:0" loading="lazy" allow="fullscreen; picture-in-picture; encrypted-media" allowfullscreen></iframe></div>
-      </div><!-- fin si-c03-ex4 -->
         <figure><img class="enonce-img" src="img/c03-ex4-eolienne.png" alt="Énoncé de l'éolienne bipale : support 0, girouette 1, hélice 2, balourd 3" style="max-width:100%;height:auto"><figcaption>Exercice 4 — Éolienne bipale (support 0, girouette 1, hélice 2 de masse M, balourd 3 de masse m)</figcaption></figure>
 
         <p class="q">1) \(\vec z\cdot\vec\sigma_{K\in1/0}\)</p>
@@ -893,10 +949,6 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']],tags
         <p><strong>🎬 Vidéo animée</strong> (2 min 09) : Le régulateur centrifuge</p>
         <div class="video-yt" style="aspect-ratio:16/9"><iframe src="https://www.youtube-nocookie.com/embed/AnrClRfphNc?rel=0&amp;start=418&amp;end=547" title="Le régulateur centrifuge" style="width:100%;height:100%;border:0" loading="lazy" allow="fullscreen; picture-in-picture; encrypted-media" allowfullscreen></iframe></div>
       </div><!-- fin anim-si-c03-ex5 -->
-      <div class="video-exo" data-video="si-c03-ex5">
-        <p><strong>🎬 Correction en vidéo</strong> (7 min 43, générée avec Gemini Notebook : en cas de doute, la correction écrite fait foi)</p>
-        <div class="video-yt" style="aspect-ratio:16/9"><iframe src="https://www.youtube-nocookie.com/embed/rj4F0COx7Y8?rel=0" title="C03 Exercice 5 - Régulateur centrifuge" style="width:100%;height:100%;border:0" loading="lazy" allow="fullscreen; picture-in-picture; encrypted-media" allowfullscreen></iframe></div>
-      </div><!-- fin si-c03-ex5 -->
         <figure><img class="enonce-img" src="img/c03-ex5-a.png" alt="Énoncé régulateur centrifuge, présentation" style="max-width:100%;height:auto"></figure>
         <figure><img class="enonce-img" src="img/c03-ex5-b.png" alt="Énoncé régulateur centrifuge, hypothèses et paramétrage" style="max-width:100%;height:auto"></figure>
         <figure><img class="enonce-img" src="img/c03-ex5-c.png" alt="Énoncé régulateur centrifuge, questions" style="max-width:100%;height:auto"><figcaption>Exercice 5 — Régulateur centrifuge : masselotte 2, manchon 3, ressort (questions 1 à 6)</figcaption></figure>
@@ -1001,10 +1053,6 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']],tags
         <p><strong>🎬 Vidéo animée</strong> (2 min 09) : L&#x27;équilibreuse de roue</p>
         <div class="video-yt" style="aspect-ratio:16/9"><iframe src="https://www.youtube-nocookie.com/embed/AnrClRfphNc?rel=0&amp;start=548&amp;end=677" title="L&#x27;équilibreuse de roue" style="width:100%;height:100%;border:0" loading="lazy" allow="fullscreen; picture-in-picture; encrypted-media" allowfullscreen></iframe></div>
       </div><!-- fin anim-si-c03-ex6 -->
-      <div class="video-exo" data-video="si-c03-ex6">
-        <p><strong>🎬 Correction en vidéo</strong> (6 min 11, générée avec Gemini Notebook : en cas de doute, la correction écrite fait foi)</p>
-        <div class="video-yt" style="aspect-ratio:16/9"><iframe src="https://www.youtube-nocookie.com/embed/79Ek0dmLVPk?rel=0" title="C03 Exercice 6 - Équilibreuse dynamique" style="width:100%;height:100%;border:0" loading="lazy" allow="fullscreen; picture-in-picture; encrypted-media" allowfullscreen></iframe></div>
-      </div><!-- fin si-c03-ex6 -->
         <figure><img class="enonce-img" src="img/c03-ex6-a.png" alt="Énoncé équilibreuse, présentation" style="max-width:100%;height:auto"></figure>
         <figure><img class="enonce-img" src="img/c03-ex6-b.png" alt="Énoncé équilibreuse, données" style="max-width:100%;height:auto"></figure>
         <figure><img class="enonce-img" src="img/c03-ex6-c.png" alt="Énoncé équilibreuse, question 1" style="max-width:100%;height:auto"></figure>

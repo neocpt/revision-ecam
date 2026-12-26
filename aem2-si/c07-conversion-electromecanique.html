@@ -13,7 +13,7 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']],tags
 <body class="theme-am2">
 
 <div id="site-nav"></div>
-<nav class="subnav"><a href="#video">Vidéo</a><a href="#video-td">Vidéo TD</a><a href="#memo">Fiche mémo</a><a href="#cours">Cours</a><a href="#td">Correction TD</a><a href="#docs">Documents donnés</a></nav>
+<nav class="subnav"><a href="#methode">Méthodes</a><a href="#memo">Fiche mémo</a><a href="#cours">Cours</a><a href="#td">Correction TD</a><a href="#docs">Documents donnés</a></nav>
 
 <main class="wrap">
 <span class="chip">SI AM2 (2ᵉ année) · Chapitre C07 — Conversion électromécanique</span>
@@ -21,10 +21,139 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']],tags
 <p class="lead">Machine à courant continu (MCC), machine synchrone (MS), machine asynchrone (MAS) et dimensionnement d'un moteur
 par le couple thermique équivalent. Résumé du cours et TD complet (grue de levage, convoyeur de gel) d'après les corrigés Bigeard.</p>
 
-  <section class="block" id="video">
-    <h2>🎬 Vidéo : Conversion électromécanique</h2>
-    <div class="video-yt" style="aspect-ratio:16/9"><iframe src="https://www.youtube-nocookie.com/embed/iaWX--PgzV0?rel=0" title="Conversion électromécanique" style="width:100%;height:100%;border:0" loading="lazy" allow="fullscreen; picture-in-picture; encrypted-media" allowfullscreen></iframe></div>
-    <p>La méthode à apprendre par cœur, en 7 min 13 (vidéo générée avec Gemini Notebook : en cas de doute, le cours fait foi).</p>
+  <section class="block" id="methode">
+    <h2>Les méthodes à refaire le jour du partiel</h2>
+    <table>
+      <tr><th>L'énoncé demande</th><th>Méthode</th></tr>
+      <tr><td>Moteur à courant continu : courant, vitesse, couple</td><td><a href="#m-a">A</a></td></tr>
+      <tr><td>« Rendement », « pertes »</td><td><a href="#m-b">B</a></td></tr>
+      <tr><td>Une charge derrière un réducteur</td><td><a href="#m-c">C</a></td></tr>
+      <tr><td>« Durée des phases », « vitesse maximale »</td><td><a href="#m-d">D</a></td></tr>
+      <tr><td>« Couple thermique », « choisir le moteur »</td><td><a href="#m-e">E</a></td></tr>
+      <tr><td>Machine asynchrone : glissement</td><td><a href="#m-f">F</a></td></tr>
+      <tr><td>« Dans quel quadrant ? »</td><td><a href="#m-g">G</a></td></tr>
+    </table>
+    <div class="video-exo" id="video-methode-a">
+      <p><strong>🎬 Vidéo méthode</strong> (1 min 53) : le couple thermique du TD, jusqu'au choix du moteur. Prends une feuille et fais-le en même temps</p>
+      <video controls preload="none" playsinline width="100%" poster="../documents/aem2-si/c07-conversion-electromecanique/cours-m1.jpg"><source src="../documents/aem2-si/c07-conversion-electromecanique/cours-m1.mp4" type="video/mp4"></video>
+    </div>
+
+    <h3 id="m-a">A. La machine à courant continu en régime permanent</h3>
+    <p>Quatre relations suffisent. On part de ce qu'on connaît et on suit la chaîne :</p>
+    <table>
+      <tr><th>Électrique</th><th>Lien</th><th>Mécanique</th></tr>
+      <tr><td>\(U=E+RI\)</td><td>\(E=K\Omega\)<br>\(C_{em}=KI\)</td><td>\(C_{em}=C_u+C_p\)</td></tr>
+    </table>
+    <ol>
+      <li>On connaît la charge : couple utile → \(C_{em}\) → \(I\) → \(E\) → \(\Omega\).</li>
+      <li>On connaît \(U\) et \(I\) : \(E\) → \(\Omega\), et \(I\) → \(C_{em}\) → \(C_u\).</li>
+      <li>Vitesse : \(\Omega=\dfrac{2\pi n}{60}\), toujours en rad/s dans les formules.</li>
+      <li>Démarrage : \(\Omega=0\), donc \(E=0\) et \(I=\dfrac UR\).</li>
+    </ol>
+    <p class="q">À toi : \(U=180\) V, \(I=25\) A, \(R=1{,}32\) Ω, \(K=1{,}66\), \(C_p=1{,}95\) N·m. Vitesse et couple utile ?</p>
+    <details class="sol"><summary>Correction</summary><div class="sol-body">\[ E=180-1{,}32\times25=147\ \text{V} \]\[ \Omega=\frac{147}{1{,}66}=88{,}6\ \text{rad/s} \]<div class="res">\(n\approx846\) tr/min</div>
+    \[ C_u=1{,}66\times25-1{,}95 \]<div class="res">\(C_u\approx39{,}6\) N·m</div></div></details>
+
+    <h3 id="m-b">B. Pertes et rendement</h3>
+    <figure>
+<svg viewBox="0 0 660 230" width="660" role="img" aria-label="Bilan de puissance du moteur à courant continu" font-family="Segoe UI, Arial, sans-serif">
+<path d="M30.0 140.0 L200.0 140.0 L200.0 170.0 L240.0 170.0 L240.0 128.0 L390.0 128.0 L390.0 160.0 L430.0 160.0 L430.0 116.0 L580.0 116.0 L620.0 85.0 L580.0 54.0 L30.0 50.0 L30.0 140.0" fill="#2563eb" fill-opacity="0.12" stroke="#2563eb" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="110.0" y="102.0" font-size="26" fill="#2563eb" text-anchor="middle" font-style="italic">UI</text>
+<text x="315.0" y="96.0" font-size="26" fill="#15803d" text-anchor="middle" font-style="italic">EI</text>
+<text x="515.0" y="92.0" font-size="26" fill="#15803d" text-anchor="middle">C<tspan dy="6" font-size="20">u</tspan><tspan dy="-6">&#8203;</tspan> Ω</text>
+<line x1="220.0" y1="166.0" x2="220.0" y2="190.0" stroke="#dc2626" stroke-width="4"/>
+<polygon points="220.0,200.0 227.0,186.0 213.0,186.0" fill="#dc2626"/>
+<text x="220.0" y="224.0" font-size="20" fill="#dc2626" text-anchor="middle">RI² (Joule)</text>
+<line x1="410.0" y1="156.0" x2="410.0" y2="190.0" stroke="#dc2626" stroke-width="4"/>
+<polygon points="410.0,200.0 417.0,186.0 403.0,186.0" fill="#dc2626"/>
+<text x="440.0" y="224.0" font-size="20" fill="#dc2626" text-anchor="middle">fer et mécaniques</text>
+<text x="110.0" y="34.0" font-size="20" fill="#64748b" text-anchor="middle">absorbée</text>
+<text x="315.0" y="34.0" font-size="20" fill="#64748b" text-anchor="middle">électromagnétique</text>
+<text x="515.0" y="34.0" font-size="20" fill="#64748b" text-anchor="middle">utile</text>
+</svg>
+<figcaption>De gauche à droite, on retire une perte à chaque étape</figcaption>
+</figure>
+    <ol>
+      <li>Puissance absorbée : \(UI\).</li>
+      <li>Retirer \(RI^2\), puis les pertes fer et mécaniques \(C_p\,\Omega\).</li>
+      <li>\(\eta=\dfrac{\text{utile}}{\text{absorbée}}\). Résultat entre 0 et 1, sinon il y a une erreur.</li>
+    </ol>
+    <p class="q">À toi : rendement du moteur du A</p>
+    <details class="sol"><summary>Correction</summary><div class="sol-body">\[ \eta=\frac{39{,}6\times88{,}6}{180\times25} \]<div class="res">\(\eta\approx0{,}78\)</div></div></details>
+
+    <h3 id="m-c">C. Ramener la charge au moteur</h3>
+    <ol>
+      <li>Rapport \(k=\dfrac{\omega_{sortie}}{\omega_{moteur}}\), plus petit que 1.</li>
+      <li>Vitesse : \(\omega_{moteur}=\omega_{sortie}/k\).</li>
+      <li>Couple : \(C_{moteur}=\dfrac{k\,C_{sortie}}\eta\) quand le moteur entraîne.</li>
+      <li>Inertie : \(J\,k^2\). Au carré.</li>
+    </ol>
+
+    <h3 id="m-d">D. Le profil de vitesse en trapèze</h3>
+    <ol>
+      <li>Dessiner le trapèze et nommer \(t_1\), \(t_2\), \(t_3\).</li>
+      <li>Pente : \(V_{max}=a\,t_1\).</li>
+      <li>Aire = distance : \(d=V_{max}\,(t_1+t_2)\) si \(t_1=t_3\).</li>
+      <li>Somme des durées : \(2t_1+t_2=t_{total}\).</li>
+    </ol>
+    <p>Si on trouve deux valeurs de \(V_{max}\) : garder celle pour laquelle \(2t_1\) tient dans la durée totale.</p>
+    <p class="q">À toi : 2 m en 3 s, avec une accélération d'une seconde et un freinage d'une seconde</p>
+    <details class="sol"><summary>Correction</summary><div class="sol-body">\[ V_{max}=\frac d{t_1+t_2}=\frac2{1+1} \]<div class="res">\(V_{max}=1\) m/s et \(a=1\) m/s²</div></div></details>
+
+    <h3 id="m-e">E. Couple thermique et choix du moteur</h3>
+    <ol>
+      <li>Couple dans chaque phase : \(C=J_{total}\,\dot\omega+C_r\), avec \(\dot\omega\) positif, nul, ou négatif.</li>
+      <li>\(C_{th}=\sqrt{\dfrac{\sum C_i^2\,t_i}{\sum t_i}}\), arrêts compris en bas.</li>
+      <li>Moteur : couple permanent \(\gt C_{th}\), couple crête \(\gt C_{max}\), vitesse suffisante.</li>
+      <li>Refaire l'étape 1 avec l'inertie du moteur choisi.</li>
+    </ol>
+    <p class="q">À toi : couple thermique de ce cycle</p>
+    <figure>
+<svg viewBox="0 0 620 260" width="620" role="img" aria-label="Couple du moteur en fonction du temps sur un cycle de dix secondes" font-family="Segoe UI, Arial, sans-serif">
+<line x1="60.0" y1="155.0" x2="590.0" y2="155.0" stroke="#64748b" stroke-width="2.5"/>
+<polygon points="600.0,155.0 586.0,148.0 586.0,162.0" fill="#64748b"/>
+<line x1="70.0" y1="240.0" x2="70.0" y2="25.0" stroke="#64748b" stroke-width="2.5"/>
+<polygon points="70.0,15.0 63.0,29.0 77.0,29.0" fill="#64748b"/>
+<text x="74.0" y="14.0" font-size="21" fill="#64748b" text-anchor="middle"></text>
+<text x="118.0" y="22.0" font-size="21" fill="#dc2626" text-anchor="middle">C (N·m)</text>
+<text x="604.0" y="141.0" font-size="21" fill="#64748b" text-anchor="end">t (s)</text>
+<line x1="70.0" y1="35.0" x2="120.0" y2="35.0" stroke="#dc2626" stroke-width="5"/>
+<line x1="120.0" y1="160.0" x2="120.0" y2="150.0" stroke="#64748b" stroke-width="2.5"/>
+<line x1="120.0" y1="107.0" x2="270.0" y2="107.0" stroke="#dc2626" stroke-width="5"/>
+<line x1="270.0" y1="160.0" x2="270.0" y2="150.0" stroke="#64748b" stroke-width="2.5"/>
+<line x1="270.0" y1="227.0" x2="320.0" y2="227.0" stroke="#dc2626" stroke-width="5"/>
+<line x1="320.0" y1="160.0" x2="320.0" y2="150.0" stroke="#64748b" stroke-width="2.5"/>
+<line x1="320.0" y1="155.0" x2="570.0" y2="155.0" stroke="#dc2626" stroke-width="5"/>
+<line x1="570.0" y1="160.0" x2="570.0" y2="150.0" stroke="#64748b" stroke-width="2.5"/>
+<line x1="120.0" y1="230.0" x2="120.0" y2="45.0" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="7 6"/>
+<text x="132.0" y="181.0" font-size="20" fill="#0f172a" text-anchor="middle">1</text>
+<line x1="270.0" y1="230.0" x2="270.0" y2="45.0" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="7 6"/>
+<text x="282.0" y="181.0" font-size="20" fill="#0f172a" text-anchor="middle">4</text>
+<line x1="320.0" y1="230.0" x2="320.0" y2="45.0" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="7 6"/>
+<text x="334.0" y="181.0" font-size="20" fill="#0f172a" text-anchor="middle">5</text>
+<line x1="570.0" y1="230.0" x2="570.0" y2="45.0" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="7 6"/>
+<text x="584.0" y="181.0" font-size="20" fill="#0f172a" text-anchor="middle">10</text>
+<text x="60.0" y="42.0" font-size="21" fill="#dc2626" text-anchor="end">10</text>
+<text x="195.0" y="97.0" font-size="21" fill="#dc2626" text-anchor="middle">4</text>
+<text x="330.0" y="234.0" font-size="21" fill="#dc2626" text-anchor="start">−6</text>
+</svg>
+<figcaption>Cycle répété sans arrêt</figcaption>
+</figure>
+    <details class="sol"><summary>Correction</summary><div class="sol-body">\[ C_{th}=\sqrt{\frac{10^2\times1+4^2\times3+6^2\times1+0}{10}}=\sqrt{18{,}4} \]<div class="res">\(C_{th}\approx4{,}3\) N·m, et il faut un couple crête d'au moins 10 N·m</div></div></details>
+
+    <h3 id="m-f">F. La machine asynchrone</h3>
+    <ol>
+      <li>Vitesse du champ : \(n_s=\dfrac{60f}p\), avec \(p\) <b>paires</b> de pôles (4 pôles : \(p=2\)).</li>
+      <li>Si \(p\) n'est pas donné : prendre la valeur de \(n_s\) juste au-dessus de la vitesse du moteur (3000, 1500, 1000, 750 à 50 Hz).</li>
+      <li>Glissement : \(g=\dfrac{n_s-n}{n_s}\).</li>
+      <li>Puissances : \(P_{jr}=g\,P_{tr}\), \(P_{tr}=C_{em}\,\Omega_s\).</li>
+    </ol>
+    <p class="q">À toi : moteur 50 Hz, 1440 tr/min, \(P_{tr}=5\) kW. Glissement, pertes au rotor, couple ?</p>
+    <details class="sol"><summary>Correction</summary><div class="sol-body"><p>Juste au-dessus de 1440 : \(n_s=1500\) tr/min, donc \(p=2\).</p>\[ g=\frac{1500-1440}{1500} \]<div class="res">\(g=4\) % et \(P_{jr}=0{,}04\times5000=200\) W</div>
+    \[ C_{em}=\frac{5000}{157} \]<div class="res">\(C_{em}\approx31{,}8\) N·m</div></div></details>
+
+    <h3 id="m-g">G. Les quadrants</h3>
+    <p>Regarde les signes de \(\Omega\) et de \(C\). Même signe : moteur (1 et 3). Signes opposés : frein, donc génératrice (2 et 4). Exemple : un treuil qui descend une charge à vitesse constante freine.</p>
   </section>
 
 <section class="memo-sheet" id="memo">
@@ -99,12 +228,6 @@ par le couple thermique équivalent. Résumé du cours et TD complet (grue de le
 <div class="rappel"><span class="lab">Rappel · couple thermique équivalent</span>\[ C_{th}=\sqrt{\frac{1}{T}\int_0^T C_m^2(t)\,dt}=\sqrt{\frac{\sum_i C_i^2\,t_i}{\sum_i t_i}} \]</div>
 <p>C'est le couple constant qui chaufferait le moteur autant que le cycle réel. On le compare au couple nominal (permanent), avec un coefficient de sécurité de 1,2 à 2.</p>
 </section>
-
-  <section class="block" id="video-td">
-    <h2>🎬 Correction du TD en vidéo : Conversion électromécanique</h2>
-    <div class="video-yt" style="aspect-ratio:16/9"><iframe src="https://www.youtube-nocookie.com/embed/PmMef3TrVqs?rel=0" title="Conversion électromécanique" style="width:100%;height:100%;border:0" loading="lazy" allow="fullscreen; picture-in-picture; encrypted-media" allowfullscreen></iframe></div>
-    <p>Les exercices du TD corrigés, en 5 min 32 (vidéo générée avec Gemini Notebook : en cas de doute, la correction écrite fait foi).</p>
-  </section>
 
 <section class="block" id="td">
 <h2>Partie 2 — Correction du TD</h2>

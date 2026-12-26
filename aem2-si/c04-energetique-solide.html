@@ -13,7 +13,7 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']],tags
 <body class="theme-am2">
 
 <div id="site-nav"></div>
-<nav class="subnav"><a href="#video">Vidéo</a><a href="#videos-bases">Bases en vidéo</a><a href="#cours">Cours</a><a href="#td">Correction TD</a><a href="#docs">Documents donnés</a></nav>
+<nav class="subnav"><a href="#methodes">Méthodes</a><a href="#videos-bases">Bases en vidéo</a><a href="#cours">Cours</a><a href="#td">Correction TD</a><a href="#docs">Documents donnés</a></nav>
 
 <main class="wrap">
   <span class="chip">SI AM2 (2ᵉ année) · Chapitre C04 — Énergétique du solide</span>
@@ -25,10 +25,96 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']],tags
 
   <h2 id="cours" class="part">Partie 1 — Cours</h2>
 
-  <section class="block" id="video">
-    <h2>🎬 Vidéo : Énergétique du solide</h2>
-    <div class="video-yt" style="aspect-ratio:16/9"><iframe src="https://www.youtube-nocookie.com/embed/sIyjCiq4ip0?rel=0" title="Énergétique du solide" style="width:100%;height:100%;border:0" loading="lazy" allow="fullscreen; picture-in-picture; encrypted-media" allowfullscreen></iframe></div>
-    <p>La méthode à apprendre par cœur, en 5 min 25 (vidéo générée avec Gemini Notebook : en cas de doute, le cours fait foi).</p>
+  <section class="block" id="methodes">
+    <h2>Les méthodes à refaire le jour du partiel</h2>
+    <table>
+      <tr><th>L'énoncé demande</th><th>Méthode</th></tr>
+      <tr><td>« Calculer l'énergie cinétique »</td><td><a href="#m-a">A</a></td></tr>
+      <tr><td>« Inertie équivalente »</td><td><a href="#m-b">B</a></td></tr>
+      <tr><td>« Puissances extérieures »</td><td><a href="#m-c">C</a></td></tr>
+      <tr><td>« Puissance des inter-efforts »</td><td><a href="#m-d">D</a></td></tr>
+      <tr><td>« Couple moteur », « équation du mouvement »</td><td><a href="#m-e">E</a></td></tr>
+      <tr><td>Un rendement est donné</td><td><a href="#m-f">F</a></td></tr>
+      <tr><td>Faut-il le TEC ou le PFD ?</td><td><a href="#m-g">G</a></td></tr>
+    </table>
+    <div class="video-exo" id="video-methode-a">
+      <p><strong>🎬 Vidéo méthode</strong> (1 min 52) : le couple moteur de la même barrière. Prends une feuille et fais-le en même temps</p>
+      <video controls preload="none" playsinline width="100%" poster="../documents/aem2-si/c04-energetique/cours-m1.jpg"><source src="../documents/aem2-si/c04-energetique/cours-m1.mp4" type="video/mp4"></video>
+    </div>
+
+    <h3 id="m-a">A. L'énergie cinétique</h3>
+    <table>
+      <tr><th>Mouvement</th><th>\(E_c\)</th></tr>
+      <tr><td>translation</td><td>\(\frac12mV^2\)</td></tr>
+      <tr><td>rotation autour d'un axe fixe</td><td>\(\frac12J_\Delta\,\omega^2\)</td></tr>
+      <tr><td>les deux (un cylindre qui roule)</td><td>\(\frac12mV_G^2+\frac12J_G\,\omega^2\)</td></tr>
+    </table>
+    <p>Un solide à la fois, puis on additionne. Un solide en translation circulaire ne tourne pas : pas de terme en \(J\).</p>
+
+    <h3 id="m-b">B. L'inertie équivalente</h3>
+    <ol>
+      <li>Écrire toute l'énergie cinétique.</li>
+      <li>Exprimer chaque vitesse avec \(\omega_m\) : réducteur \(\omega_2=k\,\omega_m\), tambour ou crémaillère \(v=R\,\omega\).</li>
+      <li>Mettre \(\frac12\omega_m^2\) en facteur : la parenthèse, c'est \(J_{eq}\).</li>
+    </ol>
+    <p>Une inertie derrière un réducteur est multipliée par \(k^2\). Une masse \(m\) entraînée devient \(m\,(Rk)^2\).</p>
+
+    <h3 id="m-c">C. Les puissances extérieures</h3>
+    <ol>
+      <li>Lister les actions du dehors : moteur, poids, frottements, liaisons avec le bâti.</li>
+      <li>Force : \(P=\vec F\cdot\vec V\), avec la vitesse du point où elle s'applique. Couple : \(P=C\,\omega\).</li>
+      <li>Poids : \(\pm mg\) fois la vitesse <b>verticale</b> de \(G\). Négatif quand ça monte.</li>
+      <li>Liaison parfaite avec le bâti fixe, ou roulement sans glissement : zéro.</li>
+    </ol>
+
+    <h3 id="m-d">D. Les inter-efforts</h3>
+    <p>Liaison parfaite entre deux solides isolés : 0. Frottement avec glissement : \(P_{int}=-|T|\,V_{gliss}\), toujours négatif.</p>
+
+    <h3 id="m-e">E. Le théorème</h3>
+    <ol>
+      <li>Écrire « j'isole l'ensemble \(\Sigma\) ».</li>
+      <li>\(\dfrac{dE_c}{dt}=P_{ext}+P_{int}\).</li>
+      <li>Dériver : \(\frac12J\omega^2\) donne \(J\omega\dot\omega\).</li>
+      <li>Remplacer toutes les vitesses par une seule, puis simplifier par elle.</li>
+    </ol>
+    <p class="q">À toi : inertie équivalente au moteur, puis couple pour monter la charge avec l'accélération \(\dot\omega_m\)</p>
+    <figure>
+<svg viewBox="0 0 620 230" width="620" role="img" aria-label="Moteur, réducteur, tambour et charge suspendue" font-family="Segoe UI, Arial, sans-serif">
+<path d="M30.0 100.0 L140.0 100.0 L140.0 40.0 L30.0 40.0 L30.0 100.0" fill="#dc2626" fill-opacity="0.1" stroke="#dc2626" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="85.0" y="77.0" font-size="20" fill="#0f172a" text-anchor="middle">moteur</text>
+<line x1="140.0" y1="70.0" x2="190.0" y2="70.0" stroke="#dc2626" stroke-width="6"/>
+<path d="M190.0 110.0 L310.0 110.0 L310.0 30.0 L190.0 30.0 L190.0 110.0" fill="#64748b" fill-opacity="0.1" stroke="#64748b" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="250.0" y="77.0" font-size="20" fill="#0f172a" text-anchor="middle">k = 1/20</text>
+<line x1="310.0" y1="70.0" x2="380.0" y2="70.0" stroke="#2563eb" stroke-width="6"/>
+<path d="M380.0 120.0 L450.0 120.0 L450.0 20.0 L380.0 20.0 L380.0 120.0" fill="#2563eb" fill-opacity="0.12" stroke="#2563eb" stroke-width="3" stroke-linejoin="round"/>
+<text x="415.0" y="77.0" font-size="24" fill="#2563eb" text-anchor="middle" font-style="italic">R</text>
+<line x1="450.0" y1="70.0" x2="490.0" y2="70.0" stroke="#2563eb" stroke-width="6"/>
+<line x1="430.0" y1="120.0" x2="430.0" y2="160.0" stroke="#0f172a" stroke-width="3"/>
+<path d="M390.0 210.0 L470.0 210.0 L470.0 160.0 L390.0 160.0 L390.0 210.0" fill="#15803d" fill-opacity="0.1" stroke="#15803d" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="430.0" y="192.0" font-size="20" fill="#0f172a" text-anchor="middle">m</text>
+<line x1="500.0" y1="200.0" x2="500.0" y2="150.0" stroke="#15803d" stroke-width="4"/>
+<polygon points="500.0,140.0 493.0,154.0 507.0,154.0" fill="#15803d"/>
+<text x="524.0" y="180.0" font-size="24" fill="#15803d" text-anchor="middle" font-style="italic">v</text>
+<text x="85.0" y="130.0" font-size="20" fill="#dc2626" text-anchor="middle">J<tspan dy="6" font-size="15">m</tspan><tspan dy="-6">&#8203;</tspan>, C<tspan dy="6" font-size="15">m</tspan><tspan dy="-6">&#8203;</tspan></text>
+</svg>
+<figcaption>Treuil : \(m=50\) kg, \(R=0{,}1\) m, \(J_m=2\cdot10^{-3}\) kg·m²</figcaption>
+</figure>
+    <details class="sol"><summary>Indice</summary><div class="sol-body"><p>\(v=R\,k\,\omega_m\).</p></div></details><details class="sol"><summary>Correction</summary><div class="sol-body">\[ E_c=\frac12\left(J_m+m(Rk)^2\right)\omega_m^2 \]
+    \[ J_{eq}=2\cdot10^{-3}+50\times0{,}005^2=3{,}25\cdot10^{-3}\ \text{kg·m}^2 \]
+    <p>Puissances : \(C_m\omega_m\) pour le moteur, \(-mg\,Rk\,\omega_m\) pour le poids. On simplifie par \(\omega_m\) :</p>
+    <div class="res">\(C_m=J_{eq}\,\dot\omega_m+mg\,Rk\)</div></div></details>
+
+    <h3 id="m-f">F. Avec un rendement</h3>
+    <ol>
+      <li>Dans quel sens va la puissance ? Du moteur vers la charge : \(P_{sortie}=\eta\,P_{entrée}\).</li>
+      <li>À vitesse constante : \(\eta\,C_m\omega_m=P_{charge}\). On <b>divise</b> par \(\eta\) pour trouver le couple moteur.</li>
+      <li>Plusieurs étages : multiplier les rendements.</li>
+    </ol>
+    <p class="q">À toi : le treuil à vitesse constante, avec \(\eta=0{,}9\)</p>
+    <details class="sol"><summary>Correction</summary><div class="sol-body">\[ C_m=\frac{mg\,Rk}\eta=\frac{50\times9{,}81\times0{,}005}{0{,}9} \]<div class="res">\(C_m\approx2{,}7\) N·m</div></div></details>
+
+    <h3 id="m-g">G. TEC ou PFD ?</h3>
+    <p>Une seule mobilité et on cherche un couple ou un mouvement : TEC, une seule équation. On cherche un effort dans une liaison : PFD, car le TEC ne le voit pas.</p>
   </section>
 
   <section class="block" id="videos-bases">
@@ -173,10 +259,6 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']],tags
         <p><strong>🎬 Vidéo animée</strong> (1 min 32) : L&#x27;énergie cinétique d&#x27;un cylindre qui roule</p>
         <div class="video-yt" style="aspect-ratio:16/9"><iframe src="https://www.youtube-nocookie.com/embed/6vZoV1N4-Vk?rel=0&amp;start=0&amp;end=92" title="L&#x27;énergie cinétique d&#x27;un cylindre qui roule" style="width:100%;height:100%;border:0" loading="lazy" allow="fullscreen; picture-in-picture; encrypted-media" allowfullscreen></iframe></div>
       </div><!-- fin anim-si-c04-ex11 -->
-      <div class="video-exo" data-video="si-c04-ex1-1">
-        <p><strong>🎬 Correction en vidéo</strong> (4 min 51, générée avec Gemini Notebook : en cas de doute, la correction écrite fait foi)</p>
-        <div class="video-yt" style="aspect-ratio:16/9"><iframe src="https://www.youtube-nocookie.com/embed/9ByN7lyXqGk?rel=0" title="C04 Exercice 1.1 - Cylindre sur plan incliné" style="width:100%;height:100%;border:0" loading="lazy" allow="fullscreen; picture-in-picture; encrypted-media" allowfullscreen></iframe></div>
-      </div><!-- fin si-c04-ex1-1 -->
         <figure><img class="enonce-img" src="img/c04-ex1-1-cylindre.png" alt="Énoncé de l'exercice 1.1" style="max-width:100%;height:auto"><figcaption>Exercice 1.1 — Cylindre sur plan incliné, roulement sans glissement en I</figcaption></figure>
 
         <p class="q">1) Énergie cinétique du cylindre, calcul en \(I\)</p>
@@ -221,10 +303,6 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']],tags
         <p><strong>🎬 Vidéo animée</strong> (1 min 46) : L&#x27;énergie cinétique d&#x27;une toupie</p>
         <div class="video-yt" style="aspect-ratio:16/9"><iframe src="https://www.youtube-nocookie.com/embed/6vZoV1N4-Vk?rel=0&amp;start=93&amp;end=199" title="L&#x27;énergie cinétique d&#x27;une toupie" style="width:100%;height:100%;border:0" loading="lazy" allow="fullscreen; picture-in-picture; encrypted-media" allowfullscreen></iframe></div>
       </div><!-- fin anim-si-c04-ex12 -->
-      <div class="video-exo" data-video="si-c04-ex1-2">
-        <p><strong>🎬 Correction en vidéo</strong> (5 min 50, générée avec Gemini Notebook : en cas de doute, la correction écrite fait foi)</p>
-        <div class="video-yt" style="aspect-ratio:16/9"><iframe src="https://www.youtube-nocookie.com/embed/FgwdvDNcNGU?rel=0" title="C04 Exercice 1.2 - Toupie" style="width:100%;height:100%;border:0" loading="lazy" allow="fullscreen; picture-in-picture; encrypted-media" allowfullscreen></iframe></div>
-      </div><!-- fin si-c04-ex1-2 -->
         <figure><img class="enonce-img" src="img/c04-ex1-2-toupie-a.png" alt="Énoncé de l'exercice 1.2, figure" style="max-width:100%;height:auto"></figure>
         <figure><img class="enonce-img" src="img/c04-ex1-2-toupie-b.png" alt="Énoncé de l'exercice 1.2, texte" style="max-width:100%;height:auto"><figcaption>Exercice 1.2 — Toupie (angles d'Euler ψ, θ, φ, pointe O fixe)</figcaption></figure>
 
@@ -263,10 +341,6 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']],tags
         <p><strong>🎬 Vidéo animée</strong> (1 min 36) : L&#x27;inertie équivalente d&#x27;un réducteur</p>
         <div class="video-yt" style="aspect-ratio:16/9"><iframe src="https://www.youtube-nocookie.com/embed/6vZoV1N4-Vk?rel=0&amp;start=200&amp;end=296" title="L&#x27;inertie équivalente d&#x27;un réducteur" style="width:100%;height:100%;border:0" loading="lazy" allow="fullscreen; picture-in-picture; encrypted-media" allowfullscreen></iframe></div>
       </div><!-- fin anim-si-c04-ex21 -->
-      <div class="video-exo" data-video="si-c04-ex2-1">
-        <p><strong>🎬 Correction en vidéo</strong> (5 min 07, générée avec Gemini Notebook : en cas de doute, la correction écrite fait foi)</p>
-        <div class="video-yt" style="aspect-ratio:16/9"><iframe src="https://www.youtube-nocookie.com/embed/X3LQDbsAw5E?rel=0" title="C04 Exercice 2.1 - Réducteur à deux étages" style="width:100%;height:100%;border:0" loading="lazy" allow="fullscreen; picture-in-picture; encrypted-media" allowfullscreen></iframe></div>
-      </div><!-- fin si-c04-ex2-1 -->
         <figure><img class="enonce-img" src="img/c04-ex2-1-reducteur.png" alt="Énoncé de l'exercice 2.1" style="max-width:100%;height:auto"><figcaption>Exercice 2.1 — Réducteur à deux étages (arbres 1, 2, 3, rapports λ et μ)</figcaption></figure>
 
         <p class="q">1) Énergie cinétique de \(\Sigma = \{1+2+3\}\) par rapport à 0</p>
@@ -295,10 +369,6 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']],tags
         <p><strong>🎬 Vidéo animée</strong> (1 min 21) : Pignon et crémaillère : la masse vue du moteur</p>
         <div class="video-yt" style="aspect-ratio:16/9"><iframe src="https://www.youtube-nocookie.com/embed/6vZoV1N4-Vk?rel=0&amp;start=297&amp;end=378" title="Pignon et crémaillère : la masse vue du moteur" style="width:100%;height:100%;border:0" loading="lazy" allow="fullscreen; picture-in-picture; encrypted-media" allowfullscreen></iframe></div>
       </div><!-- fin anim-si-c04-ex22 -->
-      <div class="video-exo" data-video="si-c04-ex2-2">
-        <p><strong>🎬 Correction en vidéo</strong> (5 min 00, générée avec Gemini Notebook : en cas de doute, la correction écrite fait foi)</p>
-        <div class="video-yt" style="aspect-ratio:16/9"><iframe src="https://www.youtube-nocookie.com/embed/qaCk6cu64rU?rel=0" title="C04 Exercice 2.2 - Entraînement en translation" style="width:100%;height:100%;border:0" loading="lazy" allow="fullscreen; picture-in-picture; encrypted-media" allowfullscreen></iframe></div>
-      </div><!-- fin si-c04-ex2-2 -->
         <figure><img class="enonce-img" src="img/c04-ex2-2-translation.png" alt="Énoncé de l'exercice 2.2" style="max-width:100%;height:auto"><figcaption>Exercice 2.2 — Système d'entraînement en translation (pignon 1, table 2, pignon-crémaillère)</figcaption></figure>
 
         <p class="q">3) Énergie cinétique de \(\Sigma = \{1+2\}\) par rapport à 0</p>
@@ -330,10 +400,6 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']],tags
         <p><strong>🎬 Vidéo animée</strong> (1 min 30) : Le frottement : une puissance perdue</p>
         <div class="video-yt" style="aspect-ratio:16/9"><iframe src="https://www.youtube-nocookie.com/embed/6vZoV1N4-Vk?rel=0&amp;start=379&amp;end=469" title="Le frottement : une puissance perdue" style="width:100%;height:100%;border:0" loading="lazy" allow="fullscreen; picture-in-picture; encrypted-media" allowfullscreen></iframe></div>
       </div><!-- fin anim-si-c04-ex31 -->
-      <div class="video-exo" data-video="si-c04-ex3-1">
-        <p><strong>🎬 Correction en vidéo</strong> (4 min 11, générée avec Gemini Notebook : en cas de doute, la correction écrite fait foi)</p>
-        <div class="video-yt" style="aspect-ratio:16/9"><iframe src="https://www.youtube-nocookie.com/embed/HJp0VwNiBfQ?rel=0" title="C04 Exercice 3.1 - Solides en contact" style="width:100%;height:100%;border:0" loading="lazy" allow="fullscreen; picture-in-picture; encrypted-media" allowfullscreen></iframe></div>
-      </div><!-- fin si-c04-ex3-1 -->
         <figure><img class="enonce-img" src="img/c04-ex3-1-solides-contact.png" alt="Énoncé de l'exercice 3.1" style="max-width:100%;height:auto"><figcaption>Exercice 3.1 — Solides S1 et S2 en contact ponctuel avec frottement en A</figcaption></figure>
 
         <p class="q">1) Puissance des inter-efforts \(P_{S_1\leftrightarrow S_2}\)</p>
@@ -358,10 +424,6 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']],tags
         <p><strong>🎬 Vidéo animée</strong> (1 min 18) : Une liaison parfaite ne perd rien</p>
         <div class="video-yt" style="aspect-ratio:16/9"><iframe src="https://www.youtube-nocookie.com/embed/6vZoV1N4-Vk?rel=0&amp;start=470&amp;end=548" title="Une liaison parfaite ne perd rien" style="width:100%;height:100%;border:0" loading="lazy" allow="fullscreen; picture-in-picture; encrypted-media" allowfullscreen></iframe></div>
       </div><!-- fin anim-si-c04-ex32 -->
-      <div class="video-exo" data-video="si-c04-ex3-2">
-        <p><strong>🎬 Correction en vidéo</strong> (3 min 01, générée avec Gemini Notebook : en cas de doute, la correction écrite fait foi)</p>
-        <div class="video-yt" style="aspect-ratio:16/9"><iframe src="https://www.youtube-nocookie.com/embed/Vz3IK33q3Hg?rel=0" title="C04 Exercice 3.2 - Pivot glissant parfaite" style="width:100%;height:100%;border:0" loading="lazy" allow="fullscreen; picture-in-picture; encrypted-media" allowfullscreen></iframe></div>
-      </div><!-- fin si-c04-ex3-2 -->
         <figure><img class="enonce-img" src="img/c04-ex3-2-pivot-glissant.png" alt="Énoncé de l'exercice 3.2" style="max-width:100%;height:auto"><figcaption>Exercice 3.2 — Liaison pivot glissant parfaite d'axe x</figcaption></figure>
 
         <p class="q">2) Puissance des inter-efforts</p>
@@ -385,10 +447,6 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']],tags
         <p><strong>🎬 Vidéo animée</strong> (2 min 05) : Le cylindre qui descend : TEC, puis PFD</p>
         <div class="video-yt" style="aspect-ratio:16/9"><iframe src="https://www.youtube-nocookie.com/embed/6vZoV1N4-Vk?rel=0&amp;start=549&amp;end=674" title="Le cylindre qui descend : TEC, puis PFD" style="width:100%;height:100%;border:0" loading="lazy" allow="fullscreen; picture-in-picture; encrypted-media" allowfullscreen></iframe></div>
       </div><!-- fin anim-si-c04-ex41 -->
-      <div class="video-exo" data-video="si-c04-ex4-1">
-        <p><strong>🎬 Correction en vidéo</strong> (6 min 16, générée avec Gemini Notebook : en cas de doute, la correction écrite fait foi)</p>
-        <div class="video-yt" style="aspect-ratio:16/9"><iframe src="https://www.youtube-nocookie.com/embed/IGbrQ_bF040?rel=0" title="C04 Exercice 4.1 - Cylindre sur plan incliné, TEC puis PFD" style="width:100%;height:100%;border:0" loading="lazy" allow="fullscreen; picture-in-picture; encrypted-media" allowfullscreen></iframe></div>
-      </div><!-- fin si-c04-ex4-1 -->
         <figure><img class="enonce-img" src="img/c04-ex4-1-cylindre-tec.png" alt="Énoncé de l'exercice 4.1" style="max-width:100%;height:auto"><figcaption>Exercice 4.1 — Cylindre sur plan incliné d'angle α : TEC puis PFD</figcaption></figure>
 
         <p class="q">1) Accélération angulaire par le TEC</p>
@@ -446,10 +504,6 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']],tags
         <p><strong>🎬 Vidéo animée</strong> (1 min 56) : Le pendule double</p>
         <div class="video-yt" style="aspect-ratio:16/9"><iframe src="https://www.youtube-nocookie.com/embed/6vZoV1N4-Vk?rel=0&amp;start=675&amp;end=791" title="Le pendule double" style="width:100%;height:100%;border:0" loading="lazy" allow="fullscreen; picture-in-picture; encrypted-media" allowfullscreen></iframe></div>
       </div><!-- fin anim-si-c04-ex42 -->
-      <div class="video-exo" data-video="si-c04-ex4-2">
-        <p><strong>🎬 Correction en vidéo</strong> (5 min 55, générée avec Gemini Notebook : en cas de doute, la correction écrite fait foi)</p>
-        <div class="video-yt" style="aspect-ratio:16/9"><iframe src="https://www.youtube-nocookie.com/embed/hdWUD3ItfeQ?rel=0" title="C04 Exercice 4.2 - Pendule double" style="width:100%;height:100%;border:0" loading="lazy" allow="fullscreen; picture-in-picture; encrypted-media" allowfullscreen></iframe></div>
-      </div><!-- fin si-c04-ex4-2 -->
         <figure><img class="enonce-img" src="img/c04-ex4-2-pendule.png" alt="Énoncé de l'exercice 4.2" style="max-width:100%;height:auto"><figcaption>Exercice 4.2 — Pendule double (tiges 1 et 2 de masse m, de longueur 2a)</figcaption></figure>
 
         <p class="q">1) Les cinq puissances</p>
@@ -517,10 +571,6 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']],tags
         <p><strong>🎬 Vidéo animée</strong> (2 min 14) : Le Duo Voyageur : le siège qui pivote</p>
         <div class="video-yt" style="aspect-ratio:16/9"><iframe src="https://www.youtube-nocookie.com/embed/6vZoV1N4-Vk?rel=0&amp;start=792&amp;end=926" title="Le Duo Voyageur : le siège qui pivote" style="width:100%;height:100%;border:0" loading="lazy" allow="fullscreen; picture-in-picture; encrypted-media" allowfullscreen></iframe></div>
       </div><!-- fin anim-si-c04-ex51 -->
-      <div class="video-exo" data-video="si-c04-ex5-1">
-        <p><strong>🎬 Correction en vidéo</strong> (6 min 05, générée avec Gemini Notebook : en cas de doute, la correction écrite fait foi)</p>
-        <div class="video-yt" style="aspect-ratio:16/9"><iframe src="https://www.youtube-nocookie.com/embed/IbyKkVJ9_CY?rel=0" title="C04 Exercice 5.1 - Duo Voyageur Concept" style="width:100%;height:100%;border:0" loading="lazy" allow="fullscreen; picture-in-picture; encrypted-media" allowfullscreen></iframe></div>
-      </div><!-- fin si-c04-ex5-1 -->
         <figure><img class="enonce-img" src="img/c04-ex5-1-duo-a.png" alt="Énoncé de l'exercice 5.1, présentation" style="max-width:100%;height:auto"></figure>
         <figure><img class="enonce-img" src="img/c04-ex5-1-duo-b.png" alt="Énoncé de l'exercice 5.1, questions" style="max-width:100%;height:auto"><figcaption>Exercice 5.1 — Duo Voyageur Concept (bras 1, rotor 2, roue fixe du châssis 0)</figcaption></figure>
 
@@ -590,10 +640,6 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']],tags
         <p><strong>🎬 Vidéo animée</strong> (2 min 06) : L&#x27;embrayage assisté</p>
         <div class="video-yt" style="aspect-ratio:16/9"><iframe src="https://www.youtube-nocookie.com/embed/6vZoV1N4-Vk?rel=0&amp;start=927&amp;end=1053" title="L&#x27;embrayage assisté" style="width:100%;height:100%;border:0" loading="lazy" allow="fullscreen; picture-in-picture; encrypted-media" allowfullscreen></iframe></div>
       </div><!-- fin anim-si-c04-ex52 -->
-      <div class="video-exo" data-video="si-c04-ex5-2">
-        <p><strong>🎬 Correction en vidéo</strong> (6 min 22, générée avec Gemini Notebook : en cas de doute, la correction écrite fait foi)</p>
-        <div class="video-yt" style="aspect-ratio:16/9"><iframe src="https://www.youtube-nocookie.com/embed/ytTNF6fbXSg?rel=0" title="C04 Exercice 5.2 - Embrayage assisté" style="width:100%;height:100%;border:0" loading="lazy" allow="fullscreen; picture-in-picture; encrypted-media" allowfullscreen></iframe></div>
-      </div><!-- fin si-c04-ex5-2 -->
         <figure><img class="enonce-img" src="img/c04-ex5-2-embrayage-a.png" alt="Énoncé de l'exercice 5.2, présentation" style="max-width:100%;height:auto"></figure>
         <figure><img class="enonce-img" src="img/c04-ex5-2-embrayage-b.png" alt="Énoncé de l'exercice 5.2, restituteur" style="max-width:100%;height:auto"></figure>
         <figure><img class="enonce-img" src="img/c04-ex5-2-embrayage-c.png" alt="Énoncé de l'exercice 5.2, pédale et questions" style="max-width:100%;height:auto"></figure>

@@ -13,17 +13,149 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']],tags
 <body class="theme-am2">
 
 <div id="site-nav"></div>
-<nav class="subnav"><a href="#video">Vidéo</a><a href="#cours">Cours</a><a href="#td">Correction TD</a><a href="#docs">Documents donnés</a></nav>
+<nav class="subnav"><a href="#methodes">Méthodes</a><a href="#cours">Cours</a><a href="#td">Correction TD</a><a href="#docs">Documents donnés</a></nav>
 
 <main class="wrap">
   <span class="chip">SI AM2 (2ᵉ année) · Chapitre C02 — Théorie des mécanismes</span>
   <h1 class="title">Chapitre C02 — Théorie des mécanismes</h1>
   <h2 id="cours" class="part">Partie 1 — Cours</h2>
   <!-- ======================= FICHES MÉMO =============================== -->
-  <section class="block" id="video">
-    <h2>🎬 Vidéo : Théorie des mécanismes</h2>
-    <div class="video-yt" style="aspect-ratio:16/9"><iframe src="https://www.youtube-nocookie.com/embed/ZwzRV3ccgt0?rel=0" title="Théorie des mécanismes" style="width:100%;height:100%;border:0" loading="lazy" allow="fullscreen; picture-in-picture; encrypted-media" allowfullscreen></iframe></div>
-    <p>La méthode à apprendre par cœur, en 5 min 39 (vidéo générée avec Gemini Notebook : en cas de doute, le cours fait foi).</p>
+  <section class="block" id="methodes">
+    <h2>Les méthodes à refaire le jour du partiel</h2>
+    <table>
+      <tr><th>L'énoncé demande</th><th>Méthode</th></tr>
+      <tr><td>« Établir le graphe des liaisons »</td><td><a href="#m-a">A</a></td></tr>
+      <tr><td>« Nombre cyclomatique »</td><td><a href="#m-b">B</a></td></tr>
+      <tr><td>« Degré de mobilité »</td><td><a href="#m-c">C</a></td></tr>
+      <tr><td>« Degré d'hyperstatisme »</td><td><a href="#m-d">D</a></td></tr>
+      <tr><td>« Liaison équivalente »</td><td><a href="#m-e">E</a></td></tr>
+      <tr><td>« Rendre le mécanisme isostatique »</td><td><a href="#m-f">F</a></td></tr>
+    </table>
+    <div class="video-exo" id="video-methode-a">
+      <p><strong>🎬 Vidéo méthode</strong> (2 min 12) : la table à colonnes du partiel 2025. Prends une feuille et fais-le en même temps</p>
+      <video controls preload="none" playsinline width="100%" poster="../documents/aem2-si/ch2-theorie-mecanismes/cours-m1.jpg"><source src="../documents/aem2-si/ch2-theorie-mecanismes/cours-m1.mp4" type="video/mp4"></video>
+    </div>
+
+    <h3 id="m-a">A. Le graphe des liaisons</h3>
+    <ol>
+      <li>Regrouper en un seul solide tout ce qui est fixé ensemble. Le bâti est le solide 0.</li>
+      <li>Un rond par solide.</li>
+      <li>Pour chaque contact : quelles rotations, quelles translations restent libres ? Lire la liaison dans le tableau.</li>
+      <li>Un trait par contact, avec le nom <b>et</b> l'axe ou le centre. Deux contacts entre les mêmes solides : deux traits.</li>
+    </ol>
+    <table>
+      <tr><th>Liaison</th><th>Libertés \(I_c\)</th><th>Efforts \(I_s\)</th></tr>
+      <tr><td>pivot, glissière, hélicoïdale</td><td>1</td><td>5</td></tr>
+      <tr><td>pivot glissant, rotule à doigt</td><td>2</td><td>4</td></tr>
+      <tr><td>rotule, appui plan</td><td>3</td><td>3</td></tr>
+      <tr><td>linéaire annulaire, linéaire rectiligne</td><td>4</td><td>2</td></tr>
+      <tr><td>ponctuelle</td><td>5</td><td>1</td></tr>
+    </table>
+
+    <h3 id="m-b">B. Le nombre cyclomatique</h3>
+    <p>\(\gamma=N_L-N_S+1\), avec \(N_S\) le nombre de solides, bâti compris. Contrôle : c'est le nombre de boucles du dessin.</p>
+
+    <h3 id="m-c">C. La mobilité</h3>
+    <ol>
+      <li>Mobilité utile : combien de mouvements d'entrée indépendants ? Souvent 1.</li>
+      <li>Mobilité interne : une pièce peut-elle bouger seule sans rien changer au reste ? Exemple : une bielle entre deux rotules tourne sur elle-même.</li>
+      <li>\(m=m_u+m_i\).</li>
+    </ol>
+
+    <h3 id="m-d">D. Le degré d'hyperstatisme</h3>
+    <ol>
+      <li>Côté mouvements : \(h=m-I_c+6\gamma\).</li>
+      <li>Côté efforts : \(h=m-6\,(N_S-1)+I_s\).</li>
+      <li>Les deux doivent donner le même nombre. Sinon, une liaison est mal comptée.</li>
+      <li>Conclure : \(h=0\), isostatique. \(h\gt 0\), hyperstatique : rigide, mais il faut une fabrication précise.</li>
+    </ol>
+    <p class="q">À toi : calcule \(h\) des deux façons</p>
+    <figure>
+<svg viewBox="0 0 560 170" width="560" role="img" aria-label="Arbre 1 guidé dans le bâti 0 par deux liaisons A et B" font-family="Segoe UI, Arial, sans-serif">
+<line x1="50.0" y1="80.0" x2="510.0" y2="80.0" stroke="#2563eb" stroke-width="9"/>
+<text x="280.0" y="64.0" font-size="21" fill="#2563eb" text-anchor="middle">arbre 1</text>
+<path d="M106.0 100.0 L174.0 100.0 L174.0 60.0 L106.0 60.0 L106.0 100.0" fill="none" fill-opacity="1" stroke="#64748b" stroke-width="3" stroke-linejoin="round"/>
+<line x1="98.0" y1="106.0" x2="98.0" y2="54.0" stroke="#2563eb" stroke-width="4"/>
+<line x1="182.0" y1="106.0" x2="182.0" y2="54.0" stroke="#2563eb" stroke-width="4"/>
+<line x1="140.0" y1="102.0" x2="140.0" y2="130.0" stroke="#64748b" stroke-width="3"/>
+<line x1="116.0" y1="130.0" x2="106.0" y2="142.0" stroke="#64748b" stroke-width="2"/>
+<line x1="128.0" y1="130.0" x2="118.0" y2="142.0" stroke="#64748b" stroke-width="2"/>
+<line x1="140.0" y1="130.0" x2="130.0" y2="142.0" stroke="#64748b" stroke-width="2"/>
+<line x1="152.0" y1="130.0" x2="142.0" y2="142.0" stroke="#64748b" stroke-width="2"/>
+<line x1="164.0" y1="130.0" x2="154.0" y2="142.0" stroke="#64748b" stroke-width="2"/>
+<line x1="112.0" y1="130.0" x2="168.0" y2="130.0" stroke="#64748b" stroke-width="3"/>
+<text x="140.0" y="40.0" font-size="23" fill="#0f172a" text-anchor="middle">A</text>
+<path d="M386.0 100.0 L454.0 100.0 L454.0 60.0 L386.0 60.0 L386.0 100.0" fill="none" fill-opacity="1" stroke="#64748b" stroke-width="3" stroke-linejoin="round"/>
+<line x1="378.0" y1="106.0" x2="378.0" y2="54.0" stroke="#2563eb" stroke-width="4"/>
+<line x1="462.0" y1="106.0" x2="462.0" y2="54.0" stroke="#2563eb" stroke-width="4"/>
+<line x1="420.0" y1="102.0" x2="420.0" y2="130.0" stroke="#64748b" stroke-width="3"/>
+<line x1="396.0" y1="130.0" x2="386.0" y2="142.0" stroke="#64748b" stroke-width="2"/>
+<line x1="408.0" y1="130.0" x2="398.0" y2="142.0" stroke="#64748b" stroke-width="2"/>
+<line x1="420.0" y1="130.0" x2="410.0" y2="142.0" stroke="#64748b" stroke-width="2"/>
+<line x1="432.0" y1="130.0" x2="422.0" y2="142.0" stroke="#64748b" stroke-width="2"/>
+<line x1="444.0" y1="130.0" x2="434.0" y2="142.0" stroke="#64748b" stroke-width="2"/>
+<line x1="392.0" y1="130.0" x2="448.0" y2="130.0" stroke="#64748b" stroke-width="3"/>
+<text x="420.0" y="40.0" font-size="23" fill="#0f172a" text-anchor="middle">B</text>
+</svg>
+<figcaption>Deux pivots de même axe</figcaption>
+</figure>
+    <details class="sol"><summary>Correction</summary><div class="sol-body"><p>Solides 0 et 1, deux liaisons : \(\gamma=2-2+1=1\). L'arbre tourne : \(m=1\).</p>
+    \[ h=1-(1+1)+6\times1=5 \]
+    \[ h=1-6\times1+(5+5)=5 \]
+    <div class="res">\(h=5\)</div></div></details>
+
+    <h3 id="m-e">E. La liaison équivalente</h3>
+    <table>
+      <tr><th>Association</th><th>Reconnaître</th><th>Calcul</th></tr>
+      <tr><td>en parallèle</td><td>plusieurs traits entre les mêmes solides</td><td>on additionne les torseurs d'<b>efforts</b></td></tr>
+      <tr><td>en série</td><td>une chaîne 0–2–1</td><td>on additionne les torseurs <b>cinématiques</b></td></tr>
+    </table>
+    <ol>
+      <li>Écrire chaque torseur en son point naturel.</li>
+      <li>Les déplacer tous au même point : \(\vec M_B=\vec M_C+\overrightarrow{BC}\wedge\vec R\), ou \(\vec V_B=\vec V_C+\overrightarrow{BC}\wedge\vec\Omega\).</li>
+      <li>Additionner, composante par composante.</li>
+      <li>Efforts : un zéro = une liberté. Cinématique : un zéro = un blocage. Lire le nom de la liaison.</li>
+    </ol>
+    <p class="q">À toi : une rotule de centre \(O\) en série avec un appui plan de normale \(\vec z\)</p>
+    <details class="sol"><summary>Correction</summary><div class="sol-body"><p>En série, les libertés s'ajoutent. Rotule : les 3 rotations. Appui plan : les translations suivant \(\vec x\) et \(\vec y\), et la rotation suivant \(\vec z\), déjà présente.</p>
+    <p>Il reste 5 libertés : seule la translation suivant \(\vec z\) est bloquée.</p><div class="res">Ponctuelle de centre \(O\) et de normale \(\vec z\)</div></div></details>
+
+    <h3 id="m-f">F. Rendre isostatique</h3>
+    <ol>
+      <li>Il faut ajouter \(h\) libertés, sans créer de nouveau mouvement.</li>
+      <li>Remplacer une liaison par une plus libre : pivot (1) → rotule (3) → linéaire annulaire (4).</li>
+      <li>Recalculer \(h\) pour vérifier, avec le même \(m\).</li>
+    </ol>
+    <p class="q">À toi : rends l'arbre du D isostatique</p>
+    <details class="sol"><summary>Correction</summary><div class="sol-body"><p>Il faut 5 libertés de plus : passer de \(I_c=2\) à \(I_c=7=3+4\).</p><figure>
+<svg viewBox="0 0 560 170" width="560" role="img" aria-label="Arbre 1 guidé dans le bâti 0 par deux liaisons A et B" font-family="Segoe UI, Arial, sans-serif">
+<line x1="50.0" y1="80.0" x2="510.0" y2="80.0" stroke="#2563eb" stroke-width="9"/>
+<text x="280.0" y="64.0" font-size="21" fill="#2563eb" text-anchor="middle">arbre 1</text>
+<circle cx="140.0" cy="80.0" r="14" fill="#2563eb"/>
+<path d="M121.6 64.6 L120.0 66.8 L118.6 69.1 L117.5 71.6 L116.7 74.2 L116.2 76.9 L116.0 79.6 L116.1 82.3 L116.5 85.0 L117.2 87.6 L118.2 90.1 L119.5 92.5 L121.1 94.8 L122.9 96.8 L124.9 98.7 L127.1 100.2 L129.5 101.6 L132.0 102.6 L134.6 103.4 L137.3 103.8 L140.0 104.0 L142.7 103.8 L145.4 103.4 L148.0 102.6 L150.5 101.6 L152.9 100.2 L155.1 98.7 L157.1 96.8 L158.9 94.8 L160.5 92.5 L161.8 90.1 L162.8 87.6 L163.5 85.0 L163.9 82.3 L164.0 79.6 L163.8 76.9 L163.3 74.2 L162.5 71.6 L161.4 69.1 L160.0 66.8 L158.4 64.6" fill="none" fill-opacity="1" stroke="#64748b" stroke-width="4" stroke-linejoin="round"/>
+<line x1="140.0" y1="104.0" x2="140.0" y2="130.0" stroke="#64748b" stroke-width="3"/>
+<line x1="116.0" y1="130.0" x2="106.0" y2="142.0" stroke="#64748b" stroke-width="2"/>
+<line x1="128.0" y1="130.0" x2="118.0" y2="142.0" stroke="#64748b" stroke-width="2"/>
+<line x1="140.0" y1="130.0" x2="130.0" y2="142.0" stroke="#64748b" stroke-width="2"/>
+<line x1="152.0" y1="130.0" x2="142.0" y2="142.0" stroke="#64748b" stroke-width="2"/>
+<line x1="164.0" y1="130.0" x2="154.0" y2="142.0" stroke="#64748b" stroke-width="2"/>
+<line x1="112.0" y1="130.0" x2="168.0" y2="130.0" stroke="#64748b" stroke-width="3"/>
+<text x="140.0" y="40.0" font-size="23" fill="#0f172a" text-anchor="middle">A</text>
+<line x1="386.0" y1="100.0" x2="454.0" y2="100.0" stroke="#64748b" stroke-width="4"/>
+<line x1="386.0" y1="60.0" x2="454.0" y2="60.0" stroke="#64748b" stroke-width="4"/>
+<circle cx="420.0" cy="80.0" r="14" fill="#2563eb"/>
+<line x1="420.0" y1="102.0" x2="420.0" y2="130.0" stroke="#64748b" stroke-width="3"/>
+<line x1="396.0" y1="130.0" x2="386.0" y2="142.0" stroke="#64748b" stroke-width="2"/>
+<line x1="408.0" y1="130.0" x2="398.0" y2="142.0" stroke="#64748b" stroke-width="2"/>
+<line x1="420.0" y1="130.0" x2="410.0" y2="142.0" stroke="#64748b" stroke-width="2"/>
+<line x1="432.0" y1="130.0" x2="422.0" y2="142.0" stroke="#64748b" stroke-width="2"/>
+<line x1="444.0" y1="130.0" x2="434.0" y2="142.0" stroke="#64748b" stroke-width="2"/>
+<line x1="392.0" y1="130.0" x2="448.0" y2="130.0" stroke="#64748b" stroke-width="3"/>
+<text x="420.0" y="40.0" font-size="23" fill="#0f172a" text-anchor="middle">B</text>
+</svg>
+<figcaption>Une rotule en \(A\), une linéaire annulaire en \(B\)</figcaption>
+</figure>
+    <div class="res">Rotule en \(A\) et linéaire annulaire en \(B\) : \(h=1-7+6=0\)</div></div></details>
   </section>
 
   <section class="memo-sheet" id="memo">
@@ -547,10 +679,6 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']],tags
         <p><strong>🎬 Vidéo animée</strong> (1 min 40) : L&#x27;articulation : deux pivots en série</p>
         <div class="video-yt" style="aspect-ratio:16/9"><iframe src="https://www.youtube-nocookie.com/embed/pJY5UBpyWCM?rel=0&amp;start=0&amp;end=100" title="L&#x27;articulation : deux pivots en série" style="width:100%;height:100%;border:0" loading="lazy" allow="fullscreen; picture-in-picture; encrypted-media" allowfullscreen></iframe></div>
       </div><!-- fin anim-si-c02-ex11 -->
-      <div class="video-exo" data-video="si-c02-ex1-1">
-        <p><strong>🎬 Correction en vidéo</strong> (6 min 40, générée avec Gemini Notebook : en cas de doute, la correction écrite fait foi)</p>
-        <div class="video-yt" style="aspect-ratio:16/9"><iframe src="https://www.youtube-nocookie.com/embed/pot11NPPZTc?rel=0" title="C02 Exercice 1.1 - Articulation" style="width:100%;height:100%;border:0" loading="lazy" allow="fullscreen; picture-in-picture; encrypted-media" allowfullscreen></iframe></div>
-      </div><!-- fin si-c02-ex1-1 -->
         <figure><img class="enonce-img" src="img/c02-ex1-1-articulation.png" alt="Énoncé exercice 1.1 articulation" style="max-width:100%;height:auto"><figcaption>Exercice 1.1 — Articulation (tube 1, axe 2, tige 3)</figcaption></figure>
 
         <p class="q">1) Graphe des liaisons, type d'association</p>
@@ -611,10 +739,6 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']],tags
         <p><strong>🎬 Vidéo animée</strong> (1 min 40) : Deux colonnes : la glissière hyperstatique</p>
         <div class="video-yt" style="aspect-ratio:16/9"><iframe src="https://www.youtube-nocookie.com/embed/pJY5UBpyWCM?rel=0&amp;start=101&amp;end=201" title="Deux colonnes : la glissière hyperstatique" style="width:100%;height:100%;border:0" loading="lazy" allow="fullscreen; picture-in-picture; encrypted-media" allowfullscreen></iframe></div>
       </div><!-- fin anim-si-c02-ex12 -->
-      <div class="video-exo" data-video="si-c02-ex1-2">
-        <p><strong>🎬 Correction en vidéo</strong> (5 min 34, générée avec Gemini Notebook : en cas de doute, la correction écrite fait foi)</p>
-        <div class="video-yt" style="aspect-ratio:16/9"><iframe src="https://www.youtube-nocookie.com/embed/atuoXm2HhkQ?rel=0" title="C02 Exercice 1.2 - Double guidage cylindrique" style="width:100%;height:100%;border:0" loading="lazy" allow="fullscreen; picture-in-picture; encrypted-media" allowfullscreen></iframe></div>
-      </div><!-- fin si-c02-ex1-2 -->
         <figure><img class="enonce-img" src="img/c02-ex1-2-double-guidage.png" alt="Énoncé exercice 1.2 double guidage" style="max-width:100%;height:auto"><figcaption>Exercice 1.2 — Double guidage cylindrique (colonnes d'axes \((A,\vec y)\) et \((B,\vec y)\), entraxe \(e\))</figcaption></figure>
 
         <p class="q">6) Torseurs de la liaison \(L^A_{2/0}\) (axe \((A,\vec y)\))</p>
@@ -682,10 +806,6 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']],tags
         <p><strong>🎬 Vidéo animée</strong> (1 min 35) : La goupille, version 1 : poulie large</p>
         <div class="video-yt" style="aspect-ratio:16/9"><iframe src="https://www.youtube-nocookie.com/embed/pJY5UBpyWCM?rel=0&amp;start=202&amp;end=297" title="La goupille, version 1 : poulie large" style="width:100%;height:100%;border:0" loading="lazy" allow="fullscreen; picture-in-picture; encrypted-media" allowfullscreen></iframe></div>
       </div><!-- fin anim-si-c02-ex13a -->
-      <div class="video-exo" data-video="si-c02-ex1-3">
-        <p><strong>🎬 Correction en vidéo</strong> (7 min 05, générée avec Gemini Notebook : en cas de doute, la correction écrite fait foi)</p>
-        <div class="video-yt" style="aspect-ratio:16/9"><iframe src="https://www.youtube-nocookie.com/embed/nYEaVfp-rRw?rel=0" title="C02 Exercice 1.3 - Accouplement par goupille" style="width:100%;height:100%;border:0" loading="lazy" allow="fullscreen; picture-in-picture; encrypted-media" allowfullscreen></iframe></div>
-      </div><!-- fin si-c02-ex1-3 -->
         <figure><img class="enonce-img" src="img/c02-ex1-3-goupille-v1.png" alt="Énoncé accouplement par goupille, version 1" style="max-width:100%;height:auto"><figcaption>Exercice 1.3 — Accouplement par goupille, version 1 (arbre Ø20, poulie de largeur 22, goupille Ø8)</figcaption></figure>
 
         <p class="q">10) Graphe des liaisons</p>
@@ -836,10 +956,6 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']],tags
         <p><strong>🎬 Vidéo animée</strong> (1 min 39) : Accoupler deux arbres : de h = 5 à h = 0</p>
         <div class="video-yt" style="aspect-ratio:16/9"><iframe src="https://www.youtube-nocookie.com/embed/pJY5UBpyWCM?rel=0&amp;start=391&amp;end=490" title="Accoupler deux arbres : de h = 5 à h = 0" style="width:100%;height:100%;border:0" loading="lazy" allow="fullscreen; picture-in-picture; encrypted-media" allowfullscreen></iframe></div>
       </div><!-- fin anim-si-c02-ex14 -->
-      <div class="video-exo" data-video="si-c02-ex1-4">
-        <p><strong>🎬 Correction en vidéo</strong> (6 min 17, générée avec Gemini Notebook : en cas de doute, la correction écrite fait foi)</p>
-        <div class="video-yt" style="aspect-ratio:16/9"><iframe src="https://www.youtube-nocookie.com/embed/qqaOYBlTx_k?rel=0" title="C02 Exercice 1.4 - Accouplement par manchon" style="width:100%;height:100%;border:0" loading="lazy" allow="fullscreen; picture-in-picture; encrypted-media" allowfullscreen></iframe></div>
-      </div><!-- fin si-c02-ex1-4 -->
         <figure><img class="enonce-img" src="img/c02-ex1-4-manchon.png" alt="Énoncé accouplement de 2 arbres par manchon" style="max-width:100%;height:auto"><figcaption>Exercice 1.4 — Accouplement de deux arbres par manchon (manchon 3 encastré sur 1 et sur 2)</figcaption></figure>
 
         <p class="q">23) Graphe des liaisons, isostatisme</p>
@@ -943,10 +1059,6 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']],tags
         <p><strong>🎬 Vidéo animée</strong> (1 min 46) : La pompe à piston : fermer la boucle</p>
         <div class="video-yt" style="aspect-ratio:16/9"><iframe src="https://www.youtube-nocookie.com/embed/pJY5UBpyWCM?rel=0&amp;start=491&amp;end=597" title="La pompe à piston : fermer la boucle" style="width:100%;height:100%;border:0" loading="lazy" allow="fullscreen; picture-in-picture; encrypted-media" allowfullscreen></iframe></div>
       </div><!-- fin anim-si-c02-ex21 -->
-      <div class="video-exo" data-video="si-c02-ex2">
-        <p><strong>🎬 Correction en vidéo</strong> (5 min 56, générée avec Gemini Notebook : en cas de doute, la correction écrite fait foi)</p>
-        <div class="video-yt" style="aspect-ratio:16/9"><iframe src="https://www.youtube-nocookie.com/embed/FEcHJlZwUyI?rel=0" title="C02 Exercice 2 - Pompe à piston radial" style="width:100%;height:100%;border:0" loading="lazy" allow="fullscreen; picture-in-picture; encrypted-media" allowfullscreen></iframe></div>
-      </div><!-- fin si-c02-ex2 -->
         <figure><img class="enonce-img" src="img/c02-ex2-intro.png" alt="Énoncé pompe, introduction et objectif" style="max-width:100%;height:auto"></figure>
         <figure><img class="enonce-img" src="img/c02-ex2-degre.png" alt="Énoncé pompe, degré d'hyperstatisme et paramétrage" style="max-width:100%;height:auto"><figcaption>Exercice 2 — Pompe à piston radial : introduction, graphe, paramétrage. Le ressort est négligé.</figcaption></figure>
 

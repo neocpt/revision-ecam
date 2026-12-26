@@ -13,7 +13,7 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']],tags
 <body class="theme-am2">
 
 <div id="site-nav"></div>
-<nav class="subnav"><a href="#video">Vidéo</a><a href="#video-td">Vidéo TD</a><a href="#memo">Fiche mémo</a><a href="#cours">Cours</a><a href="#app">Exemples</a><a href="#td">Correction TD</a><a href="#docs">Documents donnés</a></nav>
+<nav class="subnav"><a href="#methode">Méthodes</a><a href="#memo">Fiche mémo</a><a href="#cours">Cours</a><a href="#app">Exemples</a><a href="#td">Correction TD</a><a href="#docs">Documents donnés</a></nav>
 
 <main class="wrap">
 <span class="chip">SI AM2 (2ᵉ année) · Chapitre C06 — Systèmes à événements discrets</span>
@@ -21,10 +21,138 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']],tags
 <p class="lead">Architecture de commande, numération et codes, logique combinatoire (algèbre de Boole) et logique séquentielle
 (diagrammes de séquence et d'états). Résumé du cours, exemples du poly corrigés et TD complet.</p>
 
-  <section class="block" id="video">
-    <h2>🎬 Vidéo : Systèmes à événements discrets</h2>
-    <div class="video-yt" style="aspect-ratio:16/9"><iframe src="https://www.youtube-nocookie.com/embed/k3Y8qU-63Js?rel=0" title="Systèmes à événements discrets" style="width:100%;height:100%;border:0" loading="lazy" allow="fullscreen; picture-in-picture; encrypted-media" allowfullscreen></iframe></div>
-    <p>La méthode à apprendre par cœur, en 9 min 23 (vidéo générée avec Gemini Notebook : en cas de doute, le cours fait foi).</p>
+  <section class="block" id="methode">
+    <h2>Les méthodes à refaire le jour du partiel</h2>
+    <table>
+      <tr><th>L'énoncé demande</th><th>Méthode</th></tr>
+      <tr><td>« Équation logique » à partir d'une phrase ou d'une table</td><td><a href="#m-a">A</a></td></tr>
+      <tr><td>« Simplifier »</td><td><a href="#m-b">B</a></td></tr>
+      <tr><td>« Complément de l'expression »</td><td><a href="#m-c">C</a></td></tr>
+      <tr><td>« Tracer le logigramme »</td><td><a href="#m-d">D</a></td></tr>
+      <tr><td>« Convertir en binaire, en hexadécimal, en décimal »</td><td><a href="#m-e">E</a></td></tr>
+      <tr><td>« Code Gray »</td><td><a href="#m-f">F</a></td></tr>
+      <tr><td>« Compléter le diagramme d'états »</td><td><a href="#m-g">G</a></td></tr>
+    </table>
+    <div class="video-exo" id="video-methode-a">
+      <p><strong>🎬 Vidéo méthode</strong> (1 min 37) : de la phrase à l'équation simplifiée. Prends une feuille et fais-le en même temps</p>
+      <video controls preload="none" playsinline width="100%" poster="../documents/aem2-si/c06-systemes-evenements-discrets/cours-m1.jpg"><source src="../documents/aem2-si/c06-systemes-evenements-discrets/cours-m1.mp4" type="video/mp4"></video>
+    </div>
+
+    <h3 id="m-a">A. De la phrase à l'équation</h3>
+    <ol>
+      <li>Lister les entrées et la sortie. Dire ce que veut dire 1 pour chacune.</li>
+      <li>Phrase simple : « et » devient \(\cdot\), « ou » devient \(+\), « pas » devient une barre.</li>
+      <li>Phrase compliquée : table de vérité, \(2^n\) lignes, écrites en comptant en binaire.</li>
+      <li>Chaque ligne où \(S=1\) donne un produit. Barre sur les variables à 0. On additionne les produits.</li>
+      <li>Presque que des 1 ? Écrire \(\overline S\) avec les lignes à 0, puis complémenter.</li>
+    </ol>
+
+    <h3 id="m-b">B. Simplifier</h3>
+    <ol>
+      <li>Chercher deux termes qui ne diffèrent que par une variable : \(xy+x\overline y=x\).</li>
+      <li>Un terme peut servir plusieurs fois : \(x+x=x\).</li>
+      <li>Puis les deux règles courtes : \(a+ab=a\) et \(a+\overline a\,b=a+b\).</li>
+      <li>Vérifier sur une ligne de la table.</li>
+    </ol>
+    <p class="q">À toi : simplifie \(S=abc+a\overline b\,c+\overline a\,c\)</p>
+    <details class="sol"><summary>Correction</summary><div class="sol-body">\[ S=ac\,(b+\overline b)+\overline a\,c \]\[ S=ac+\overline a\,c=c\,(a+\overline a) \]<div class="res">\(S=c\)</div></div></details>
+
+    <h3 id="m-c">C. Le complément</h3>
+    <ol>
+      <li>Mettre des parenthèses autour de chaque produit.</li>
+      <li>Échanger \(+\) et \(\cdot\), en gardant les parenthèses.</li>
+      <li>Mettre une barre là où il n'y en a pas, l'enlever là où il y en a une.</li>
+    </ol>
+    <p class="q">À toi : complément de \(Q=a\,\overline b+\overline c\,d\)</p>
+    <details class="sol"><summary>Correction</summary><div class="sol-body">\[ \overline Q=\overline{(a\,\overline b)}\cdot\overline{(\overline c\,d)} \]<div class="res">\(\overline Q=(\overline a+b)\cdot(c+\overline d)\)</div></div></details>
+
+    <h3 id="m-d">D. Le logigramme</h3>
+    <ol>
+      <li>Une ligne par variable, à gauche.</li>
+      <li>D'abord les NON (petit rond), puis les ET (&amp;), puis les OU (≥1).</li>
+      <li>La sortie à droite. Relire de droite à gauche pour vérifier.</li>
+    </ol>
+    <p class="q">À toi : trace \(P=a+b\cdot c\)</p>
+    <details class="sol"><summary>Correction</summary><div class="sol-body"><figure>
+<svg viewBox="0 0 560 230" width="560" role="img" aria-label="Logigramme : b et c dans une porte ET, puis a et ce résultat dans une porte OU" font-family="Segoe UI, Arial, sans-serif">
+<path d="M200.0 190.0 L280.0 190.0 L280.0 100.0 L200.0 100.0 L200.0 190.0" fill="none" fill-opacity="1" stroke="#2563eb" stroke-width="3" stroke-linejoin="round"/>
+<text x="240.0" y="154.0" font-size="28" fill="#0f172a" text-anchor="middle">&amp;</text>
+<path d="M370.0 140.0 L450.0 140.0 L450.0 50.0 L370.0 50.0 L370.0 140.0" fill="none" fill-opacity="1" stroke="#2563eb" stroke-width="3" stroke-linejoin="round"/>
+<text x="410.0" y="104.0" font-size="28" fill="#0f172a" text-anchor="middle">≥1</text>
+<line x1="70.0" y1="74.0" x2="370.0" y2="74.0" stroke="#0f172a" stroke-width="2.5"/>
+<text x="48.0" y="81.0" font-size="23" fill="#2563eb" text-anchor="middle" font-style="italic">a</text>
+<line x1="70.0" y1="124.0" x2="200.0" y2="124.0" stroke="#0f172a" stroke-width="2.5"/>
+<text x="48.0" y="131.0" font-size="23" fill="#2563eb" text-anchor="middle" font-style="italic">b</text>
+<line x1="70.0" y1="166.0" x2="200.0" y2="166.0" stroke="#0f172a" stroke-width="2.5"/>
+<text x="48.0" y="173.0" font-size="23" fill="#2563eb" text-anchor="middle" font-style="italic">c</text>
+<path d="M280.0 145.0 L325.0 145.0 L325.0 116.0 L370.0 116.0" fill="none" fill-opacity="1" stroke="#0f172a" stroke-width="2.5" stroke-linejoin="round"/>
+<line x1="450.0" y1="95.0" x2="510.0" y2="95.0" stroke="#0f172a" stroke-width="2.5"/>
+<text x="532.0" y="102.0" font-size="23" fill="#dc2626" text-anchor="middle" font-style="italic">P</text>
+</svg>
+<figcaption>Porte ET d'abord, puis porte OU</figcaption>
+</figure></div></details>
+
+    <h3 id="m-e">E. Les conversions</h3>
+    <table>
+      <tr><th>De → vers</th><th>Méthode</th></tr>
+      <tr><td>décimal → binaire</td><td>diviser par 2 jusqu'à 0, lire les restes <b>de bas en haut</b></td></tr>
+      <tr><td>binaire → décimal</td><td>additionner les poids 1, 2, 4, 8, 16… où il y a un 1</td></tr>
+      <tr><td>hexa ↔ binaire</td><td>un chiffre hexa = 4 bits</td></tr>
+      <tr><td>hexa → décimal</td><td>poids 1, 16, 256 ; A = 10 … F = 15</td></tr>
+    </table>
+    <p class="q">À toi : 207 en binaire, puis \((28F)_{16}\) en décimal</p>
+    <details class="sol"><summary>Correction</summary><div class="sol-body"><p>Restes de 207 : 1, 1, 1, 1, 0, 0, 1, 1. On lit à l'envers. Contrôle : \(128+64+8+4+2+1=207\).</p><div class="res">\(207=(11001111)_2\)</div>
+    \[ 2\times256+8\times16+15 \]<div class="res">\((28F)_{16}=655\)</div></div></details>
+
+    <h3 id="m-f">F. Le code Gray</h3>
+    <ol>
+      <li>Écrire le nombre en binaire.</li>
+      <li>Recopier le bit de gauche.</li>
+      <li>Ensuite, comparer chaque bit à son voisin de gauche : différents, 1 ; identiques, 0.</li>
+    </ol>
+    <p class="q">À toi : 13 en code Gray</p>
+    <details class="sol"><summary>Correction</summary><div class="sol-body"><p>\(13=(1101)_2\). On recopie 1. Puis 1 et 1 : 0. Puis 1 et 0 : 1. Puis 0 et 1 : 1.</p><div class="res">1011</div></div></details>
+
+    <h3 id="m-g">G. Le diagramme d'états</h3>
+    <ol>
+      <li>Lister les états : ce qui <b>dure</b> (arrêt, monte, attend). Une boîte chacun.</li>
+      <li>Rond noir vers l'état de départ.</li>
+      <li>Pour chaque état, demander : qu'est-ce qui le fait finir ? Une flèche par réponse.</li>
+      <li>Sur la flèche : événement [condition] / action. Durée : after(…). Valeur atteinte : when(…).</li>
+      <li>Vérifier qu'on peut ressortir de chaque état.</li>
+    </ol>
+    <p class="q">À toi : un portail s'ouvre quand on appuie sur le bouton. Ouvert à fond, il attend 10 s puis se ferme. S'il détecte un obstacle en se fermant, il se rouvre.</p>
+    <details class="sol"><summary>Correction</summary><div class="sol-body"><figure>
+<svg viewBox="0 0 660 330" width="660" role="img" aria-label="Diagramme d'états d'un portail : fermé, ouverture, ouvert, fermeture" font-family="Segoe UI, Arial, sans-serif">
+<path d="M50.0 100.0 L230.0 100.0 L230.0 40.0 L50.0 40.0 L50.0 100.0" fill="#2563eb" fill-opacity="0.1" stroke="#2563eb" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="140.0" y="77.0" font-size="22" fill="#0f172a" text-anchor="middle">Fermé</text>
+<path d="M430.0 100.0 L610.0 100.0 L610.0 40.0 L430.0 40.0 L430.0 100.0" fill="#2563eb" fill-opacity="0.1" stroke="#2563eb" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="520.0" y="77.0" font-size="22" fill="#0f172a" text-anchor="middle">Ouverture</text>
+<path d="M430.0 270.0 L610.0 270.0 L610.0 210.0 L430.0 210.0 L430.0 270.0" fill="#2563eb" fill-opacity="0.1" stroke="#2563eb" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="520.0" y="247.0" font-size="22" fill="#0f172a" text-anchor="middle">Ouvert</text>
+<path d="M50.0 270.0 L230.0 270.0 L230.0 210.0 L50.0 210.0 L50.0 270.0" fill="#2563eb" fill-opacity="0.1" stroke="#2563eb" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="140.0" y="247.0" font-size="22" fill="#0f172a" text-anchor="middle">Fermeture</text>
+<circle cx="20.0" cy="20.0" r="9" fill="#0f172a"/>
+<line x1="26.0" y1="26.0" x2="50.8" y2="36.2" stroke="#0f172a" stroke-width="3"/>
+<polygon points="60.0,40.0 49.7,28.2 44.4,41.1" fill="#0f172a"/>
+<line x1="230.0" y1="62.0" x2="420.0" y2="62.0" stroke="#c2410c" stroke-width="3"/>
+<polygon points="430.0,62.0 416.0,55.0 416.0,69.0" fill="#c2410c"/>
+<text x="330.0" y="52.0" font-size="20" fill="#c2410c" text-anchor="middle">bouton</text>
+<line x1="520.0" y1="100.0" x2="520.0" y2="200.0" stroke="#c2410c" stroke-width="3"/>
+<polygon points="520.0,210.0 527.0,196.0 513.0,196.0" fill="#c2410c"/>
+<text x="510.0" y="162.0" font-size="19" fill="#c2410c" text-anchor="end">[ouvert à fond]</text>
+<line x1="430.0" y1="248.0" x2="240.0" y2="248.0" stroke="#c2410c" stroke-width="3"/>
+<polygon points="230.0,248.0 244.0,255.0 244.0,241.0" fill="#c2410c"/>
+<text x="330.0" y="282.0" font-size="20" fill="#c2410c" text-anchor="middle">after(10 s)</text>
+<line x1="140.0" y1="210.0" x2="140.0" y2="110.0" stroke="#c2410c" stroke-width="3"/>
+<polygon points="140.0,100.0 133.0,114.0 147.0,114.0" fill="#c2410c"/>
+<text x="130.0" y="162.0" font-size="20" fill="#c2410c" text-anchor="end">[fermé]</text>
+<line x1="215.0" y1="210.0" x2="421.2" y2="96.8" stroke="#dc2626" stroke-width="3"/>
+<polygon points="430.0,92.0 414.4,92.6 421.1,104.9" fill="#dc2626"/>
+<text x="334.0" y="124.0" font-size="20" fill="#dc2626" text-anchor="end">obstacle</text>
+</svg>
+<figcaption>Une boîte par état, une flèche par événement</figcaption>
+</figure></div></details>
   </section>
 
 <section class="memo-sheet" id="memo">
@@ -214,12 +342,6 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']],tags
 </div>
 </div>
 </section>
-
-  <section class="block" id="video-td">
-    <h2>🎬 Correction du TD en vidéo : Systèmes à événements discrets</h2>
-    <div class="video-yt" style="aspect-ratio:16/9"><iframe src="https://www.youtube-nocookie.com/embed/Nsmufes3TqQ?rel=0" title="Systèmes à événements discrets" style="width:100%;height:100%;border:0" loading="lazy" allow="fullscreen; picture-in-picture; encrypted-media" allowfullscreen></iframe></div>
-    <p>Les exercices du TD corrigés, en 5 min 57 (vidéo générée avec Gemini Notebook : en cas de doute, la correction écrite fait foi).</p>
-  </section>
 
 <section class="block" id="td">
 <h2>Partie 3 — Correction du TD</h2>
