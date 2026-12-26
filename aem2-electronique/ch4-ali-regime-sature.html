@@ -13,7 +13,7 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg
 <body class="theme-am2">
 
 <div id="site-nav"></div>
-<nav class="subnav"><a href="#video">Vidéo</a><a href="#video-td">Vidéo TD</a><a href="ch3-ali-regime-lineaire.html">← Ch3</a><a href="#memo">📌 Fiche mémo</a><a href="#cours">Cours</a><a href="#exos">Exercices créés</a><a href="#activite">Activité (stabilité)</a><a href="#docs">Documents donnés</a><a href="ch5-oscillateurs.html">Ch5 →</a></nav>
+<nav class="subnav"><a href="#methode">Méthodes</a><a href="ch3-ali-regime-lineaire.html">← Ch3</a><a href="#memo">📌 Fiche mémo</a><a href="#cours">Cours</a><a href="#exos">Exercices créés</a><a href="#activite">Activité (stabilité)</a><a href="#docs">Documents donnés</a><a href="ch5-oscillateurs.html">Ch5 →</a></nav>
 
 <main class="wrap">
   <span class="chip">Électronique AM2 (2ᵉ année) · Chapitre 4</span>
@@ -27,7 +27,7 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg
   <div class="toc-mini">
     <b>Sommaire du chapitre</b>
     <ul>
-      <li><a href="#video">🎬 Vidéo méthode</a></li>
+      <li><a href="#methode">✏️ Méthodes pas à pas</a></li>
       <li><a href="#memo">📌 Fiche mémo</a></li>
       <li><a href="#cours">1. Résumé de cours — comparateurs, triggers de Schmitt, stabilité</a></li>
       <li><a href="#exos">2. Exercices créés (à partir du TP4) avec corrections</a></li>
@@ -36,16 +36,175 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg
     </ul>
   </div>
 
-  <section class="block" id="video-td">
-    <h2>🎬 Correction du TD en vidéo : TD4 ALI en régime saturé</h2>
-    <div class="video-yt" style="aspect-ratio:16/9"><iframe src="https://www.youtube-nocookie.com/embed/PTkmXYPJVUA?rel=0" title="TD4 ALI en régime saturé" style="width:100%;height:100%;border:0" loading="lazy" allow="fullscreen; picture-in-picture; encrypted-media" allowfullscreen></iframe></div>
-    <p>Les exercices du TD corrigés, en 6 min 26 (vidéo générée avec Gemini Notebook : en cas de doute, la correction écrite fait foi).</p>
-  </section>
+  <section class="block" id="methode">
+    <h2>Les méthodes à refaire le jour du partiel</h2>
+    <table>
+      <tr><th>L'énoncé demande</th><th>Méthode</th></tr>
+      <tr><td>Aucun retour de la sortie : comparateur simple</td><td><a href="#m-a">A</a></td></tr>
+      <tr><td>« Déterminer les tensions de basculement », « tracer \(s(e)\) »</td><td><a href="#m-b">B</a></td></tr>
+      <tr><td>« Tracer les chronogrammes »</td><td><a href="#m-c">C</a></td></tr>
+      <tr><td>Astable : « exprimer la période »</td><td><a href="#m-d">D</a></td></tr>
+      <tr><td>« Étudier la stabilité »</td><td><a href="#m-e">E</a></td></tr>
+      <tr><td>« Rapport cyclique »</td><td><a href="#m-f">F</a></td></tr>
+    </table>
 
-  <section class="block" id="video">
-    <h2>🎬 Vidéo : Méthode - ALI en régime saturé</h2>
-    <div class="video-yt" style="aspect-ratio:16/9"><iframe src="https://www.youtube-nocookie.com/embed/c0fRfkJ66w8?rel=0" title="Méthode - ALI en régime saturé" style="width:100%;height:100%;border:0" loading="lazy" allow="fullscreen; picture-in-picture; encrypted-media" allowfullscreen></iframe></div>
-    <p>La méthode à apprendre par cœur, en 7 min 37 (vidéo générée avec Gemini Notebook : en cas de doute, le cours fait foi).</p>
+    <div class="video-exo" id="video-methode-a">
+      <p><strong>🎬 Vidéo méthode</strong> (1 min 58) : le trigger du DS1 de 2025, des seuils aux chronogrammes. Prends une feuille et fais-le en même temps</p>
+      <video controls preload="none" playsinline width="100%" poster="../documents/aem2-electronique/ch4-ali-regime-sature/cours-m1.jpg"><source src="../documents/aem2-electronique/ch4-ali-regime-sature/cours-m1.mp4" type="video/mp4"></video>
+    </div>
+    <h3 id="m-a">A. Comparateur simple</h3>
+    <ol>
+      <li>\(\varepsilon=V_+-V_-\).</li>
+      <li>\(\varepsilon\gt0\) : \(s=+V_{sat}\). \(\varepsilon\lt0\) : \(s=-V_{sat}\).</li>
+      <li>Basculement quand \(\varepsilon=0\).</li>
+    </ol>
+    <div class="warnbox"><span class="lab">Interdit</span>En régime saturé, on n'écrit jamais \(V_+=V_-\) comme une loi. C'est seulement la condition de basculement.</div>
+
+    <h3 id="m-b">B. Seuils et cycle d'un trigger</h3>
+    <p>Exemple du DS1 de 2025 : \(e\) sur « \(-\) », pont \(R\), \(R\) sur « + », \(V_{sat}=14\) V.</p>
+    <p class="etape">① Le régime</p>
+    <p>Retour sur « + » seulement : saturé.</p>
+    <p class="etape">② \(\varepsilon\) en fonction de \(e\) et \(s\)</p>
+    \[ \varepsilon=\frac s2-e \]
+    <p class="etape">③ On suppose \(s=+V_{sat}\)</p>
+    <p>\(\varepsilon=7-e\). La sortie reste en haut tant que \(\varepsilon\gt0\). Elle tombe quand \(e\) dépasse \(+7\) V.</p>
+    <p class="etape">④ On suppose \(s=-V_{sat}\)</p>
+    <p>\(\varepsilon=-7-e\). Elle remonte quand \(e\) passe sous \(-7\) V.</p>
+    <p class="etape">⑤ Le cycle, avec les flèches</p>
+    <figure>
+<svg viewBox="0 0 520 330" width="520" role="img" aria-label="Cycle d'hystérésis d'un trigger inverseur, avec les flèches" font-family="Segoe UI, Arial, sans-serif">
+<line x1="20.0" y1="170.0" x2="490.0" y2="170.0" stroke="#64748b" stroke-width="2.5"/>
+<polygon points="500.0,170.0 486.0,163.0 486.0,177.0" fill="#64748b"/>
+<line x1="260.0" y1="315.0" x2="260.0" y2="20.0" stroke="#64748b" stroke-width="2.5"/>
+<polygon points="260.0,10.0 253.0,24.0 267.0,24.0" fill="#64748b"/>
+<text x="500.0" y="158.0" font-size="21" fill="#2563eb" text-anchor="middle" font-style="italic">e</text>
+<text x="278.0" y="24.0" font-size="21" fill="#15803d" text-anchor="middle" font-style="italic">s</text>
+<path d="M39.0 51.0 L379.0 51.0 L379.0 289.0 L481.0 289.0" fill="none" fill-opacity="1" stroke="#15803d" stroke-width="4" stroke-linejoin="round"/>
+<path d="M379.0 285.0 L141.0 285.0 L141.0 51.0" fill="none" fill-opacity="1" stroke="#7c3aed" stroke-width="4" stroke-linejoin="round"/>
+<line x1="209.0" y1="51.0" x2="239.0" y2="51.0" stroke="#15803d" stroke-width="4"/>
+<polygon points="249.0,51.0 235.0,44.0 235.0,58.0" fill="#15803d"/>
+<line x1="379.0" y1="119.0" x2="379.0" y2="143.0" stroke="#15803d" stroke-width="4"/>
+<polygon points="379.0,153.0 386.0,139.0 372.0,139.0" fill="#15803d"/>
+<line x1="311.0" y1="285.0" x2="281.0" y2="285.0" stroke="#7c3aed" stroke-width="4"/>
+<polygon points="271.0,285.0 285.0,292.0 285.0,278.0" fill="#7c3aed"/>
+<line x1="141.0" y1="221.0" x2="141.0" y2="197.0" stroke="#7c3aed" stroke-width="4"/>
+<polygon points="141.0,187.0 134.0,201.0 148.0,201.0" fill="#7c3aed"/>
+<text x="397.0" y="196.0" font-size="21" fill="#0f172a" text-anchor="start">+7</text>
+<text x="127.0" y="158.0" font-size="21" fill="#0f172a" text-anchor="end">−7</text>
+<text x="272.0" y="43.0" font-size="21" fill="#0f172a" text-anchor="start">+14</text>
+<text x="248.0" y="311.0" font-size="21" fill="#0f172a" text-anchor="end">−14</text>
+</svg>
+<figcaption>Vert : \(e\) monte. Violet : \(e\) descend. Les deux seuils sont différents</figcaption>
+</figure>
+    <p>\(e\) monte et \(s\) descend : trigger <b>inverseur</b>.</p>
+    <p class="q">À toi : \(R_1=1\) kΩ, \(R_2=3\) kΩ, \(V_{sat}=15\) V. Trouve les seuils et le sens du cycle.</p>
+    <figure>
+<svg viewBox="0 0 560 290" width="560" role="img" aria-label="Trigger non inverseur : e par R1 et s par R2 sur l'entrée plus" font-family="Segoe UI, Arial, sans-serif">
+<path d="M290.0 220.0 L390.0 220.0 L390.0 120.0 L290.0 120.0 L290.0 220.0" fill="none" fill-opacity="1" stroke="#2563eb" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="304.0" y="152.0" font-size="24" fill="#0f172a" text-anchor="middle">+</text>
+<text x="304.0" y="204.0" font-size="24" fill="#0f172a" text-anchor="middle">−</text>
+<text x="360.0" y="148.0" font-size="19" fill="#64748b" text-anchor="middle">▷ ∞</text>
+<line x1="50.0" y1="144.0" x2="95.0" y2="144.0" stroke="#0f172a" stroke-width="2.5"/>
+<line x1="155.0" y1="144.0" x2="200.0" y2="144.0" stroke="#0f172a" stroke-width="2.5"/>
+<path d="M95.0 156.0 L155.0 156.0 L155.0 132.0 L95.0 132.0 L95.0 156.0" fill="none" fill-opacity="1" stroke="#0f172a" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="125.0" y="123.0" font-size="22" fill="#0f172a" text-anchor="middle" font-style="italic">R<tspan dy="6" font-size="16">1</tspan><tspan dy="-6">&#8203;</tspan></text>
+<path d="M200.0 144.0 L290.0 144.0" fill="none" fill-opacity="1" stroke="#0f172a" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M200.0 144.0 L200.0 50.0" fill="none" fill-opacity="1" stroke="#0f172a" stroke-width="2.5" stroke-linejoin="round"/>
+<line x1="200.0" y1="50.0" x2="295.0" y2="50.0" stroke="#0f172a" stroke-width="2.5"/>
+<line x1="355.0" y1="50.0" x2="450.0" y2="50.0" stroke="#0f172a" stroke-width="2.5"/>
+<path d="M295.0 62.0 L355.0 62.0 L355.0 38.0 L295.0 38.0 L295.0 62.0" fill="none" fill-opacity="1" stroke="#0f172a" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="325.0" y="29.0" font-size="22" fill="#0f172a" text-anchor="middle" font-style="italic">R<tspan dy="6" font-size="16">2</tspan><tspan dy="-6">&#8203;</tspan></text>
+<path d="M450.0 50.0 L450.0 170.0" fill="none" fill-opacity="1" stroke="#0f172a" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M390.0 170.0 L510.0 170.0" fill="none" fill-opacity="1" stroke="#0f172a" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M290.0 196.0 L255.0 196.0 L255.0 246.0" fill="none" fill-opacity="1" stroke="#0f172a" stroke-width="2.5" stroke-linejoin="round"/>
+<line x1="237.0" y1="246.0" x2="273.0" y2="246.0" stroke="#0f172a" stroke-width="2.5"/>
+<line x1="244.0" y1="253.0" x2="266.0" y2="253.0" stroke="#0f172a" stroke-width="2.5"/>
+<line x1="250.0" y1="260.0" x2="260.0" y2="260.0" stroke="#0f172a" stroke-width="2.5"/>
+<circle cx="200.0" cy="144.0" r="4" fill="#0f172a"/>
+<circle cx="450.0" cy="170.0" r="4" fill="#0f172a"/>
+<circle cx="50.0" cy="144.0" r="5" fill="#2563eb"/>
+<text x="50.0" y="128.0" font-size="22" fill="#2563eb" text-anchor="middle" font-style="italic">e</text>
+<circle cx="510.0" cy="170.0" r="5" fill="#15803d"/>
+<text x="510.0" y="154.0" font-size="22" fill="#15803d" text-anchor="middle" font-style="italic">s</text>
+</svg>
+<figcaption>Trigger à étudier</figcaption>
+</figure>
+    <details class="sol"><summary>Indice</summary><div class="sol-body"><p>\(V_-=0\). Loi des nœuds sur « + » : \(\varepsilon=V_+=\dfrac{R_2\,e+R_1\,s}{R_1+R_2}\).</p></div></details><details class="sol"><summary>Correction</summary><div class="sol-body"><p>\(s=+15\) : \(\varepsilon\) s'annule pour \(e=-\dfrac{R_1}{R_2}\times15=-5\) V. La sortie tombe quand \(e\) passe <b>sous</b> \(-5\) V.</p><p>\(s=-15\) : \(\varepsilon\) s'annule pour \(e=+5\) V. Elle monte quand \(e\) dépasse \(+5\) V.</p><div class="res">Seuils \(\pm5\) V. Quand \(e\) monte, \(s\) monte : non inverseur.</div></div></details>
+
+    <h3 id="m-c">C. Chronogrammes</h3>
+    <ol>
+      <li>Tracer \(e(t)\) et les deux seuils en pointillés.</li>
+      <li>Trouver \(s\) au départ. Si \(e\) est entre les deux seuils, il faut l'état d'avant : l'énoncé le donne.</li>
+      <li>Avancer sur \(e\). \(s\) ne change que lorsque \(e\) atteint le seuil <b>d'en face</b>.</li>
+      <li>Pour les instants : \(t=\dfrac{\text{écart de tension}}{\text{pente}}\).</li>
+    </ol>
+
+    <h3 id="m-d">D. Période d'un astable</h3>
+    <figure>
+<svg viewBox="0 0 560 400" width="560" role="img" aria-label="Astable : pont R R sur l'entrée plus, R et C sur l'entrée moins" font-family="Segoe UI, Arial, sans-serif">
+<path d="M270.0 240.0 L370.0 240.0 L370.0 140.0 L270.0 140.0 L270.0 240.0" fill="none" fill-opacity="1" stroke="#2563eb" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="284.0" y="224.0" font-size="24" fill="#0f172a" text-anchor="middle">+</text>
+<text x="284.0" y="172.0" font-size="24" fill="#0f172a" text-anchor="middle">−</text>
+<text x="340.0" y="168.0" font-size="19" fill="#64748b" text-anchor="middle">▷ ∞</text>
+<path d="M270.0 164.0 L180.0 164.0 L180.0 70.0" fill="none" fill-opacity="1" stroke="#0f172a" stroke-width="2.5" stroke-linejoin="round"/>
+<line x1="180.0" y1="70.0" x2="280.0" y2="70.0" stroke="#0f172a" stroke-width="2.5"/>
+<line x1="340.0" y1="70.0" x2="440.0" y2="70.0" stroke="#0f172a" stroke-width="2.5"/>
+<path d="M280.0 82.0 L340.0 82.0 L340.0 58.0 L280.0 58.0 L280.0 82.0" fill="none" fill-opacity="1" stroke="#0f172a" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="310.0" y="49.0" font-size="22" fill="#0f172a" text-anchor="middle" font-style="italic">R</text>
+<line x1="180.0" y1="164.0" x2="141.0" y2="164.0" stroke="#c2410c" stroke-width="2.5"/>
+<line x1="129.0" y1="164.0" x2="90.0" y2="164.0" stroke="#c2410c" stroke-width="2.5"/>
+<line x1="141.0" y1="144.0" x2="141.0" y2="184.0" stroke="#c2410c" stroke-width="4"/>
+<line x1="129.0" y1="144.0" x2="129.0" y2="184.0" stroke="#c2410c" stroke-width="4"/>
+<text x="135.0" y="199.0" font-size="22" fill="#c2410c" text-anchor="middle" font-style="italic">C</text>
+<path d="M90.0 164.0 L60.0 164.0 L60.0 200.0" fill="none" fill-opacity="1" stroke="#0f172a" stroke-width="2.5" stroke-linejoin="round"/>
+<line x1="42.0" y1="200.0" x2="78.0" y2="200.0" stroke="#0f172a" stroke-width="2.5"/>
+<line x1="49.0" y1="207.0" x2="71.0" y2="207.0" stroke="#0f172a" stroke-width="2.5"/>
+<line x1="55.0" y1="214.0" x2="65.0" y2="214.0" stroke="#0f172a" stroke-width="2.5"/>
+<path d="M270.0 216.0 L200.0 216.0 L200.0 290.0" fill="none" fill-opacity="1" stroke="#0f172a" stroke-width="2.5" stroke-linejoin="round"/>
+<line x1="200.0" y1="290.0" x2="290.0" y2="290.0" stroke="#0f172a" stroke-width="2.5"/>
+<line x1="350.0" y1="290.0" x2="440.0" y2="290.0" stroke="#0f172a" stroke-width="2.5"/>
+<path d="M290.0 302.0 L350.0 302.0 L350.0 278.0 L290.0 278.0 L290.0 302.0" fill="none" fill-opacity="1" stroke="#0f172a" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="320.0" y="269.0" font-size="22" fill="#0f172a" text-anchor="middle" font-style="italic">R'</text>
+<line x1="200.0" y1="290.0" x2="200.0" y2="300.0" stroke="#0f172a" stroke-width="2.5"/>
+<line x1="200.0" y1="360.0" x2="200.0" y2="370.0" stroke="#0f172a" stroke-width="2.5"/>
+<path d="M188.0 300.0 L188.0 360.0 L212.0 360.0 L212.0 300.0 L188.0 300.0" fill="none" fill-opacity="1" stroke="#0f172a" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="166.0" y="337.0" font-size="22" fill="#0f172a" text-anchor="middle" font-style="italic">R'</text>
+<line x1="182.0" y1="372.0" x2="218.0" y2="372.0" stroke="#0f172a" stroke-width="2.5"/>
+<line x1="189.0" y1="379.0" x2="211.0" y2="379.0" stroke="#0f172a" stroke-width="2.5"/>
+<line x1="195.0" y1="386.0" x2="205.0" y2="386.0" stroke="#0f172a" stroke-width="2.5"/>
+<path d="M440.0 290.0 L440.0 70.0" fill="none" fill-opacity="1" stroke="#0f172a" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M370.0 190.0 L510.0 190.0" fill="none" fill-opacity="1" stroke="#0f172a" stroke-width="2.5" stroke-linejoin="round"/>
+<circle cx="180.0" cy="164.0" r="4" fill="#0f172a"/>
+<circle cx="200.0" cy="290.0" r="4" fill="#0f172a"/>
+<circle cx="440.0" cy="190.0" r="4" fill="#0f172a"/>
+<circle cx="510.0" cy="190.0" r="5" fill="#15803d"/>
+<text x="510.0" y="174.0" font-size="22" fill="#15803d" text-anchor="middle" font-style="italic">s</text>
+</svg>
+<figcaption>L'astable : le condensateur se charge vers \(s\), puis la sortie bascule</figcaption>
+</figure>
+    <ol style="line-height:2.4">
+      <li>Seuils du trigger : ici \(\pm\dfrac{V_{sat}}2\).</li>
+      <li>Quand \(s=+V_{sat}\), le condensateur part de \(-\dfrac{V_{sat}}2\) et vise \(+V_{sat}\) : \(u(t)=V_{sat}-\dfrac32V_{sat}\,e^{-t/RC}\).</li>
+      <li>Il bascule quand \(u=+\dfrac{V_{sat}}2\) : \(e^{-t/RC}=\dfrac13\), donc \(\dfrac T2=RC\ln3\).</li>
+    </ol>
+    <div class="res">\(T=2RC\ln3\approx2{,}2\,RC\)</div>
+    <p>Recette pour toute charge : \(u(t)=\text{but}+(\text{départ}-\text{but})\,e^{-t/RC}\).</p>
+    <p class="q">À toi : \(R=10\) kΩ et \(C=100\) nF. Quelle fréquence ?</p>
+    <details class="sol"><summary>Correction</summary><div class="sol-body"><p>\(RC=1\) ms, donc \(T=2{,}2\) ms.</p><div class="res">\(f=455\) Hz</div></div></details>
+
+    <h3 id="m-e">E. Étudier la stabilité</h3>
+    <ol style="line-height:2.4">
+      <li>Écrire \(\underline s\,(1+j\omega\tau)=\mu_0\,\underline\varepsilon\). Ne <b>pas</b> poser \(\varepsilon=0\).</li>
+      <li>Remplacer \(\underline\varepsilon=\underline V_+-\underline V_-\) en fonction de \(\underline e\) et \(\underline s\).</li>
+      <li>Regrouper les \(\underline s\) à gauche : \(\underline s\,(a_0+a_1\,j\omega)=\ldots\)</li>
+      <li>\(a_0\) et \(a_1\) de même signe : stable, donc linéaire. Signes opposés : instable, l'ALI sature.</li>
+    </ol>
+    <p>Exemples complets : <a href="#activite">l'activité corrigée plus bas</a>.</p>
+
+    <h3 id="m-f">F. Rapport cyclique</h3>
+    <p>Triangle \(\pm E_m\) sur « + », seuil \(V_{ref}\) sur « \(-\) ». La sortie est haute quand le triangle dépasse \(V_{ref}\) :</p>
+    \[ \alpha=\frac12\left(1-\frac{V_{ref}}{E_m}\right) \]
+    <p>Vérifie avec deux cas : \(V_{ref}=0\) donne 50 %, \(V_{ref}=E_m\) donne 0 %.</p>
   </section>
 
   <section class="memo-sheet" id="memo">
