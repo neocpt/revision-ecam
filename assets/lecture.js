@@ -1,6 +1,7 @@
 /* Lecture confortable + mode examen (optionnel).
    Une page l'active en chargeant ce script APRÈS nav.js. Rien d'autre à modifier dans la page.
    - sommaire fixe à gauche (grand écran), barre de progression en haut ;
+   - onglet « Vidéos seulement » (pages qui ont des vidéos) ;
    - case « Mode examen » : cache chaque réponse (tout ce qui suit une question .q), un clic l'affiche. */
 (function () {
   "use strict";
@@ -130,4 +131,110 @@
   addEventListener("scroll", function () { majProg(); majSommaire(); }, { passive: true });
   addEventListener("resize", majProg);
   majProg(); majSommaire();
+
+  // 5) Onglet « Vidéos seulement » : les vidéos de la page, dans le même ordre (adresse : page.html#videos)
+  var princ = document.querySelector("main"), menu = document.querySelector(".subnav");
+  var vids = princ ? Array.prototype.slice.call(princ.querySelectorAll("video, .video-yt iframe")) : [];
+  if (vids.length && menu) (function () {
+    var vue = null, onglet = document.createElement("a");
+    onglet.className = "onglet-videos";
+    menu.insertBefore(onglet, menu.firstChild);
+
+    function groupe(el) {
+      if (el.closest("#videos-bases")) return "Les bases";
+      if (el.closest("#methode, #methodes")) return "Les méthodes";
+      if (el.closest('[id^="video-cours"], #cours')) return "Le cours";
+      return "Les exercices";
+    }
+    function titre(el) {
+      var b = el.closest(".video-exo"), d = el.closest("details");
+      var t = b ? b.querySelector("p") : d ? d.querySelector("summary") : null;
+      if (t) return t.innerHTML;
+      var s = el.closest("section"), h = s && s.querySelector("h2"), l = s && s.querySelector(".lead");
+      var m = l && l.textContent.match(/\d+ min \d+/);
+      return h ? h.innerHTML + (m ? " (" + m[0] + ")" : "") : "Vidéo";
+    }
+    function voisins() {
+      var ici = location.pathname, r = "";
+      (window.CATALOGUE ? CATALOGUE.matieres : []).forEach(function (m) {
+        m.annees.forEach(function (a) {
+          var L = a.chapitres.filter(function (c) { return c.v; });
+          var i = L.findIndex(function (c) { return ici.slice(-c.url.length) === c.url; });
+          if (i < 0 || r) return;
+          [[L[i - 1], "← "], [L[i + 1], ""]].forEach(function (x) {
+            if (x[0]) r += '<a href="../' + x[0].url + '#videos">' + (x[1] || "") + "Vidéos " + esc(x[0].n + " · " + x[0].titre) + (x[1] ? "" : " →") + "</a>";
+          });
+        });
+      });
+      return r ? '<nav class="vv-voisins">' + r + "</nav>" : "";
+    }
+    function construire() {
+      var h1 = document.querySelector("h1"), total = 0, vus = {}, n = 0, dernier = "", grille = null;
+      vue = document.createElement("div");
+      vue.id = "vue-videos";
+      vids.forEach(function (el) {
+        var src = el.tagName === "VIDEO" ? el.querySelector("source").getAttribute("src") : el.getAttribute("src");
+        if (vus[src]) return;                       // même vidéo affichée deux fois dans la page
+        vus[src] = 1; n++;
+        var g = groupe(el), t = titre(el), m = t.match(/(\d+) min (\d+)/);
+        if (m) total += 60 * m[1] + +m[2];
+        if (g !== dernier) {
+          var h = document.createElement("h2");
+          h.textContent = dernier = g;
+          vue.appendChild(h);
+          grille = document.createElement("div");
+          grille.className = "vv-grille";
+          vue.appendChild(grille);
+        }
+        var c = document.createElement("div"), tete = el.closest(".exo-card") && el.closest(".exo-card").querySelector(".exo-head");
+        c.className = "vv-carte";
+        c.innerHTML = (tete ? '<div class="vv-exo">' + esc((tete.firstChild.nodeType === 3 && tete.firstChild.textContent.trim() || tete.textContent).trim()) + "</div>" : "") +
+          '<p class="vv-titre">' + t + '</p><button type="button" class="vv-lien">Voir dans la page</button>';
+        c.insertBefore((el.tagName === "VIDEO" ? el : el.parentNode).cloneNode(true), c.lastChild);
+        c.lastChild.addEventListener("click", function () { quitter(el); });
+        grille.appendChild(c);
+      });
+      var tetiere = document.createElement("div");
+      tetiere.innerHTML = '<h1 class="vv-h1">🎬 ' + (h1 ? h1.innerHTML : "Vidéos") + '</h1><p class="vv-total">' + n + (n > 1 ? " vidéos" : " vidéo") +
+        (total ? ", " + Math.round(total / 60) + " min en tout" : "") + "</p>";
+      vue.insertBefore(tetiere, vue.firstChild);
+      vue.insertAdjacentHTML("beforeend", voisins());
+      princ.insertBefore(vue, princ.firstChild);
+    }
+    function afficher(v) {
+      if (v === !!vue) return;
+      if (v) {
+        vids.forEach(function (el) { if (el.tagName === "VIDEO") el.pause(); });
+        if (document.activeElement && document.activeElement.tagName === "IFRAME") document.activeElement.src += "";  // coupe la vidéo YouTube en cours
+        construire();
+      } else { vue.remove(); vue = null; }
+      body.classList.toggle("videos-seules", v);
+      etiquette();
+      scrollTo({ top: 0, behavior: "instant" });
+      majProg();
+    }
+    function etiquette() {
+      onglet.textContent = vue ? "← Toute la page" : "🎬 Vidéos seulement";
+      onglet.setAttribute("href", vue ? "#" : "#videos");
+    }
+    function quitter(el) {
+      history.pushState(null, "", location.pathname + location.search);
+      afficher(false);
+      if (!el) return;
+      for (var d = el.closest("details"); d; d = d.parentNode.closest("details")) d.open = true;
+      (el.closest(".video-exo") || el).scrollIntoView({ block: "center", behavior: "instant" });
+    }
+    onglet.addEventListener("click", function (e) { if (vue) { e.preventDefault(); quitter(); } });
+    function suivre() {
+      var v = location.hash === "#videos";
+      if (v === !!vue) return;
+      afficher(v);
+      var c = !v && location.hash.length > 1 && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+      if (c) c.scrollIntoView();
+    }
+    addEventListener("hashchange", suivre);
+    addEventListener("popstate", suivre);
+    etiquette();
+    suivre();
+  })();
 })();

@@ -19,15 +19,17 @@ en autonomie complète, sans poser de question sauf ambiguïté réelle :
 6. Noter ce qui a été fait dans `notes/journal.md` (date, source, pages créées, erreurs trouvées, points incertains).
 
 ## Gabarit d'une page de chapitre
-- `<link rel="stylesheet" href="../assets/style.css?v=4">` ; MathJax v3 (`\( \)` et `\[ \]`).
+- `<link rel="stylesheet" href="../assets/style.css?v=5">` ; MathJax v3 (`\( \)` et `\[ \]`).
 - Couleur par `<body class="theme-phys|theme-math|theme-sii|theme-am2">` : physique bleu, maths rouge, SII jaune,
   toute matière AM2 = vert sarcelle (`theme-am2`). Jamais de CSS inline ni de thème maison.
 - En haut : `<div id="site-nav"></div>` puis `<nav class="subnav">` avec les ancres de la page (Cours, Exercices, Correction TD, Documents).
 - Sections `<section class="block" id="…">` : `#memo` (fiche mémo), `#cours`, `#exos`, `#td`, `#docs`.
-- Avant `</body>`, dans cet ordre : `../assets/gate.js`, `../assets/catalogue.js?v=2`, `../assets/nav.js?v=2`, `../assets/lecture.js?v=3`.
+- Avant `</body>`, dans cet ordre : `../assets/gate.js`, `../assets/catalogue.js?v=3`, `../assets/nav.js?v=2`, `../assets/lecture.js?v=4`.
   Sans `gate.js`, la page contourne le mot de passe du site. Exception : `aem2-si/si-bigeard/` et `corrections-exo/` (code chiffré).
 - « Documents donnés » : `<a class="doc-item" href="../assets/pdf.html?f=../documents/<matière>/<chap>/<fichier>.pdf" target="_blank" rel="noopener">`
   (`f=` relatif à `assets/`, encodé en pourcentage). Jamais de lien direct vers un PDF.
+- Onglet « Vidéos seulement » : ajouté tout seul par `lecture.js` dès que la page contient une vidéo (`<video>` ou `.video-yt`). Titre pris dans le `<p>` du bloc `.video-exo`.
+  Première vidéo d'un chapitre : ajouter `v: 1` à sa ligne dans `assets/catalogue.js` (liens vers les vidéos du chapitre suivant).
 - Après une modification de `assets/style.css` ou d'un script, augmenter le `?v=` dans toutes les pages.
 
 ## Format des corrections « par étapes » (obligatoire)
