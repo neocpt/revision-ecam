@@ -170,3 +170,5 @@ Une entrée par document traité (date, source, pages créées ou modifiées, er
 - 2026-12-27 : Physique ch8 : 8 vidéos refaites, la voix lisait « r min » comme « r minutes » (maintenant « r minimum »). Les vidéos des ex 3, ex 6 et du TP8 sont lues depuis le site au lieu de YouTube.
 
 - 2026-12-27 : Onglet « Vidéos seulement » sur les 27 pages qui ont des vidéos (demande de l'utilisateur, pour réviser vite) : même ordre que la page, durée totale, lien vers le chapitre suivant. Code dans `assets/lecture.js`, adresse directe `page.html#videos`.
+
+- 2026-12-27 : Les 43 vidéos de cours et de méthode sont lues depuis YouTube (6 fichiers non répertoriés) et retirées du site (environ 70 Mo de moins). Passages dans `videos-revision/youtube/cours.csv`, remplacement par `videos-revision/passer_youtube.py`.

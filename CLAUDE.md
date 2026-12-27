@@ -30,6 +30,7 @@ en autonomie complète, sans poser de question sauf ambiguïté réelle :
   (`f=` relatif à `assets/`, encodé en pourcentage). Jamais de lien direct vers un PDF.
 - Onglet « Vidéos seulement » : ajouté tout seul par `lecture.js` dès que la page contient une vidéo (`<video>` ou `.video-yt`). Titre pris dans le `<p>` du bloc `.video-exo`.
   Première vidéo d'un chapitre : ajouter `v: 1` à sa ligne dans `assets/catalogue.js` (liens vers les vidéos du chapitre suivant).
+- Aucune vidéo MP4 dans le site : tout est sur YouTube (non répertorié), lu par passages (`start`/`end`). Après un générateur qui remet des `<video>` : `python ../videos-revision/passer_youtube.py`.
 - Après une modification de `assets/style.css` ou d'un script, augmenter le `?v=` dans toutes les pages.
 
 ## Format des corrections « par étapes » (obligatoire)
