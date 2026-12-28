@@ -132,6 +132,12 @@
   addEventListener("resize", majProg);
   majProg(); majSommaire();
 
+  // Longues vidéos : un clic sur un passage lance le lecteur du même bloc, on remonte dessus
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest('a[target^="entiere-"]');
+    if (a) a.closest(".video-exo").querySelector(".video-yt").scrollIntoView({ block: "center", behavior: "instant" });
+  });
+
   // 5) Onglet « Vidéos seulement » : les vidéos de la page, dans le même ordre (adresse : page.html#videos)
   var princ = document.querySelector("main"), menu = document.querySelector(".subnav");
   var vids = princ ? Array.prototype.slice.call(princ.querySelectorAll("video, .video-yt iframe")) : [];
@@ -141,6 +147,7 @@
     menu.insertBefore(onglet, menu.firstChild);
 
     function groupe(el) {
+      if (el.closest("#video-chapitre")) return "Tout en une vidéo";
       if (el.closest("#videos-bases")) return "Les bases";
       if (el.closest("#methode, #methodes")) return "Les méthodes";
       if (el.closest('[id^="video-cours"], #cours')) return "Le cours";
@@ -177,7 +184,7 @@
         if (vus[src]) return;                       // même vidéo affichée deux fois dans la page
         vus[src] = 1; n++;
         var g = groupe(el), t = titre(el), m = t.match(/(\d+) min (\d+)/);
-        if (m) total += 60 * m[1] + +m[2];
+        if (m && !el.closest("#video-chapitre")) total += 60 * m[1] + +m[2];
         if (g !== dernier) {
           var h = document.createElement("h2");
           h.textContent = dernier = g;
@@ -196,7 +203,7 @@
       });
       var tetiere = document.createElement("div");
       tetiere.innerHTML = '<h1 class="vv-h1">🎬 ' + (h1 ? h1.innerHTML : "Vidéos") + '</h1><p class="vv-total">' + n + (n > 1 ? " vidéos" : " vidéo") +
-        (total ? ", " + Math.round(total / 60) + " min en tout" : "") + "</p>";
+        (total ? ", " + Math.round(total / 60) + " min de vidéos courtes" : "") + "</p>";
       vue.insertBefore(tetiere, vue.firstChild);
       vue.insertAdjacentHTML("beforeend", voisins());
       princ.insertBefore(vue, princ.firstChild);

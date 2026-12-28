@@ -33,7 +33,7 @@ window.CATALOGUE = {
           { n: "Ch9", titre: "Solide en rotation (cours, TD9, TP9)", url: "aem2-physique/ch9-solide-rotation.html", v: 1 },
           { n: "TD10-11", titre: "Champ magnétique, Laplace et induction (TD10 et TD11 corrigés)", url: "aem2-physique/td10-11-magnetisme-induction.html", v: 1 },
           { n: "Ch10-11", titre: "Cours Ch10-11, TP10, TP11 et sortie CNPE (questions corrigées)", url: "aem2-physique/ch10-11-cours-tp.html", v: 1 },
-          { n: "Partiel", titre: "Partiel du 5 janvier 2027 : 73 exercices corrigés", url: "aem2-physique/partiel-janvier-2027.html" },
+          { n: "Partiel", titre: "Partiel du 5 janvier 2027 : 73 exercices corrigés", url: "aem2-physique/partiel-janvier-2027.html", v: 1 },
           { n: "Fiche", titre: "Fiche ALI — montages à connaître", url: "aem2-electronique/fiche-ali.html" },
           { n: "Fiche", titre: "Fiche filtres RC et RLC", url: "aem2-electronique/fiche-filtres-rlc.html" }
         ] }
@@ -134,7 +134,7 @@ window.CATALOGUE = {
           { n: "Formules", titre: "Formulaire C03-C04 avec démonstrations", url: "aem2-si/c03-c04-formulaire.html" },
           { n: "DS", titre: "Prépa DS : dynamique, énergétique et QCM capteurs", url: "aem2-si/ds-dynamique-capteurs.html" },
           { n: "DS corrigés", titre: "Corrigés annotés : Audi 4Motion, quille pendulaire, survitesse d'ascenseur", url: "aem2-si/ds-corriges-bigeard.html" },
-          { n: "Partiel", titre: "Partiel du 7 janvier 2027 : 74 exercices corrigés", url: "aem2-si/partiel-janvier-2027.html" }
+          { n: "Partiel", titre: "Partiel du 7 janvier 2027 : 74 exercices corrigés", url: "aem2-si/partiel-janvier-2027.html", v: 1 }
         ] }
       ],
       annales: [
