@@ -46,12 +46,25 @@
     document.body.style.visibility = "visible";
   }
 
-  // ?deconnexion : reverrouille le site sur cet appareil.
-  if (/[?&]deconnexion\b/.test(location.search)) {
+  // Déconnexion : bouton de la barre du haut, ou ?deconnexion au bout de l'adresse.
+  function oublier() {
     localStorage.removeItem(STORAGE_KEY);
     localStorage.removeItem(ACCES);
+  }
+  if (/[?&]deconnexion\b/.test(location.search)) {
+    oublier();
     history.replaceState(null, "", location.pathname);
   }
+  document.addEventListener("DOMContentLoaded", function () {
+    var marque = document.querySelector(".nav-main .brand");
+    if (!marque) return;
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "nav-btn nav-sortie";
+    b.textContent = "Se déconnecter";
+    b.addEventListener("click", function () { oublier(); location.reload(); });
+    marque.after(b);
+  });
 
   if (localStorage.getItem(STORAGE_KEY) === "1") {
     reveal();
