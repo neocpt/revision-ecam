@@ -150,6 +150,7 @@ window.CATALOGUE = {
     }
   ],
   pages: [
+    { titre: "QCM par cœur", url: "qcm.html" },
     { titre: "Toutes les annales", url: "annales/index.html" },
     { titre: "Corrections exo (Bigeard, SI)", url: "corrections-exo/index.html" }
   ]
