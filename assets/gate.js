@@ -29,8 +29,10 @@
 
 (function () {
   "use strict";
-  var STORAGE_KEY = "revecam_unlocked_v1";
-  var ACCES = "revecam_acces_v1";
+  var STORAGE_KEY = "revecam_unlocked_v2"; // v2 : tout le monde repasse une fois par l'écran d'entrée
+  var ACCES = "revecam_acces_v2";
+  var NOM = "revecam_nom_v1";
+  var APPAREILS = ["PC", "PC 2", "Téléphone", "Tablette"];
   var SERVEUR = "https://compteur-revision.coupatneo.workers.dev";
   var DOSSIER = document.currentScript.src.replace(/[^/]*$/, "");
   var HASH = "eb19f36706215dd9a753ac08fe013ebc84c56130848f0d9f599f258363a660eb";
@@ -38,7 +40,7 @@
   // Compteur de visites : seulement une fois le mot de passe accepté.
   function compter() {
     var s = document.createElement("script");
-    s.src = DOSSIER + "compteur.js?v=2";
+    s.src = DOSSIER + "compteur.js?v=3";
     document.head.appendChild(s);
   }
 
@@ -66,7 +68,13 @@
     marque.after(b);
   });
 
-  if (localStorage.getItem(STORAGE_KEY) === "1") {
+  localStorage.removeItem("revecam_unlocked_v1");
+  localStorage.removeItem("revecam_acces_v1");
+
+  var moi = null;
+  try { moi = JSON.parse(localStorage.getItem(NOM)); } catch (e) { /* à redemander */ }
+
+  if (localStorage.getItem(STORAGE_KEY) === "1" && moi) {
     reveal();
     compter();
     return;
@@ -90,17 +98,33 @@
     '<div class="gate-icon">🔒</div>' +
     "<h2>Accès protégé</h2>" +
     "<p>Ce site est réservé aux personnes ayant acheté l’accès.</p>" +
-    '<input type="password" id="gate-pw" placeholder="Mot de passe" autocomplete="off">' +
-    '<button id="gate-btn" type="button">Déverrouiller</button>' +
-    '<p id="gate-err" class="gate-err"></p>' +
+    '<label for="gate-pw">Mot de passe</label><input type="password" id="gate-pw" autocomplete="off">' +
+    '<label for="gate-nom">Ton nom</label><input type="text" id="gate-nom" maxlength="40" placeholder="Ex. : Léa M." autocomplete="off">' +
+    '<label for="gate-app">Ton appareil</label><select id="gate-app">' +
+    APPAREILS.map(function (a) { return "<option>" + a + "</option>"; }).join("") + "</select>" +
+    '<button id="gate-btn" type="button">Entrer</button>' +
+    '<p id="gate-err" class="gate-err" role="alert"></p>' +
+    '<p class="gate-note">Ton nom et ton appareil servent à savoir qui utilise le site.</p>' +
     "</div>";
   document.body.appendChild(overlay);
-  reveal();
+  var style = document.createElement("link");
+  style.rel = "stylesheet";
+  style.href = DOSSIER + "gate.css?v=1";
+  style.onload = style.onerror = function () { reveal(); pwInput.focus(); };
+  document.head.appendChild(style);
 
   var pwInput = document.getElementById("gate-pw");
+  var nomInput = document.getElementById("gate-nom");
+  var appInput = document.getElementById("gate-app");
+  nomInput.value = moi ? moi.nom : "";
+  appInput.value = moi ? moi.appareil : /iPad|Tablet/i.test(navigator.userAgent) ? "Tablette"
+    : /Mobi|Android|iPhone/i.test(navigator.userAgent) ? "Téléphone" : "PC";
   var err = document.getElementById("gate-err");
 
+  function nomPropre() { return nomInput.value.replace(/\s+/g, " ").trim(); }
+
   function ouvrir() {
+    localStorage.setItem(NOM, JSON.stringify({ nom: nomPropre(), appareil: appInput.value }));
     localStorage.setItem(STORAGE_KEY, "1");
     overlay.remove();
     compter();
@@ -115,7 +139,12 @@
   function tryUnlock() {
     var val = pwInput.value;
     err.textContent = "";
-    if (!val) return;
+    if (!val) { pwInput.focus(); return; }
+    if (!/\p{L}.*\p{L}/u.test(nomPropre())) {
+      err.textContent = "Écris ton nom.";
+      nomInput.focus();
+      return;
+    }
     sha256Hex(val).then(function (h) {
       if (h === HASH) {
         ouvrir();
@@ -133,8 +162,9 @@
   }
 
   document.getElementById("gate-btn").addEventListener("click", tryUnlock);
-  pwInput.addEventListener("keydown", function (e) {
-    if (e.key === "Enter") tryUnlock();
+  [pwInput, nomInput, appInput].forEach(function (champ) {
+    champ.addEventListener("keydown", function (e) {
+      if (e.key === "Enter") { e.preventDefault(); tryUnlock(); }
+    });
   });
-  pwInput.focus();
 })();

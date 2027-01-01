@@ -1,5 +1,5 @@
-/* Compteur de visites anonyme, sans cookie. Envoie seulement : un numéro tiré au hasard
-   (gardé dans ce navigateur), la page ouverte et son titre, puis un signe de vie toutes les 2 minutes
+/* Compteur de visites, sans cookie. Envoie seulement : un numéro tiré au hasard (gardé dans ce
+   navigateur), le nom et l'appareil donnés à l'entrée, la page ouverte et son titre, puis un signe de vie toutes les 2 minutes
    tant que la page est affichée. Lancé par gate.js après le mot de passe.
    Pour ne plus être compté sur un appareil : ouvrir le site avec ?compteur=non (?compteur=oui pour revenir). */
 (function () {
@@ -15,7 +15,7 @@
 
   // Complément de la page d'accueil.
   function completer() {
-    var cle = localStorage.getItem("revecam_acces_v1");
+    var cle = localStorage.getItem("revecam_acces_v2");
     if (!cle || !/^\/revision-ecam\/(index\.html)?$/.test(location.pathname)) return;
     fetch(SERVEUR + "/panneau", { headers: { Authorization: "Bearer " + cle } })
       .then(function (r) { return r.ok ? r.text() : ""; })
@@ -45,7 +45,9 @@
       var garder = ["m", "a", "f"].filter(function (k) { return p.get(k); })
         .map(function (k) { return k + "=" + p.get(k); });
       if (garder.length) page += "?" + garder.join("&");
-      poster("/visite", JSON.stringify({ id: id, page: page.slice(0, 300), titre: document.title.slice(0, 150) }));
+      var moi = null;
+      try { moi = JSON.parse(localStorage.getItem("revecam_nom_v1")); } catch (e) { /* sans nom */ }
+      poster("/visite", JSON.stringify({ id: id, nom: moi && moi.nom, appareil: moi && moi.appareil, page: page.slice(0, 300), titre: document.title.slice(0, 150) }));
       setInterval(function () {
         if (document.visibilityState === "visible") poster("/present", id);
       }, 120000);

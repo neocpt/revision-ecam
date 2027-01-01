@@ -19,13 +19,13 @@ en autonomie complète, sans poser de question sauf ambiguïté réelle :
 6. Noter ce qui a été fait dans `notes/journal.md` (date, source, pages créées, erreurs trouvées, points incertains).
 
 ## Gabarit d'une page de chapitre
-- `<link rel="stylesheet" href="../assets/style.css?v=6">` ; MathJax 3.2.2 (`\( \)` et `\[ \]`), balise à recopier d’une page existante avec son `integrity` (sécurité).
+- `<link rel="stylesheet" href="../assets/style.css?v=7">` ; MathJax 3.2.2 (`\( \)` et `\[ \]`), balise à recopier d’une page existante avec son `integrity` (sécurité).
 - Couleur par `<body class="theme-phys|theme-math|theme-sii|theme-am2">` : physique bleu, maths rouge, SII jaune,
   toute matière AM2 = vert sarcelle (`theme-am2`). Jamais de CSS inline ni de thème maison.
 - En haut : `<div id="site-nav"></div>` puis `<nav class="subnav">` avec les ancres de la page (Cours, Exercices, Correction TD, Documents).
 - Sections `<section class="block" id="…">` : `#memo` (fiche mémo), `#cours`, `#exos`, `#td`, `#docs`.
-- Avant `</body>`, dans cet ordre : `../assets/gate.js?v=2`, `../assets/catalogue.js?v=4`, `../assets/nav.js?v=2`, `../assets/lecture.js?v=5`.
-  Sans `gate.js`, la page contourne le mot de passe du site. `gate.js` lance aussi `compteur.js` (visites anonymes) : rien à ajouter dans les pages. Exception : `aem2-si/si-bigeard/` et `corrections-exo/` (code chiffré).
+- Avant `</body>`, dans cet ordre : `../assets/gate.js?v=3`, `../assets/catalogue.js?v=4`, `../assets/nav.js?v=2`, `../assets/lecture.js?v=5`.
+  Sans `gate.js`, la page contourne le mot de passe du site. `gate.js` lance aussi `compteur.js` (visites) et `gate.css` : rien à ajouter dans les pages. Exception : `aem2-si/si-bigeard/` et `corrections-exo/` (code chiffré).
 - « Documents donnés » : `<a class="doc-item" href="../assets/pdf.html?f=../documents/<matière>/<chap>/<fichier>.pdf" target="_blank" rel="noopener">`
   (`f=` relatif à `assets/`, encodé en pourcentage). Jamais de lien direct vers un PDF.
 - Onglet « Vidéos seulement » : ajouté tout seul par `lecture.js` dès que la page contient une vidéo (`<video>` ou `.video-yt`). Titre pris dans le `<p>` du bloc `.video-exo`.
