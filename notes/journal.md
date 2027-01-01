@@ -174,3 +174,5 @@ Une entrée par document traité (date, source, pages créées ou modifiées, er
 - 2026-12-27 : Les 43 vidéos de cours et de méthode sont lues depuis YouTube (6 fichiers non répertoriés) et retirées du site (environ 70 Mo de moins). Passages dans `videos-revision/youtube/cours.csv`, remplacement par `videos-revision/passer_youtube.py`.
 
 - 2027-01-01 : Page `qcm.html` (demande de l'utilisateur) : 566 questions « par cœur » en physique, maths et SI, dont 350 au programme des partiels de janvier 2027 (ouvertes par défaut). Questions dans `assets/qcm/phys.js`, `math.js`, `sii.js` (une ligne = question ;; bonne réponse ;; 3 mauvaises ;; astuce). Sources : fiches mémo du site, annales, DS, tests et interros de cours. Lien direct : `qcm.html?m=math&c=m5,m6`.
+
+- 2027-01-01 : Compteur de visites anonyme (demande de l'utilisateur) : `assets/compteur.js`, lancé par `gate.js` après le mot de passe, serveur dans le dossier local `compteur-revision`. Sécurité : la visionneuse `assets/pdf.html` n'ouvre plus que les documents de nos deux dépôts (un lien piégé pouvait lui faire lire un fichier d'un autre site), scripts externes figés en version et vérifiés par `integrity`.

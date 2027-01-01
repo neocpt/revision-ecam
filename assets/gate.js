@@ -30,7 +30,15 @@
 (function () {
   "use strict";
   var STORAGE_KEY = "revecam_unlocked_v1";
+  var DOSSIER = document.currentScript.src.replace(/[^/]*$/, "");
   var HASH = "eb19f36706215dd9a753ac08fe013ebc84c56130848f0d9f599f258363a660eb";
+
+  // Compteur de visites : seulement une fois le mot de passe accepté.
+  function compter() {
+    var s = document.createElement("script");
+    s.src = DOSSIER + "compteur.js";
+    document.head.appendChild(s);
+  }
 
   function reveal() {
     document.body.style.visibility = "visible";
@@ -38,6 +46,7 @@
 
   if (localStorage.getItem(STORAGE_KEY) === "1") {
     reveal();
+    compter();
     return;
   }
 
@@ -77,6 +86,7 @@
       if (h === HASH) {
         localStorage.setItem(STORAGE_KEY, "1");
         overlay.remove();
+        compter();
       } else {
         err.textContent = "Mot de passe incorrect.";
         pwInput.value = "";
