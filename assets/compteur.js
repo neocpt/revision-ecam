@@ -1,11 +1,17 @@
 /* Compteur de visites anonyme, sans cookie. Envoie seulement : un numéro tiré au hasard
-   (gardé dans ce navigateur), la page ouverte et son titre. Lancé par gate.js après le mot de passe.
+   (gardé dans ce navigateur), la page ouverte et son titre, puis un signe de vie toutes les 2 minutes
+   tant que la page est affichée. Lancé par gate.js après le mot de passe.
    Pour ne plus être compté sur un appareil : ouvrir le site avec ?compteur=non (?compteur=oui pour revenir). */
 (function () {
   "use strict";
-  var SERVEUR = "https://compteur-revision.coupatneo.workers.dev/visite";
+  var SERVEUR = "https://compteur-revision.coupatneo.workers.dev";
   var CLE = "revecam_appareil_v1";
   var RACINE = "/revision-ecam/";
+
+  function poster(chemin, corps) {
+    fetch(SERVEUR + chemin, { method: "POST", mode: "no-cors", credentials: "omit", keepalive: true, body: corps })
+      .catch(function () {});
+  }
 
   function envoyer() {
     try {
@@ -25,10 +31,10 @@
       var garder = ["m", "a", "f"].filter(function (k) { return p.get(k); })
         .map(function (k) { return k + "=" + p.get(k); });
       if (garder.length) page += "?" + garder.join("&");
-      fetch(SERVEUR, {
-        method: "POST", mode: "no-cors", credentials: "omit", keepalive: true,
-        body: JSON.stringify({ id: id, page: page.slice(0, 300), titre: document.title.slice(0, 150) })
-      }).catch(function () {});
+      poster("/visite", JSON.stringify({ id: id, page: page.slice(0, 300), titre: document.title.slice(0, 150) }));
+      setInterval(function () {
+        if (document.visibilityState === "visible") poster("/present", id);
+      }, 120000);
     } catch (e) { /* le compteur ne doit jamais gêner le site */ }
   }
 
