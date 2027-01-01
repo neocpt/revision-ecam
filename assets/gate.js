@@ -31,6 +31,7 @@
   "use strict";
   var STORAGE_KEY = "revecam_unlocked_v2"; // v2 : tout le monde repasse une fois par l'écran d'entrée
   var ACCES = "revecam_acces_v2";
+  var CONTACT = "neo.coupat@ecam.fr";
   var NOM = "revecam_nom_v1";
   var APPAREILS = ["PC", "PC 2", "Téléphone", "Tablette"];
   var SERVEUR = "https://compteur-revision.coupatneo.workers.dev";
@@ -109,12 +110,15 @@
     APPAREILS.map(function (a) { return "<option>" + a + "</option>"; }).join("") + "</select>" +
     '<button id="gate-btn" type="button">Entrer</button>' +
     '<p id="gate-err" class="gate-err" role="alert"></p>' +
+    '<p class="gate-note"><a id="gate-oubli" href="mailto:' + CONTACT + "?subject=" + encodeURIComponent("Mot de passe oublié (site de révision)") +
+      "&body=" + encodeURIComponent("Salut,\n\nJ'ai oublié le mot de passe du site de révision.\n\nMon nom : ") + '">Mot de passe oublié ?</a>' +
+      '<span id="gate-contact" hidden><br>Écris à ' + CONTACT + "</span></p>" +
     '<p class="gate-note">Ces infos servent seulement à savoir qui utilise le site et à pouvoir te contacter.</p>' +
     "</div>";
   document.body.appendChild(overlay);
   var style = document.createElement("link");
   style.rel = "stylesheet";
-  style.href = DOSSIER + "gate.css?v=1";
+  style.href = DOSSIER + "gate.css?v=2";
   style.onload = style.onerror = function () { reveal(); pwInput.focus(); };
   document.head.appendChild(style);
 
@@ -180,6 +184,10 @@
   }
 
   document.getElementById("gate-btn").addEventListener("click", tryUnlock);
+  // L'adresse s'affiche aussi : sur un PC sans logiciel de mail, le lien seul ne ferait rien.
+  document.getElementById("gate-oubli").addEventListener("click", function () {
+    document.getElementById("gate-contact").hidden = false;
+  });
   [pwInput, nomInput, telInput, appInput].forEach(function (champ) {
     champ.addEventListener("keydown", function (e) {
       if (e.key === "Enter") { e.preventDefault(); tryUnlock(); }
