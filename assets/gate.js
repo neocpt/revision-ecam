@@ -38,7 +38,7 @@
   // Compteur de visites : seulement une fois le mot de passe accepté.
   function compter() {
     var s = document.createElement("script");
-    s.src = DOSSIER + "compteur.js";
+    s.src = DOSSIER + "compteur.js?v=2";
     document.head.appendChild(s);
   }
 
