@@ -31,7 +31,6 @@
   "use strict";
   var STORAGE_KEY = "revecam_unlocked_v2"; // v2 : tout le monde repasse une fois par l'écran d'entrée
   var ACCES = "revecam_acces_v2";
-  var CONTACT = "neo.coupat@ecam.fr";
   var NOM = "revecam_nom_v1";
   var APPAREILS = ["PC", "PC 2", "Téléphone", "Tablette"];
   var SERVEUR = "https://compteur-revision.coupatneo.workers.dev";
@@ -41,7 +40,7 @@
   // Compteur de visites : seulement une fois le mot de passe accepté.
   function compter() {
     var s = document.createElement("script");
-    s.src = DOSSIER + "compteur.js?v=4";
+    s.src = DOSSIER + "compteur.js?v=5";
     document.head.appendChild(s);
   }
 
@@ -106,24 +105,23 @@
   overlay.innerHTML =
     '<div class="gate-box">' +
     '<div class="gate-icon">🔒</div>' +
-    "<h2>Accès protégé</h2>" +
-    "<p>Ce site est réservé aux personnes ayant acheté l’accès.</p>" +
-    '<label for="gate-pw">Mot de passe</label><input type="password" id="gate-pw" autocomplete="off">' +
+    '<h2 id="gate-titre">Accès protégé</h2>' +
+    '<p class="gate-acces">Ce site est réservé aux personnes ayant acheté l’accès.</p>' +
+    '<p id="gate-aide" hidden>Laisse ton nom et ton mail ou ton numéro : on te renverra le mot de passe.</p>' +
+    '<div class="gate-acces"><label for="gate-pw">Mot de passe</label><input type="password" id="gate-pw" autocomplete="off"></div>' +
     '<label for="gate-nom">Ton nom</label><input type="text" id="gate-nom" maxlength="40" placeholder="Ex. : Léa M." autocomplete="off">' +
-    '<label for="gate-tel">Ton numéro de téléphone</label><input type="tel" id="gate-tel" maxlength="20" placeholder="06 12 34 56 78" autocomplete="off">' +
-    '<label for="gate-app">Ton appareil</label><select id="gate-app">' +
-    APPAREILS.map(function (a) { return "<option>" + a + "</option>"; }).join("") + "</select>" +
+    '<label for="gate-tel">Ton mail ou ton numéro</label><input type="text" id="gate-tel" maxlength="100" placeholder="06 12 34 56 78" autocapitalize="off" spellcheck="false" autocomplete="off">' +
+    '<div class="gate-acces"><label for="gate-app">Ton appareil</label><select id="gate-app">' +
+    APPAREILS.map(function (a) { return "<option>" + a + "</option>"; }).join("") + "</select></div>" +
     '<button id="gate-btn" type="button">Entrer</button>' +
     '<p id="gate-err" class="gate-err" role="alert"></p>' +
-    '<p class="gate-note"><a id="gate-oubli" href="mailto:' + CONTACT + "?subject=" + encodeURIComponent("Mot de passe oublié (site de révision)") +
-      "&body=" + encodeURIComponent("Salut,\n\nJ'ai oublié le mot de passe du site de révision.\n\nMon nom : ") + '">Mot de passe oublié ?</a>' +
-      '<span id="gate-contact" hidden><br>Écris à ' + CONTACT + "</span></p>" +
+    '<button id="gate-oubli" class="gate-lien" type="button">Mot de passe oublié ?</button>' +
     '<p class="gate-note">Ces infos servent seulement à savoir qui utilise le site et à pouvoir te contacter.</p>' +
     "</div>";
   document.body.appendChild(overlay);
   var style = document.createElement("link");
   style.rel = "stylesheet";
-  style.href = DOSSIER + "gate.css?v=2";
+  style.href = DOSSIER + "gate.css?v=3";
   style.onload = style.onerror = function () { reveal(); pwInput.focus(); };
   document.head.appendChild(style);
 
@@ -138,8 +136,10 @@
 
   function nomPropre() { return nomInput.value.replace(/\s+/g, " ").trim(); }
 
-  // « 06.12.34.56.78 » ou « +33 6 12… » → 0612345678 ; numéro étranger → +…
+  // Mail, ou numéro : « 06.12.34.56.78 » et « +33 6 12… » → 0612345678 ; numéro étranger → +…
   function telPropre() {
+    var m = telInput.value.trim().toLowerCase();
+    if (/^[^\s@<>"]{1,60}@[^\s@<>"]+\.[a-z]{2,}$/.test(m)) return m;
     var t = telInput.value.replace(/[\s.()\-]/g, "").replace(/^00/, "+").replace(/^\+330?/, "0");
     return /^(0[1-9]\d{8}|\+[1-9]\d{7,14})$/.test(t) ? t : "";
   }
@@ -157,20 +157,25 @@
     pwInput.focus();
   }
 
+  function infosValides() {
+    if (!/\p{L}.*\p{L}/u.test(nomPropre())) {
+      err.textContent = "Écris ton nom.";
+      nomInput.focus();
+      return false;
+    }
+    if (!telPropre()) {
+      err.textContent = "Écris un mail ou un numéro valide.";
+      telInput.focus();
+      return false;
+    }
+    return true;
+  }
+
   function tryUnlock() {
     var val = pwInput.value;
     err.textContent = "";
     if (!val) { pwInput.focus(); return; }
-    if (!/\p{L}.*\p{L}/u.test(nomPropre())) {
-      err.textContent = "Écris ton nom.";
-      nomInput.focus();
-      return;
-    }
-    if (!telPropre()) {
-      err.textContent = "Écris un numéro de téléphone valide.";
-      telInput.focus();
-      return;
-    }
+    if (!infosValides()) return;
     sha256Hex(val).then(function (h) {
       if (h === HASH) {
         ouvrir();
@@ -188,14 +193,44 @@
     }).catch(refuser);
   }
 
-  document.getElementById("gate-btn").addEventListener("click", tryUnlock);
-  // L'adresse s'affiche aussi : sur un PC sans logiciel de mail, le lien seul ne ferait rien.
-  document.getElementById("gate-oubli").addEventListener("click", function () {
-    document.getElementById("gate-contact").hidden = false;
-  });
+  document.getElementById("gate-btn").addEventListener("click", valider);
+  // « Mot de passe oublié ? » : la même boîte sert à laisser une demande, sans quitter le site.
+  var oubli = false;
+  function basculer(oui) {
+    oubli = oui;
+    overlay.querySelectorAll(".gate-acces").forEach(function (e) { e.hidden = oui; });
+    document.getElementById("gate-titre").textContent = oui ? "Mot de passe oublié" : "Accès protégé";
+    document.getElementById("gate-aide").hidden = !oui;
+    document.getElementById("gate-btn").textContent = oui ? "Envoyer ma demande" : "Entrer";
+    document.getElementById("gate-oubli").textContent = oui ? "Retour" : "Mot de passe oublié ?";
+    err.textContent = "";
+    (oui ? nomInput : pwInput).focus();
+  }
+  document.getElementById("gate-oubli").addEventListener("click", function () { basculer(!oubli); });
+
+  function demander() {
+    err.textContent = "";
+    if (!infosValides()) return;
+    var bouton = document.getElementById("gate-btn");
+    bouton.disabled = true;
+    fetch(SERVEUR + "/oubli", { method: "POST", credentials: "omit", body: JSON.stringify({ nom: nomPropre(), tel: telPropre() }) })
+      .then(function (r) {
+        if (!r.ok) throw new Error(r.status);
+        basculer(false);
+        err.className = "gate-err gate-ok";
+        err.textContent = "Demande envoyée, tu auras une réponse bientôt.";
+      })
+      .catch(function () { err.textContent = "L’envoi n’a pas marché, réessaie plus tard."; })
+      .then(function () { bouton.disabled = false; });
+  }
+  function valider() {
+    err.className = "gate-err";
+    if (oubli) demander(); else tryUnlock();
+  }
+
   [pwInput, nomInput, telInput, appInput].forEach(function (champ) {
     champ.addEventListener("keydown", function (e) {
-      if (e.key === "Enter") { e.preventDefault(); tryUnlock(); }
+      if (e.key === "Enter") { e.preventDefault(); valider(); }
     });
   });
 })();

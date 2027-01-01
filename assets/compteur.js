@@ -1,5 +1,5 @@
 /* Compteur de visites, sans cookie. Envoie seulement : un numéro tiré au hasard (gardé dans ce
-   navigateur), le nom, le téléphone et l'appareil donnés à l'entrée, la page ouverte et son titre, puis un signe de vie toutes les 2 minutes
+   navigateur), le nom, le mail ou le téléphone et l'appareil donnés à l'entrée, la page ouverte et son titre, puis un signe de vie toutes les 2 minutes
    tant que la page est affichée. Lancé par gate.js après le mot de passe.
    Pour ne plus être compté sur un appareil : ouvrir le site avec ?compteur=non (?compteur=oui pour revenir). */
 (function () {
