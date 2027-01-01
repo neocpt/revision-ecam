@@ -1,5 +1,5 @@
 /* Compteur de visites, sans cookie. Envoie seulement : un numéro tiré au hasard (gardé dans ce
-   navigateur), le nom et l'appareil donnés à l'entrée, la page ouverte et son titre, puis un signe de vie toutes les 2 minutes
+   navigateur), le nom, le téléphone et l'appareil donnés à l'entrée, la page ouverte et son titre, puis un signe de vie toutes les 2 minutes
    tant que la page est affichée. Lancé par gate.js après le mot de passe.
    Pour ne plus être compté sur un appareil : ouvrir le site avec ?compteur=non (?compteur=oui pour revenir). */
 (function () {
@@ -47,7 +47,7 @@
       if (garder.length) page += "?" + garder.join("&");
       var moi = null;
       try { moi = JSON.parse(localStorage.getItem("revecam_nom_v1")); } catch (e) { /* sans nom */ }
-      poster("/visite", JSON.stringify({ id: id, nom: moi && moi.nom, appareil: moi && moi.appareil, page: page.slice(0, 300), titre: document.title.slice(0, 150) }));
+      poster("/visite", JSON.stringify({ id: id, nom: moi && moi.nom, tel: moi && moi.tel, appareil: moi && moi.appareil, page: page.slice(0, 300), titre: document.title.slice(0, 150) }));
       setInterval(function () {
         if (document.visibilityState === "visible") poster("/present", id);
       }, 120000);

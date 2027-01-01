@@ -40,7 +40,7 @@
   // Compteur de visites : seulement une fois le mot de passe accepté.
   function compter() {
     var s = document.createElement("script");
-    s.src = DOSSIER + "compteur.js?v=3";
+    s.src = DOSSIER + "compteur.js?v=4";
     document.head.appendChild(s);
   }
 
@@ -51,7 +51,10 @@
   // Déconnexion : bouton de la barre du haut, ou ?deconnexion au bout de l'adresse.
   function oublier() {
     localStorage.removeItem(STORAGE_KEY);
-    localStorage.removeItem(ACCES);
+    try { // le nom reste proposé, jamais le numéro (ordinateur partagé)
+      var m = JSON.parse(localStorage.getItem(NOM));
+      if (m) { delete m.tel; localStorage.setItem(NOM, JSON.stringify(m)); }
+    } catch (e) { /* rien à nettoyer */ }
   }
   if (/[?&]deconnexion\b/.test(location.search)) {
     oublier();
@@ -74,11 +77,12 @@
   var moi = null;
   try { moi = JSON.parse(localStorage.getItem(NOM)); } catch (e) { /* à redemander */ }
 
-  if (localStorage.getItem(STORAGE_KEY) === "1" && moi) {
+  if (localStorage.getItem(STORAGE_KEY) === "1" && moi && moi.tel) {
     reveal();
     compter();
     return;
   }
+  oublier();
 
   function sha256Hex(str) {
     var enc = new TextEncoder().encode(str);
@@ -100,11 +104,12 @@
     "<p>Ce site est réservé aux personnes ayant acheté l’accès.</p>" +
     '<label for="gate-pw">Mot de passe</label><input type="password" id="gate-pw" autocomplete="off">' +
     '<label for="gate-nom">Ton nom</label><input type="text" id="gate-nom" maxlength="40" placeholder="Ex. : Léa M." autocomplete="off">' +
+    '<label for="gate-tel">Ton numéro de téléphone</label><input type="tel" id="gate-tel" maxlength="20" placeholder="06 12 34 56 78" autocomplete="off">' +
     '<label for="gate-app">Ton appareil</label><select id="gate-app">' +
     APPAREILS.map(function (a) { return "<option>" + a + "</option>"; }).join("") + "</select>" +
     '<button id="gate-btn" type="button">Entrer</button>' +
     '<p id="gate-err" class="gate-err" role="alert"></p>' +
-    '<p class="gate-note">Ton nom et ton appareil servent à savoir qui utilise le site.</p>' +
+    '<p class="gate-note">Ces infos servent seulement à savoir qui utilise le site et à pouvoir te contacter.</p>' +
     "</div>";
   document.body.appendChild(overlay);
   var style = document.createElement("link");
@@ -115,6 +120,7 @@
 
   var pwInput = document.getElementById("gate-pw");
   var nomInput = document.getElementById("gate-nom");
+  var telInput = document.getElementById("gate-tel");
   var appInput = document.getElementById("gate-app");
   nomInput.value = moi ? moi.nom : "";
   appInput.value = moi ? moi.appareil : /iPad|Tablet/i.test(navigator.userAgent) ? "Tablette"
@@ -123,8 +129,14 @@
 
   function nomPropre() { return nomInput.value.replace(/\s+/g, " ").trim(); }
 
+  // « 06.12.34.56.78 » ou « +33 6 12… » → 0612345678 ; numéro étranger → +…
+  function telPropre() {
+    var t = telInput.value.replace(/[\s.()\-]/g, "").replace(/^00/, "+").replace(/^\+330?/, "0");
+    return /^(0[1-9]\d{8}|\+[1-9]\d{7,14})$/.test(t) ? t : "";
+  }
+
   function ouvrir() {
-    localStorage.setItem(NOM, JSON.stringify({ nom: nomPropre(), appareil: appInput.value }));
+    localStorage.setItem(NOM, JSON.stringify({ nom: nomPropre(), tel: telPropre(), appareil: appInput.value }));
     localStorage.setItem(STORAGE_KEY, "1");
     overlay.remove();
     compter();
@@ -145,13 +157,19 @@
       nomInput.focus();
       return;
     }
+    if (!telPropre()) {
+      err.textContent = "Écris un numéro de téléphone valide.";
+      telInput.focus();
+      return;
+    }
     sha256Hex(val).then(function (h) {
       if (h === HASH) {
         ouvrir();
         return;
       }
       // Sinon, vérification par le serveur.
-      return fetch(SERVEUR + "/acces", { method: "POST", credentials: "omit", body: val.trim() })
+      return fetch(SERVEUR + "/acces", { method: "POST", credentials: "omit", body: JSON.stringify({
+        code: val.trim(), nom: nomPropre(), tel: telPropre(), appareil: appInput.value }) })
         .then(function (r) { return r.ok ? r.json() : null; })
         .then(function (r) {
           if (!r) return refuser();
@@ -162,7 +180,7 @@
   }
 
   document.getElementById("gate-btn").addEventListener("click", tryUnlock);
-  [pwInput, nomInput, appInput].forEach(function (champ) {
+  [pwInput, nomInput, telInput, appInput].forEach(function (champ) {
     champ.addEventListener("keydown", function (e) {
       if (e.key === "Enter") { e.preventDefault(); tryUnlock(); }
     });
