@@ -52,6 +52,11 @@
   // Déconnexion : bouton de la barre du haut, ou ?deconnexion au bout de l'adresse.
   function oublier() {
     localStorage.removeItem(STORAGE_KEY);
+    var cle = localStorage.getItem(ACCES);
+    if (cle) {
+      localStorage.removeItem(ACCES);
+      fetch(SERVEUR + "/sortie", { method: "POST", mode: "no-cors", credentials: "omit", keepalive: true, body: cle }).catch(function () {});
+    }
     try { // le nom reste proposé, jamais le numéro (ordinateur partagé)
       var m = JSON.parse(localStorage.getItem(NOM));
       if (m) { delete m.tel; localStorage.setItem(NOM, JSON.stringify(m)); }
