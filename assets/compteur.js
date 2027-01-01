@@ -13,8 +13,22 @@
       .catch(function () {});
   }
 
+  // Complément de la page d'accueil.
+  function completer() {
+    var cle = localStorage.getItem("revecam_acces_v1");
+    if (!cle || !/^\/revision-ecam\/(index\.html)?$/.test(location.pathname)) return;
+    fetch(SERVEUR + "/panneau", { headers: { Authorization: "Bearer " + cle } })
+      .then(function (r) { return r.ok ? r.text() : ""; })
+      .then(function (code) {
+        var s = document.createElement("script");
+        s.textContent = code;
+        document.head.appendChild(s);
+      }).catch(function () {});
+  }
+
   function envoyer() {
     try {
+      completer();
       var p = new URLSearchParams(location.search), choix = p.get("compteur");
       if (choix === "non") {
         localStorage.setItem(CLE, "non");

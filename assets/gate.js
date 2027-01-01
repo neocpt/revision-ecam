@@ -30,6 +30,8 @@
 (function () {
   "use strict";
   var STORAGE_KEY = "revecam_unlocked_v1";
+  var ACCES = "revecam_acces_v1";
+  var SERVEUR = "https://compteur-revision.coupatneo.workers.dev";
   var DOSSIER = document.currentScript.src.replace(/[^/]*$/, "");
   var HASH = "eb19f36706215dd9a753ac08fe013ebc84c56130848f0d9f599f258363a660eb";
 
@@ -42,6 +44,13 @@
 
   function reveal() {
     document.body.style.visibility = "visible";
+  }
+
+  // ?deconnexion : reverrouille le site sur cet appareil.
+  if (/[?&]deconnexion\b/.test(location.search)) {
+    localStorage.removeItem(STORAGE_KEY);
+    localStorage.removeItem(ACCES);
+    history.replaceState(null, "", location.pathname);
   }
 
   if (localStorage.getItem(STORAGE_KEY) === "1") {
@@ -78,21 +87,36 @@
   var pwInput = document.getElementById("gate-pw");
   var err = document.getElementById("gate-err");
 
+  function ouvrir() {
+    localStorage.setItem(STORAGE_KEY, "1");
+    overlay.remove();
+    compter();
+  }
+
+  function refuser() {
+    err.textContent = "Mot de passe incorrect.";
+    pwInput.value = "";
+    pwInput.focus();
+  }
+
   function tryUnlock() {
     var val = pwInput.value;
     err.textContent = "";
     if (!val) return;
     sha256Hex(val).then(function (h) {
       if (h === HASH) {
-        localStorage.setItem(STORAGE_KEY, "1");
-        overlay.remove();
-        compter();
-      } else {
-        err.textContent = "Mot de passe incorrect.";
-        pwInput.value = "";
-        pwInput.focus();
+        ouvrir();
+        return;
       }
-    });
+      // Sinon, vérification par le serveur.
+      return fetch(SERVEUR + "/acces", { method: "POST", credentials: "omit", body: val.trim() })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (r) {
+          if (!r) return refuser();
+          localStorage.setItem(ACCES, r.cle);
+          ouvrir();
+        });
+    }).catch(refuser);
   }
 
   document.getElementById("gate-btn").addEventListener("click", tryUnlock);
