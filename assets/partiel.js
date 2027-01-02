@@ -30,7 +30,7 @@
   document.querySelectorAll(".pf-corr").forEach(function (d) {
     d.addEventListener("toggle", function () { if (d.open) formules(d); });
   });
-  document.querySelectorAll(".pf-tout button").forEach(function (b) {
+  document.querySelectorAll(".pf-tout button[data-o]").forEach(function (b) {
     b.addEventListener("click", function () {
       b.closest("section").querySelectorAll(".pf-mem").forEach(function (d) { d.open = b.dataset.o === "1"; });
     });
@@ -42,4 +42,27 @@
       exos.forEach(function (x) { x.hidden = x.dataset.p > b.dataset.f; });
     });
   });
+  // Formules à savoir : tout cacher, puis toucher une ligne pour la revoir
+  var cache = document.querySelector(".ff-cacher");
+  if (cache) {
+    var sec = cache.closest("section"), lignes = Array.prototype.slice.call(sec.querySelectorAll(".ff-l"));
+    var voir = function (l) {
+      if (sec.classList.contains("ff-cache")) l.setAttribute("aria-expanded", String(l.classList.toggle("vu")));
+    };
+    cache.addEventListener("click", function () {
+      var on = sec.classList.toggle("ff-cache");
+      cache.setAttribute("aria-pressed", String(on));
+      lignes.forEach(function (l) {
+        l.classList.remove("vu");
+        if (on) { l.tabIndex = 0; l.setAttribute("role", "button"); l.setAttribute("aria-expanded", "false"); }
+        else ["tabindex", "role", "aria-expanded"].forEach(function (a) { l.removeAttribute(a); });
+      });
+    });
+    lignes.forEach(function (l) {
+      l.addEventListener("click", function () { voir(l); });
+      l.addEventListener("keydown", function (e) {
+        if (sec.classList.contains("ff-cache") && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); voir(l); }
+      });
+    });
+  }
 })();
